@@ -1,6 +1,12 @@
 import os
 import json
 
+def export_raw_text_file(filename, data):
+    with open(filename, "w", encoding="utf-8") as file:
+        file.write(data)
+
+    print(f"\n[export_raw_text file]: Content saved to {filename}")
+
 def export_data(data, folder_name="output", jsonl_filename="postmortems.jsonl", html_filename="postmortems.html"):
     """
     Сохраняет данные в указанную подпапку. Если папки нет, она будет создана автоматически.

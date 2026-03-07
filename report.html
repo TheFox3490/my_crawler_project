@@ -1,0 +1,112 @@
+<html>
+<head> <title>Google Cloud Service Health</title> </head> <body> <psd-dashboard-top-bar><header> <a href="https://status.cloud.google.com/"> <img src="https://status.cloud.google.com/images/google-cloud-logo.svg" alt="" width="300" height="52"> </a> <div>
+<div>  <div> <div>
+<a href="https://status.cloud.google.com/redirect/console"> <p>  Console  </p> </a> </div> </div>                   </div>  </div> </header> </psd-dashboard-top-bar> <main> <ul>
+<li>  <a href="https://status.cloud.google.com/">Google Cloud Service Health</a>
+</li>  <li><a href="https://status.cloud.google.com/summary">Incidents</a></li>   <li>Global : Cloud Networking faced severe packet loss</li> </ul> <div>
+<h1>Service Health</h1> </div> <div>
+<div> <span> This page provides status information on the services that are part of Google Cloud. Check back here to view the current status of the services listed below. If you are experiencing an issue not listed here, please <a href="https://cloud.google.com/support-hub/">contact Support</a>. Learn more about what's posted on the dashboard in <a href="https://cloud.google.com/support/docs/dashboard">this FAQ</a>. For additional information on these services, please visit <a href="https://cloud.google.com/">https://cloud.google.com/</a>. </span> <p>For incidents related to Google Security Products, visit <a href="https://status.cloud.google.com/security">https://status.cloud.google.com/security</a>. For incidents related to Looker (original), visit <a href="https://status.cloud.google.com/looker">https://status.cloud.google.com/looker</a>.</p>
+ </div> </div> <ul>
+<li> <span>Available</span> </li> <li> <span>Service information</span> </li> <li> <span>Service disruption</span> </li> <li> <span>Service outage</span> </li>   </ul> <p> Incident affecting Google Cloud Networking, Hybrid Connectivity </p>  <h2>Global : Cloud Networking faced severe packet loss</h2> <p>   Incident began at <strong>2022-05-20 13:47</strong> and ended at <strong>2022-05-20 14:07</strong>  <span>(all times are <strong>US/Pacific</strong>).</span>  </p>   <h3> Previously affected location(s) </h3> <p> <span>Taiwan (asia-east1)</span><span>Hong Kong (asia-east2)</span><span>Tokyo (asia-northeast1)</span><span>Osaka (asia-northeast2)</span><span>Seoul (asia-northeast3)</span><span>Mumbai (asia-south1)</span><span>Delhi (asia-south2)</span><span>Singapore (asia-southeast1)</span><span>Jakarta (asia-southeast2)</span><span>Sydney (australia-southeast1)</span><span>Melbourne (australia-southeast2)</span><span>Warsaw (europe-central2)</span><span>Finland (europe-north1)</span><span>Belgium (europe-west1)</span><span>London (europe-west2)</span><span>Frankfurt (europe-west3)</span><span>Netherlands (europe-west4)</span><span>Zurich (europe-west6)</span><span>Montréal (northamerica-northeast1)</span><span>Toronto (northamerica-northeast2)</span><span>São Paulo (southamerica-east1)</span><span>Santiago (southamerica-west1)</span><span>Iowa (us-central1)</span><span>South Carolina (us-east1)</span><span>Northern Virginia (us-east4)</span><span>Oregon (us-west1)</span><span>Los Angeles (us-west2)</span><span>Salt Lake City (us-west3)</span><span>Las Vegas (us-west4)</span> </p>  <table> <thead> <tr>
+<th></th> <th>Date</th> <th>Time</th> <th>Description</th> </tr>
+</thead> <tbody> <tr> <td> </td> <td>2 Jun 2022</td> <td>12:11 PDT</td> <td>
+<p><strong>INCIDENT REPORT</strong></p>
+<p><strong>SUMMARY:</strong></p>
+<p>On Friday, 20 May 2022 at 13:47 US/Pacific, Google Cloud Networking experienced intermittent packet loss for traffic between multiple cloud regions for a duration of 20 minutes. The issue was identified and mitigated automatically by 14:07 US/Pacific.</p>
+<p>We understand this issue has affected our valued customers and users, and we apologize to those who were affected.</p>
+<p><strong>ROOT CAUSE:</strong></p>
+<p>Google’s production backbone is a global network that enables connectivity for all user-facing traffic via Points of Presence (POPs) or internet exchanges.</p>
+<p>A failure of a component on a fiber path from one of the central US gateway campuses in Google’s production backbone led to a decrease in available network bandwidth between the gateway and multiple edge locations, causing packet loss while the backbone automatically moved traffic onto remaining paths.</p>
+<p>The network topology in this region is being augmented, and the second-best path has not completed its augmentation. This meant some traffic needed to reroute onto the third-best path, which led to an extended traffic migration period. This disruption was more severe than we had anticipated, and is the subject of remediation actions below.</p>
+<p><strong>REMEDIATION AND PREVENTION:</strong></p>
+<p>Google’s automated repair mechanisms detected the decrease in available network bandwidth on Friday, 20 May 2022 at 13:47 US/Pacific and automatically routed the traffic through alternate links. The traffic rerouting completed on Friday, 20 May 2022 at 14:06 US/Pacific, mitigating the issue.</p>
+<p>While our automated mechanisms worked as intended and recovered the traffic without manual intervention, we understand that the scope of impact caused by this event affected our customers.</p>
+<p>We have been working on optimizing our global network to minimize the time spent automatically reconfiguring around failures like this (known as "convergence time"). While we have made progress, efforts to improve are ongoing. We continue to ensure that the current technology is optimally configured to minimize the frequency and severity of these issues.</p>
+<p>In this network region, we intend to complete the augmentation by 11 July 2022, which will return the network to the intended topology where any single fiber path failure can be rerouted quickly onto the second-best path.</p>
+<p>We will also build automatic analysis to ensure that the network topology during augmentation always supports fast convergence.</p>
+<p>Google is committed to quickly and continually improving our technology and operations to prevent service disruptions. We appreciate your patience and apologize again for the impact to your organization. We thank you for your business.</p>
+<p><strong>DETAILED DESCRIPTION OF IMPACT:</strong></p>
+<ul>
+<li>
+<p>Google Cloud Networking - Affected customers would have observed packet loss for ingress and egress traffic to and from US Central Cloud regions from 13:47 to 14:07 US/Pacific.</p>
+</li>
+<li>
+<p>Cloud VPN - Affected customers would have experienced latency and errors for cross region VPN with global routing from 13:47 to 14:07 US/Pacific. Intra-region traffic for Classic and HA VPN would not have been affected.</p>
+</li>
+<li>
+<p>Cloud Router - Affected customers would have observed delays in global routing propagation from 13:47 to 14:07 US/Pacific.</p>
+</li>
+<li>
+<p>Cloud Interconnect - Affected customers would have experienced latency and errors from 13:47 to 14:07 US/Pacific.</p>
+</li>
+<li>
+<p>Google Cloud Storage - Affected customers would have experienced elevated latency, HTTP 500 errors, or transient API errors from 13:47 to 14:17 US/Pacific.</p>
+</li>
+<li>
+<p>Cloud SQL - Affected customers would have experienced failures for Export, Update, and Delete operations as well as delayed data replication in us-west1 from 13:53 to 14:13 US/Pacific.</p>
+</li>
+<li>
+<p>Messages - Affected customers would have experienced service availability issues from 13:49 to 14:05 US/Pacific.</p>
+</li>
+</ul>
+</td> </tr>
+<tr> <td> </td> <td>23 May 2022</td> <td>14:33 PDT</td> <td>
+<p><strong>Mini Incident Report</strong></p>
+<p>We apologize for the inconvenience this service disruption/outage may have caused. We would like to provide some information about this incident below. Please note, this information is based on our best knowledge at the time of posting and is subject to change as our investigation continues. If you have experienced impact outside of what is listed below, please reach out to Google Support by opening a case <a href="https://cloud.google.com/support">https://cloud.google.com/support</a> or help article <a href="https://support.google.com/a/answer/1047213">https://support.google.com/a/answer/1047213</a>.</p>
+<p>(All Times US/Pacific)</p>
+<p><strong>Incident Start:</strong> 20 May 2022 13:47</p>
+<p><strong>Incident End:</strong> 20 May 2022 14:07</p>
+<p><strong>Duration:</strong> 20 minutes</p>
+<p><strong>Affected Services and Features:</strong></p>
+<ul>
+<li>Google Cloud Networking</li>
+<li>Cloud VPN</li>
+<li>Cloud Router</li>
+<li>Cloud Interconnect</li>
+<li>Google Cloud Storage</li>
+<li>Cloud SQL</li>
+<li>Messages</li>
+</ul>
+<p><strong>Regions/Zones:</strong>  Multiple regions</p>
+<p><strong>Description:</strong></p>
+<p>Google Cloud Networking experienced intermittent packet loss for some transit traffic affecting  inter-region connectivity for multiple cloud regions, which lasted 20 minutes. From preliminary analysis, the root cause is a hardware issue on an optical (amplification) component affecting Google's user facing backbone. The issue was identified and mitigated by our automated repair mechanism without manual intervention.</p>
+<p><strong>Customer Impact:</strong></p>
+<ul>
+<li>
+<p>Google Cloud Networking - Affected customers would have observed packet loss for Ingress and egress traffic to and from central US cloud regions.</p>
+</li>
+<li>
+<p>Cloud VPN - Affected customers would have experienced latency and errors for cross region VPN with global routing. Intra-region traffic for Classic and HA VPN would not have been affected.</p>
+</li>
+<li>
+<p>Cloud Router - Affected customers would have observed delays in global routing propagation.</p>
+</li>
+<li>
+<p>Cloud Interconnect - Affected customers would have experienced latency and errors.</p>
+</li>
+<li>
+<p>Google Cloud Storage - Affected customers would have experienced elevated latency, HTTP 500 errors, or transient API errors.</p>
+</li>
+<li>
+<p>Cloud SQL - Affected customers would have experienced failures for Export, Update, and Delete operations as well as delayed data replication in us-west1.</p>
+</li>
+<li>
+<p>Messages - Affected customers would have experienced service availability issues.</p>
+</li>
+</ul>
+</td> </tr>
+<tr> <td> </td> <td>20 May 2022</td> <td>14:52 PDT</td> <td>
+<p>The issue with Google Cloud Networking has been resolved for all affected users as of Friday, 2022-05-20 14:07 US/Pacific.</p>
+<p>Affected customers would have experienced high latency, timeouts and errors.</p>
+<p>We thank you for your patience while we worked on resolving the issue.</p>
+</td> </tr>
+<tr> <td> </td> <td>20 May 2022</td> <td>14:44 PDT</td> <td>
+<p>Summary: Global : Cloud Networking faced severe packet loss</p>
+<p>Description: We've received a report of an issue with Google Cloud Networking as of Friday, 2022-05-20 13:47 US/Pacific.</p>
+<p>We will provide more information by Friday, 2022-05-20 14:45 US/Pacific.</p>
+<p>Diagnosis: Customers may have encountered elevated latency errors</p>
+<p>Workaround: None at this time.</p>
+</td> </tr> </tbody> </table> <psd-table-documentation><ul>   <li>All times are US/Pacific</li>   </ul> <ul> <li><a href="https://cloud.google.com/support/docs/dashboard">Documentation</a></li>  <li><span><a href="https://status.cloud.google.com/en/feed.atom">RSS Feed</a></span></li> <li> <a href="https://status.cloud.google.com/incidents.json">JSON History</a> | <a href="https://status.cloud.google.com/incidents.schema.json">Schema</a>
+</li> <li> <a href="https://status.cloud.google.com/products.json">JSON Product Catalog</a> | <a href="https://status.cloud.google.com/products.schema.json">Schema</a>
+</li> <li><a href="#">Send feedback</a></li>  <li><a href="https://policies.google.com/privacy">Privacy policy</a></li> </ul> </psd-table-documentation> </main>  </body>
+</html>
