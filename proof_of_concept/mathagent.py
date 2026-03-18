@@ -5,6 +5,12 @@ from langchain.tools import tool
 from pydantic import BaseModel, Field
 from pprint import pprint
 
+# LM Studio / OpenAI-compatible endpoint
+LLM_MODEL = "openrouter/hunter-alpha"
+LLM_BASE_URL = "https://openrouter.ai/api/v1"
+LLM_API_KEY = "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"
+LLM_PROVIDER = "openai"
+
 final_answer = {}
 
 # 1. Схема: Разделяем понятия и делаем описания однозначными
@@ -32,10 +38,10 @@ def submit_math_solution_to_system(detailed_steps: str, final_math_result: str) 
 
 # Настройка модели
 model = init_chat_model(
-    model="qwen/qwen3.5-35b-a3b",
-    model_provider="openai",
-    base_url="http://192.168.1.125:1234/v1",
-    api_key="lm-studio",
+    model=LLM_MODEL,
+    model_provider=LLM_PROVIDER,
+    base_url=LLM_BASE_URL,
+    api_key=LLM_API_KEY,
 )
 
 # 3. Инструкция: Задаем жесткий алгоритм и ограничения
@@ -56,7 +62,7 @@ system_prompt = """Ты — интеллектуальный математич�
 agent = create_agent(
     model=model,
     tools=[submit_math_solution_to_system],
-    system_prompt=system_prompt
+    system_prompt=system_prompt,
 )
 
 # Запускаем
