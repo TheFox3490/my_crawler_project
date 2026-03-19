@@ -11,7 +11,10 @@ from langchain.chat_models import init_chat_model
 from langchain.agents import create_agent
 from langchain.tools import tool
 from langchain_core.prompts import ChatPromptTemplate
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
 
 # =============================================================================
 # CONFIG
@@ -24,9 +27,9 @@ RESUME_FROM_OUTPUT = False
 DEBUG = True
 
 # LM Studio / OpenAI-compatible endpoint
-LLM_MODEL = "openrouter/hunter-alpha"
-LLM_BASE_URL = "https://openrouter.ai/api/v1"
-LLM_API_KEY = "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"
+LLM_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+LLM_BASE_URL = os.getenv("OPENAI_BASE_URL")
+LLM_API_KEY = os.getenv("OPENAI_API_KEY")
 LLM_PROVIDER = "openai"
 
 # Для отладки/экономии можно ограничить HTML.

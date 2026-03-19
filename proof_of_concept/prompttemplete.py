@@ -3,15 +3,23 @@ from langchain.chat_models import init_chat_model
 from langchain.agents import create_agent
 from pprint import pprint
 from langchain_core.output_parsers import StrOutputParser
-
 from langchain_core.output_parsers import PydanticOutputParser
+
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+api_key = os.getenv("OPENAI_API_KEY")
+base_url = os.getenv("OPENAI_BASE_URL")
+model_name = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 
 # Настройка модели
 model = init_chat_model(
-    model="qwen/qwen3.5-35b-a3b",
+    model=model_name,
     model_provider="openai",
-    base_url="http://192.168.3.130:1234/v1",
-    api_key="lm-studio",
+    api_key=api_key,
+    base_url=base_url,
 )
 
 # Define template. In this case, {country} is a variable

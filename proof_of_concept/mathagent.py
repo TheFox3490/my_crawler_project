@@ -1,14 +1,19 @@
 from langchain.chat_models import init_chat_model
 from langchain.agents import create_agent
-from langchain.messages import HumanMessage
+from langchain.messages import HumanMessage, AIMessage
 from langchain.tools import tool
 from pydantic import BaseModel, Field
 from pprint import pprint
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
 # LM Studio / OpenAI-compatible endpoint
-LLM_MODEL = "openrouter/hunter-alpha"
-LLM_BASE_URL = "https://openrouter.ai/api/v1"
-LLM_API_KEY = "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"
+LLM_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+LLM_BASE_URL = os.getenv("OPENAI_BASE_URL")
+LLM_API_KEY = os.getenv("OPENAI_API_KEY")
 LLM_PROVIDER = "openai"
 
 final_answer = {}
@@ -16,18 +21,18 @@ final_answer = {}
 # 1. Схема: Разделяем понятия и делаем описания однозначными
 class MathSolutionSubmission(BaseModel):
     """Schema for submitting the final mathematical result to the system database."""
-    detailed_steps: str = Field(
-        ..., 
-        description="Complete step-by-step mathematical reasoning and calculations."
-    )
     final_math_result: str = Field(
         ..., 
         description="The exact final mathematical result (e.g., 'x = -2' or 'x in [1, 5]'). Do not include conversational text here."
     )
+    detailed_steps: str = Field(
+        ..., 
+        description="Complete step-by-step mathematical reasoning and calculations."
+    )
 
 # 2. Инструмент: Переименовываем для ясности и даем инструкцию в return
 @tool(args_schema=MathSolutionSubmission)
-def submit_math_solution_to_system(detailed_steps: str, final_math_result: str) -> str:
+def submit_math_solution_to_system(final_math_result: str, detailed_steps: str) -> str:
     """You MUST use this tool to submit your mathematical solution and final result to the system."""
     global final_answer 
     final_answer = {"detailed_steps": detailed_steps, "math_result": final_math_result}
@@ -42,6 +47,7 @@ model = init_chat_model(
     model_provider=LLM_PROVIDER,
     base_url=LLM_BASE_URL,
     api_key=LLM_API_KEY,
+    extra_body={"reasoning_split": True}
 )
 
 # 3. Инструкция: Задаем жесткий алгоритм и ограничения

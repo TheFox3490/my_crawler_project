@@ -6,6 +6,9 @@ from crawl4ai import AsyncWebCrawler, BrowserConfig, CrawlerRunConfig, CacheMode
 from crawl4ai import LLMExtractionStrategy
 import litellm
 from my_export import export_data
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # 0. Входные данные
 URL_TO_CRAWL = "https://github.com/jimmyl02/awesome-postmortems" 
@@ -23,9 +26,9 @@ class PostMortemEntry(BaseModel):
 async def main():
     # 2. Настраиваем подключение к локальной LMStudio
     my_llm_config = LLMConfig(
-        provider="openai/qwen/qwen3.5-35b-a3b", 
-        api_token="lm-studio",
-        base_url="http://192.168.1.125:1234/v1"
+        provider=f"openai/{os.getenv("OPENAI_MODEL", "gpt-4o-mini")}", 
+        api_token=os.getenv("OPENAI_API_KEY"),
+        base_url=os.getenv("OPENAI_BASE_URL")
     )
 
     # 3. Обновляем стратегию извлечения
