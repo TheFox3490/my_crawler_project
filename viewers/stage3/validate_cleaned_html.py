@@ -6,9 +6,10 @@ from html import unescape
 from pathlib import Path
 from urllib.parse import urlparse
 
+BASE_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BASE_DIR.parents[1]
 
-DEFAULT_INPUT_FILE = Path("../../parsed_danluu/danluu_postmortems_with_html.jsonl")
-
+DEFAULT_INPUT_FILE = PROJECT_ROOT / "parsed_danluu" / "danluu_postmortems_with_html.jsonl"
 
 def normalize_url(url: str | None) -> str:
     if not isinstance(url, str):

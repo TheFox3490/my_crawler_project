@@ -5,9 +5,10 @@ from pathlib import Path
 
 import pandas as pd
 
+BASE_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BASE_DIR.parents[1]
 
-INPUT_FILE = Path("../../parsed_danluu/danluu_postmortems_with_html.jsonl")
-
+INPUT_FILE = PROJECT_ROOT / "parsed_danluu" / "danluu_postmortems_with_html.jsonl"
 
 def main():
     parser = argparse.ArgumentParser(

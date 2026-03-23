@@ -20,7 +20,7 @@ def main() -> None:
         model_provider="openai",
         api_key=api_key,
         base_url=base_url,
-        extra_body={"reasoning_split": True}
+        extra_body={"reasoning_split": False}
         #temperature=0,
     )
 

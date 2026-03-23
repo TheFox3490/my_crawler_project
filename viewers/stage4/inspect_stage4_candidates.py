@@ -2,7 +2,10 @@ import json
 from pathlib import Path
 from collections import Counter
 
-INPUT_FILE = Path("../../parsed_danluu/danluu_postmortems_stage4.jsonl")
+BASE_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BASE_DIR.parents[1]
+
+INPUT_FILE = PROJECT_ROOT / "parsed_danluu" / "danluu_postmortems_stage4.jsonl"
 
 ALLOWED_DOCUMENT_KINDS = {"postmortem", "incident_report", "status_update"}
 

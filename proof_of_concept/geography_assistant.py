@@ -5,6 +5,16 @@ from langchain.agents.structured_output import ToolStrategy
 from langchain_core.prompts import ChatPromptTemplate
 from pprint import pprint
 
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+# LM Studio / OpenAI-compatible endpoint
+LLM_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+LLM_BASE_URL = os.getenv("OPENAI_BASE_URL")
+LLM_API_KEY = os.getenv("OPENAI_API_KEY")
+LLM_PROVIDER = "openai"
 
 class CapitalCityInfo(BaseModel):
     city: str = Field(
@@ -22,10 +32,10 @@ class CapitalCityInfo(BaseModel):
 
 
 model = init_chat_model(
-    model="qwen/qwen3.5-35b-a3b",
-    model_provider="openai",
-    base_url="http://192.168.3.130:1234/v1",
-    api_key="lm-studio",
+    model=LLM_MODEL,
+    model_provider=LLM_PROVIDER,
+    base_url=LLM_BASE_URL,
+    api_key=LLM_API_KEY,
 )
 
 agent = create_agent(
@@ -55,5 +65,5 @@ def get_capital_info(country: str) -> CapitalCityInfo:
 
 
 if __name__ == "__main__":
-    info = get_capital_info("Moscow")
+    info = get_capital_info("Russia")
     print(info.model_dump())
