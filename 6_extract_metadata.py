@@ -23,7 +23,7 @@ load_dotenv()
 INPUT_FILE = Path("parsed_danluu/danluu_postmortems_stage5.jsonl")
 OUTPUT_FILE = Path("parsed_danluu/danluu_postmortems_stage6.jsonl")
 
-LIMIT_ROWS: Optional[int] = 5
+LIMIT_ROWS: Optional[int] = None
 RESUME_FROM_OUTPUT = False
 DEBUG = True
 
