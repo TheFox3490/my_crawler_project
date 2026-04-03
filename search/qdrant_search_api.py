@@ -194,8 +194,16 @@ class QdrantSearchAPI:
         return KeywordFilterSpec(field=field, values=cleaned)
 
     @staticmethod
+    def _normalize_text_filter_value(field: str, text: str) -> str:
+        normalized = text.strip()
+        if field in {"tech_stack_text", "key_terms_text"}:
+            normalized = normalized.lower()
+        return normalized
+
+    @staticmethod
     def text_filter(field: str, text: str, *, any_mode: bool = False) -> TextFilterSpec:
-        return TextFilterSpec(field=field, text=text.strip(), any_mode=any_mode)
+        normalized_text = QdrantSearchAPI._normalize_text_filter_value(field, text)
+        return TextFilterSpec(field=field, text=normalized_text, any_mode=any_mode)
 
     def _build_keyword_condition(self, spec: KeywordFilterSpec) -> Optional[models.FieldCondition]:
         if not spec.values:
@@ -281,6 +289,22 @@ class QdrantSearchAPI:
             points = []
 
         return [self._point_to_hit(point) for point in points]
+
+    def hit_to_brief_dict(self, hit: SearchHit) -> dict[str, Any]:
+        payload = hit.payload
+        return {
+            "point_id": hit.point_id,
+            "url": payload.get("url"),
+            "name": payload.get("name"),
+            "company": payload.get("company"),
+            "date": payload.get("date"),
+            "document_kind": payload.get("document_kind"),
+            "short_description": payload.get("short_description"),
+            "incident_categories": payload.get("incident_categories", []),
+            "infrastructure": payload.get("infrastructure", []),
+            "tech_stack": payload.get("tech_stack", []),
+            "score": hit.score,
+        }
 
     # -------------------------------------------------------------------------
     # search methods
@@ -464,6 +488,23 @@ class QdrantSearchAPI:
     # -------------------------------------------------------------------------
     # convenience methods
     # -------------------------------------------------------------------------
+    def get_by_point_id(self, point_id: str) -> Optional[SearchHit]:
+        point_id = str(point_id).strip()
+        if not point_id:
+            return None
+
+        response = self.qdrant_client.retrieve(
+            collection_name=self.collection_name,
+            ids=[point_id],
+            with_payload=True,
+            with_vectors=False,
+        )
+
+        if not response:
+            return None
+
+        return self._point_to_hit(response[0])
+
     def get_by_url(self, url: str) -> Optional[SearchHit]:
         url = url.strip()
         if not url:
