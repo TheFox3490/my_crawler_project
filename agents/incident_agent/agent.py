@@ -2,14 +2,26 @@ from __future__ import annotations
 
 import logging
 import os
+from functools import lru_cache
 from pathlib import Path
 
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain.chat_models import init_chat_model
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.store.memory import InMemoryStore
 
 from .prompts import SYSTEM_PROMPT
-from .tools import get_incident_details, search_incidents, submit_final_answer, think
+from .schemas import IncidentAgentContext, IncidentAgentState
+
+from .tools import (
+    get_incident_details,
+    get_incident_markdown_chunk,
+    research_update,
+    save_final_report,
+    search_incidents,
+    search_incidents_hyde,
+)
 
 load_dotenv()
 
@@ -17,6 +29,8 @@ LLM_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 LLM_BASE_URL = os.getenv("OPENAI_BASE_URL")
 LLM_API_KEY = os.getenv("OPENAI_API_KEY")
 LLM_PROVIDER = "openai"
+
+logger = logging.getLogger("incident_agent.agent")
 
 
 def configure_logging(
@@ -49,6 +63,16 @@ def configure_logging(
         root_logger.addHandler(stream_handler)
 
 
+@lru_cache(maxsize=1)
+def get_checkpointer() -> InMemorySaver:
+    return InMemorySaver()
+
+
+@lru_cache(maxsize=1)
+def get_store() -> InMemoryStore:
+    return InMemoryStore()
+
+
 def build_model():
     return init_chat_model(
         model=LLM_MODEL,
@@ -65,11 +89,24 @@ def build_agent():
     agent = create_agent(
         model=model,
         tools=[
-            think,
+            research_update,
             search_incidents,
+            search_incidents_hyde,
             get_incident_details,
-            submit_final_answer,
+            get_incident_markdown_chunk,
+            save_final_report,
         ],
         system_prompt=SYSTEM_PROMPT,
+        state_schema=IncidentAgentState,
+        context_schema=IncidentAgentContext,
+        checkpointer=get_checkpointer(),
+        store=get_store(),
+    )
+
+    logger.info(
+        "agent_built | model=%s | checkpointer=%s | store=%s",
+        LLM_MODEL,
+        type(get_checkpointer()).__name__,
+        type(get_store()).__name__,
     )
     return agent
