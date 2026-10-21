@@ -42,14 +42,17 @@ class Candidate:
 
 
 class Reader:
-    """Holds an HTTP client, a lazily started browser and the cache; reuse it for many URLs."""
+    """
+    Holds an HTTP client, a lazily started browser and the cache; reuse it for many URLs.
+    `proxy` (http://, socks5://) applies to both the HTTP client and the browser.
+    """
 
     def __init__(self, cache: DiskCache | None | bool = True, timeout: float = 30, proxy: str | None = None,
                  concurrency: int = 8) -> None:
         self.cache = DiskCache() if cache is True else (cache or None)
         self.client = httpx.AsyncClient(follow_redirects=True, timeout=timeout, headers=HEADERS, proxy=proxy,
                                         limits=httpx.Limits(max_connections=concurrency * 2))
-        self.browser = Browser()
+        self.browser = Browser(proxy=proxy)
 
     async def __aenter__(self) -> "Reader":
         return self
@@ -77,7 +80,13 @@ class Reader:
         return evaluate(page, opts, cached)
 
     async def read(self, url: str, engine: str = "auto", target_selector: str | None = None,
-                   remove_selector: str | None = None, keep_links: bool = False, refresh: bool = False) -> dict:
+                   remove_selector: str | None = None, keep_links: bool = False, refresh: bool = False,
+                   include_raw: bool = False) -> dict:
+        """
+        include_raw=True adds result["raw"]: the page the markdown came from (html or pdf bytes, final_url,
+        status, content_type, engine), for callers that archive what they fetched and re-extract it later
+        with read_html instead of fetching again.
+        """
         if engine not in ENGINES:
             raise ValueError(f"engine must be one of {ENGINES}")
         if "://" not in url:
@@ -96,7 +105,13 @@ class Reader:
                     why_browser = "static_doubtful"
         if engine == "browser" or why_browser:
             tried.append(await self._candidate("browser", url, refresh, opts))
-        return result(url, choose(tried), tried, why_browser)
+        best = choose(tried)
+        out = result(url, best, tried, why_browser)
+        if include_raw:
+            p = best.page
+            out["raw"] = {"html": p.html or None, "pdf": p.pdf, "final_url": p.final_url, "status": p.status,
+                          "content_type": p.content_type or None, "engine": p.engine}
+        return out
 
 
 def evaluate(page: Page, opts: dict, cached: bool = False) -> Candidate:
@@ -166,17 +181,18 @@ def choose(tried: list[Candidate]) -> Candidate:
 
 async def aread_url(url: str, engine: str = "auto", target_selector: str | None = None,
                     remove_selector: str | None = None, keep_links: bool = False, *, cache: bool = True,
-                    refresh: bool = False, proxy: str | None = None) -> dict:
+                    refresh: bool = False, proxy: str | None = None, include_raw: bool = False) -> dict:
     async with Reader(cache=cache, proxy=proxy) as reader:
-        return await reader.read(url, engine, target_selector, remove_selector, keep_links, refresh)
+        return await reader.read(url, engine, target_selector, remove_selector, keep_links, refresh, include_raw)
 
 
 def read_url(url: str, engine: str = "auto", target_selector: str | None = None,
              remove_selector: str | None = None, keep_links: bool = False, *, cache: bool = True,
-             refresh: bool = False, proxy: str | None = None) -> dict:
+             refresh: bool = False, proxy: str | None = None, include_raw: bool = False) -> dict:
     """
-    Returns {"markdown", "title", "date", "author", "final_url", "engine_used", "validation", "url"}.
+    Returns {"markdown", "title", "date", "author", "final_url", "engine_used", "validation", "url"}
+    (+ "raw" with include_raw=True, see Reader.read).
     One-shot helper that starts (and stops) its own browser if needed; use Reader for many URLs.
     """
     return asyncio.run(aread_url(url, engine, target_selector, remove_selector, keep_links,
-                                 cache=cache, refresh=refresh, proxy=proxy))
+                                 cache=cache, refresh=refresh, proxy=proxy, include_raw=include_raw))

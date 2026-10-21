@@ -253,17 +253,19 @@ def pdf_text(data: bytes) -> tuple[list[str], dict]:
 class Browser:
     """Lazy Crawl4AI browser; one page at a time (the slow, fragile path)."""
 
-    def __init__(self, page_timeout_ms: int = 60_000) -> None:
+    def __init__(self, page_timeout_ms: int = 60_000, proxy: str | None = None) -> None:
         self._crawler = None
         self._lock = asyncio.Lock()
         self.page_timeout_ms = page_timeout_ms
+        self.proxy = proxy  # same proxy as the HTTP client, e.g. socks5://127.0.0.1:1081
 
     async def _ensure(self):
         from crawl4ai import AsyncWebCrawler, BrowserConfig
 
         if self._crawler is None:
-            self._crawler = AsyncWebCrawler(config=BrowserConfig(headless=True, verbose=False,
-                                                                 user_agent=USER_AGENT))
+            self._crawler = AsyncWebCrawler(config=BrowserConfig(
+                headless=True, verbose=False, user_agent=USER_AGENT,
+                proxy_config={"server": self.proxy} if self.proxy else None))
             await self._crawler.start()
         return self._crawler
 

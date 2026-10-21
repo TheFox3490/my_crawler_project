@@ -48,6 +48,44 @@ GOOGLE_STATUS = ("<html><head><title>Google Cloud Status Dashboard</title></head
                  "</table></body></html>")
 
 
+def round_trip(body: bytes) -> bool:
+    """Reader.read(include_raw=True) from a local server; read_html on the returned raw page gives the same markdown."""
+    import asyncio
+    import threading
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    from reader.core import Reader
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):  # noqa: N802
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html")  # no charset: it is only in <meta>
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *args):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{server.server_address[1]}/post/1"
+
+    async def fetch() -> dict:
+        async with Reader(cache=False) as reader:
+            return await reader.read(url, engine="static", include_raw=True)
+
+    try:
+        r = asyncio.run(fetch())
+    finally:
+        server.shutdown()
+    raw = r.get("raw") or {}
+    again = read_html(raw.get("html") or "", url, status=raw.get("status"), content_type=raw.get("content_type"))
+    ok = bool(raw.get("html")) and RU.strip() in r["markdown"] and again["markdown"] == r["markdown"]
+    return check("include_raw: raw page re-extracts to the same markdown", ok,
+                 f"raw={len(raw.get('html') or '')} md={len(r['markdown'])} again={len(again['markdown'])}")
+
+
 def check(name: str, ok: bool, detail: str = "") -> bool:
     print(f"{'ok  ' if ok else 'FAIL'} {name}{'  ' + detail if detail and not ok else ''}")
     return ok
@@ -98,6 +136,8 @@ def main() -> int:
                   "https://example.com/post/1")
     results.append(check("bot wall page fails validation", not r["validation"]["ok"]
                          and "bot_challenge" in r["validation"]["reasons"], str(r["validation"]["reasons"])))
+
+    results.append(round_trip(article(f"<p>{RU * 4}</p>", '<meta charset="windows-1251">').encode("cp1251")))
 
     failed = results.count(False)
     print(f"\n{len(results) - failed}/{len(results)} passed")
