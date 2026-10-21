@@ -1,6 +1,7 @@
 """
     python -m reader <url> [--engine auto|static|browser] [--target-selector CSS] [--remove-selector CSS]
                            [--keep-links] [--json] [--no-cache] [--refresh]
+    python -m reader --html-file page.html [<url>] [--content-type TYPE]   # saved HTML or PDF, no network
     python -m reader serve [--host 127.0.0.1] [--port 8787]
 """
 from __future__ import annotations
@@ -25,7 +26,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     p = argparse.ArgumentParser(prog="python -m reader", description="URL -> clean markdown, no LLM")
-    p.add_argument("url")
+    p.add_argument("url", nargs="?", default="", help="page to read; with --html-file, the page's address (optional)")
+    p.add_argument("--html-file", help="read this saved HTML / PDF file instead of fetching ('-' = stdin)")
+    p.add_argument("--content-type", help="with --html-file: e.g. 'text/html; charset=windows-1251'")
     p.add_argument("--engine", default="auto", choices=["auto", "static", "browser"])
     p.add_argument("--target-selector")
     p.add_argument("--remove-selector")
@@ -35,13 +38,20 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--refresh", action="store_true", help="refetch, then update the cache")
     p.add_argument("--proxy", help="e.g. socks5://127.0.0.1:1081")
     a = p.parse_args(argv)
+    if not a.url and not a.html_file:
+        p.error("a URL or --html-file is required")
 
-    from reader.core import read_url
+    from reader.core import read_html, read_url
     from reader.server import as_text
 
-    with contextlib.redirect_stdout(sys.stderr):  # keep browser logs out of the output
-        result = read_url(a.url, a.engine, a.target_selector, a.remove_selector, a.keep_links,
-                          cache=not a.no_cache, refresh=a.refresh, proxy=a.proxy)
+    if a.html_file:
+        content = sys.stdin.buffer.read() if a.html_file == "-" else open(a.html_file, "rb").read()
+        result = read_html(content, a.url, a.target_selector, a.remove_selector, a.keep_links,
+                           content_type=a.content_type)
+    else:
+        with contextlib.redirect_stdout(sys.stderr):  # keep browser logs out of the output
+            result = read_url(a.url, a.engine, a.target_selector, a.remove_selector, a.keep_links,
+                              cache=not a.no_cache, refresh=a.refresh, proxy=a.proxy)
     print(json.dumps(result, ensure_ascii=False, indent=1) if a.json else as_text(result), end="")
     return 0 if result["validation"]["ok"] else 2
 

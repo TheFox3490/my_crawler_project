@@ -33,7 +33,6 @@ from collections import Counter
 from pathlib import Path
 
 REFERENCE = Path("parsed_danluu/danluu_postmortems_qdrant_ready.jsonl")
-PDF_MARKER = "<!-- source:pdf -->"  # how pipeline/fetch.py stores a PDF's text in raw.html
 WORD = re.compile(r"[a-z]{4,}")
 
 
@@ -80,21 +79,17 @@ def load_reference() -> dict[str, dict]:
 
 
 def from_saved(doc_dir: Path, url: str) -> tuple[str, str, str]:
-    """(markdown, mode, method) from a pipeline raw.html, extracted by the reader."""
-    from lxml import html as lh
-
-    from reader.extract import extract
-    from reader.fetch import Page
+    """
+    (markdown, mode, method) from a pipeline raw.html via reader.read_html. PDFs the pipeline stored as
+    "<!-- source:pdf -->" + <p> paragraphs need no special case: read_html keeps all of their words.
+    """
+    from reader.core import read_html
 
     meta = json.loads((doc_dir / "meta.json").read_text(encoding="utf-8"))
     raw = (doc_dir / "raw.html").read_text(encoding="utf-8")
-    if raw.startswith(PDF_MARKER):
-        tree = lh.fromstring(raw.replace(PDF_MARKER, ""))
-        paragraphs = [re.sub(r"[ \t]+", " ", p.text_content()).strip() for p in tree.xpath("//p")]
-        return "\n\n".join(p for p in paragraphs if p), "pdf", meta.get("method", "")
     # like pipeline/extract.py, key domain rules on the seed URL (Wayback pages have another final URL)
-    ex = extract(Page(url, url, "static", meta.get("status"), html=raw))
-    return ex.markdown, ex.mode, meta.get("method", "")
+    r = read_html(raw, url, status=meta.get("status"))
+    return r["markdown"], r["validation"]["mode"], meta.get("method", "")
 
 
 async def run_live(ref: dict[str, dict], concurrency: int, refresh: bool) -> dict[str, dict]:

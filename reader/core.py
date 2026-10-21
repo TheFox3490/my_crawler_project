@@ -9,6 +9,8 @@ Engine "auto":
          <noscript> warning, low text/markup ratio, precision/recall extraction disagreeing)
   3. keep the version that passes validation; if both pass, the one with more main text
 PDFs never go to the browser. Bot walls are reported, not bypassed.
+
+read_html: the same extraction and validation for HTML (or PDF bytes) the caller already has; no network.
 """
 from __future__ import annotations
 
@@ -19,7 +21,8 @@ import httpx
 
 from reader.cache import DiskCache
 from reader.extract import Extraction, extract
-from reader.fetch import BROWSER_FIXABLE, HEADERS, Browser, Page, Validation, fetch_static, js_signals, validate
+from reader.fetch import (BROWSER_FIXABLE, HEADERS, Browser, Page, Validation, decode_html, fetch_static,
+                          js_signals, validate)
 
 ENGINES = ("auto", "static", "browser")
 
@@ -71,14 +74,7 @@ class Reader:
 
     async def _candidate(self, engine: str, url: str, refresh: bool, opts: dict) -> Candidate:
         page, cached = await self._fetch(engine, url, refresh)
-        ex = extract(page, **opts) if (page.html or page.pdf) else Extraction("", "none", None, None, None, None)
-        v = validate(page, ex.markdown)
-        if opts["target_selector"] and ex.markdown:
-            # the caller chose the region; a short selection is what they asked for
-            v.reasons = [r for r in v.reasons if not r.startswith("too_little_text")]
-            v.ok = not v.reasons
-        signals = js_signals(page.html, ex.default_chars, ex.recall_chars) if page.html and not page.pdf else []
-        return Candidate(page, ex, v, signals, cached)
+        return evaluate(page, opts, cached)
 
     async def read(self, url: str, engine: str = "auto", target_selector: str | None = None,
                    remove_selector: str | None = None, keep_links: bool = False, refresh: bool = False) -> dict:
@@ -100,19 +96,63 @@ class Reader:
                     why_browser = "static_doubtful"
         if engine == "browser" or why_browser:
             tried.append(await self._candidate("browser", url, refresh, opts))
-        best = choose(tried)
-        return {
-            "url": url,
-            "final_url": best.page.final_url,
-            "title": best.extraction.title,
-            "date": best.extraction.date,
-            "author": best.extraction.author,
-            "markdown": best.extraction.markdown,
-            "engine_used": best.page.engine,
-            "validation": {**best.validation.as_dict(), "signals": best.signals, "mode": best.extraction.mode,
-                           "rule": best.extraction.rule, "browser_reason": why_browser,
-                           "attempts": [c.attempt() for c in tried]},
-        }
+        return result(url, choose(tried), tried, why_browser)
+
+
+def evaluate(page: Page, opts: dict, cached: bool = False) -> Candidate:
+    """Extract and validate one fetched (or provided) page."""
+    ex = extract(page, **opts) if (page.html or page.pdf) else Extraction("", "none", None, None, None, None)
+    v = validate(page, ex.markdown)
+    if opts["target_selector"] and ex.markdown:
+        # the caller chose the region; a short selection is what they asked for
+        v.reasons = [r for r in v.reasons if not r.startswith("too_little_text")]
+        v.ok = not v.reasons
+    signals = js_signals(page.html, ex.default_chars, ex.recall_chars) if page.html and not page.pdf else []
+    return Candidate(page, ex, v, signals, cached)
+
+
+def result(url: str, best: Candidate, tried: list[Candidate], why_browser: str | None) -> dict:
+    return {
+        "url": url,
+        "final_url": best.page.final_url,
+        "title": best.extraction.title,
+        "date": best.extraction.date,
+        "author": best.extraction.author,
+        "markdown": best.extraction.markdown,
+        "engine_used": best.page.engine,
+        "validation": {**best.validation.as_dict(), "signals": best.signals, "mode": best.extraction.mode,
+                       "rule": best.extraction.rule, "browser_reason": why_browser,
+                       "attempts": [c.attempt() for c in tried]},
+    }
+
+
+def page_from_content(content: str | bytes, url: str = "", content_type: str | None = None,
+                      status: int | None = None) -> Page:
+    """A Page from content the caller already has: HTML text, HTML bytes (any encoding) or PDF bytes."""
+    if isinstance(content, bytes):
+        if content[:5] == b"%PDF-" or "pdf" in (content_type or "").lower():
+            return Page(url, url, "provided", status, pdf=content, content_type="application/pdf")
+        charset = None
+        if content_type and "charset=" in content_type.lower():
+            charset = content_type.lower().split("charset=")[-1].split(";")[0].strip(" \"'")
+        content = decode_html(content, charset)
+    return Page(url, url, "provided", status, html=content, content_type=content_type or "text/html")
+
+
+def read_html(content: str | bytes, url: str = "", target_selector: str | None = None,
+              remove_selector: str | None = None, keep_links: bool = False, *, content_type: str | None = None,
+              status: int | None = None) -> dict:
+    """
+    Same result as read_url for a page the caller already has (saved HTML, a crawler's output, PDF bytes).
+    No network: nothing is fetched or rendered. `url` is optional but switches on domain rules and lets
+    trafilatura resolve metadata; `validation.signals` still flags HTML that looks unrendered, in which case
+    read_url(url, engine="browser") is the way to get the rendered page.
+    """
+    if url and "://" not in url:
+        url = "https://" + url
+    opts = dict(target_selector=target_selector, remove_selector=remove_selector, keep_links=keep_links)
+    candidate = evaluate(page_from_content(content, url, content_type, status), opts)
+    return result(url, candidate, [candidate], None)
 
 
 def choose(tried: list[Candidate]) -> Candidate:

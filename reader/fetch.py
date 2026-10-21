@@ -120,7 +120,8 @@ def validate(page: Page, text: str) -> Validation:
     html = page.html
     title = page_title(html)
     head = f"{title}\n{text[:400]}"
-    if page.status is None or page.status >= 400:
+    # provided content (reader.read_html) has no HTTP exchange; a missing status is not a failure there
+    if (page.status is None and page.engine != "provided") or (page.status or 0) >= 400:
         reasons.append(f"http_{page.status}")
     if not page.pdf:
         if CHALLENGE.search(title) or (len(text) < MIN_TEXT_CHARS and CHALLENGE.search(html[:20000])):
