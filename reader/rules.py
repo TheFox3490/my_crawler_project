@@ -67,10 +67,16 @@ def hacker_news(tree: lh.HtmlElement) -> str:
         user = "".join(row.xpath(".//a[@class='hnuser']/text()")) or "[deleted]"
         depth = (row.xpath(".//td[@class='ind']/@indent") or ["0"])[0]
         body = row.xpath(".//div[contains(@class, 'commtext')]|.//span[contains(@class, 'commtext')]")
+        # one <p> per paragraph: inside a <div>, or with HN's unclosed <p>s, trafilatura keeps about a third
+        # of the comments
+        paragraphs = []
         for el in body:
             for reply in el.xpath(".//div[@class='reply']"):
                 reply.getparent().remove(reply)
-        text = "".join(etree.tostring(el, encoding="unicode") for el in body)
+            for p in el.xpath(".//p"):
+                p.text = "\n\n" + (p.text or "")
+            paragraphs += [t.strip() for t in el.text_content().split("\n\n") if t.strip()]
+        text = "".join(f"<p>{html_lib.escape(t)}</p>" for t in paragraphs)
         reply_note = f" (reply depth {depth})" if depth != "0" else ""
         parts.append(f"<section><p><b>{html_lib.escape(user)}</b>{reply_note}</p>{text}</section>")
     return f"<html><head><title>{html_lib.escape(title)}</title></head><body><article>{''.join(parts)}</article></body></html>"

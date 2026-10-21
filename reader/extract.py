@@ -75,7 +75,7 @@ def clean_html(html: str) -> str:
             table.tag = "div"
             changed = True
     # <p class="h2"> styled as a heading (3dnews.ru section titles) -> a real heading
-    for el in tree.xpath("//body//*[self::p or self::div or self::span][contains(concat(' ', normalize-space(@class), ' '), ' h1 ') "
+    for el in tree.xpath("//*[self::p or self::div or self::span][contains(concat(' ', normalize-space(@class), ' '), ' h1 ') "
                          "or contains(concat(' ', normalize-space(@class), ' '), ' h2 ') "
                          "or contains(concat(' ', normalize-space(@class), ' '), ' h3 ')]"):
         if len(el.text_content()) < 150 and not el.xpath(".//p|.//div|.//table"):
@@ -88,7 +88,7 @@ def clean_html(html: str) -> str:
         else:
             a.drop_tag()
         changed = True
-    for el in tree.xpath("//body//*[not(*)][string-length(normalize-space()) < 20]"):
+    for el in tree.xpath("//*[not(self::title)][not(*)][string-length(normalize-space()) < 20]"):
         if AD_LABEL.match(el.text_content()) and el.getparent() is not None:
             el.drop_tree()
             changed = True
@@ -107,7 +107,9 @@ def promote_container(html: str) -> str | None:
     except Exception:
         return None
     best, best_chars = None, 1000
-    for div in tree.xpath("//body//div[count(p) >= 3]"):
+    # danluu.com keeps the whole post as <p>s directly under <main>, so not only divs are candidates;
+    # its HTML has no <body> tag and lxml leaves everything inside <head>, so no //body prefix
+    for div in tree.xpath("//*[self::div or self::main or self::section or self::td][count(p) >= 3]"):
         chars = sum(len(p.text_content()) for p in div.xpath("./p"))
         if chars > best_chars:
             best, best_chars = div, chars
@@ -157,8 +159,8 @@ def text_fallback(html: str) -> str:
     """
     tree = lh.fromstring(html)
     body = tree.find("body")
-    if body is None:
-        return ""
+    if body is None:  # no <body> tag: lxml may leave the content in <head>
+        body = tree
     for el in body.xpath(".//script|.//style|.//noscript|.//template|.//svg|.//nav|.//*[@aria-hidden='true']"):
         el.drop_tree()
     parts: list[str] = []
