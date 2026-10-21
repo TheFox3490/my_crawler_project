@@ -1,0 +1,44 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed third-party analysis of the Healthcare.gov federal insurance exchange failure, explaining the organizational and contracting causes behind the site's cost overruns and inability to deliver on time.",
+ "document_kind": "external_analysis",
+ "company": "Centers for Medicare and Medicaid Services (CMS)",
+ "incident_date": null,
+ "title": "Healthcare.gov / Obamacare exchange launch failure from mismanaged federal contracts",
+ "short_description": "The federal Obamacare insurance exchange (Healthcare.gov) was built under a three-year, Day-One-for-all-states mandate that the law's architects failed to recognize as a very hard technical problem. An expedited, restricted bidding process, fragmented management, and strict federal contracting rules led to missed deliverables, significant cost overruns, and an inability to deliver a working system.",
+ "symptoms": "Significant cost overruns; deliverables not delivered or delivered after deadline; CMS personnel who were not authorized to modify a contract added budget-blowing work before securing authority to spend the extra money; contract staff did not realize this because the contractor reported only monthly billings, not forecasted total cost; contractors did not know who to update until well after work had started.",
+ "root_cause": "No one (legislators or administrators) understood the exchange was a very hard technical problem: a site doing real-time identity/subsidy verification, price search, and insurer payments, built in three years, that had to work on Day One in every state without its own exchange. A CMS manager's attempt to scale back was refused. The legislation had no money to build the federal exchanges and no time to put contracts out for open bid, so an expedited bidding process restricted to firms already under CMS contract was used, with management fragmented between policy and technology. This yielded few bidders and a management structure guaranteeing that wish lists exceeded deliverable time and budget; CMS contracting personnel were inexperienced and the recordkeeping failed to surface problems.",
+ "resolution": "",
+ "lessons_learned": "The author argues the real problems are structural: the task was too large and the architects underestimated it, the legislative holes created an impossible management structure, and the federal contracting system is optimized to prevent corruption rather than deliver working systems on time and on budget. He contends that relying entirely on rules and paperwork destroys trust and vendor relationships, that more reporting would only document the disaster, and that the project should have been scaled back and built iteratively the way Silicon Valley does.",
+ "incident_categories": [
+  "Human Error/Operational",
+  "Third-party dependency",
+  "Deployment"
+ ],
+ "infrastructure": [
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "HealthCare.gov",
+  "Obamacare insurance exchanges"
+ ],
+ "key_terms": [
+  "HealthCare.gov",
+  "Obamacare insurance exchanges",
+  "Centers for Medicare and Medicaid Services",
+  "inspector general report",
+  "cost overruns",
+  "expedited bidding process",
+  "CMS contractors",
+  "fragmented project management",
+  "real-time identity and subsidy verification",
+  "missed contract deliverables",
+  "federal contracting rules",
+  "Day One launch"
+ ],
+ "usage": {
+  "input_tokens": 2534,
+  "output_tokens": 2016
+ }
+}

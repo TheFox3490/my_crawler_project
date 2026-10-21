@@ -1,0 +1,49 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a detailed third-party (Wikipedia) analysis of a concrete, well-documented rocket launch failure caused by a software bug, including root cause and remediation findings.",
+ "document_kind": "external_analysis",
+ "company": "European Space Agency",
+ "incident_date": "1996-06-04",
+ "title": "Ariane 5 Flight 501 / Ariane flight V88 launch failure (inertial guidance software overflow)",
+ "short_description": "On 4 June 1996 the first test flight of the European Ariane 5 launcher failed when a data conversion in the reused inertial guidance software raised an arithmetic overflow, crashing both the primary and back-up inertial computers. With the nozzles commanded by spurious data the rocket veered off its flight path 37 seconds after launch and was destroyed by its automated destruct system, losing the four Cluster mission spacecraft (loss over US$370 million).",
+ "symptoms": "Rocket veered off its flight path 37 seconds after launch; the primary and back-up inertial guidance computers ceased operation (crash). The main computer then commanded the booster and main engine nozzles to make a large correction for an attitude deviation that had not occurred, nozzles were directed by spurious data, and a rapid change of attitude caused the launcher to disintegrate at 39 seconds after H0 due to aerodynamic forces. The core vehicle disintegrated and the vehicle was destroyed by its automated destruct system, resulting in loss of the four Cluster mission spacecraft.",
+ "root_cause": "A data conversion from a 64-bit floating point value to a 16-bit signed integer caused a hardware exception (arithmetic overflow) because the floating point value was too large to be represented by a 16-bit signed integer. The conversion occurred in the inertial reference system's alignment/realignment software, which was reused from Ariane 4 for commonality reasons even though the realignment function served no purpose on Ariane 5; it was still allowed to operate for ~40 seconds after lift-off. A design decision had been taken not to protect this particular variable (horizontal velocity), and efficiency considerations had led to disabling the software handler (in Ada code) for the error trap, so the overflow was not contained. Ariane 5's greater acceleration produced a build-up of horizontal velocity five times more rapid than Ariane 4, generating within 40 seconds the excessive value that stopped the inertial computers. Because the specification and equipment-level tests did not include Ariane 5 trajectory data, the design error was not found before launch; the review process did not fully analyse the limitations of the alignment software. Investigators also see the causes as system design failures and management issues.",
+ "resolution": "The launcher was destroyed by its automated destruct system ~37-39 seconds after launch. Post-flight simulations using the inertial reference system software with a simulated environment and the actual Ariane 501 trajectory data faithfully reproduced the chain of events leading to the failure of the inertial reference systems.",
+ "lessons_learned": "The high-profile disaster brought the risks of complex computing systems to public and executive attention, increasing support for research on ensuring the reliability of safety-critical systems. The subsequent automated analysis of the Ariane code was the first example of large-scale static code analysis by abstract interpretation. The limitation of the reused alignment software was not fully analysed and the implications of letting it run during flight were not realised; specification and tests should have included the Ariane 5 trajectory data.",
+ "incident_categories": [
+  "Application",
+  "Configuration",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Ariane 5",
+  "Ariane 4",
+  "inertial reference system",
+  "Ada",
+  "64-bit floating point",
+  "16-bit signed integer",
+  "Cluster mission spacecraft"
+ ],
+ "key_terms": [
+  "arithmetic overflow",
+  "16-bit signed integer",
+  "64-bit floating point to 16-bit conversion",
+  "inertial reference system",
+  "alignment software",
+  "realignment function",
+  "Ada exception handler disabled",
+  "hardware exception",
+  "horizontal velocity",
+  "Flight 501",
+  "H0+37 seconds",
+  "Cluster spacecraft"
+ ],
+ "usage": {
+  "input_tokens": 2678,
+  "output_tokens": 1789
+ }
+}

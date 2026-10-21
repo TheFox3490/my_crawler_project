@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a first-party postmortem describing a concrete production outage of Instapaper caused by hitting the RDS/MySQL 2TB file size limit.",
+ "document_kind": "postmortem",
+ "company": "Instapaper (owned by betaworks, operating under Pinterest)",
+ "incident_date": "2015-02-09",
+ "title": "Instapaper outage from hitting the 2TB file size limit on a pre-April-2014 RDS MySQL instance",
+ "short_description": "Instapaper's \"bookmarks\" table on a hosted MySQL RDS instance exceeded the 2TB file size limit imposed by the ext3 filesystem, so inserts began failing and the production database (and all its filesystem-snapshot backups) became unusable. Recovery required dumping and rebuilding the 2.5TB database onto a new ext4-backed instance, resulting in 31 hours of full downtime and five days of limited archive access.",
+ "symptoms": "The \"bookmarks\" table storing saved articles exceeded the 2TB file size limit starting Wednesday, February 9 at 12:30PM PT; subsequent attempts to insert new entries into the bookmarks table threw errors. The entire Instapaper service was down for 31 hours (February 9 12:30PM PT through February 10 7:30PM PT), then ran with limited archive access for roughly five days until full recovery on February 14. The production database was rendered useless and all filesystem-snapshot backups were subject to the same limit.",
+ "root_cause": "A 2TB file size limit for MySQL RDS instances created before April 2014, which use an ext3 filesystem (instances created after April 2014 use ext4 with a 6TB limit). Instapaper's bookmarks table crossed 2TB and inserts began to fail. The March 2015 upgraded instance inherited the limitation because it was created as a read replica of the original June 2013 RDS instance and therefore inherited the same filesystem. Contributing factors: no monitoring, alerts or logging in the RDS console exposed the approaching limit; the knowledge of the limitation was lost with 2013-era betaworks contractors; and there was no disaster recovery plan for a critical filesystem failure that also affected all backups.",
+ "resolution": "A short-term production instance with limited access to archives was launched ~31 hours after the outage began (built in roughly six hours). Data was then rebuilt onto a non-limited instance via two parallel workflows: an Aurora read replica of the old database (~24 hours) and a new MySQL RDS instance where 2.5TB of data was imported without secondary indexes (8 hours) and three secondary indexes were created afterward (~16 hours each). Because index creation was too slow, an Amazon engineer mounted an ext4 filesystem on the failed production database and rsync'd between the ext3 and ext4 filesystems (~8 hours), yielding a new ext4-backed instance with full data and indexing. RDS engineers then used binary logs from the temporary production database to set up row-based replication (~3 hours), and the new database was promoted to master with application code redeployed to point at it. No user articles or changes were lost.",
+ "lessons_learned": "Define a better workflow for system-wide Instapaper outages that immediately escalates issues to Pinterest's Site Reliability Engineering team. Test MySQL backups more aggressively — previously every three months, now every month. Improve communications both internally at Pinterest and with the AWS team to better leverage available resources. The RDS team accepted a feature request to surface additional information about ext3-backed databases. The author accepts full responsibility for not understanding the limits of the hosted technologies used and for the lack of an appropriate disaster recovery plan, and will work with Pinterest SRE to put a recovery process in place.",
+ "incident_categories": [
+  "Database",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "MySQL 5.6.18",
+  "Amazon RDS",
+  "Amazon Aurora",
+  "AWS EC2-classic",
+  "EC2 i2.8xlarge",
+  "ext3",
+  "ext4",
+  "RAID-0",
+  "rsync",
+  "read replica",
+  "binary logs",
+  "Softlayer",
+  "AWS"
+ ],
+ "key_terms": [
+  "2TB file size limit",
+  "ext3 filesystem",
+  "ext4 filesystem",
+  "bookmarks table",
+  "Amazon RDS",
+  "MySQL",
+  "Amazon Aurora",
+  "read replica",
+  "rsync",
+  "binary logs",
+  "row-based replication",
+  "secondary index creation"
+ ],
+ "usage": {
+  "input_tokens": 3400,
+  "output_tokens": 2115,
+  "billed_cost_rub": 0.20853914238300003
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is GitHub's official incident report describing a concrete DDoS outage on February 28, 2018, including cause, timeline, and mitigation.",
+ "document_kind": "incident_report",
+ "company": "GitHub",
+ "incident_date": "2018-02-28",
+ "title": "February 28th 2018 memcached amplification DDoS attack on GitHub.com",
+ "short_description": "GitHub.com was taken down for about 5 minutes and intermittently unavailable for another 4 minutes by a memcached-over-UDP amplification DDoS attack peaking at 1.35Tbps (126.9 million packets per second). GitHub mitigated it by shifting BGP-announced traffic to Akamai's edge network.",
+ "symptoms": "GitHub.com unavailable from 17:21 to 17:26 UTC and intermittently unavailable from 17:26 to 17:30 UTC on February 28, 2018. Network monitoring detected an anomaly in the ingress-to-egress traffic ratio; inbound transit bandwidth rose above 100Gbps in one facility. A second 400Gbps spike occurred a little after 18:00 UTC. Data confidentiality and integrity were not at risk.",
+ "root_cause": "A volumetric distributed denial-of-service attack using a memcached-over-UDP amplification vector, abusing memcached instances inadvertently exposed on the public internet with UDP support enabled. IP spoofing directed memcached responses at GitHub's addresses, with an amplification factor of up to 51,000 (1 byte sent → up to 51KB toward target). The attack originated from over a thousand autonomous systems (ASNs) across tens of thousands of unique endpoints, peaking at 1.35Tbps via 126.9 million packets per second.",
+ "resolution": "At 17:21 UTC network monitoring notified the on-call engineer. Given inbound transit bandwidth exceeding 100Gbps in one facility, GitHub decided to move traffic to Akamai for additional edge network capacity. At 17:26 UTC ChatOps tooling withdrew BGP announcements over transit providers and announced AS36459 exclusively over links to Akamai; routes reconverged and Akamai's border access control lists mitigated the attack. Full recovery at 17:30 UTC. At 17:34 UTC routes to internet exchanges were withdrawn as a follow-up to shift an additional 40Gbps away from GitHub's edge.",
+ "lessons_learned": "Edge infrastructure needs to become more resilient and less dependent on human involvement via better automated intervention; GitHub is investigating using its monitoring infrastructure to automate enabling DDoS mitigation providers, measuring response times with a goal of reducing mean time to recovery (MTTR), continuing to expand its edge network, and identifying/mitigating new attack vectors before they affect users.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Network",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "CDN",
+  "Network Provider",
+  "Datacenter",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "memcached",
+  "UDP port 11211",
+  "BGP",
+  "AS36459",
+  "Akamai",
+  "Cloudflare",
+  "ChatOps",
+  "internet exchanges"
+ ],
+ "key_terms": [
+  "1.35Tbps",
+  "126.9 million packets per second",
+  "memcached amplification",
+  "UDP port 11211",
+  "amplification factor 51,000",
+  "BGP withdrawal",
+  "AS36459",
+  "Akamai edge",
+  "400Gbps second spike",
+  "400Gbps",
+  "IP spoofing",
+  "Memcrashed"
+ ],
+ "usage": {
+  "input_tokens": 2144,
+  "output_tokens": 955
+ }
+}

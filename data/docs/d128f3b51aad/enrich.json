@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "A detailed first-party security incident report describing a concrete S3 misconfiguration that exposed backup data and the response timeline.",
+ "document_kind": "incident_report",
+ "company": "Sentry",
+ "incident_date": "2016-06-12",
+ "title": "Sentry S3 bucket ACL misconfiguration exposing partial database backups",
+ "short_description": "A Sentry Amazon S3 bucket storing partial database backups (user accounts, API tokens, bcrypt-hashed passwords) had incorrectly specified, conflicting ACL policies, one of which allowed any authenticated AWS user to access and modify the bucket. No data was ultimately found to have been accessed.",
+ "symptoms": "On June 12 2016 at 10:13 PDT a security report showed one S3 bucket had incorrect permissions allowing a user to access and modify files; the bucket stored partial database backups including user accounts and API tokens. If accessed it would expose user details such as bcrypt-hashed passwords, and JIRA plugin data (Atlassian) storing plaintext passwords in integration config.",
+ "root_cause": "The configuration used for S3 ACLs was incorrect: two conflicting policies were specified for the affected bucket and the more-correct policy was not being used. One policy allowed any authenticated AWS user to access the bucket (an attacker knowing the bucket name with any authenticated AWS account could access the data), while the other policies restricted which accounts had access to which buckets. Guessable bucket names were a contributing factor.",
+ "resolution": "At 10:20 permissions and credentials for the affected bucket were immediately revoked; by 10:25 other buckets were confirmed isolated. Internal SSO provider credentials (Google and GitHub) were rotated from 10:47 to 11:14, invalidating existing linked identities. At 12:40 they moved to less guessable bucket names and confirmed new ACLs matched expected behavior. On June 13 at 15:12 all pre-existing passwords were forcefully expired and affected customers emailed. At 16:49 code was pushed to pre-encrypt backups before sending to S3. On June 14 the investigation concluded no database backups had been accessed, so forced API key expiry was dropped.",
+ "lessons_learned": "Planned projects: Multi-Factor Auth nearing public release; encrypt API tokens and integration settings in the database; move JIRA-style integrations to OAuth-based flows; polish the rushed password expiration flow; add security controls for password length and automated expiration; establish a policy for automated or manual review of AWS credentials and approach to third-party infrastructure; formalize an official bug bounty program via HackerOne.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Configuration",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Amazon S3",
+  "S3 ACLs",
+  "AWS",
+  "bcrypt",
+  "Google SSO",
+  "GitHub SSO",
+  "JIRA",
+  "Atlassian",
+  "HackerOne"
+ ],
+ "key_terms": [
+  "S3 bucket incorrect permissions",
+  "S3 ACL conflicting policies",
+  "partial database backups",
+  "API tokens",
+  "bcrypt-hashed passwords",
+  "authenticated AWS user access",
+  "guessable bucket names",
+  "SSO credential rotation",
+  "pre-encrypt backups",
+  "password expiration flow",
+  "JIRA plaintext passwords",
+  "Google and GitHub SSO"
+ ],
+ "usage": {
+  "input_tokens": 2301,
+  "output_tokens": 1292
+ }
+}

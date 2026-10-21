@@ -1,0 +1,81 @@
+{
+ "doc_id": "bbfbe5aa1692",
+ "url": "https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+ "wayback_url": "https://web.archive.org/web/20211015231917/https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+ "name": "Cloudflare",
+ "title": null,
+ "description": "A partial switch misbehavior caused a cascading Byzantine failure which impacted the availability of the API and dashboard for six hours and 33 minutes.",
+ "category": "Hardware/Power Failures",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:49:25.420543+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 12198,
+  "title": "A Byzantine failure in the real world"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20211015231917id_/https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+   "final_url": "https://web.archive.org/web/20211015231917id_/https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20211015231917",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260521232901id_/https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+   "final_url": "https://web.archive.org/web/20260521232901id_/https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20260521232901",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20201127120312id_/https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+   "final_url": "https://web.archive.org/web/20201127120312id_/https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20201127120312",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 12198,
+   "title": "A Byzantine failure in the real world"
+  }
+ ]
+}

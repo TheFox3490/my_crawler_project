@@ -1,0 +1,55 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed postmortem from the Rust project describing a concrete DNS outage affecting crates.io, including root cause, timeline, and lessons learned.",
+ "document_kind": "postmortem",
+ "company": "Rust (crates.io / Rust Infrastructure team)",
+ "incident_date": "2023-01-25",
+ "title": "crates.io static.crates.io DNS outage during Terraform production deployment",
+ "short_description": "During a Terraform deployment to production for crates.io on 2023-01-25, Terraform deleted the existing TLS certificate and DNS records before issuing a new certificate, leaving no DNS record for static.crates.io for ~10-15 minutes and causing user build failures.",
+ "symptoms": "The DNS record for static.crates.io failed to resolve for an estimated 10-15 minutes. Users experienced build failures because crates could not be downloaded. Traffic returned to normal levels by ~09:40 UTC.",
+ "root_cause": "The production environment's Terraform configuration was locked to the latest commit on master instead of an isolated commit, so a deployment that bundled two changes (a new TLS certificate for the current CDN and updated DNS records) applied both simultaneously. Terraform first removed the current certificate and DNS records, then began issuing a new certificate which took around 10 minutes, during which there was no DNS record for static.crates.io. Contributing factor: production and staging had diverged because changes merged to the main branch were not deployed to production promptly.",
+ "resolution": "The outage resolved itself once Terraform finished the deployment and created a new DNS record for static.crates.io. Around 09:30 UTC the DNS record started to propagate again and by 09:40 UTC traffic had returned to normal levels. For some users the outage lasted a few minutes longer due to caching in their DNS servers.",
+ "lessons_learned": "Document the process of deploying changes to production, especially how to pick the Git commit and review the changeset. Changes developed and tested in isolation on staging should be deployed individually and in sequence to production. When changes are merged into the main branch, ensure they get deployed to production as well to avoid drift between Git configuration and what is deployed.",
+ "incident_categories": [
+  "Network",
+  "Configuration",
+  "Deployment",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "CDN",
+  "DNS",
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Terraform",
+  "crates.io",
+  "Content Delivery Network (CDN)",
+  "TLS certificate",
+  "DNS",
+  "staging",
+  "production",
+  "Git",
+  "master branch"
+ ],
+ "key_terms": [
+  "static.crates.io",
+  "DNS record failed to resolve",
+  "Terraform",
+  "TLS certificate",
+  "crates.io",
+  "build failures",
+  "DNS propagation",
+  "staging/production environments",
+  "infrastructure-as-code",
+  "Git commit lock",
+  "master branch",
+  "CDN"
+ ],
+ "usage": {
+  "input_tokens": 1953,
+  "output_tokens": 843
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is Cloudflare's own detailed write-up of a concrete data center power outage at its PDX01 facility, including root cause and resolution.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2024-03-26",
+ "title": "Cloudflare PDX01 Portland data center total power loss (second outage in five months)",
+ "short_description": "On March 26, 2024, Cloudflare's PDX01 data center in Portland, Oregon suffered a complete power loss after four Flexential-operated switchboards/CSBs failed simultaneously, taking out both primary and redundant power paths. Incorrectly set breaker coordination settings (trip settings too low) triggered a cascading failure of the CSBs; control plane services failed over automatically while the Analytics platform stayed degraded for hours.",
+ "symptoms": "PDX01 lost all power at 14:58 UTC; connectivity to the data center was lost immediately. APIs and Dashboards were operating normally by 15:05 UTC (about 7 minutes) without human intervention, and previously impacted services (Zero Trust, Magic Transit, SSL, Workers, KV, Load Balancing, Pages, Stream, Images, etc.) were up within minutes or unaffected, versus 6+ hours of downtime in November 2023. The Analytics platform was impacted and not fully restored until later that day. The data plane across 300+ cities was not impacted. More than 100 databases across 20+ database clusters simultaneously failed out of the facility and recovered automatically. A few services required manual intervention. Full cold start of the data center took roughly 10 hours (versus 72 hours in November 2023).",
+ "root_cause": "A reportedly simultaneous failure of four Flexential-owned and operated switchboards (Circuit Switch Boards, CSBs) serving all of Cloudflare's cages at PDX01 deactivated both primary and redundant power paths. Initial assessment pointed to incorrectly set breaker coordination settings within the four CSBs as a contributing factor: trip settings were too low relative to downstream provisioned power capacities, giving overly sensitive overcurrent protection, and when one or more breakers tripped a cascading failure of the remaining active CSB boards resulted. Upstream equipment (power feed, generator, UPS, PDU/transformer) and downstream equipment (Remote Power Panels, switchgear) were not impacted, isolating the outage to the CSBs themselves. It is unknown when the incorrect settings were established. The earlier November 2, 2023 outage at the same facility was caused by a cascading series of faults (maintenance by the electrical grid provider climaxing in a ground fault) plus incidents that slowed recovery.",
+ "resolution": "During triage, Flexential's facilities team noticed the incorrect trip settings, reset the CSBs and adjusted them to expected values, enabling Cloudflare to power up servers in a staged, controlled fashion. Control plane services failed over automatically (configuration databases moved to HA topology with pre-provisioned capacity; Logpush HA in Portland with active failover to Amsterdam; Stream handed off to Amsterdam). Cold start of the data center was completed in roughly 10 hours.",
+ "lessons_learned": "Top priority is completing the resilience program for the Analytics platform to remove its dependency on PDX01. Data and action items were collected for services that still required manual intervention so further manual action is not needed; production cut tests will continue to prove resiliency. Cloudflare will work with Flexential on follow-up activities and expand its operational view to all critical data center facilities. The Code Orange process (shifting engineering resources to a crisis priority) is credited with making the second outage far less impactful.",
+ "incident_categories": [
+  "Configuration",
+  "Hardware",
+  "Capacity",
+  "Third-party dependency",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Third-party service",
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "Flexential",
+  "Circuit Switch Boards (CSBs)",
+  "Remote Power Panels",
+  "UPS",
+  "PDU",
+  "Kubernetes",
+  "Logpush",
+  "Zero Trust",
+  "Magic Transit",
+  "Workers",
+  "KV",
+  "Load Balancing",
+  "Stream",
+  "Pages",
+  "SSL for SaaS"
+ ],
+ "key_terms": [
+  "PDX01",
+  "Code Orange",
+  "breaker coordination settings",
+  "Circuit Switch Boards",
+  "cascading failure",
+  "Flexential",
+  "trip settings too low",
+  "overcurrent protection",
+  "control plane failover",
+  "Portland data center power loss",
+  "ground fault",
+  "cold start"
+ ],
+ "usage": {
+  "input_tokens": 3877,
+  "output_tokens": 1687
+ }
+}

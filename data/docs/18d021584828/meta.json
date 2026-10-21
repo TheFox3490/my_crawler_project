@@ -1,0 +1,39 @@
+{
+ "doc_id": "18d021584828",
+ "url": "https://github.com/valvesoftware/steam-for-linux/issues/3671",
+ "wayback_url": null,
+ "name": "Valve",
+ "title": null,
+ "description": "Steam's desktop client deleted all local files and directories. The thing I find most interesting about this is that, after this blew up on social media, there were widespread reports that this was reported to Valve months earlier. But Valve doesn't triage most bugs, resulting in an extremely long time-to-mitigate, despite having multiple bug reports on this issue.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://github.com/valvesoftware/steam-for-linux/issues/3671",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:46:30.761662+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 8717,
+  "title": "Moved ~/.local/share/steam. Ran steam. It deleted everything on system owned by user. · Issue #3671 · ValveSoftware/steam-for-linux · GitHub"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://github.com/valvesoftware/steam-for-linux/issues/3671",
+   "final_url": "https://github.com/valvesoftware/steam-for-linux/issues/3671",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 8717,
+   "title": "Moved ~/.local/share/steam. Ran steam. It deleted everything on system owned by user. · Issue #3671 · ValveSoftware/steam-for-linux · GitHub"
+  }
+ ]
+}

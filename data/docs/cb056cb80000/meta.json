@@ -1,0 +1,39 @@
+{
+ "doc_id": "cb056cb80000",
+ "url": "https://regmedia.co.uk/2017/02/23/kcl_external_review.pdf",
+ "wayback_url": null,
+ "name": "Kings College London",
+ "title": null,
+ "description": "3PAR suffered catastrophic outage which highlighted a failure in internal process.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://regmedia.co.uk/2017/02/23/kcl_external_review.pdf",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:50:12.291479+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 35719,
+  "title": "AGILE in Financial Services"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://regmedia.co.uk/2017/02/23/kcl_external_review.pdf",
+   "final_url": "https://regmedia.co.uk/2017/02/23/kcl_external_review.pdf",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 35719,
+   "title": "AGILE in Financial Services"
+  }
+ ]
+}

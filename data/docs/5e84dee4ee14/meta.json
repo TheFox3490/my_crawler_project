@@ -1,0 +1,81 @@
+{
+ "doc_id": "5e84dee4ee14",
+ "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+ "wayback_url": "https://web.archive.org/web/20211006055154/https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+ "name": "Cloudflare",
+ "title": null,
+ "description": "A CPU exhaustion was caused by a single WAF rule that contained a poorly written regular expression that ended up creating excessive backtracking. This rule was deployed quickly to production and a series of events lead to a global 27 minutes downtime of the Cloudflare services.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:49:55.515221+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 27262,
+  "title": "Details of the Cloudflare outage on July 2, 2019"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20211006055154id_/https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+   "final_url": "https://web.archive.org/web/20211006055154id_/https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20211006055154",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20261005155405id_/https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+   "final_url": "https://web.archive.org/web/20261005155405id_/https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20261005155405",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20190712160002id_/https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+   "final_url": "https://web.archive.org/web/20190712160002id_/https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20190712160002",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 27262,
+   "title": "Details of the Cloudflare outage on July 2, 2019"
+  }
+ ]
+}

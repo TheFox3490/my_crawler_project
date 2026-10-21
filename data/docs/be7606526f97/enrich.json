@@ -1,0 +1,48 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a Heroku status page incident recording a concrete outage with cause, resolution times and rollback.",
+ "document_kind": "status_update",
+ "company": "Heroku (Salesforce)",
+ "incident_date": "2023-08-15",
+ "title": "Heroku US Common Runtime routing availability degradation",
+ "short_description": "On Aug 15 between 21:54 and 22:42 UTC, routing of requests to dynos in Heroku's US Common Runtime dropped below acceptable levels, causing increased latency and error rates for hosted apps. A change to the core application managing Common Runtime infrastructure, including a dependency upgrade that caused a timing lock issue and reduced task-worker throughput, led to a work-queue buildup and a failure to scale up promptly; engineers rolled back the change.",
+ "symptoms": "Customers experienced increased latencies and increased error rates while attempting to route requests to dynos in the US Common Runtime region. Routing availability for US Common Runtime-hosted apps dropped below acceptable levels beginning around 21:54 UTC Aug 15; the issue was resolved at 22:42 UTC Aug 15.",
+ "root_cause": "A change to the core application that manages the underlying infrastructure for the Common Runtime included a dependency upgrade that caused a timing lock issue, greatly reducing the throughput of task workers. This dependency change, coupled with a failure to appropriately scale up in response to increased workload scheduling, caused the application's work queue to build up. Contributing to the issue, the team was not alerted immediately that new router instances were not being initialized correctly.",
+ "resolution": "Engineers began immediately scaling up capacity to address demand, and rolled back the change believed to have caused the issue while monitoring for stability. The issue was resolved at 22:42 UTC on Aug 15.",
+ "lessons_learned": "",
+ "incident_categories": [
+  "Performance/Latency",
+  "Capacity",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Heroku Common Runtime",
+  "US Common Runtime region",
+  "dynos",
+  "routers",
+  "task workers",
+  "work queue"
+ ],
+ "key_terms": [
+  "US Common Runtime",
+  "routing availability",
+  "dynos",
+  "timing lock",
+  "dependency upgrade",
+  "task workers",
+  "work queue",
+  "router instances",
+  "scale up capacity",
+  "rollback",
+  "increased error rates",
+  "increased latency"
+ ],
+ "usage": {
+  "input_tokens": 1397,
+  "output_tokens": 1645
+ }
+}

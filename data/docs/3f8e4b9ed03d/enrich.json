@@ -1,0 +1,49 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The page is OpenAI's status incident with a full root-cause write-up, remediation and prevention for a real outage on December 26, 2024.",
+ "document_kind": "postmortem",
+ "company": "OpenAI",
+ "incident_date": "2024-12-26",
+ "title": "Cloud provider power failure causing OpenAI outage and prolonged database failover",
+ "short_description": "A power failure in a cloud provider datacenter degraded critical services including databases in that region for an extended period. OpenAI's globally replicated databases require manual, region-wide failover by the hosting cloud provider, and the company's scale elongated the mitigation, causing >90% error rates across ChatGPT, Sora and many APIs.",
+ "symptoms": "Starting 10:40 AM PST on December 26, 2024, multiple OpenAI products saw degraded availability: ChatGPT, Sora video creation and many APIs (agents, realtime speech, batch, DALL-E) had >90% error rates. The text completions API was unaffected. Sora recovered ~2:58 PM, API traffic ~3:05 PM, all systems fully recovered by 3:11 PM except ChatGPT (chat history initially not loading, partially recovered), which fully recovered by 6:20 PM (reports also cite ~8:16 PM in an earlier update).",
+ "root_cause": "A power failure in a cloud provider data center impacted critical services such as databases in that region for an extended period. OpenAI's databases are globally replicated, but region-wide failover currently requires manual intervention from the hosting cloud provider, and OpenAI's scale elongated the mitigation time because it slowed the failover process.",
+ "resolution": "OpenAI worked with the cloud provider to fail over some databases to other regions and kicked off several workstreams to explore workarounds; final recovery only came when the cloud provider fully recovered the region. All systems fully recovered by 3:11 PM except ChatGPT, which fully recovered by 6:20 PM. OpenAI stated it would run a full root-cause analysis of the outage.",
+ "lessons_learned": "In the coming weeks OpenAI will embark on a major infrastructure initiative to make systems resilient to an extended outage in any region of any cloud provider by adding a layer of indirection under its control between applications and cloud databases, enabling significantly faster failover. These preventive measures are prioritized to improve reliability.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "ChatGPT",
+  "Sora",
+  "DALL-E",
+  "text completions API",
+  "agents API",
+  "realtime speech API",
+  "batch API"
+ ],
+ "key_terms": [
+  "power failure",
+  "data center outage",
+  "region-wide database failover",
+  "manual intervention by cloud provider",
+  "globally replicated databases",
+  ">90% error rates",
+  "extended outage",
+  "layer of indirection",
+  "database failover latency",
+  "cloud provider region recovery"
+ ],
+ "usage": {
+  "input_tokens": 1783,
+  "output_tokens": 1580
+ }
+}

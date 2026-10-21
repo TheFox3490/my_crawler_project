@@ -1,0 +1,85 @@
+{
+ "doc_id": "6a487e58f18f",
+ "url": "https://status.pagerduty.com/incidents/vbp7ht2647l8",
+ "wayback_url": null,
+ "name": "PagerDuty",
+ "title": null,
+ "description": "On December 15th, 2021 at 00:17 UTC, we deployed a DNS configuration change in PagerDuty’s infrastructure that impacted our container orchestration cluster. The change contained a defect, that we did not detect in our testing environments, which immediately caused all services running in the container orchestration cluster to be unable to resolve DNS.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20261003045459id_/https://status.pagerduty.com/incidents/vbp7ht2647l8",
+ "status": 429,
+ "method": "wayback",
+ "wayback_snapshot": "20261003045459",
+ "fetched_at": "2026-10-21T18:34:33.756337+00:00",
+ "validation": {
+  "ok": false,
+  "reasons": [
+   "http_429"
+  ],
+  "text_chars": 603,
+  "title": ""
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.pagerduty.com/incidents/vbp7ht2647l8",
+   "final_url": "https://status.pagerduty.com/incidents/vbp7ht2647l8",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 48,
+   "title": "PagerDuty Status Page"
+  },
+  {
+   "method": "browser",
+   "url": "https://status.pagerduty.com/incidents/vbp7ht2647l8",
+   "final_url": "https://status.pagerduty.com/incidents/vbp7ht2647l8",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 48,
+   "title": "PagerDuty Status Page"
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20261003045459id_/https://status.pagerduty.com/incidents/vbp7ht2647l8",
+   "final_url": "https://web.archive.org/web/20261003045459id_/https://status.pagerduty.com/incidents/vbp7ht2647l8",
+   "status": 429,
+   "error": null,
+   "snapshot": "20261003045459",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20211215004619id_/https://status.pagerduty.com/incidents/vbp7ht2647l8",
+   "final_url": "https://web.archive.org/web/20211215004619id_/https://status.pagerduty.com/incidents/vbp7ht2647l8",
+   "status": 429,
+   "error": null,
+   "snapshot": "20211215004619",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  }
+ ]
+}

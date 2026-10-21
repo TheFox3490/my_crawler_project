@@ -1,0 +1,39 @@
+{
+ "doc_id": "5c79d2394233",
+ "url": "https://github.blog/news-insights/company-news/github-availability-report-july-2024/",
+ "wayback_url": null,
+ "name": "GitHub",
+ "title": null,
+ "description": "A scheduled resource-cleanup job at a partner service mistakenly targeted a resource group containing essential Copilot infrastructure, removing it. Copilot Chat error rate peaked at 63%; rerouting Chat traffic mitigated most impact while resources were progressively restored over 19h26m.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://github.blog/news-insights/company-news/github-availability-report-july-2024/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:45:03.977550+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 5600,
+  "title": "GitHub Availability Report: July 2024 - The GitHub Blog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://github.blog/news-insights/company-news/github-availability-report-july-2024/",
+   "final_url": "https://github.blog/news-insights/company-news/github-availability-report-july-2024/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 5600,
+   "title": "GitHub Availability Report: July 2024 - The GitHub Blog"
+  }
+ ]
+}

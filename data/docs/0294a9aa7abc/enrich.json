@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Facebook's official postmortem detailing the October 2021 global outage caused by a backbone configuration change.",
+ "document_kind": "postmortem",
+ "company": "Facebook",
+ "incident_date": "2021-10-04",
+ "title": "Facebook global outage caused by backbone network capacity command",
+ "short_description": "During routine backbone maintenance, a command intended to assess global backbone capacity unintentionally took down all backbone connections, disconnecting Facebook data centers globally. The DNS servers then withdrew their BGP advertisements, making them unreachable and taking all Facebook properties and internal tools offline.",
+ "symptoms": "Complete disconnection of server connections between data centers and the internet; global outage of all Facebook properties and internal tools; DNS servers unreachable from the rest of the internet even though still operational; primary and out-of-band network access down; individual data centers reporting power usage dips in the range of tens of megawatts.",
+ "root_cause": "A command issued during a routine backbone maintenance job — intended to assess the availability of global backbone capacity — unintentionally took down all connections in the backbone network. Facebook's systems are designed to audit such commands to prevent mistakes, but a bug in the audit tool prevented it from properly stopping the command. This caused a total loss of connection between data centers and the internet, and because DNS servers disable their BGP advertisements when they cannot reach the data centers, the entire backbone removal made them declare themselves unhealthy and withdraw those advertisements, making the DNS servers unreachable.",
+ "resolution": "Because primary and out-of-band network access was down, engineers were sent onsite to the data centers to debug and restart systems; activation of secure access protocols took extra time. Once confirmed, the backbone network connectivity was restored across data center regions and services came back up with it. Services were brought back carefully to avoid a traffic surge causing new crashes, leveraging experience from storm drills. Services returned relatively quickly without further systemwide failures.",
+ "lessons_learned": "An extensive review process is underway to make systems more resilient. Facebook plans to simulate a global backbone outage in future storm drills, since it had never previously run a storm simulating the backbone being taken offline. It will strengthen testing, drills, and overall resilience, accepting the tradeoff of slower recovery for greatly increased day-to-day security.",
+ "incident_categories": [
+  "Configuration",
+  "Network",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "DNS",
+  "Datacenter",
+  "Bare-metal",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "border gateway protocol (BGP)",
+  "DNS",
+  "authoritative name servers",
+  "backbone routers",
+  "fiber-optic cables",
+  "Facebook backbone network",
+  "data centers"
+ ],
+ "key_terms": [
+  "global backbone network",
+  "BGP advertisement withdrawal",
+  "DNS servers unreachable",
+  "audit tool bug",
+  "backbone capacity command",
+  "out-of-band network access",
+  "storm drills",
+  "border gateway protocol",
+  "authoritative name servers",
+  "power usage dip (tens of megawatts)",
+  "maintenance command"
+ ],
+ "usage": {
+  "input_tokens": 2303,
+  "output_tokens": 1381
+ }
+}

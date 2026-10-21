@@ -1,0 +1,67 @@
+{
+ "doc_id": "bf927546a2b3",
+ "url": "https://paritytech.io/the-multi-sig-hack-a-postmortem/",
+ "wayback_url": "https://web.archive.org/web/20180830181639/https://paritytech.io/the-multi-sig-hack-a-postmortem/",
+ "name": "Parity",
+ "title": null,
+ "description": "$30 million of cryptocurrency value was diverted (stolen) with another $150 million diverted to a safe place (rescued), after a 4000-line software change containing a security bug was mistakenly labeled as a UI change, inadequately reviewed, deployed, and used by various unsuspecting third parties. See also this analysis.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20180107140657id_/https://paritytech.io/the-multi-sig-hack-a-postmortem/",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20180107140657",
+ "fetched_at": "2026-10-21T20:27:06.607906+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 7249,
+  "title": "The Multi-sig Hack: A Postmortem"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20180830181639id_/https://paritytech.io/the-multi-sig-hack-a-postmortem/",
+   "final_url": "https://web.archive.org/web/20180827143403id_/https://paritytech.io/the-multi-sig-hack-a-postmortem/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20180830181639",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20180830181639id_/https://paritytech.io/the-multi-sig-hack-a-postmortem/",
+   "final_url": "https://web.archive.org/web/20180830181639id_/https://paritytech.io/the-multi-sig-hack-a-postmortem/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20180830181639",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20180107140657id_/https://paritytech.io/the-multi-sig-hack-a-postmortem/",
+   "final_url": "https://web.archive.org/web/20180107140657id_/https://paritytech.io/the-multi-sig-hack-a-postmortem/",
+   "status": 200,
+   "error": null,
+   "snapshot": "20180107140657",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 7249,
+   "title": "The Multi-sig Hack: A Postmortem"
+  }
+ ]
+}

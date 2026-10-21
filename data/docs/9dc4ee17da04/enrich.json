@@ -1,0 +1,47 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "AWS's official detailed write-up of a concrete ELB service outage with timeline, root cause and remediation.",
+ "document_kind": "postmortem",
+ "company": "Amazon",
+ "incident_date": "2012-12-24",
+ "title": "Amazon ELB US-East service event: inadvertent logical deletion of ELB state data",
+ "short_description": "A maintenance process was inadvertently run against production ELB state data in the US-East Region, logically deleting a portion of it at 12:24 PM PST on December 24, 2012. The missing state data broke the ELB control plane's ability to reconfigure and scale load balancers, causing degraded performance and errors for customer applications using affected load balancers, peaking at 6.8% of running ELB load balancers impacted.",
+ "symptoms": "High latency and elevated error rates for ELB control plane API calls; some APIs worked (creating/managing new load balancers) while others failed (managing existing load balancers). No initial impact to request handling of running load balancers. Later, degraded performance and errors for customer applications on load balancers that the control plane attempted to modify or scale, because they were improperly configured. At peak, 6.8% of running ELB load balancers were impacted; the rest could not be scaled or modified but operated correctly. Recovery stalled when the initial data restore method consumed several hours and failed to produce a usable snapshot.",
+ "root_cause": "A maintenance process was inadvertently run against the production ELB state data by one of a small number of developers with access, logically deleting a portion of the state data used by the ELB control plane to manage load balancer configurations. Contributing factor: access to production ELB data was incorrectly set to be persistent rather than requiring per-access Change Management approval.",
+ "resolution": "At 5:02 PM PST the team disabled several ELB control plane workflows (including scaling and descaling) to stop further impact and manually recovered some affected load balancers. At 2:45 AM PST on December 25th a snapshot of the ELB state data was successfully restored to just before the deletion, then merged with subsequent system state changes (completed and verified by 5:40 AM PST). ELB workflows and APIs were slowly re-enabled, with most APIs back by 8:15 AM PST and almost all affected load balancers restored by 10:30 AM PST. Normal operation was announced at 12:05 PM PST.",
+ "lessons_learned": "Reverted the incorrect persistent access configuration so all access to production ELB data requires per-incident Change Management approval, which would have prevented the deletion. Modified the data recovery process to be significantly faster in future events. Plans to reprogram ELB control plane workflows to reconcile central service data with current load balancer state so the service can recover automatically from logical data loss or corruption without manual data restoration.",
+ "incident_categories": [
+  "Human Error/Operational",
+  "Configuration",
+  "Data Integrity/Corruption",
+  "Performance/Latency",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Amazon Elastic Load Balancing (ELB)",
+  "ELB control plane",
+  "ELB state data",
+  "US-East Region"
+ ],
+ "key_terms": [
+  "ELB state data",
+  "logically deleted",
+  "maintenance process",
+  "control plane",
+  "US-East Region",
+  "scaling/descaling workflows",
+  "point-in-time restore",
+  "Change Management approval",
+  "12:24 PM PST",
+  "ELB APIs",
+  "6.8%"
+ ],
+ "usage": {
+  "input_tokens": 2504,
+  "output_tokens": 1381
+ }
+}

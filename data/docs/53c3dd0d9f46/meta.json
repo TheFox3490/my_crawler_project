@@ -1,0 +1,53 @@
+{
+ "doc_id": "53c3dd0d9f46",
+ "url": "https://blog.cloudflare.com/todays-outage-post-mortem-82515/",
+ "wayback_url": "https://web.archive.org/web/20211006135542/https://blog.cloudflare.com/todays-outage-post-mortem-82515/",
+ "name": "Cloudflare",
+ "title": null,
+ "description": "A bad config (router rule) caused all of their edge routers to crash, taking down all of Cloudflare.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20260828015540id_/https://blog.cloudflare.com/todays-outage-post-mortem-82515/",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20260828015540",
+ "fetched_at": "2026-10-21T17:48:57.031645+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 6382,
+  "title": "Today&#39;s Outage Post Mortem | Cloudflare Blog"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20211006135542id_/https://blog.cloudflare.com/todays-outage-post-mortem-82515/",
+   "final_url": "https://web.archive.org/web/20211006135542id_/https://blog.cloudflare.com/todays-outage-post-mortem-82515/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20211006135542",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260828015540id_/https://blog.cloudflare.com/todays-outage-post-mortem-82515/",
+   "final_url": "https://web.archive.org/web/20260828015540id_/https://blog.cloudflare.com/todays-outage-post-mortem-82515/",
+   "status": 200,
+   "error": null,
+   "snapshot": "20260828015540",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 6382,
+   "title": "Today&#39;s Outage Post Mortem | Cloudflare Blog"
+  }
+ ]
+}

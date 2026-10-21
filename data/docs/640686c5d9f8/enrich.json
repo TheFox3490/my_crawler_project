@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is AWS's official postmortem-style write-up of a concrete S3 outage with a stated root cause, timeline, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Amazon (AWS)",
+ "incident_date": "2017-02-28",
+ "title": "S3 Service Disruption in US-EAST-1 (Northern Virginia)",
+ "short_description": "At 9:37AM PST on February 28, 2017, an authorized S3 team member executing an established playbook entered a command input incorrectly, removing a much larger set of servers than intended. The inadvertently removed servers supported the S3 index and placement subsystems, forcing a full restart of both and causing widespread S3 outages in US-EAST-1 (Northern Virginia).",
+ "symptoms": "S3 was unable to service requests while the subsystems restarted; all GET, LIST, PUT, and DELETE requests failed. The index subsystem began serving GET, LIST, and DELETE at 12:26PM PST, was fully recovered by 1:18PM PST; the placement subsystem required for PUT finished recovery at 1:54PM PST. Dependent AWS services in US-EAST-1 were impacted, including the S3 console, EC2 new instance launches, EBS volumes (when data was needed from an S3 snapshot), and AWS Lambda. Some services accumulated a backlog of work and needed additional time to recover. The AWS Service Health Dashboard could not be updated with individual service status until 11:37AM PST due to its dependency on S3.",
+ "root_cause": "While debugging a minor issue causing the S3 billing system to progress more slowly than expected, an authorized S3 team member running an established playbook executed a command intended to remove a small number of servers for an S3 subsystem used by the billing process; one command input was entered incorrectly, removing a larger set of servers. Those servers supported the index subsystem (which manages metadata and location of all S3 objects and is required for GET, LIST, PUT, DELETE) and the placement subsystem (which allocates new storage). Removing significant capacity caused both subsystems to require a full restart. Contributing factor: S3 had never completely restarted the index or placement subsystems in its larger regions before, and the tool allowed too much capacity to be removed too quickly; large growth made restart and safety-check validation take longer than expected.",
+ "resolution": "The index subsystem was restarted first, activating enough capacity to begin serving S3 GET, LIST, and DELETE by 12:26PM PST and fully recovering by 1:18PM PST. The placement subsystem (needed for PUT) finished recovery at 1:54PM PST, after which S3 operated normally and dependent AWS services began recovering. Status communication was temporarily handled via the AWS Twitter feed (@AWSCloud) and SHD banner text until the Service Health Dashboard could be updated at 11:37AM PST.",
+ "lessons_learned": "The capacity-removal tool was modified to remove capacity more slowly and given safeguards preventing removal below a subsystem's minimum required capacity, so an incorrect input cannot trigger a similar event. Other operational tools are being audited for similar safety checks. Changes will improve recovery time of key S3 subsystems, including reprioritizing further partitioning of the index subsystem into smaller cells (to reduce blast radius and improve recovery) to begin immediately. The SHD administration console was changed to run across multiple AWS regions to remove its dependence on a single region.",
+ "incident_categories": [
+  "Human Error/Operational",
+  "Capacity",
+  "Application",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Amazon S3",
+  "S3 index subsystem",
+  "S3 placement subsystem",
+  "S3 billing system",
+  "AWS Service Health Dashboard (SHD)",
+  "Amazon EC2",
+  "Amazon EBS",
+  "AWS Lambda",
+  "AWS Twitter feed (@AWSCloud)"
+ ],
+ "key_terms": [
+  "US-EAST-1",
+  "Northern Virginia",
+  "index subsystem",
+  "placement subsystem",
+  "capacity removal",
+  "command input mistyped",
+  "established playbook",
+  "GET/LIST/PUT/DELETE",
+  "full restart",
+  "cells partitioning",
+  "minimum required capacity",
+  "S3 billing system"
+ ],
+ "usage": {
+  "input_tokens": 2278,
+  "output_tokens": 1338
+ }
+}

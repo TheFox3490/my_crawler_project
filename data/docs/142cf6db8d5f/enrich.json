@@ -1,0 +1,64 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is AWS's official service event summary describing a concrete datacenter cooling failure that caused an EC2/EBS outage in the Tokyo region, including cause, timeline, and remediation.",
+ "document_kind": "incident_report",
+ "company": "Amazon Web Services (AWS)",
+ "incident_date": "2019-08-23",
+ "title": "Tokyo (AP-NORTHEAST-1) EC2/EBS overheating outage caused by datacenter cooling control system failure",
+ "short_description": "A bug in third-party datacenter control system logic caused excessive interactions during a control-host failover, making the control system unresponsive. In a small portion of the datacenter the cooling units shut down instead of entering max cooling mode, and the operator-initiated \"purge\" mode also failed because PLCs controlling the air handling units were unresponsive. EC2 servers in one Tokyo AZ overheated and powered off, degrading EC2/EBS and elevating RunInstances API error rates.",
+ "symptoms": "Beginning 12:36 PM JST on Aug 23, 2019, a small percentage of EC2 servers in a single Tokyo (AP-NORTHEAST-1) AZ shut down due to overheating, causing impaired EC2 instances and degraded EBS volume performance. Temperatures rose and servers powered off when too hot. From 1:21 PM JST, launches of new EC2 instances targeting the impacted AZ and use of the \"idempotency token\" with the RunInstances API returned elevated error rates (also blocking Auto Scaling launches that depend on the idempotency token); EBS snapshot creation also saw elevated error rates. Some multi-AZ customer applications saw unexpected impact, e.g., customers using Application Load Balancer with AWS Web Application Firewall or sticky sessions returned a higher-than-expected percentage of Internal Server Error responses. Also reports of the runaway condition: some instances/volumes needed retirement due to underlying hardware failure.",
+ "root_cause": "Failure of the datacenter control system used to control/optimize cooling systems. The control system runs on multiple hosts for high availability and contains third-party code for communicating with third-party devices (fans, chillers, temperature sensors) directly or via embedded Programmable Logic Controllers (PLCs). Just before the event it was failing away from one control host; during this failover it had to exchange state information with other control systems and datacenter equipment. Due to a bug in the third-party control system logic, this exchange produced excessive interactions between the control system and datacenter devices, ultimately making the control system unresponsive. Contributing factors: in a small portion of the datacenter the cooling systems did not correctly transition to the designed safe \"maximum cooling\" configuration and instead shut down; and the \"purge\" bypass mode also failed because the PLCs controlling some air handling units had become unresponsive (and needed reset), which prevented default cooling and purge mode from working.",
+ "resolution": "Because the control system was unavailable, operators had minimum visibility and had to manually investigate and reset all affected equipment into a maximum cooling configuration. It was discovered that PLCs controlling some air handling units were unresponsive and had to be reset; after resetting these controllers, cooling was restored and temperatures began to decrease (affected cooling systems restored at 3:21 PM JST). Power was restored to affected instances as temperatures normalized, and by 6:30 PM JST the vast majority of affected instances and volumes had recovered; a small number required more time and some had to be retired due to underlying hardware failures. The idempotency token / Auto Scaling issue was resolved at 2:51 PM JST, and new EC2 instance launches in the affected AZ continued to fail until the EC2 control plane subsystem was restored at 4:05 PM JST.",
+ "lessons_learned": "AWS is still working with third-party vendors to understand the bug and subsequent interactions causing the control system and PLCs to become unresponsive. Interim measures: disabled the failover mode that triggered the bug on the control systems to prevent recurrence; trained local operations teams to quickly identify and remediate the situation (confident they could reset the system before customer impact if it recurred); and working to modify how the affected air handling units are controlled so that \"purge mode\" can bypass the PLC controllers completely (an approach already used in newest datacenter designs). AWS continues to recommend multi-AZ architecture for highest availability.",
+ "incident_categories": [
+  "Application",
+  "Configuration",
+  "Hardware",
+  "Third-party dependency",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Bare-metal",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Amazon EC2",
+  "Amazon EBS",
+  "EC2 RunInstances API",
+  "idempotency token",
+  "Auto Scaling",
+  "EBS snapshots",
+  "datacenter control system",
+  "Programmable Logic Controllers (PLC)",
+  "air handling units",
+  "cooling systems / chillers",
+  "temperature sensors",
+  "Application Load Balancer",
+  "AWS Web Application Firewall",
+  "sticky sessions",
+  "Amazon RDS",
+  "Redshift",
+  "ElastiCache",
+  "Workspaces"
+ ],
+ "key_terms": [
+  "AP-NORTHEAST-1 Tokyo Region",
+  "overheating",
+  "control-host failover",
+  "maximum cooling mode",
+  "purge mode",
+  "PLCs unresponsive",
+  "third-party control system bug",
+  "excessive interactions",
+  "idempotency token",
+  "RunInstances API errors",
+  "EC2 control plane",
+  "Auto Scaling launch failure"
+ ],
+ "usage": {
+  "input_tokens": 15566,
+  "output_tokens": 2114
+ }
+}

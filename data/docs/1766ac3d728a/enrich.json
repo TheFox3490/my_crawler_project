@@ -1,0 +1,49 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is CircleCI's own incident report describing a concrete outage where a backwards-incompatible database schema change blocked job distribution.",
+ "document_kind": "incident_report",
+ "company": "CircleCI",
+ "incident_date": "2021-11-08",
+ "title": "CircleCI jobs stuck in \"not running\" state after backwards-incompatible database schema change",
+ "short_description": "A deploy changed the type of a field in the PostgreSQL database used by CircleCI's job-distribution service. Newly written rows used the new type while old rows used the old type, so the distributor's strict schema validation failed on every scan and it stopped distributing work.",
+ "symptoms": "Customer jobs were blocked in a \"not running\" state from approximately 18:50 UTC to 19:43 UTC, affecting all executors (Docker executors recovering first). Errors and alerts spiked, then incoming work decreased as jobs depending on other jobs failed to be queued. Queue times remained longer than usual, especially for machine executors, until 20:19 UTC.",
+ "root_cause": "A deploy at 18:50 UTC changed a field type in the distribution PostgreSQL database in a way that was not backwards compatible: incoming work received data of the new type while work from before the deploy did not, causing the distributor's strict schema validation to fail. The distributor stops on bad data and retries from the start, so distribution halted. Rolling back made the data written between the two deploys unreadable, so distribution continued to fail.",
+ "resolution": "A modification allowing the distribution system to simply ignore the offending field was written, built and manually deployed. The primary compute cluster was manually scaled to handle the expected \"thundering herd\" of work. Recovery was slowed by new nodes taking longer than expected to join the fleet (many marked unhealthy and terminating) and by machine/Mac executors provisioning slowly due to provider rate limiting, until queues drained and normal processing was observed.",
+ "lessons_learned": "CircleCI is working in three areas: preventing an identical incident by fixing gaps identified in the testing strategy; limiting impact of similar failures by changing how the distributor reacts when encountering unexpected data (so such a deploy does not impact all jobs); and ensuring faster recovery when unforeseen failures occur.",
+ "incident_categories": [
+  "Database",
+  "Deployment",
+  "Configuration",
+  "Capacity",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "PostgreSQL",
+  "distribution service (distributor)",
+  "orchestrator",
+  "Docker executors",
+  "machine executors",
+  "Mac executors"
+ ],
+ "key_terms": [
+  "schema validation",
+  "backwards incompatible schema change",
+  "field type change",
+  "distribution database",
+  "jobs stuck in not running state",
+  "thundering herd",
+  "rollback",
+  "manual deploy",
+  "provider rate limiting",
+  "orchestrator health checks"
+ ],
+ "usage": {
+  "input_tokens": 1925,
+  "output_tokens": 1273
+ }
+}

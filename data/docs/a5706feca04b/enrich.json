@@ -1,0 +1,48 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Sentry's own detailed postmortem of a concrete production outage caused by Postgres transaction ID (XID) wraparound.",
+ "document_kind": "postmortem",
+ "company": "Sentry",
+ "incident_date": "2015-07-20",
+ "title": "Postgres Transaction ID (XID) Wraparound outage of hosted Sentry",
+ "short_description": "Sentry's write-heavy hosted Postgres database hit transaction ID (XID) wraparound protection, causing Postgres to stop accepting writes and taking the service down for most of the US working day. Recovery required letting autovacuums finish, failing over to new hardware, and ultimately truncating a large events-to-rollups table.",
+ "symptoms": "Sentry was down for most of the US working day (Monday July 20th). Postgres kicked in XID wraparound protection and stopped accepting commands/writes when fewer than one million transactions remained before the maximum XID value (~2 billion). Reads remained possible via replicas pointed at the application, but no writes were accepted. The event backlog in the queue grew continuously and Redis buffers got out of control, forcing the team to flush the entire backlog.",
+ "root_cause": "Postgres transaction ID (XID) wraparound. Sentry's very write-heavy workload with very large relational tables (large row counts and physical size) meant XIDs were consumed quickly. Autovacuum configuration was too conservative: too high an autovacuum_freeze_max_age value, the default of 3 autovacuum workers, and too much vacuum delay, so vacuuming did not keep pace with XID consumption. Postgres halted writes to prevent XID re-use. After autovacuums ran, one autovacuum either failed or did not work correctly on a single massive table (with no logs indicating failure and no autovacuum verbosity to diagnose), leaving the database still unable to accept writes.",
+ "resolution": "Reads were maintained via replicas. The primary master was failed over to newly provisioned hardware (more memory and CPUs dedicated to maintenance) where the vacuums ran. The team chose to let autovacuum finish rather than risk interrupting it. The event backlog was flushed to avoid worsening the problem. After autovacuums completed, Postgres still wouldn't accept writes, so the database was shut down and restarted in single-user mode. Postgres internal statistics showed all relations had been vacuumed except one massive events-to-rollups mapping table; the team truncated that table, and the system was fully restored five minutes later (about 3+ hours into the incident).",
+ "lessons_learned": "Never disable autovacuum; vacuum as aggressively as possible to avoid XID wraparound. Updated configuration: autovacuum_freeze_max_age = 500000000, autovacuum_max_workers = 6, autovacuum_naptime = '15s', autovacuum_vacuum_cost_delay = 0, maintenance_work_mem = '10GB', vacuum_freeze_min_age = 10000000. Improvements made: provisioned new hardware (3x RAIDs for OS/WAL/Data, 256GB memory bumped from 128GB, 24 cores/dual hexcore) dedicated to maintenance. Key lessons: maintenance_work_mem has a hard internal 1GB limit for the relevant paths so dedicating 100GB was ineffective; vacuum_freeze_table_age had not been updated. Long-term plan is to split relations into multiple databases and eventually move away from a SQL-based architecture; they plan a follow-up post on Postgres tuning best practices under high write loads.",
+ "incident_categories": [
+  "Database",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "Postgres",
+  "autovacuum",
+  "MVCC",
+  "Redis",
+  "Riak",
+  "RAID",
+  "WAL"
+ ],
+ "key_terms": [
+  "transaction ID wraparound",
+  "XID",
+  "autovacuum",
+  "VACUUM single-user mode",
+  "autovacuum_freeze_max_age",
+  "vacuum_freeze_min_age",
+  "autovacuum_max_workers",
+  "maintenance_work_mem",
+  "MVCC",
+  "rollups table",
+  "read-only replicas",
+  "XID re-use"
+ ],
+ "usage": {
+  "input_tokens": 3413,
+  "output_tokens": 1518
+ }
+}

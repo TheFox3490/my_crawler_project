@@ -1,0 +1,39 @@
+{
+ "doc_id": "c3df61f054de",
+ "url": "https://status.bintray.com/incidents/w4dfr0rpznkt",
+ "wayback_url": "https://web.archive.org/web/20210421222929/https://status.bintray.com/incidents/w4dfr0rpznkt",
+ "name": "Bintray",
+ "title": null,
+ "description": "In July 2017 several malicious Maven packages were included in JCenter with an impersonation attack. Those packages lived in JCenter for over a year and supposedly affected several Android apps that resulted in having malware code injected by those dependencies from JCenter.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20210421222929id_/https://status.bintray.com/incidents/w4dfr0rpznkt",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20210421222929",
+ "fetched_at": "2026-10-21T17:49:42.562487+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 12311,
+  "title": "Bintray Status - Malicious packages reported in JCenter"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20210421222929id_/https://status.bintray.com/incidents/w4dfr0rpznkt",
+   "final_url": "https://web.archive.org/web/20210421222929id_/https://status.bintray.com/incidents/w4dfr0rpznkt",
+   "status": 200,
+   "error": null,
+   "snapshot": "20210421222929",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 12311,
+   "title": "Bintray Status - Malicious packages reported in JCenter"
+  }
+ ]
+}

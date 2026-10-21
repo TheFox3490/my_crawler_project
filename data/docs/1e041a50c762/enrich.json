@@ -1,0 +1,43 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a status page incident report documenting a concrete Heroku platform outage caused by an upstream apt update that broke pinned packages, resulting in write permission failures to /dev.",
+ "document_kind": "status_update",
+ "company": "Heroku",
+ "incident_date": "2016-02-02",
+ "title": "Heroku write permission failures to /dev on dynos caused by upstream apt update",
+ "short_description": "An upstream apt update broke pinned packages on Heroku servers, causing newly booted dynos to experience write permission failures to the /dev filesystem area, particularly /dev/null. The issue affected dynos across regions and required restarting affected dynos to pick up the fix.",
+ "symptoms": "Customers experienced write permission failures to the /dev area of the filesystem, in particular /dev/null, on some/newly booted dynos across EU and US regions. Downtime resulted from the issue.",
+ "root_cause": "An upstream apt update broke pinned packages, which led to write permission failures to /dev. The stated cause is the apt update impacting pinned packages on affected servers.",
+ "resolution": "The issue was solved on servers in all regions (EU first, then US). The fix only applies to newly booted dynos, so affected customers were advised to restart their dynos via the CLI with `heroku ps:restart`. The incident is now resolved.",
+ "lessons_learned": "",
+ "incident_categories": [
+  "Configuration",
+  "Deployment",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Heroku",
+  "dynos",
+  "apt",
+  "Heroku CLI",
+  "/dev/null"
+ ],
+ "key_terms": [
+  "apt update",
+  "pinned packages",
+  "write permission failures",
+  "/dev/null",
+  "/dev filesystem",
+  "dynos",
+  "heroku ps:restart",
+  "permission errors"
+ ],
+ "usage": {
+  "input_tokens": 1421,
+  "output_tokens": 605
+ }
+}

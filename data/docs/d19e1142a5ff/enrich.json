@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is an official Root Cause Assessment (RCA) from Broadcom/CA describing a concrete Flowdock outage with timeline, root cause, impact and remediation.",
+ "document_kind": "postmortem",
+ "company": "CA Flowdock (Broadcom / CA Technologies)",
+ "incident_date": "2020-04-21",
+ "title": "CA Flowdock outage and database corruption – 22/23 April 2020",
+ "short_description": "CA Flowdock's SaaS application became unavailable for about 22 hours after its application database hung under high CPU usage from a sudden surge in remote-work activity, and a corrupted user ID sequence table caused cross-organizational data access and permanent loss of user activities during the incident window.",
+ "symptoms": "Application unavailable to users for ~22 hours within a ~32-hour major incident (April 21 01:30 UTC to April 22 21:30 UTC). Customers reported users missing from conversation flows, some users unable to log in, and users from another organization appearing in their flows; users with active sessions before the crash were unaffected. Data loss of activities performed during the incident window, and potential cross-organizational access to collaboration flows between third-party organizations.",
+ "root_cause": "The application database was hung due to high CPU usage caused by a sudden surge in user activities from multiple organizations, likely from a multitude of users working remotely (increased Flowdock usage), despite already increased system resources. When the database and application were restarted, a database table that maintains user ID sequences was found corrupted and reset to a number almost 80 days old; the application then assigned already-generated recent user IDs to users of other organizations during log-in. Cross-organizational access persisted because user IDs generated earlier were still held in the cache.",
+ "resolution": "Flowdock was taken down manually twice for investigation. A stable pre-crash snapshot of the primary database was restored (repeatedly), which repaired the corrupted user ID sequence table and removed erroneous transactions from the incident window. All active user sessions were invalidated and a full end-to-end verification confirmed no cross-organizational flow access. Flowdock services were brought back online on April 22 ~21:30 UTC and customers were notified; affected users had to re-create lost activities and flow admins re-add removed integrations (e.g., Rally).",
+ "lessons_learned": "Preventive measures introduced: increased hardware resources for the database server to handle higher loads (in addition to already increased resources); improved monitoring of database server response time at finer-grained intervals; enhanced failover mechanism to switch to a secondary database on unrecoverable primary failure; inclusion of a Database Administrator in the emergency change approval committee to evaluate database failures before application restarts; and process/technology improvements to invalidate logged-in user sessions and cached data via advance maintenance notifications when the application is restored or restarted.",
+ "incident_categories": [
+  "Database",
+  "Performance/Latency",
+  "Capacity",
+  "Data Integrity/Corruption",
+  "Security/DDoS",
+  "Authentication/Authorization"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "CA Flowdock",
+  "application database (primary database server)",
+  "Rally integration",
+  "database cache"
+ ],
+ "key_terms": [
+  "application database hung",
+  "high CPU usage",
+  "user ID sequences table corruption",
+  "cross-organizational access",
+  "pre-crash snapshot restore",
+  "invalidated user sessions",
+  "cache of user IDs",
+  "Rally integration calls",
+  "Incident Window",
+  "Outage Window",
+  "failover to secondary database",
+  "remote work surge"
+ ],
+ "usage": {
+  "input_tokens": 2880,
+  "output_tokens": 1799,
+  "billed_cost_rub": 0.1771703540178
+ }
+}

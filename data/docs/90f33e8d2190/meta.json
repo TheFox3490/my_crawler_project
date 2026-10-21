@@ -1,0 +1,53 @@
+{
+ "doc_id": "90f33e8d2190",
+ "url": "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.52",
+ "wayback_url": null,
+ "name": "Cloudflare",
+ "title": null,
+ "description": "Backwards time flow from tracking the 27th leap second on 2016-12-31T23:59:60Z caused the weighted round-robin selection of DNS resolvers (RRDNS) to panic and fail on some CNAME lookups. Go's `time.Now()` was incorrectly assumed to be monotonic; this injected negative values into calls to `rand.Int63n()`, which panics in that case.",
+ "category": "Time",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": true,
+ "final_url": "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.52",
+ "status": 200,
+ "method": "browser",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:45.178030+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 1265,
+  "title": ""
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.52",
+   "final_url": "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.52",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 0,
+   "title": ""
+  },
+  {
+   "method": "browser",
+   "url": "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.52",
+   "final_url": "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.52",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 1265,
+   "title": ""
+  }
+ ]
+}

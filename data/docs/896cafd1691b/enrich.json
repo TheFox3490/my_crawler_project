@@ -1,0 +1,47 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The postmortem describes a concrete production incident at incident.io where per-organization incident IDs jumped by 32 after a Postgres HA upgrade promoted a follower to primary, with root cause, impact and fix all detailed.",
+ "document_kind": "postmortem",
+ "company": "incident.io",
+ "incident_date": null,
+ "title": "Incident IDs jump by 32 after Postgres HA follower promotion",
+ "short_description": "Per-organization incident identifiers (external IDs like #INC-N) jumped forward by exactly 32 (e.g. #INC-7 to #INC-39) after a Postgres HA upgrade promoted a follower to primary. The follower's sequence state was up to 32 ahead, so promotions advanced every sequence by 32.",
+ "symptoms": "Customers reported incident identifiers that had skipped unexpectedly. One customer with only 20 incidents saw their most recent incident labelled #INC-52; another saw IDs jump from #INC-7 to #INC-39. The jump was consistently exactly 32. Querying the sequences showed last_value = 186, log_cnt = 32, is_called = t, with log_cnt exactly matching the observed offset. No data was missing or misattributed.",
+ "root_cause": "Postgres does not log every nextval call; it pre-logs a batch of SEQ_LOG_VALS = 32 sequence values to the Write Ahead Log (WAL) to reduce logging. Because of this, on a crash/failover it can lose the pre-allocated state and skip up to 32 values. A follower node sees the state \"that would prevail on the primary if it were to crash\", i.e. up to 32 ahead of the current value. As part of a recent database HA upgrade, a follower was spun up and then promoted to primary; its sequences (up to 32 ahead) became the new primary, so all sequences jumped 32 forward. Transaction rollbacks were considered as an alternative cause but ruled out (it would have required 32 failed incident creations, and there were no such failures).",
+ "resolution": "Replaced the nextval-based Postgres sequence with a BEFORE INSERT trigger that computes the next ID explicitly using SELECT COALESCE(MAX(external_id), 0) + 1 FROM incidents WHERE organisation_id = NEW.organisation_id, with an index on organization and id to keep MAX fast.",
+ "lessons_learned": "Sequences are good for automatically increasing values but do not guarantee increments of exactly 1; they are not contiguous. If contiguous, increment-by-one IDs are required, enforce the behaviour explicitly (e.g. MAX+1 in a trigger). Keep external API references separate from internal primary keys so internal IDs can be migrated later.",
+ "incident_categories": [
+  "Database"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Postgres",
+  "Postgres sequences",
+  "nextval",
+  "Write Ahead Log (WAL)",
+  "PL/pgSQL",
+  "database triggers",
+  "Stack Overflow"
+ ],
+ "key_terms": [
+  "SEQ_LOG_VALS 32",
+  "nextval",
+  "log_cnt",
+  "follower promotion",
+  "HA upgrade",
+  "sequence jump by 32",
+  "external_incident_id_seq",
+  "MAX(external_id)+1",
+  "#INC-39",
+  "WAL pre-log",
+  "rollback sequence",
+  "is_called"
+ ],
+ "usage": {
+  "input_tokens": 3600,
+  "output_tokens": 1665
+ }
+}

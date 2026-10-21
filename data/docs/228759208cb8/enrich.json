@@ -1,0 +1,22 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": false,
+ "relevance_reason": "The document is a Salesforce help site \"page not found\" error page with cookie-consent boilerplate and contains no description of an incident, cause, or impact.",
+ "document_kind": "not_incident",
+ "company": null,
+ "incident_date": null,
+ "title": "Salesforce help page not found (no incident content)",
+ "short_description": "The retrieved document is a Salesforce help-site 404 \"page not found\" screen with cookie consent text, not the referenced NA14 root-cause postmortem. No incident details are present.",
+ "symptoms": "",
+ "root_cause": "",
+ "resolution": "",
+ "lessons_learned": "",
+ "incident_categories": [],
+ "infrastructure": [],
+ "tech_stack": [],
+ "key_terms": [],
+ "usage": {
+  "input_tokens": 1485,
+  "output_tokens": 630
+ }
+}

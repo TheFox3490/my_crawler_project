@@ -1,0 +1,47 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed third-party (student ethics-course) analysis of a concrete historical hardware failure—the Intel Pentium FDIV bug—with cause, symptoms, timeline and remediation.",
+ "document_kind": "external_analysis",
+ "company": "Intel Corp.",
+ "incident_date": "1994-06-01",
+ "title": "Intel Pentium FDIV floating-point division bug",
+ "short_description": "A scripting bug that loaded the Pentium FPU's division lookup table into the chip's Programmable Lookup Array (PLA) omitted some table entries, so radix-4 SRT floating-point division occasionally returned incorrect results. The defect went undetected because Intel's proof of correctness wrongly assumed the sign of a number enters division only in the last step, so only half the PLA was checked—and the untested half held the missing entries. The flaw was found only after production of the chip.",
+ "symptoms": "Rare, input-dependent floating-point division errors: e.g. (4195835 * 3145727) / 3145727 returned 4,195,579 instead of the expected 4,195,835, an error of 0.006%. Most divisions were correct and the flaw was usually not apparent. Intel claimed the flaw would occur once every 27,000 years under normal use, while IBM's studies claimed as often as once every 24 days. Over two million flawed Pentium chips had been sold.",
+ "root_cause": "The script that downloaded the lookup table into the Pentium's Programmable Lookup Arrays (PLA) contained a bug that caused some lookup table entries to be omitted from the PLAs, so divide instructions needing those missing entries produced erroneous values. The flaw was not caught because Intel's proof of the Pentium FPU assumed that the sign ('+' or '-') of a number does not enter division operations except in the last step, so the proof only checked half of the PLA and incorrectly assumed the other half was a mirror image (Price). The untested half of the PLA contained the missing entries. The two defects—the PLA loading script bug and the flawed PLA proof—conspired to hide each other.",
+ "resolution": "The flaw was fixed and is no longer present in newer Intel CPUs. Intel discovered the flaw in June 1994 but kept it private; it modified the Pentium design but flawed chips kept selling and did not offer replacements until late November 1994, when it began offering free replacements only to customers who could prove they needed an unflawed chip. After public outcry and IBM suspending Pentium-based computer sales, in December 1994 Intel issued an apology and set aside $420 million for a 'no questions asked' replacement program covering all affected Pentium chips.",
+ "lessons_learned": "Intel executives forgot (until the end) to weigh how their decisions affected the company's public image and stock, and should have adopted a combined utilitarian and rights ethical framework; the right course was to disclose the flaw immediately, apologize, and offer a full replacement plan. More generally, utilitarian reasoning requires weighing every consequence, and customers have a right to know about known product flaws. Engineering-wise, the incident also reflects the danger of self-masking defects: a buggy PLA-loading script plus an incorrect correctness proof. Intel's reputation could not be fully salvaged despite the eventual full replacement program.",
+ "incident_categories": [
+  "Hardware",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [],
+ "tech_stack": [
+  "Intel Pentium CPU",
+  "Pentium Floating Point Unit (FPU)",
+  "radix-4 SRT division algorithm",
+  "Programmable Lookup Array (PLA)",
+  "lookup table",
+  "Intel 486 (predecessor)",
+  "FDIV instruction",
+  "Microsoft Windows calculator"
+ ],
+ "key_terms": [
+  "FDIV bug",
+  "FDIV instruction",
+  "radix 4 SRT algorithm",
+  "Programmable Lookup Array (PLA)",
+  "floating point unit (FPU)",
+  "lookup table entries omitted",
+  "4195835 * 3145727 / 3145727",
+  "0.006% error",
+  "proof of correctness assumption",
+  "sign of a number in division",
+  "once every 27,000 years",
+  "IBM 24 days"
+ ],
+ "usage": {
+  "input_tokens": 4172,
+  "output_tokens": 3086
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Heroku's first-person postmortem of incident #2105, describing a deployment mistake that caused public HTTP 401 errors.",
+ "document_kind": "postmortem",
+ "company": "Heroku",
+ "incident_date": "2020-09-03",
+ "title": "Heroku incident #2105: deploy without synced config variable caused 401 errors on git push",
+ "short_description": "During deployment of a Go-based Git server component, a new configuration variable was set in production but never transmitted to the running instances. The deployed code therefore used the old config, made unauthenticated calls to a private internal API, and produced a spike of HTTP 401 responses returned publicly.",
+ "symptoms": "A spike of HTTP 401 responses sent back publicly after a production deploy to a batch of instances; the component made unauthenticated calls to a private internal API.",
+ "root_cause": "The deployment process required several manual steps, and the operator skipped transmitting the new configuration variable to production instances before deploying the code that needed it. The set variable existed in production but had not been applied to the instances, so the deployed code did not have the new authentication method and made unauthenticated calls to a private API. Contributing factor: the system allowed the deploy to proceed even though the config variables were not synchronized, relying on the human to remember a rarely-performed manual step.",
+ "resolution": "The operator ran the script to transmit the configuration variables to the instances and killed the impacted processes, which restarted using the updated configuration variables, resolving the problem.",
+ "lessons_learned": "Merge the two steps of updating configuration variables and deploying code into a single step so there is no extra command to remember. Alternatively, add a safeguard confirmation warning when deploying code while configuration variables are not synchronized. The author emphasizes a blameless retrospective culture and building systems that prevent human mistakes rather than relying on humans to perform multiple manual actions.",
+ "incident_categories": [
+  "Configuration",
+  "Deployment",
+  "Human Error/Operational",
+  "Authentication/Authorization"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Virtualization/Hypervisor"
+ ],
+ "tech_stack": [
+  "Go",
+  "Git server",
+  "git push",
+  "Heroku platform",
+  "kernel app",
+  "HTTP",
+  "SSH",
+  "internal API"
+ ],
+ "key_terms": [
+  "incident #2105",
+  "config variable",
+  "deployment process",
+  "HTTP 401",
+  "unauthenticated calls",
+  "private internal API",
+  "kernel app",
+  "poisoned instances",
+  "batch deployment",
+  "authentication method"
+ ],
+ "usage": {
+  "input_tokens": 2355,
+  "output_tokens": 1067
+ }
+}

@@ -1,0 +1,67 @@
+{
+ "doc_id": "41576069f8de",
+ "url": "https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/",
+ "wayback_url": "https://web.archive.org/web/20250314111052/https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/",
+ "name": "Firefox",
+ "title": null,
+ "description": "On January 13th, 2022, a specific code path in Firefox's network stack triggered a problem in the HTTP/3 protocol implementation. This blocked network communication and made Firefox unresponsive, unable to load web content for nearly two hours.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20220202090424id_/https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20220202090424",
+ "fetched_at": "2026-10-21T17:49:07.776903+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 7669,
+  "title": "Retrospective and Technical Details on the recent Firefox Outage - Mozilla Hacks - the Web developer blog"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20250314111052id_/https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/",
+   "final_url": "https://web.archive.org/web/20250314111052id_/https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20250314111052",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260521083343id_/https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/",
+   "final_url": "https://web.archive.org/web/20260521083343id_/https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20260521083343",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220202090424id_/https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/",
+   "final_url": "https://web.archive.org/web/20220202090424id_/https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/",
+   "status": 200,
+   "error": null,
+   "snapshot": "20220202090424",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 7669,
+   "title": "Retrospective and Technical Details on the recent Firefox Outage - Mozilla Hacks - the Web developer blog"
+  }
+ ]
+}

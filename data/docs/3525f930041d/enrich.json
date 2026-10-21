@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a third-party (ThousandEyes) technical analysis of a concrete real-world outage: Steam's May 7th global service disruption caused by BGP routing instability.",
+ "document_kind": "external_analysis",
+ "company": "Valve (Steam)",
+ "incident_date": null,
+ "title": "Steam (Valve) global outage from BGP routing configuration change (May 7)",
+ "short_description": "Starting at 11:45 Pacific on May 7th and lasting about 2 hours, Steam suffered a near-global outage: users worldwide could not log in or use the Steam store. The likely cause was a routing configuration change by Steam that caused BGP routing instability, leaving routes to Valve's network (AS32590) no longer advertised over several upstream ISPs.",
+ "symptoms": "Steam API availability dropped dramatically and was unavailable from more than half of the 15 ThousandEyes test locations over the 2-hour outage (11:45am–1:45pm). Users around the world reported being unable to login or use the Steam store. Recorded HTTP errors were all TCP connection errors indicating a network error/congestion, with packet loss spiking at the same time availability dipped. Path visualization showed traffic from Comcast and Qwest reaching the Steam Seattle-area data center while paths from Level 3, Telia and Abovenet/Zayo did not.",
+ "root_cause": "Based on the evidence, ThousandEyes' best guess is that a routing configuration change by Steam caused the outage. Massive BGP routing instability was observed at the routing layer; over time Qwest was preferred while other routes to the Steam/Valve network (AS32590) were no longer advertised. This severed connectivity from Level 3, Telia and Abovenet/Zayo, while Comcast and Qwest still reached the Seattle-area CenturyLink data center hosting Steam's authentication and storefront services.",
+ "resolution": "Not stated in the document. The outage lasted roughly 2 hours (11:45am–1:45pm Pacific) and availability recovered, but no explicit mitigation or fix is described and no official Steam post-mortem had been released.",
+ "lessons_learned": "Monitoring data center ingress (network connectivity into the data center) is critical — understanding ingress routes to your data center is as important as checking physical fibers, since without the network the data center is effectively useless. ThousandEyes recommends using Path Visualization and Route Visualization to monitor data center ingress.",
+ "incident_categories": [
+  "Network",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "Steam API",
+  "BGP",
+  "AS32590 (Valve network)",
+  "Level 3",
+  "Telia",
+  "Abovenet/Zayo",
+  "Comcast",
+  "Qwest",
+  "CenturyLink data center (Seattle)",
+  "ThousandEyes"
+ ],
+ "key_terms": [
+  "BGP routing instability",
+  "routing configuration change",
+  "AS32590",
+  "AS path",
+  "route no longer advertised",
+  "packet loss",
+  "TCP connection errors",
+  "Path Visualization",
+  "Route Visualization",
+  "data center ingress",
+  "IXP",
+  "upstream ISP"
+ ],
+ "usage": {
+  "input_tokens": 1919,
+  "output_tokens": 1655
+ }
+}

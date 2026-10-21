@@ -1,0 +1,39 @@
+{
+ "doc_id": "41c6160508e0",
+ "url": "https://medium.com/making-instapaper/instapaper-outage-cause-recovery-3c32a7e9cc5f",
+ "wayback_url": "https://web.archive.org/web/20211124170124/https://medium.com/making-instapaper/instapaper-outage-cause-recovery-3c32a7e9cc5f",
+ "name": "Instapaper",
+ "title": null,
+ "description": "Also this. Limits were hit for a hosted database. It took many hours to migrate over to a new database.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20211124170124id_/https://medium.com/making-instapaper/instapaper-outage-cause-recovery-3c32a7e9cc5f",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20211124170124",
+ "fetched_at": "2026-10-21T19:45:20.874103+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 10892,
+  "title": "Instapaper Outage Cause &amp; Recovery | by Brian Donohue | Making Instapaper | Medium"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20211124170124id_/https://medium.com/making-instapaper/instapaper-outage-cause-recovery-3c32a7e9cc5f",
+   "final_url": "https://web.archive.org/web/20211124170124id_/https://medium.com/making-instapaper/instapaper-outage-cause-recovery-3c32a7e9cc5f",
+   "status": 200,
+   "error": null,
+   "snapshot": "20211124170124",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 10892,
+   "title": "Instapaper Outage Cause &amp; Recovery | by Brian Donohue | Making Instapaper | Medium"
+  }
+ ]
+}

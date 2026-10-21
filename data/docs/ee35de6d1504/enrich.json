@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a first-party BBC report describing a concrete multi-service outage with causes, impact and remediation.",
+ "document_kind": "incident_report",
+ "company": "BBC (BBC Online / BBC Future Media)",
+ "incident_date": "2014-07-19",
+ "title": "BBC Online outage on Saturday 19th July 2014 (BBC iPlayer, iPlayer Radio, homepage)",
+ "short_description": "On Saturday 19 July 2014 the load on the database backend of BBC Online's programme/clip metadata system went \"through the roof,\" causing metadata requests from application servers to fail. Simultaneously a caching-layer pool failed, making BBC iPlayer, the BBC homepage and other products inaccessible.",
+ "symptoms": "Database load spiked at 9:30 on Saturday morning (19 July 2014) and many metadata requests to the 58 application servers started to fail. Products that cached metadata locally kept serving while revalidating, but older applications using metadata directly began to fail. A caching-layer pool failed, taking down BBC iPlayer, the BBC homepage and all products managed by that pool. The homepage had to run in emergency mode (\"Due to technical problems, we are displaying a simplified version of the BBC Homepage\") for prolonged periods. BBC iPlayer was effectively unusable on Saturday afternoon and remained down on a number of devices over the weekend; catch-up availability for programmes aired 12-13 July was reduced for some users.",
+ "root_cause": "The load on the metadata database went through the roof, and isolating the source of the additional load proved far from straightforward; the document states the root causes were still being determined via forensics. A second, separate problem was the failure of one of the BBC Online caching-layer pools, described as a complex failure that had repeated a number of times and was still under forensic investigation. Older applications that used metadata directly (rather than caching it) were a contributing factor to the spread of impact.",
+ "resolution": "First priority was restoring the caching layer, and the homepage was put into emergency mode (eventually left up until the cache was fully stabilised). Restoring the metadata service was complex; after performance stayed poor, significant remedial work was done on Saturday afternoon into the evening, after which the system ran in a \"walking wounded\" state with close to normal operation for most of the site, though BBC iPlayer remained down on some devices. Full restoration was planned but deferred past Sunday peak and performed on Monday morning. Programmes aired on 12-13 July were lost from some users' catch-up windows.",
+ "lessons_learned": "The BBC said it would complete forensics to fully understand the root causes and put in place measures necessary to minimise the chances of such interruptions in the future.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Performance/Latency",
+  "Application",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "BBC iPlayer",
+  "BBC iPlayer Radio",
+  "BBC Homepage",
+  "BBC Online caching layer",
+  "58 application servers",
+  "10 database servers",
+  "programme and clip metadata system",
+  "hot-hot two data centre configuration",
+  "emergency homepage"
+ ],
+ "key_terms": [
+  "metadata service",
+  "database overload",
+  "caching layer pool failure",
+  "hot-hot configuration",
+  "58 application servers",
+  "10 database servers",
+  "BBC iPlayer",
+  "emergency homepage",
+  "over 1200 devices",
+  "revalidate cache",
+  "walking wounded state",
+  "9:30 Saturday"
+ ],
+ "usage": {
+  "input_tokens": 2087,
+  "output_tokens": 1524
+ }
+}

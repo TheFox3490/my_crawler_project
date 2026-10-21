@@ -1,0 +1,58 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's official postmortem of the December 5, 2025 outage, describing a concrete production incident with root cause, timeline and impact.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2025-12-05",
+ "title": "Cloudflare outage of December 5, 2025: Lua exception in FL1 proxy rulesets module from WAF killswitch change",
+ "short_description": "A configuration change to turn off an internal WAF rule testing tool was pushed via Cloudflare's global configuration system (no gradual rollout) while a separate buffer-size change was being rolled out to protect against CVE-2025-55182. In the FL1 proxy this triggered a Lua exception in the rulesets module, causing HTTP 500 errors for ~28% of Cloudflare-served HTTP traffic for ~25 minutes.",
+ "symptoms": "HTTP 500 errors served for approximately 28% of all HTTP traffic served by Cloudflare; all requests to affected sites returned HTTP 500 except some test endpoints such as /cdn-cgi/trace. Impact began at 08:47 UTC, was fully propagated by 08:48, and lasted until 09:12 UTC (~25 minutes). Affected customers were those with web assets on the older FL1 proxy AND with the Cloudflare Managed Ruleset deployed; China network traffic was not impacted. Lua exception: \"[lua] Failed to run module rulesets callback late_routing: /usr/local/nginx-fl/lua/modules/init.lua:314: attempt to index field 'execute' (a nil value)\".",
+ "root_cause": "Combination of changes: during rollout of an increased WAF request-body buffer (128KB to 1MB) to protect against React Server Components vulnerability CVE-2025-55182, the internal WAF testing tool was found not to support the larger buffer, so a second change was made to disable it. That second change was applied through the global configuration system, which propagates to the entire fleet within seconds without gradual rollout. In the FL1 proxy this led to code execution reaching a bug in the rules module: a killswitch was applied for the first time to a rule with action \"execute\". The code correctly skipped evaluation of the execute action but then, when processing ruleset results, indexed rule_result.execute (which was nil) — `if rule_result.action == \"execute\" then rule_result.execute.results = ruleset_results[tonumber(rule_result.execute.results_index)] end` — raising a Lua error. This straightforward code defect had existed undetected for years; it did not occur in the Rust-based FL2 replacement. Contributing factor: global configuration system does not perform gradual rollouts (already under review after the November 18, 2025 outage) and lack of blast-radius controls.",
+ "resolution": "The issue was identified shortly after the change was applied. The configuration change was reverted at 09:11 UTC, and propagation completed at 09:12 UTC, after which all traffic was served correctly. All services fully restored; total impact ~25 minutes.",
+ "lessons_learned": "Cloudflare acknowledged the incident and repeated disruption two weeks after November 18, 2025, and said preventative work promised after that outage was not yet deployed. Planned/underway measures: Enhanced Rollouts & Versioning (health validation and quick rollback for rapid threat response and configuration data, equivalent to software deployment safety); Streamlined break glass capabilities for critical operations including internal services and control plane interactions; \"Fail-Open\" Error Handling replacing hard-fail logic in critical data-plane components so corrupt or out-of-range configuration logs the error and defaults to a known-good state or passes traffic without scoring rather than dropping requests, with drift-prevention. They also locked down all changes to the network while mitigation and rollback systems are improved, and promised a detailed breakdown of resiliency projects.",
+ "incident_categories": [
+  "Configuration",
+  "Deployment",
+  "Application",
+  "Human Error/Operational",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Network Provider",
+  "CDN",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Cloudflare WAF",
+  "Cloudflare Managed Ruleset",
+  "FL1 proxy",
+  "nginx-fl",
+  "Lua",
+  "FL2 proxy (Rust)",
+  "global configuration system",
+  "killswitch subsystem",
+  "rulesets system",
+  "Next.js",
+  "React Server Components",
+  "CVE-2025-55182"
+ ],
+ "key_terms": [
+  "FL1 proxy",
+  "rulesets module",
+  "init.lua:314",
+  "late_routing callback",
+  "attempt to index field 'execute' (a nil value)",
+  "killswitch",
+  "execute action",
+  "Cloudflare Managed Ruleset",
+  "CVE-2025-55182",
+  "128KB to 1MB buffer size",
+  "HTTP 500",
+  "global configuration system"
+ ],
+ "usage": {
+  "input_tokens": 2990,
+  "output_tokens": 1226
+ }
+}

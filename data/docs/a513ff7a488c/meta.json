@@ -1,0 +1,81 @@
+{
+ "doc_id": "a513ff7a488c",
+ "url": "https://lkml.org/lkml/2012/7/1/203",
+ "wayback_url": "https://web.archive.org/web/20220320100036/https://lkml.org/lkml/2012/7/1/203",
+ "name": "Linux",
+ "title": null,
+ "description": "When a leap second occurred, `CLOCK_REALTIME` was rewound by one second. This was not done via a mechanism that would update `hrtimer base.offset`. This meant that when a timer interrupt happened, TIMER_ABSTIME CLOCK_REALTIME timers got expired one second early, including timers set for less than one second. This caused applications that used sleep for less than one second in a loop to spinwait without sleeping, causing high load on many systems. This caused a large number of web services to go down in 2012.",
+ "category": "Time",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://lkml.org/lkml/2012/7/1/203",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:49:32.279887+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 4373,
+  "title": "LKML: John Stultz: Re: [PATCH 0/2][RFC] Potential fix for leapsecond caused futex issue (v2)"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220320100036id_/https://lkml.org/lkml/2012/7/1/203",
+   "final_url": "https://web.archive.org/web/20220320100036id_/https://lkml.org/lkml/2012/7/1/203",
+   "status": 429,
+   "error": null,
+   "snapshot": "20220320100036",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260608182722id_/https://lkml.org/lkml/2012/7/1/203",
+   "final_url": "https://web.archive.org/web/20260608182722id_/https://lkml.org/lkml/2012/7/1/203",
+   "status": 429,
+   "error": null,
+   "snapshot": "20260608182722",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20120921102506id_/https://lkml.org/lkml/2012/7/1/203",
+   "final_url": "https://web.archive.org/web/20120921102506id_/https://lkml.org/lkml/2012/7/1/203",
+   "status": 429,
+   "error": null,
+   "snapshot": "20120921102506",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://lkml.org/lkml/2012/7/1/203",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 4373,
+   "title": "LKML: John Stultz: Re: [PATCH 0/2][RFC] Potential fix for leapsecond caused futex issue (v2)"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is AppNexus's official postmortem of a 2013 outage where a database-driven data update triggered a latent double-free bug that crashed all impbus servers simultaneously, halting ad serving.",
+ "document_kind": "postmortem",
+ "company": "AppNexus",
+ "incident_date": "2013-09-17",
+ "title": "Impbus double free triggered by data update crashes all impression bus servers",
+ "short_description": "A data update from AppNexus's internal database triggered a latent double-free bug in the impbus (impression bus) software, crashing all ~900 impbus servers worldwide nearly simultaneously and fully halting ad serving. The bug required a time delay to manifest, so it was not caught by production validation, and the recovery was further delayed when the global deployment system failed.",
+ "symptoms": "All ~900 impbus systems worldwide crashed at nearly exactly the same time, effectively stopping all ad serving. The failure initially fully halted ad serving and then partially degraded it, with the entire incident lasting approximately two and a half hours. When the fix was deployed, the global deployment to all 6 data centers failed and had to be converted to a rolling deploy, adding delay.",
+ "root_cause": "An old bug in impbus—essentially a double free—was triggered by a delete on a rarely-changed in-memory object delivered as a data update from the internal database. AppNexus uses \"time based memory reclamation\" to keep latency low; processing the update unlinked the deleted object and scheduled its memory for deletion at a future \"safe\" time, but buggy code deleted the object twice, causing the crash when the deferred deletion executed. The Validation Engines did not catch it because the failure required time to pass between applying the delta and the crash (validation did not wait for the deferred deletion window). Test coverage for this rarely-changed portion of the data model was incomplete; the bug had been present since April 4th. Additionally, the deployment system had not been scaled in proportion to the growing production server population, so the simultaneous global deployment failed.",
+ "resolution": "Two engineering teams were assembled within three minutes to restart servers and find the root cause. By 18:30 UTC a team restored AMS1 (Amsterdam) to 50% of its regular direct transaction volume using a fresh internal-database snapshot that tested clean (an automatic snapshot process happened to be completing at the time of failure). By 18:47 UTC the root cause was identified and a fix was created and tested. The updated impbus was deployed worldwide, but the global deploy failed and became a rolling deploy. By 20:00 UTC all 6 data centers were handling 100% of direct traffic worldwide, and over the next hour the remaining supply traffic was added.",
+ "lessons_learned": "Three areas of follow-up. Data distribution: change validation systems so data changes pass only after the deferred deletion time window elapses, and add a second validation tier that processes data changes in the presence of production request traffic. Testing: review software testing to ensure corner cases like this are covered, adding more and different kinds of tests for the rarely-changed portion of the data model. Operations/deployment: re-engineer recovery processes to provide a clear, predictable path to a \"known good\" state after any data or configuration change, and enhance and test deployment systems to handle global deployments at scale.",
+ "incident_categories": [
+  "Application",
+  "Database",
+  "Deployment",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "impbus (impression bus)",
+  "Validation Engines",
+  "internal database",
+  "time based memory reclamation",
+  "deferred deletion",
+  "AMS1 (Amsterdam data center)",
+  "data snapshots",
+  "global deployment system"
+ ],
+ "key_terms": [
+  "impbus",
+  "impression bus",
+  "double free",
+  "time based memory reclamation",
+  "deferred deletion",
+  "Validation Engines",
+  "data snapshot",
+  "delta",
+  "AMS1",
+  "global deployment",
+  "ad serving",
+  "internal database"
+ ],
+ "usage": {
+  "input_tokens": 2935,
+  "output_tokens": 1438
+ }
+}

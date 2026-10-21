@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is Slack's own postmortem describing concrete incidents on October 14-15, 2014 in which corrupted code deployment and cascading database connection failures disconnected users.",
+ "document_kind": "postmortem",
+ "company": "Slack",
+ "incident_date": "2014-10-14",
+ "title": "Slack outage: corrupted code deployment causes mass disconnections and cascading database connection failures",
+ "short_description": "During routine maintenance on Tuesday October 14, an automation malfunction deployed corrupted code to Slack's web servers and job queue workers, disconnecting 13% of users. The resulting simultaneous mass reconnections exceeded available database capacity, causing cascading connection failures and leaving 5% of users disconnected for up to 2 hours. A separate incident the following day had a similar effect.",
+ "symptoms": "All users locked out of Slack for 14 minutes (already-connected users could continue working), then 13% of users experienced poor or no availability for periods up to two hours; 5% of users remained disconnected for up to 2 hours while their database cluster was recovered. A separate incident on Wednesday at 11:27am caused a similar effect for a subset of users, resolved an hour later at 12:28pm.",
+ "root_cause": "An automation malfunction during routine maintenance deployed corrupted code to web servers and job queue workers. The immediate mass reconnection storm demanded more database capacity than was readily available, causing cascading connection failures. Contributing/exacerbating factors: Monday's hosting-provider network unavailability left a backlog of message and file data in the work queues; a bug introduced into real-time message server builds (related to the SSLv3/POODLE disabling) caused a heavily-used message server to crash; a client-side change made each client clear its cache and reload all history from scratch, increasing database strain on mass reconnection.",
+ "resolution": "Corrupted code was noticed immediately internally and fixed within 14 minutes. Slack began immediately adding additional database capacity (provisioning to be completed in the next two days) and made optimizations to the reconnection methods to reduce capacity needed for massive disconnection-reconnection processes. Internal services and API were reconfigured to disable SSLv3 without incident; real-time message servers were gracefully restarted.",
+ "lessons_learned": "Slack began adding database capacity to cover mass reconnection situations and made optimizations and other changes to how users reconnect to reduce total capacity needed to recover from massive disconnection-reconnection processes. They committed to continuing to monitor and improve and stated confidence that this was not typical or indicative of future performance.",
+ "incident_categories": [
+  "Deployment",
+  "Database",
+  "Capacity",
+  "Configuration",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "Slack web servers",
+  "job queue workers",
+  "search clusters",
+  "search index",
+  "database clusters",
+  "real-time message servers",
+  "SSLv3",
+  "POODLE",
+  "Slack desktop/client software"
+ ],
+ "key_terms": [
+  "corrupted code deployment",
+  "automation malfunction",
+  "cascading connection failures",
+  "mass reconnection",
+  "database capacity",
+  "SSLv3 disabled",
+  "POODLE vulnerability",
+  "job queue workers",
+  "search index backlog",
+  "real-time message server crash",
+  "client cache reload"
+ ],
+ "usage": {
+  "input_tokens": 2355,
+  "output_tokens": 1371
+ }
+}

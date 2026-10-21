@@ -1,0 +1,53 @@
+{
+ "doc_id": "f5d8cedd3761",
+ "url": "https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015",
+ "wayback_url": "http://web.archive.org/web/20150404235419/https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015",
+ "name": "Stack Exchange",
+ "title": null,
+ "description": "Enabling StackEgg for all users resulted in heavy load on load balancers and consequently, a DDoS.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:50:30.115295+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 5445,
+  "title": "Stack Exchange Network Status — Outage Postmortem: March 31, 2015"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20150404235419id_/https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015",
+   "final_url": "https://web.archive.org/web/20150404235419id_/https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015",
+   "status": 429,
+   "error": null,
+   "snapshot": "20150404235419",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 5445,
+   "title": "Stack Exchange Network Status — Outage Postmortem: March 31, 2015"
+  }
+ ]
+}

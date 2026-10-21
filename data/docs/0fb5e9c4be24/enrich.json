@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "Okta's public investigation update describes a concrete security incident in which an attacker compromised a third-party (Sitel) support engineer's machine linked to the January 2022 LAPSUS$-related compromise.",
+ "document_kind": "incident_report",
+ "company": "Okta",
+ "incident_date": "2022-01-20",
+ "title": "Okta January 2022 compromise via third-party Sitel support engineer's laptop (LAPSUS$)",
+ "short_description": "An attacker obtained remote access via RDP to a Sitel-owned support engineer's laptop that was logged into Okta, allowing screenshots and machine control. Screenshots were later published online by LAPSUS$, though Okta states the Okta service itself was not breached. Okta concluded the maximum potential impact was 366 customers (~2.5%) whose Okta tenant was accessed by Sitel.",
+ "symptoms": "Okta Security was alerted that a new factor (a password) was added to a Sitel customer support engineer's Okta account from a new location; the target did not accept an MFA challenge. Screenshots taken from the Sitel engineer's computer were published online by LAPSUS$ on March 22, 2022. The forensic firm identified a five-day window (January 16-21, 2022) during which the threat actor had access to the Sitel environment.",
+ "root_cause": "An attacker obtained remote access to a Sitel-owned and managed support engineer's computer using RDP (analogous to someone using your machine at a coffee shop). Because the machine was logged into Okta, the attacker could take screenshots and control it through the RDP session. Okta states the attacker never gained access to the Okta service via account takeover; the threat actor had access to the Sitel environment for a five-day window between January 16-21, 2022.",
+ "resolution": "Okta Security escalated to a security incident, reset the account, suspended the user's Okta account and terminated their Okta sessions, and shared indicators of compromise with Sitel, who engaged a leading forensic firm. Okta analyzed more than 125,000 log entries for the five-day period and determined the maximum potential impact was 366 (approximately 2.5% of) customers whose Okta tenant was accessed by Sitel. Affected customers will receive a report of actions performed on their tenant by Sitel.",
+ "lessons_learned": "Okta acknowledged it should have moved more swiftly to understand the implications once it received the Sitel summary report, citing the long period between notification and the complete investigation report. It committed to improving its processes and communications following the incident.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Third-party dependency",
+  "Authentication/Authorization"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Okta",
+  "Sitel",
+  "Sykes",
+  "RDP",
+  "SuperUser (SU)",
+  "Jira",
+  "Slack",
+  "Splunk",
+  "RingCentral",
+  "Salesforce",
+  "MFA"
+ ],
+ "key_terms": [
+  "LAPSUS$",
+  "Sitel",
+  "Sykes",
+  "RDP",
+  "MFA challenge",
+  "SuperUser (SU)",
+  "screenshots",
+  "sub-processor",
+  "customer support engineer",
+  "account takeover",
+  "indicators of compromise",
+  "125,000 log entries"
+ ],
+ "usage": {
+  "input_tokens": 2463,
+  "output_tokens": 1519
+ }
+}

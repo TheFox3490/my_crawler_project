@@ -1,0 +1,43 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Amazon's official postmortem of the July 20, 2008 S3 outage, describing the cause (corrupted gossip messages), impact (elevated error rates across S3 datacenters), and remediation.",
+ "document_kind": "postmortem",
+ "company": "Amazon (Amazon S3 / AWS)",
+ "incident_date": "2008-07-20",
+ "title": "Amazon S3 outage caused by corrupted gossip messages overwhelming the server fleet",
+ "short_description": "Starting 8:40am PDT on July 20, 2008, error rates climbed across all Amazon S3 datacenters because corrupted internal gossip/state messages caused a large number of servers to spend nearly all their time gossiping and fail while gossiping, preventing S3 from processing customer requests.",
+ "symptoms": "Error rates in all Amazon S3 datacenters began climbing at 8:40am PDT, were significantly elevated by 8:50am PT with very few requests completing successfully. Alarms fired across multiple places in the system and across multiple data centers. Servers were spending almost all of their time gossiping and a disproportionate number of servers had failed while gossiping. Reducing system load in several stages had no impact on restoring health.",
+ "root_cause": "Message corruption: a handful of internal server-to-server (gossip) messages had a single bit corrupted such that the message was still intelligible but contained incorrect system state information. MD5 checksums were used for customer object receipt/storage/retrieval, but equivalent checksums were not in place for this internal state information, so the corruption went undetected and spread throughout the system, causing servers to gossip excessively and fail while gossiping.",
+ "resolution": "At 10:32am PDT engineers decided to shut down all communication between S3 servers, shut down all request-processing components, clear the system's state, then reactivate request processing. By 11:05am PT all server-to-server communication was stopped and components shut down; by 2:20pm PT internal communication was restored and reactivation began concurrently in US and EU. EU began completing requests at 2:57pm and returned to normal request/error rates by 3:10pm; the US began completing requests at 4:02pm and returned to normal by 4:58pm PDT.",
+ "lessons_learned": "Actions taken: (a) deployed changes to significantly reduce the time required to fully restore system-wide state and restart customer request processing; (b) deployed a change to how S3 gossips about failed servers to reduce gossip volume and prevent the observed behavior; (c) added additional monitoring and alarming of gossip rates and failures; (d) adding checksums to proactively detect corruption of system state messages so such messages can be logged and rejected.",
+ "incident_categories": [
+  "Application",
+  "Data Integrity/Corruption",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Amazon S3",
+  "gossip protocol",
+  "MD5 checksums"
+ ],
+ "key_terms": [
+  "gossip protocol",
+  "message corruption",
+  "single bit corrupted",
+  "system state information",
+  "server-to-server communication",
+  "failed while gossiping",
+  "MD5 checksums",
+  "request processing fleet",
+  "US and EU locations"
+ ],
+ "usage": {
+  "input_tokens": 2075,
+  "output_tokens": 1255
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is an external review (by PA Consulting) of a concrete storage outage that caused catastrophic data loss at King's College London, describing the cause, impact, and remediation.",
+ "document_kind": "external_analysis",
+ "company": "King's College London",
+ "incident_date": "2016-10-17",
+ "title": "HP 3PAR controller failure and backup failure causing catastrophic data loss at King's College London Strand Data Centre",
+ "short_description": "On 17 October 2016 one of four controllers in the principal HP 3PAR storage system at King's College London's Strand Data Centre failed. When HP engineers replaced the component the system went offline and many disks failed, causing complete loss of primary data. Because the tape-based NetBackup backups were unreliable and some data was never backed up, critical data (e.g. Admissions portal data and shared drives) was lost or had to be painstakingly recreated.",
+ "symptoms": "A routine single storage controller failure with no user impact escalated into a complete outage: the HP 3PAR storage system at Strand went offline and many storage disks failed, causing a total loss of data stored on the device. Critical services and shared drives (Admissions portal, U Drive, J: Drive, R: Drive, IoPPN research data) became unavailable. Recovery time estimates could not be given accurately because backup/restore performance had never been tested. Some data may be lost forever; substantial effort was required to recreate data.",
+ "root_cause": "A flaw in the firmware responsible for keeping the HP 3PAR hardware controllers functional prevented the storage system from returning to service after the defective controller was replaced; HP had issued a firmware update weeks earlier that would have allowed the replacement without an outage, but it had not been applied. Backup resilience then failed: the NetBackup tape solution that was the only remaining backup for shared drives was overloaded, failed regularly (root cause never fixed), and some data was consciously never backed up to tape due to capacity constraints without documented rationale or communication to data owners. Contributing factors: prolonged migration from Strand to Slough left the backup architecture in transition for years; the original hardware redundancy was reduced to address performance issues without understanding the consequences; the IT team did not understand the business criticality of tape backups; DSR reports declared backups successful despite repeated failures; and data owners stored critical data in inappropriate shared drives that IT did not know about.",
+ "resolution": "A pre-documented business continuity process was invoked, forming a cross-functional BCP Silver response team that coordinated recovery, deleted all logical volumes, and progressively restored priority services (first services 25/10, all main services and J: Drive 4/11, U Drive 8/11, R: Drive 11/11) before handing over to operations teams in the week ending 25 November. Remediation: all virtual servers in Strand and Slough are now backed up with Veeam, stored on separate disk and replicated to the opposite side; NetBackup capacity was freed up and is now only used for workloads incompatible with Veeam (e.g. Solaris hosts, physical SQL & File cluster nodes) backed up to tape at ULCC; workloads previously not backed up now are; and tape library/backup capacity has been increased.",
+ "lessons_learned": "Recommendations: review and test backup coverage (increase tape library capacity if needed); subject all systems to an annual recovery test to verify systems and data can be recreated after a destructive failure; revise Daily Service Review coverage so all team members understand the business significance of each item; develop and communicate clear data storage policies and guidance; run a college-wide culture change programme on correct data use; review and adjust IT governance with delegated decision-making by scale/complexity; prioritise and focus on critical items first; review the IT financial/funding model; build a closer collaborative relationship between IT and the business with a relationship-based (less process-only) engagement approach; and move the IT team culture toward collaboration with a clear technology strategy and roadmap.",
+ "incident_categories": [
+  "Hardware",
+  "Data Integrity/Corruption",
+  "Capacity",
+  "Configuration",
+  "Human Error/Operational",
+  "Database",
+  "Deployment"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Cloud",
+  "Third-party service",
+  "Virtualization/Hypervisor",
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "HP 3PAR",
+  "HP proactive support",
+  "Veeam",
+  "NetBackup",
+  "Microsoft Office 365",
+  "KEATS",
+  "ULCC",
+  "Oracle database",
+  "Solaris",
+  "physical SQL & File cluster nodes",
+  "SAN",
+  "tape library",
+  "SITS",
+  "PURE",
+  "Access databases"
+ ],
+ "key_terms": [
+  "HP 3PAR controller failure",
+  "firmware flaw",
+  "Netbackup tape backup failure",
+  "backup capacity constraints",
+  "Veeam",
+  "data loss",
+  "Strand Data Centre",
+  "Slough data centre",
+  "shared drive data loss",
+  "Admissions portal data",
+  "Disaster Recovery test",
+  "Business Continuity Plan (BCP Silver)"
+ ],
+ "usage": {
+  "input_tokens": 8870,
+  "output_tokens": 2021
+ }
+}

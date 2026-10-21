@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's official postmortem of a concrete DNS resolution outage affecting 1.1.1.1 on 4 October 2023, with root cause, timeline, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2023-10-04",
+ "title": "1.1.1.1 DNS lookup failures due to ZONEMD parsing failure",
+ "short_description": "On 4 October 2023, Cloudflare's 1.1.1.1 resolver systems failed to parse the new ZONEMD resource record introduced in the DNS root zone, so they continued using a stale root zone version from 21 September. When the DNSSEC signatures in that stale zone expired, resolvers could no longer validate DNSSEC and began returning SERVFAIL responses to valid queries.",
+ "symptoms": "SERVFAIL DNS responses returned to valid queries for users of 1.1.1.1, WARP, Zero Trust, and third-party resolvers using 1.1.1.1. SERVFAIL rate grew by 12%, peaking at 15% of total queries (baseline ~3%). Impact was uneven globally, concentrated in large data centers such as Ashburn, Virginia; Frankfurt, Germany; and Singapore. First external reports at 07:57 UTC, incident ended at 11:00 UTC.",
+ "root_cause": "A new ZONEMD resource record type was added to the root zone on 21 September as part of a planned root zone management change. The library parsing the root zone at the edge returned a parser error because static_zone distributed the root zone in presentation (text) format rather than binary format and did not support the new ZONEMD record. Because zones must be loaded in their entirety, the new root zone versions were never used; static_zone kept serving the stale version pulled on 21 September. Contributing factors: stale version used indefinitely with no alerts; failover behavior (some servers queried root servers directly, others continued using the memory-cached stale zone); the override rule rec_disable_static tag was not propagated to forwarded queries so disabling static_zone initially failed.",
+ "resolution": "At 08:50 UTC an override rule (phase = pre-cache set-tag rec_disable_static) was deployed to stop 1.1.1.1 serving responses from the stale root zone, but it failed because the rec_disable_static tag was not included in queries forwarded to other nodes. At 10:30 UTC the static_zone app was stopped from preloading the root zone file entirely, and by 10:32 UTC responses returned to normal. The incident was closed at 11:02 UTC.",
+ "lessons_learned": "Visibility: add alerts when static_zone serves a stale root zone file. Resilience: re-evaluate how the root zone is ingested and distributed internally so pipelines handle new RRTYPEs seamlessly and brief pipeline interruptions are invisible to end users. Testing: improve test coverage and processes for what happens when the root zone fails to parse (existing tests did not cover this). Architecture: stop using stale root zone copies past a certain point, managing cached root zone data lifetime per RFC 8806 (Running a Root Server Local to a Resolver). General lesson: never assume things won't change and that format changes in critical internet systems (DNS, BGP) will have impact.",
+ "incident_categories": [
+  "Database",
+  "Configuration",
+  "Application"
+ ],
+ "infrastructure": [
+  "Bare-metal",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "1.1.1.1",
+  "Cloudflare WARP",
+  "Cloudflare Zero Trust",
+  "static_zone",
+  "WebAssembly",
+  "DNSSEC",
+  "ZONEMD",
+  "DNS root zone",
+  "RFC 7706",
+  "RFC 8767",
+  "RFC 8806"
+ ],
+ "key_terms": [
+  "SERVFAIL",
+  "ZONEMD",
+  "DNSSEC signature expiry",
+  "static_zone",
+  "root zone",
+  "rec_disable_static",
+  "SERVFAIL rate 15%",
+  "serve stale RFC 8767",
+  "RRTYPE parser error",
+  "presentation format vs binary format",
+  "RFC 7706",
+  "RFC 8806"
+ ],
+ "usage": {
+  "input_tokens": 4458,
+  "output_tokens": 1110
+ }
+}

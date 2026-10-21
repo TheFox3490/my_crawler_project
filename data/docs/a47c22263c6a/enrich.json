@@ -1,0 +1,58 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is CircleCI's detailed postmortem of a production outage, describing the cause and remediation of the incident.",
+ "document_kind": "postmortem",
+ "company": "CircleCI",
+ "incident_date": "2023-03-14",
+ "title": "Kubernetes upgrade kube-proxy/kubelet version mismatch corrupts node iptables, breaking service-to-service networking",
+ "short_description": "During a staged upgrade of CircleCI's main production Kubernetes cluster, kube-proxy and kubelet ended up on incompatible versions. The changed format of kube-proxy's iptables rulesets caused repeated \"Sync failed\" errors (iptables-restore exit status 1), leaving node iptables corrupted and silently breaking service-to-service routing. All customer pipelines were delayed or stopped, plus two follow-on RabbitMQ incidents.",
+ "symptoms": "Starting ~18:00 UTC March 14, all customers' pipelines experienced delays in starting, ultimately jobs not running; job queues backed up across multiple services; service-to-service communication errors; restarts of node-local-dns-cache and core-dns caused DNS resolution to fail completely; some components intermittently unavailable (UI/API degradation). Impact lasted until ~01:27 UTC. Follow-on incidents: RabbitMQ connection errors caused delayed jobs 02:50–05:14 UTC and corrupted queues caused GitHub checks to be delayed by up to 30 minutes (09:50–13:15 UTC). Affected Docker Jobs, Machine Jobs, macOS Jobs, Windows Jobs, CircleCI UI, and Runner.",
+ "root_cause": "A version mismatch between kubelet and kube-proxy during a staged Kubernetes cluster upgrade. The handling and format of kube-proxy's rulesets changed between the two Kubernetes versions, so kube-proxy's Proxier.syncProxyRules() (an iptables-save/iptables-restore read-modify-write) hit \"Sync failed\" / \"Failed to execute iptables-restore\" err=\"exit status 1 (iptables-restore: line 8022 failed)\" errors. As pods churned and Endpoints objects changed, these sync failures left the iptables on multiple nodes in a corrupted state. A small number of sync-failure errors began after the March 13 rollback, then spiked on March 14 when the upgrade resumed. There was no single trigger; it was an interaction of multiple events, and upgrade risk-mitigation strategies were not effective.",
+ "resolution": "Investigators suspected kube-proxy, core-dns or node-local-dns-cache. Between 20:00 and 21:00 UTC node-local-dns-cache and core-dns were restarted (which broke DNS completely). Attention narrowed to kube-proxy, and restarting a node restored requests for that node; every node was then restarted. By 23:00 all nodes were rolled out and recovery began (except jobs using contexts or machine executor); a separate pool of dependencies was restarted and by 01:15 UTC March 15 all jobs ran correctly. A complete cluster restart recreated fresh iptables rulesets and the sync errors disappeared. RabbitMQ connection errors were mitigated by 03:35 UTC (resolved 05:14 UTC) and corrupted queues by restarting RabbitMQ nodes, mitigated 11:08 UTC and fully resolved 13:15 UTC.",
+ "lessons_learned": "The infrastructure engineering team is enhancing the Kubernetes upgrade process to significantly limit this risk model for future upgrades. Observability was enhanced with additional metrics and alerts specifically for kube-proxy \"Sync failed\" errors. They are also evaluating strategies to improve the resilience of the RabbitMQ infrastructure.",
+ "incident_categories": [
+  "Network",
+  "Deployment",
+  "Configuration",
+  "Application",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Kubernetes",
+  "Cloud",
+  "Message Broker/Queue",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "Kubernetes",
+  "kube-proxy",
+  "kubelet",
+  "iptables",
+  "iptables-save",
+  "iptables-restore",
+  "core-dns",
+  "node-local-dns-cache",
+  "RabbitMQ",
+  "Service",
+  "Endpoints"
+ ],
+ "key_terms": [
+  "kube-proxy",
+  "Sync failed",
+  "iptables-restore exit status 1",
+  "line 8022 failed",
+  "Proxier.syncProxyRules()",
+  "version mismatch kubelet kube-proxy",
+  "corrupted iptables",
+  "node-local-dns-cache",
+  "core-dns",
+  "Endpoints",
+  "RabbitMQ corrupted queues",
+  "cluster restart"
+ ],
+ "usage": {
+  "input_tokens": 3387,
+  "output_tokens": 1614
+ }
+}

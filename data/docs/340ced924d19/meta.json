@@ -1,0 +1,39 @@
+{
+ "doc_id": "340ced924d19",
+ "url": "https://status.cloud.google.com/incidents/vLsxuKoRvykNHW3nnhsJ",
+ "wayback_url": null,
+ "name": "Google",
+ "title": null,
+ "description": "Google Cloud Networking experienced reduced capacity for lower priority traffic such as batch, streaming and transfer operations from 19:30 US/Pacific on Thursday, 14 July 2022, through 15:02 US/Pacific on Friday, 15 July 2022. High-priority user-facing traffic was not affected. This service disruption resulted from an issue encountered during a combination of repair work and a routine network software upgrade rollout. Due to the nature of the disruption and resilience capabilities of Google Cloud products, the impacted regions and individual impact windows varied substantially.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://status.cloud.google.com/incidents/vLsxuKoRvykNHW3nnhsJ",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:43:56.385992+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 8956,
+  "title": "Incident details | Google Cloud Service Health"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.cloud.google.com/incidents/vLsxuKoRvykNHW3nnhsJ",
+   "final_url": "https://status.cloud.google.com/incidents/vLsxuKoRvykNHW3nnhsJ",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 8956,
+   "title": "Incident details | Google Cloud Service Health"
+  }
+ ]
+}

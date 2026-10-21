@@ -1,0 +1,62 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is AWS's detailed postmortem of the April 2011 EC2/EBS/RDS outage in US East, describing cause, impact, mitigation and prevention measures.",
+ "document_kind": "postmortem",
+ "company": "Amazon Web Services (AWS)",
+ "incident_date": "2011-04-21",
+ "title": "Amazon EC2/EBS and RDS service disruption in US East Region caused by EBS re-mirroring storm",
+ "short_description": "During a routine primary-network capacity upgrade in one US East Availability Zone, traffic was incorrectly shifted onto the lower-capacity EBS replication network, isolating many EBS nodes. When connectivity was restored, a large-scale re-mirroring storm exhausted cluster capacity and triggered software bugs, causing \"stuck\" EBS volumes, EBS control-plane thread starvation and regional API failures, with RDS impacts and 0.07% of volumes unrecoverable.",
+ "symptoms": "EBS volumes became \"stuck\" (unable to service reads/writes), with about 13% of volumes in the affected Availability Zone stuck. EBS control APIs (Create Volume, Attach Volume, Detach Volume, Create Snapshot) were disabled in the affected AZ, and for two periods the degraded cluster caused high error rates and latencies for EBS API calls across the entire US East Region. Thread starvation in the EBS control plane made it fail API requests for other AZs. New EBS-backed EC2 instance launches in other AZs had elevated error rates and latencies for ~11 hours until noon PDT April 21. RDS: a peak of 45% of single-AZ instances in the affected AZ had stuck I/O; 2.5% of multi-AZ database instances in the Region did not automatically failover; 0.4% of single-AZ DB instances in the affected AZ had an unrecoverable underlying EBS volume. Ultimately 0.07% of volumes in the affected AZ could not be restored in a consistent state.",
+ "root_cause": "The trigger was a network configuration change during an AWS scaling activity in a single US East Availability Zone: the capacity upgrade of the primary network required shifting traffic off a redundant router, but the traffic shift was executed incorrectly and routed traffic onto the lower-capacity redundant EBS replication network instead of the other primary-network router. This disconnected both primary and secondary networks simultaneously, completely isolating many EBS nodes in one EBS cluster. When connectivity was restored, the isolated nodes rapidly searched the cluster to re-mirror, exhausting free capacity and creating a \"re-mirroring storm\" with ~13% of volumes stuck. Contributing factors: EBS nodes did not back off aggressively enough when they could not find space and kept retrying; a rare race condition in EBS node code caused node crashes when concurrently closing large numbers of replication requests, causing more stuck volumes; the EBS control plane had long timeouts, leading to thread starvation and regional API impact; and insufficient excess cluster capacity to absorb large recovery events. For RDS multi-AZ, the rapid succession of network interruption (partitioning primary from secondary) and stuck I/O on the primary replica triggered a previously un-encountered bug that left the primary isolated so automatic failover was unsafe and manual intervention was required.",
+ "resolution": "The incorrect traffic shift was rolled back and network connectivity restored. At 2:40 AM PDT April 21 new Create Volume requests were disabled in the affected AZ, restoring latencies/error rates for other EBS APIs by 2:50 AM. At 8:20 AM the team disabled communication between the degraded EBS cluster and the EBS control plane to protect the rest of the Region. At 11:30 AM a change prevented EBS servers from futilely contacting other servers, stopping further cluster degradation and fixing elevated new EBS-backed EC2 launch errors (near-normal by noon). Recovery required physically relocating/excess server capacity into the degraded cluster and carefully adjusting negotiation throttles; significant new capacity came online around 2:00 AM April 22, and all but ~2.2% of volumes were restored by 12:30 PM April 22. A dedicated EBS control plane partitioned to the affected AZ and finer-grained throttles were built; by 3:35 PM April 23 access to the control plane was enabled and at 6:15 PM April 23 API access to EBS resources was restored in the affected AZ. Remaining volumes were restored manually from early S3 snapshots and, for volumes with machine failure, via forensics; by 12:30 PM April 24 all but 1.04% were recovered, and ultimately 0.07% could not be restored consistently. Affected customers received a 10-day credit equal to 100% of qualifying EBS, EC2 and RDS usage in the affected AZ.",
+ "lessons_learned": "Audit the change process and increase automation to prevent network configuration mistakes. Make changes to prevent re-mirroring storms: carry additional safety capacity for large-scale failures (capacity buffer already increased), modify EBS node retry logic to back off more aggressively and focus on re-establishing connectivity with previous replicas instead of futilely searching for new nodes, and fix the identified race condition in EBS node code. Improve EBS control-plane isolation from a single AZ: improve timeout logic to prevent thread exhaustion, make the control plane Availability Zone aware and shed load intelligently, and push more control-plane functionality into per-EBS-cluster services in the same AZ. Make multi-AZ easier: offer multiple AZs for all services including VPC, provide tools and best practices/webinars/whitepapers for fault-tolerant and multi-AZ architectures. Speed recovery: build fine-grained control/throttling into EBS nodes, automate recovery models, and add the ability to snapshot a \"stuck\" volume. Improve customer communication and service-health tools, including more frequent updates and API visibility into impaired instances.",
+ "incident_categories": [
+  "Human Error/Operational",
+  "Network",
+  "Configuration",
+  "Capacity",
+  "Database",
+  "Performance/Latency",
+  "Application",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Amazon EC2",
+  "Amazon Elastic Block Store (EBS)",
+  "Amazon Relational Database Service (RDS)",
+  "EBS clusters",
+  "EBS nodes",
+  "EBS control plane",
+  "EBS primary network",
+  "EBS replication network",
+  "Availability Zones",
+  "US East Region",
+  "Amazon S3",
+  "Amazon VPC",
+  "EBS APIs (Create Volume, Attach Volume, Detach Volume, Create Snapshot)",
+  "multi-AZ RDS deployments"
+ ],
+ "key_terms": [
+  "re-mirroring storm",
+  "stuck EBS volumes",
+  "EBS control plane thread starvation",
+  "replication network traffic shift",
+  "race condition in EBS node code",
+  "Create Volume API",
+  "0.07% volumes unrecoverable",
+  "US East Region",
+  "single Availability Zone isolation",
+  "multi-AZ failover bug",
+  "re-mirroring capacity exhaustion",
+  "network configuration change"
+ ],
+ "usage": {
+  "input_tokens": 8022,
+  "output_tokens": 2793
+ }
+}

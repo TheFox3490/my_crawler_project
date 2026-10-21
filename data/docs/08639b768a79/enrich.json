@@ -1,0 +1,69 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is AWS's official detailed write-up of a concrete, dated multi-service outage caused by a specific latent software defect, with timeline, root cause, and remediation.",
+ "document_kind": "incident_report",
+ "company": "Amazon Web Services (AWS)",
+ "incident_date": "2025-10-19",
+ "title": "DynamoDB DNS race condition causes empty regional endpoint record, cascading outage across us-east-1 (EC2, NLB, Lambda)",
+ "short_description": "A latent race condition in DynamoDB's automated DNS management system left the regional endpoint dynamodb.us-east-1.amazonaws.com with an empty DNS record that automation could not repair, causing DynamoDB API failures. The outage cascaded into EC2 (DWFM congestive collapse and instance launch failures), Network Load Balancer health-check flapping, and numerous dependent AWS services.",
+ "symptoms": "Between 11:48 PM PDT Oct 19 and 2:40 AM PDT Oct 20, DynamoDB experienced increased API error rates in us-east-1; customers and internal AWS services could not establish new connections to DynamoDB via the public endpoint (DNS resolution failures). EC2 saw increased API error rates, latencies and instance launch failures (\\\"request limit exceeded\\\" / \\\"insufficient capacity\\\") from 11:48 PM Oct 19 to 1:50 PM Oct 20; existing instances stayed healthy. NLB experienced increased connection errors for some load balancers (5:30 AM–2:09 PM) due to health check failures and flapping AZ failover. Lambda had function creation/update failures, SQS/Kinesis event source processing delays and invocation errors (11:51 PM–2:15 PM). ECS/EKS/Fargate had container launch failures and scaling delays; Amazon Connect, STS, IAM Console sign-in, Redshift, and AWS Support Console were also impacted; global tables saw prolonged replication lag.",
+ "root_cause": "A latent race condition in DynamoDB's automated DNS management resulted in an incorrect empty DNS record for the regional endpoint dynamodb.us-east-1.amazonaws.com that the automation failed to repair. The system uses a DNS Planner that periodically generates plans and a redundant DNS Enactor (running independently in three AZs) that applies plans to Route53 via transactions. One DNS Enactor was unusually delayed applying an older plan (retrying endpoints blocked by another Enactor); meanwhile the Planner produced newer plans and a second Enactor rapidly applied the newest plan. When the second Enactor finished, its plan clean-up process deleted plans significantly older than its own. The first (delayed) Enactor then applied its stale older plan to the regional endpoint, overwriting the newer plan; its one-time staleness check at the start of application had become stale due to the delay and did not prevent this. The clean-up process then deleted this older plan, immediately removing all IP addresses for the regional endpoint and leaving DNS in an inconsistent state that blocked subsequent plan updates, requiring manual operator intervention. Contributing cascade factors: DWFM state checks depend on DynamoDB, so droplet leases timed out and DWFM entered congestive collapse on re-establishing leases (no operational recovery procedure existed); delayed network state propagation caused Network Manager latency and NLB health-check flapping (health checks alternating healthy/failing while new EC2 network state had not propagated), degrading the health check subsystem and triggering automatic AZ DNS failover.",
+ "resolution": "DynamoDB DNS state was identified as the root cause by 12:38 AM Oct 20; temporary mitigations at 1:15 AM restored connectivity for some internal services and key internal tooling. All DNS information was restored by 2:25 AM and global table replicas were caught up by 2:32 AM; customers could connect as cached DNS records expired between 2:25 AM and 2:40 AM. For EC2, after throttling incoming work at 4:14 AM, engineers selectively restarted DWFM hosts, clearing queues and allowing droplet leases to be re-established by 5:28 AM. Network Manager backlog propagation returned to normal by 10:36 AM; throttles were relaxed from 11:23 AM and EC2 fully recovered at 1:50 PM. For NLB, engineers disabled automatic health check failover at 9:36 AM and re-enabled it at 2:09 PM. Lambda SQS polling subsystem was restored at 4:40 AM and backlogs drained by 6:00 AM; Lambda throttling was gradually reduced with full recovery by 2:15 PM. Other services (ECS/EKS/Fargate, Connect, STS, Redshift, Support Console) recovered through the day, with Redshift replacement workflows fully restored by 4:05 AM Oct 21; the DNS Planner and DNS Enactor automation were disabled worldwide.",
+ "lessons_learned": "AWS disabled the DynamoDB DNS Planner and DNS Enactor automation worldwide and, before re-enabling, will fix the race condition and add protections to prevent applying incorrect DNS plans. For NLB, a velocity control mechanism will limit the capacity a single NLB can remove when health check failures cause AZ failover. For EC2, an additional test suite will exercise the DWFM recovery workflow to catch regressions. The throttling mechanism in EC2 data propagation systems will be improved to rate-limit incoming work based on waiting-queue size. AWS will continue analyzing the event for further preventive and time-to-recovery improvements.",
+ "incident_categories": [
+  "Application",
+  "Configuration",
+  "Database",
+  "Network",
+  "Capacity",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "DNS",
+  "Datacenter",
+  "Serverless",
+  "Message Broker/Queue"
+ ],
+ "tech_stack": [
+  "Amazon DynamoDB",
+  "Amazon Route53",
+  "DNS Planner",
+  "DNS Enactor",
+  "Amazon EC2",
+  "DropletWorkflow Manager (DWFM)",
+  "Network Manager",
+  "Network Load Balancer (NLB)",
+  "AWS Lambda",
+  "SQS",
+  "Kinesis",
+  "ECS",
+  "EKS",
+  "Fargate",
+  "Amazon Connect",
+  "AWS STS",
+  "IAM",
+  "Amazon Redshift",
+  "AWS Support Console",
+  "DynamoDB global tables"
+ ],
+ "key_terms": [
+  "latent race condition",
+  "empty DNS record",
+  "dynamodb.us-east-1.amazonaws.com",
+  "DNS Enactor",
+  "DNS Planner",
+  "Route53 transaction",
+  "plan clean-up process",
+  "stale plan check",
+  "congestive collapse",
+  "DWFM droplet lease",
+  "NLB health check flapping",
+  "AZ DNS failover"
+ ],
+ "usage": {
+  "input_tokens": 6068,
+  "output_tokens": 2213
+ }
+}

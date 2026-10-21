@@ -1,0 +1,57 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a public postmortem blog post describing a concrete production outage of Supermarket with contributing factors, stabilization steps, and corrective actions.",
+ "document_kind": "postmortem",
+ "company": "Chef",
+ "incident_date": null,
+ "title": "Supermarket intermittent unresponsiveness and latency two hours after launch",
+ "short_description": "About two hours after Supermarket became the official Chef community site, it suffered increased latency and intermittent unresponsiveness. The health check timeouts were set too low, causing nodes to be cycled out of the ELB pool in a domino effect, compounded by woefully undersized m3.medium application servers with a single CPU core.",
+ "symptoms": "Increased latency and intermittent unresponsiveness affecting supermarket.getchef.com, community.opscode.com, cookbooks.opscode.com and api.berkshelf.com. Berkshelf v3.x could not connect to api.berkshelf.com to get cookbook/version lists for depsolving; cookbook browsing unavailable; uploading and downloading of cookbooks broken or extremely latent; the Supermarket API inaccessible; nodes being taken out of the load balancer pool in a domino effect as remaining nodes timed out under increased traffic.",
+ "root_cause": "Multiple contributing factors: (1) health check timeouts were set too low to be effective, so nodes were removed from the ELB pool, causing a domino effect where remaining nodes saw increased traffic, timed out and also fell out of the pool; (2) the application servers were woefully undersized for the traffic — the single CPU core of an m3.medium was not enough CPU to keep up with demand; (3) the load planning step was skipped in the haste to launch as soon as possible after holding off the cut-over to implement the /universe endpoint.",
+ "resolution": "New instances were added and the production instance type was changed; the deployment now runs five m3.xlarge instances serving traffic.",
+ "lessons_learned": "Corrective actions: change the behavior of the Berkshelf API Servers to use the new /universe endpoint (Berkshelf Core Team); adjust the number of unicorn workers on each node as necessary (Joshua Timberman); improve the way downloads are handled, including making metrics collection non-blocking (Christopher Webber and Full Stack); get updates from http://status.getchef.com into #chef on irc.freenode.net (Christopher Webber); add additional alerting around nodes falling out of the ELB (Chef Operations).",
+ "incident_categories": [
+  "Configuration",
+  "Capacity",
+  "Performance/Latency",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Supermarket",
+  "Rails",
+  "unicorn",
+  "nginx",
+  "AWS",
+  "m3.medium",
+  "m3.xlarge",
+  "Amazon RDS",
+  "ElastiCache Redis",
+  "Elastic Load Balancer (ELB)",
+  "Berkshelf v3.x",
+  "api.berkshelf.com",
+  "/universe endpoint",
+  "status.getchef.com"
+ ],
+ "key_terms": [
+  "health check timeouts",
+  "domino effect",
+  "nodes falling out of the ELB",
+  "m3.medium single CPU core",
+  "undersized app servers",
+  "unicorn workers",
+  "/universe endpoint",
+  "intermittent unresponsiveness",
+  "increased latency",
+  "load planning skipped",
+  "Elastic Load Balancer",
+  "unix domain socket"
+ ],
+ "usage": {
+  "input_tokens": 2077,
+  "output_tokens": 1557
+ }
+}

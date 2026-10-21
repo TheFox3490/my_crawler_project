@@ -45,6 +45,7 @@ DocumentKind = Literal[
     "postmortem",
     "incident_report",
     "status_update",
+    "external_analysis",
     "unknown",
 ]
 

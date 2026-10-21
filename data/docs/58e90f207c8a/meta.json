@@ -1,0 +1,67 @@
+{
+ "doc_id": "58e90f207c8a",
+ "url": "https://www.bloomberg.com/opinion/articles/2015-09-16/how-healthcare-gov-went-so-so-wrong",
+ "wayback_url": "https://web.archive.org/web/20201108122248/https://www.bloomberg.com/opinion/articles/2015-09-16/how-healthcare-gov-went-so-so-wrong",
+ "name": "Healthcare.gov",
+ "title": null,
+ "description": "A large organizational failure to build a website for United States healthcare.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20201018063025id_/https://www.bloomberg.com/opinion/articles/2015-09-16/how-healthcare-gov-went-so-so-wrong",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20201018063025",
+ "fetched_at": "2026-10-21T17:50:08.894753+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 7042,
+  "title": "How HealthCare.gov Went So, So Wrong - Bloomberg"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20201108122248id_/https://www.bloomberg.com/opinion/articles/2015-09-16/how-healthcare-gov-went-so-so-wrong",
+   "final_url": "https://web.archive.org/web/20201108122248id_/https://www.bloomberg.com/opinion/articles/2015-09-16/how-healthcare-gov-went-so-so-wrong",
+   "status": 429,
+   "error": null,
+   "snapshot": "20201108122248",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20201108122248id_/https://www.bloomberg.com/opinion/articles/2015-09-16/how-healthcare-gov-went-so-so-wrong",
+   "final_url": "https://web.archive.org/web/20201108122248id_/https://www.bloomberg.com/opinion/articles/2015-09-16/how-healthcare-gov-went-so-so-wrong",
+   "status": 429,
+   "error": null,
+   "snapshot": "20201108122248",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20201018063025id_/https://www.bloomberg.com/opinion/articles/2015-09-16/how-healthcare-gov-went-so-so-wrong",
+   "final_url": "https://web.archive.org/web/20201018063025id_/https://www.bloomberg.com/opinion/articles/2015-09-16/how-healthcare-gov-went-so-so-wrong",
+   "status": 200,
+   "error": null,
+   "snapshot": "20201018063025",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 7042,
+   "title": "How HealthCare.gov Went So, So Wrong - Bloomberg"
+  }
+ ]
+}

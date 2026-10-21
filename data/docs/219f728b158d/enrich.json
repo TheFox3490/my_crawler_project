@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is GitHub's official availability report (postmortem) describing concrete outages with root causes, impact and mitigations, including the February 2 compute-provider telemetry incident highlighted in the curated list.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2026-02-02",
+ "title": "GitHub Actions hosted runners and Codespaces outage caused by auto-applied security policies blocking VM metadata",
+ "short_description": "On February 2, 2026, a loss of telemetry cascaded into security policies being mistakenly auto-applied to backend storage accounts in GitHub's underlying compute provider, blocking access to critical VM metadata. All VM create, delete and reimage operations failed, taking down GitHub Actions hosted runners and Codespaces across every region for ~5h53m.",
+ "symptoms": "Between 18:35 UTC and 22:20 UTC on February 2, 2026, GitHub Actions hosted runners and GitHub Codespaces were unavailable, with degraded service until full recovery at 23:10 UTC for standard runners, February 3 at 00:30 UTC for larger runners, and February 3 at 00:15 UTC for Codespaces. Actions jobs queued and timed out while waiting to acquire a hosted runner. Codespaces creation and resume operations failed in all regions. All regions and all runner types were impacted, and features relying on this compute infrastructure were affected: Copilot coding agent, Copilot code review, CodeQL, Dependabot, GitHub Enterprise Importer and GitHub Pages. Self-hosted runners on other providers were not impacted.",
+ "root_cause": "A loss in telemetry cascaded to security policies being mistakenly applied to backend storage accounts in GitHub's underlying compute provider. Those policies blocked access to critical VM metadata, causing all VM create, delete, reimage and other operations to fail.",
+ "resolution": "The policy changes were rolled back, starting at 22:15 UTC. As VMs came back online, runners worked through the backlog of requests that had not yet timed out; standard runners fully recovered at 23:10 UTC, larger runners on February 3 at 00:30 UTC and Codespaces on February 3 at 00:15 UTC.",
+ "lessons_learned": "GitHub is working with its compute provider to improve incident response and engagement time, improve early detection, and ensure safe rollout should similar changes occur in the future.",
+ "incident_categories": [
+  "Configuration",
+  "Third-party dependency",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service",
+  "Virtualization/Hypervisor"
+ ],
+ "tech_stack": [
+  "GitHub Actions hosted runners",
+  "GitHub Codespaces",
+  "Copilot coding agent",
+  "Copilot code review",
+  "CodeQL",
+  "Dependabot",
+  "GitHub Enterprise Importer",
+  "GitHub Pages",
+  "backend storage accounts",
+  "VM metadata",
+  "security policies"
+ ],
+ "key_terms": [
+  "telemetry loss/gap",
+  "security policies auto-applied",
+  "backend storage accounts",
+  "VM metadata access blocked",
+  "VM create/delete/reimage failures",
+  "hosted runners unavailable",
+  "compute provider",
+  "policy rollback 22:15 UTC",
+  "queued jobs timing out",
+  "Codespaces create/resume failures",
+  "all regions impacted"
+ ],
+ "usage": {
+  "input_tokens": 2723,
+  "output_tokens": 1456
+ }
+}

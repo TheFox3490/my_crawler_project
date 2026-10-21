@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's detailed incident report/postmortem of the Salesloft Drift supply chain breach in which a threat actor exfiltrated data from Cloudflare's Salesforce tenant, including a full timeline, root cause, IOCs and remediation.",
+ "document_kind": "incident_report",
+ "company": "Cloudflare",
+ "incident_date": "2025-08-12",
+ "title": "Salesloft Drift breach: exfiltration of Cloudflare's Salesforce support case data by threat actor GRUB1",
+ "short_description": "A threat actor (GRUB1) obtained OAuth credentials associated with the Salesloft Drift chatbot's Salesforce integration and used them to access Cloudflare's Salesforce tenant, exfiltrating support case data (case text, subject lines and customer contact information) between August 12-17, 2025. Cloudflare services and infrastructure were not compromised, but secrets customers had pasted into support cases may have been exposed, including 104 Cloudflare API tokens which were rotated.",
+ "symptoms": "Unauthorized logins to Cloudflare's Salesforce tenant from IPs 44.215.108.109 (AWS) and 208.68.36.90 (DigitalOcean); enumeration of Salesforce objects (/services/data/v58.0/sobjects/), schema describe of the Case object, and broad queries against case records; exfiltration of case object text (subject, body, customer contact info) via a Salesforce Bulk API 2.0 job completed in about three minutes on Aug 17; deletion of the Bulk API job to cover tracks. Data exposure limited to Salesforce case objects, no attachments or files; no Cloudflare services or infrastructure compromised.",
+ "root_cause": "Threat actor breached Salesloft's systems in a sophisticated supply chain attack and obtained OAuth credentials associated with the Salesloft Drift chat agent's Salesforce integration. Using a stolen credential used by the Salesloft integration, GRUB1 logged into Cloudflare's Salesforce tenant from 44.215.108.109, performed reconnaissance (Aug 9-16) and then exfiltrated Salesforce case objects via Bulk API 2.0 (Aug 17). Contributing factor: case freeform text fields could contain customer-submitted secrets such as API tokens, keys, passwords and logs.",
+ "resolution": "Cloudflare launched a company-wide Security Incident Response. It disabled the compromised Drift integration, disabled the Drift user account and revoked its client ID and secrets, and purged all Salesloft software and browser extensions from its systems (Aug 25). It disconnected all third-party integrations from Salesforce, issued new secrets for all services and implemented weekly rotation, and rotated credentials across all third-party Internet services and accounts as a precaution. Custom scanning tools (regex, entropy, pattern matching) found 104 Cloudflare API tokens in the exfiltrated data, all of which were rotated with no suspicious activity identified. Impacted customers were notified by email and Dashboard banner notices on September 2, 2025. Salesloft revoked Drift-to-Salesforce connections on August 20.",
+ "lessons_learned": "Recommendations for all organizations: disconnect Salesloft and its applications from Salesforce and uninstall related software/browser extensions; rotate credentials for all third-party integrations connected to Salesforce and any credentials previously shared in a support case; implement frequent/scheduled credential rotation to reduce the exposure window; review support case data for exposed secrets (Cloudflare customers can use Support > Get Help > Technical Support > My Activities > Download Cases); conduct forensics on third-party integration access logs; enforce least privilege with IP restrictions and session binding and avoid admin accounts for vendors; and enhance monitoring to detect anomalies like large data exports or logins from unfamiliar locations. Cloudflare also committed to sharing threat intelligence via Cloudforce One analysis of GRUB1's tradecraft.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Third-party dependency",
+  "Authentication/Authorization"
+ ],
+ "infrastructure": [
+  "Third-party service",
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Salesforce",
+  "Salesloft Drift",
+  "Salesforce Bulk API 2.0",
+  "Salesforce REST API (v58.0)",
+  "TruffleHog",
+  "Salesforce CLI",
+  "python-requests/2.32.4",
+  "Python/3.11 aiohttp/3.12.15",
+  "Cloudflare API tokens",
+  "Salesforce-Multi-Org-Fetcher/1.0"
+ ],
+ "key_terms": [
+  "GRUB1",
+  "OAuth credentials",
+  "Salesloft Drift",
+  "Salesforce case objects",
+  "Bulk API 2.0",
+  "supply chain attack",
+  "exfiltration",
+  "TruffleHog",
+  "client/v4/user/tokens/verify",
+  "104 API tokens",
+  "44.215.108.109",
+  "208.68.36.90"
+ ],
+ "usage": {
+  "input_tokens": 6224,
+  "output_tokens": 2477
+ }
+}

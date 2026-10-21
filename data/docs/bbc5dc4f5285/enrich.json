@@ -1,0 +1,60 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is CrowdStrike's own guidance hub containing a preliminary Post Incident Review, RCA executive summary and remediation guidance for the July 19, 2024 Channel File 291 content update that crashed Windows hosts.",
+ "document_kind": "incident_report",
+ "company": "CrowdStrike",
+ "incident_date": "2024-07-19",
+ "title": "CrowdStrike Falcon Channel File 291 content update causes Windows BSOD outage",
+ "short_description": "On July 19, 2024 at 04:09 UTC CrowdStrike released a Rapid Response Content configuration update (Channel File 291) to Windows hosts running Falcon sensor 7.11 and above. A bug in the Content Validator let a problematic IPC Template Instance pass validation; the sensor expected 20 input fields but the update supplied 21, causing an out-of-bounds memory read and Windows system crash (BSOD) on ~8.5 million machines.",
+ "symptoms": "Windows hosts experiencing a bugcheck/blue screen error (BSOD) related to the Falcon sensor, with many systems stuck in a boot loop; Mac and Linux hosts unaffected. Systems online between 2024-07-19 04:09 UTC and 05:27 UTC that received the update were in scope. Impact on ~8.5 million Windows machines; by July 29 ~99% of Windows sensors were back online week-over-week.",
+ "root_cause": "An undetected error in a Rapid Response Content configuration update. On July 19, 2024 two additional IPC Template Instances were deployed, and due to a bug/logic error in the Content Validator, one Template Instance passed validation despite containing problematic content data. When the sensor loaded the content into the Content Interpreter, the sensor expected 20 input fields while the update provided 21; the mismatch resulted in an out-of-bounds memory read that triggered an exception which could not be gracefully handled, crashing the Windows operating system (BSOD). The bug was confirmed not exploitable by a threat actor.",
+ "resolution": "The defect in the content update was reverted 78 minutes after release, at 05:27 UTC on July 19, 2024; systems coming online after that or not connected during the window were not impacted. Channel file \"C-00000291*.sys\" with timestamp 2024-07-19 0409 UTC was the problematic version and 0527 UTC or later the good version. The impacted channel file was added to Falcon's known-bad list in the CrowdStrike Cloud (configured in US-1, US-2 and EU on July 23, 2024), which could auto-recover boot-looping systems with strong network connectivity. Remediation included rebooting hosts on wired networks, building bootable recovery ISOs, manual remediation processes, recovering BitLocker keys, and detaching/mounting OS disk volumes in cloud environments (AWS, Azure, GCP); automated remediation techniques were introduced July 22, 2024. Bounds checking in the Content Interpreter was added July 25, 2024.",
+ "lessons_learned": "Actions taken or planned: update Content Configuration System test procedures with automated tests for all Template Types (completed); add additional deployment layers and acceptance checks, including an updated deployment ring process (completed); give customers more control over Rapid Response Content deployment; validate the number of input fields to prevent problematic Channel 291 files; implement additional Content Validator checks (production release planned by August 19, 2024); enhance bounds checking in the Content Interpreter, backported to Windows sensor versions 7.11+ via a hotfix (added July 25, GA expected August 9, 2024); engage two independent third-party security vendors for code review and review of end-to-end quality control and release processes. Also improve testing (local developer, content update/rollback, stress/fuzzing/fault injection, stability, content interface testing), improve sensor/system performance monitoring, adopt staggered/canary deployment, and provide release notes. CrowdStrike also certifies sensor releases through Microsoft's WHQL program.",
+ "incident_categories": [
+  "Configuration",
+  "Deployment",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "CrowdStrike Falcon sensor",
+  "Windows operating system",
+  "Channel File 291",
+  "C-00000291*.sys",
+  "Content Validator",
+  "Content Interpreter",
+  "Sensor Detection Engine",
+  "Content Configuration System",
+  "Rapid Response Content",
+  "IPC Template Type",
+  "Named Pipes",
+  "Windows Hardware Quality Labs (WHQL)",
+  "BitLocker",
+  "Microsoft Azure",
+  "AWS",
+  "GCP",
+  "Windows sensor 7.11"
+ ],
+ "key_terms": [
+  "Channel File 291",
+  "C-00000291*.sys",
+  "out-of-bounds memory read",
+  "BSOD",
+  "Content Validator bug",
+  "Rapid Response Content",
+  "IPC Template Type",
+  "20 vs 21 input fields",
+  "boot loop",
+  "sensor version 7.11 and above",
+  "04:09 UTC 2024-07-19",
+  "known-bad list"
+ ],
+ "usage": {
+  "input_tokens": 8500,
+  "output_tokens": 2084
+ }
+}

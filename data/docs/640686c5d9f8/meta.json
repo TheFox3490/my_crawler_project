@@ -1,0 +1,39 @@
+{
+ "doc_id": "640686c5d9f8",
+ "url": "https://aws.amazon.com/message/41926/",
+ "wayback_url": null,
+ "name": "Amazon",
+ "title": null,
+ "description": "Human error. On February 28th 2017 9:37AM PST, the Amazon S3 team was debugging a minor issue. Despite using an established playbook, one of the commands intending to remove a small number of servers was issued with a typo, inadvertently causing a larger set of servers to be removed. These servers supported critical S3 systems. As a result, dependent systems required a full restart to correctly operate, and the system underwent widespread outages for US-EAST-1 (Northern Virginia) until final resolution at 1:54PM PST. Since Amazon's own services such as EC2 and EBS rely on S3 as well, it caused a vast cascading failure which affected hundreds of companies.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://aws.amazon.com/message/41926/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:39.196727+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 5559,
+  "title": "Summary of the AWS Service ESummary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Regionvent in the Northern Virginia (US-EAST-1) Region"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://aws.amazon.com/message/41926/",
+   "final_url": "https://aws.amazon.com/message/41926/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 5559,
+   "title": "Summary of the AWS Service ESummary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Regionvent in the Northern Virginia (US-EAST-1) Region"
+  }
+ ]
+}

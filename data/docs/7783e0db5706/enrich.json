@@ -1,0 +1,41 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is Fastly's official summary of a concrete global network outage, including its cause, timeline, and resolution.",
+ "document_kind": "incident_report",
+ "company": "Fastly",
+ "incident_date": "2021-06-08",
+ "title": "Fastly global outage caused by software bug triggered by valid customer configuration change",
+ "short_description": "A previously undiscovered software bug, introduced in a May 12 deployment, was triggered on June 8 by a valid customer configuration change, causing 85% of Fastly's network to return errors in a global outage. The cause was identified and the config disabled, with 95% of the network back to normal within 49 minutes.",
+ "symptoms": "Global disruption beginning at 09:47 UTC; 85% of the network returned errors, degrading many customer services. Monitoring identified the disruption within one minute (09:48).",
+ "root_cause": "An undiscovered software bug introduced during a software deployment that began on May 12. The bug could be triggered by a specific customer configuration under specific circumstances; on June 8 a customer pushed a valid configuration change containing those circumstances, triggering the bug and causing 85% of the network to return errors.",
+ "resolution": "Fastly's engineering identified the triggering customer configuration at 10:27 and disabled it; impacted services began recovering at 10:36, the majority recovered by 11:00, and the incident was mitigated at 12:35 (status post resolved 12:44). A permanent bug fix was created and began deploying at 17:25. 95% of the network was operating normally within 49 minutes.",
+ "lessons_learned": "Deploy the bug fix across the network quickly and safely; conduct a complete post mortem of processes and practices; determine why the bug was not detected during QA and testing; evaluate ways to improve remediation time; and continue investing in the safety of underlying platforms, including leveraging the isolation capabilities of WebAssembly and Compute@Edge for greater resiliency.",
+ "incident_categories": [
+  "Application",
+  "Configuration",
+  "Deployment"
+ ],
+ "infrastructure": [
+  "CDN"
+ ],
+ "tech_stack": [
+  "WebAssembly",
+  "Compute@Edge"
+ ],
+ "key_terms": [
+  "global outage",
+  "undiscovered software bug",
+  "valid customer configuration change",
+  "85% of network returning errors",
+  "May 12 software deployment",
+  "status post",
+  "bug fix deployment",
+  "WebAssembly isolation",
+  "Compute@Edge"
+ ],
+ "usage": {
+  "input_tokens": 1711,
+  "output_tokens": 1341
+ }
+}

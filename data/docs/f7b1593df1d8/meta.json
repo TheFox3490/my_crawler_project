@@ -1,0 +1,39 @@
+{
+ "doc_id": "f7b1593df1d8",
+ "url": "https://aws.amazon.com/message/74876-2/",
+ "wayback_url": null,
+ "name": "Amazon",
+ "title": null,
+ "description": "A configuration change in the Seoul region incorrectly removed the setting that specifies the minimum healthy hosts for the EC2 DNS resolver fleet, so the system fell back to a very low default. The fleet's healthy host count dropped and in-VPC DNS queries from EC2 instances failed for ~84 minutes until capacity was manually restored. AWS added semantic config validation and per-hour throttling on host removal as remediations.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://aws.amazon.com/message/74876-2/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:43:44.045763+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 4338,
+  "title": "아시아-태평양 서울 리전(AP-NorthEast-2)의 Amazon EC2 DNS 확인(Resolution) 이슈 요약"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://aws.amazon.com/message/74876-2/",
+   "final_url": "https://aws.amazon.com/message/74876-2/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 4338,
+   "title": "아시아-태평양 서울 리전(AP-NorthEast-2)의 Amazon EC2 DNS 확인(Resolution) 이슈 요약"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "doc_id": "0fb5e9c4be24",
+ "url": "https://www.okta.com/blog/2022/03/oktas-investigation-of-the-january-2022-compromise/",
+ "wayback_url": null,
+ "name": "Okta",
+ "title": null,
+ "description": "A hackers group got access to a third-party support engineer's laptop.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://www.okta.com/blog/company-and-culture/oktas-investigation-of-the-january-2022-compromise/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:45:41.134291+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 6228,
+  "title": "Okta’s Investigation of the January 2022 Compromise | Okta"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://www.okta.com/blog/2022/03/oktas-investigation-of-the-january-2022-compromise/",
+   "final_url": "https://www.okta.com/blog/company-and-culture/oktas-investigation-of-the-january-2022-compromise/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 6228,
+   "title": "Okta’s Investigation of the January 2022 Compromise | Okta"
+  }
+ ]
+}

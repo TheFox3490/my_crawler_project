@@ -1,0 +1,48 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is GitHub's official availability report describing a concrete MySQL schema-migration incident with a stated cause, timeline, and resolution.",
+ "document_kind": "incident_report",
+ "company": "GitHub",
+ "incident_date": "2021-11-27",
+ "title": "MySQL read replica semaphore deadlock during schema migration",
+ "short_description": "During the final rename step of a schema migration on a large MySQL table, a significant portion of GitHub's MySQL read replicas entered a semaphore deadlock and crash-recovery loop, leaving too few healthy replicas to serve production and degrading core GitHub services for nearly three hours.",
+ "symptoms": "Significant impact and degraded availability for GitHub Actions, API Requests, Codespaces, Git Operations, Issues, GitHub Packages, GitHub Pages, Pull Requests and Webhooks; read replicas entered semaphore deadlock then crash-recovery state; healthy replicas overloaded by cascading traffic; recovered replicas crashed again due to load; insufficient active read replicas for production requests. Duration 2 hours 50 minutes starting 20:40 UTC. Write operations stayed healthy, no data corruption.",
+ "root_cause": "A novel failure mode during the final rename step of a schema migration on a large MySQL table: a significant portion of MySQL read replicas entered a semaphore deadlock, which put them into a crash-recovery state and increased load on healthy replicas. Contributing factor: insufficient over-provisioning of clusters and no functional partitioning, so the migration could not be run in canary mode on a single shard.",
+ "resolution": "Promoted all healthy internal replicas into the production path to increase capacity, though this was not sufficient for full recovery. Because production replicas were in a crash-recovery loop, GitHub prioritized data integrity over site availability by proactively removing production traffic from broken replicas until they could successfully process the table rename; recovered replicas were returned to production and enough capacity restored to return to normal operations.",
+ "lessons_learned": "Prioritize functional partitioning for resiliency so migrations can be run in canary mode on a single shard, reducing impact. Actively update internal procedures to increase cluster over-provisioning. Continue investigating the specific failure scenario and classifying migration-tooling improvements; schema migrations were paused until safeguards are known.",
+ "incident_categories": [
+  "Database",
+  "Deployment",
+  "Capacity",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "MySQL",
+  "MySQL read replicas",
+  "MySQL primary node",
+  "GitHub Actions",
+  "Codespaces",
+  "GitHub Pages",
+  "GitHub Packages"
+ ],
+ "key_terms": [
+  "schema migration",
+  "table rename",
+  "semaphore deadlock",
+  "crash-recovery state",
+  "read replicas",
+  "large MySQL table",
+  "functional partitioning",
+  "canary migration",
+  "over-provisioning",
+  "data integrity"
+ ],
+ "usage": {
+  "input_tokens": 1894,
+  "output_tokens": 795
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "doc_id": "57860eddd6a8",
+ "url": "https://github.blog/2021-12-01-github-availability-report-november-2021/",
+ "wayback_url": null,
+ "name": "GitHub",
+ "title": null,
+ "description": "The GitHub platform encountered a novel failure mode when processing a schema migration on a large MySQL table. Schema migrations are a common task at GitHub and often take weeks to complete. The final step in a migration is to perform a rename to move the updated table into the correct place. During the final step of this migration a significant portion of our MySQL read replicas entered a semaphore deadlock. Our MySQL clusters consist of a primary node for write traffic, multiple read replicas for production traffic, and several replicas that serve internal read traffic for backup and analytics purposes. The read replicas that hit the deadlock entered a crash-recovery state causing an increased load on healthy read replicas. Due to the cascading nature of this scenario, there were not enough active read replicas to handle production requests which impacted the availability of core GitHub services.",
+ "category": "Database",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://github.blog/news-insights/company-news/github-availability-report-november-2021/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:38.171225+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 3736,
+  "title": "GitHub Availability Report: November 2021 - The GitHub Blog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://github.blog/2021-12-01-github-availability-report-november-2021/",
+   "final_url": "https://github.blog/news-insights/company-news/github-availability-report-november-2021/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 3736,
+   "title": "GitHub Availability Report: November 2021 - The GitHub Blog"
+  }
+ ]
+}

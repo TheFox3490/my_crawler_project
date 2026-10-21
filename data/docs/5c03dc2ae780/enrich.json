@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "A detailed first-person postmortem of a real production incident (Postgres and memcached connection timeouts) traced to a root cause on GKE.",
+ "document_kind": "postmortem",
+ "company": "incident.io",
+ "incident_date": null,
+ "title": "Postgres and memcached connection timeouts traced to GKE Dataplane V2 anetd CPU saturation",
+ "short_description": "After migrating fully to Google Cloud, incident.io saw a spike of Postgres connection timeouts (hundreds of new connections/s) and sporadic memcached \"i/o timeout\" errors. Pool tuning mitigated the symptoms but the cache errors persisted; the root cause was GKE Dataplane V2's per-node anetd agent saturating CPU under bursts of parallel outbound network calls (worsened by an accidental N+1/duplicate-call database join), which dropped packets between the node and services on it.",
+ "symptoms": "Larger-than-normal number of Postgres connection timeouts; new connections opened per second in the hundreds (~200/s) spiking up and down. Sporadic memcached connection timeouts on a client with a default 100ms network timeout, later many more \"read i/o\" timeouts (e.g. `read tcp 10.16.4.33:35586->10.67.0.5:11211: i/o timeout`). Spikes in new connections and dropped packets on affected Kubernetes nodes; failed health checks because the node couldn't reach the cache. Hundreds of concurrent cache set operations and Google Cloud Storage URL-generation calls during a single timeline request, with call durations growing from ~1ms to orders of magnitude higher and highly variable. Affected only a tiny handful of requests among hundreds of thousands with no consistent user/org/node pattern.",
+ "root_cause": "GKE Dataplane V2's per-node agent Pod (anetd) can consume a significant amount of CPU (up to two or three vCPUs per instance) when a high volume of TCP connections is opened and closed rapidly on the node. Bursts of parallel outbound network calls (made worse by an accidental database join that generated thousands of duplicate network calls to an external third party) saturated anetd's CPU on the node, causing dropped packets between the Kubernetes node and other services running on it (Postgres, memcached). This was aggravated by workloads opening hundreds of Postgres connections per second and a too-small memcached MaxIdleConns (2) forcing new connections.",
+ "resolution": "Mitigations applied in turn: doubled the Postgres max connection lifespan from 15m to 30m and made connection pools static (dropped new connections from ~200/s to ~1/s); increased memcached MaxIdleConns from 2 to 20 (reduced cache timeouts); and fixed the accidental database join that was making thousands of duplicate external calls, which eliminated the DB connection and cache issues. Also temporarily moved from Google's hosted memcached to a self-hosted memcached inside the Kubernetes cluster (had little effect). The problem persisted specifically during lots of parallel external requests, less frequent but not eliminated. They chose not to disable Dataplane V2.",
+ "lessons_learned": "Don't focus hypotheses too quickly: when seeing network timeouts, look at overall system activity, not just the same pod but anything running on the same node, since errors and their impact aren't always limited to a single request. Limit outbound network concurrency: apply sensible concurrency limits for outbound network calls, since you can be within provider rate limits yet still impact a node. Dataplane V2 docs recommend keep-alives for HTTP calls and connection pooling for relevant workloads.",
+ "incident_categories": [
+  "Database",
+  "Network",
+  "Performance/Latency",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Kubernetes",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Google Cloud",
+  "GKE",
+  "Dataplane V2",
+  "anetd",
+  "Kubernetes",
+  "Postgres",
+  "memcached",
+  "Google Cloud Storage",
+  "Go (goroutines)"
+ ],
+ "key_terms": [
+  "Postgres connection timeouts",
+  "memcached i/o timeout",
+  "GKE Dataplane V2",
+  "anetd",
+  "MaxIdleConns",
+  "connection pooling",
+  "N+1 join",
+  "dropped packets",
+  "goroutines",
+  "external network calls",
+  "node CPU saturation",
+  "100ms memcache timeout"
+ ],
+ "usage": {
+  "input_tokens": 4054,
+  "output_tokens": 1600
+ }
+}

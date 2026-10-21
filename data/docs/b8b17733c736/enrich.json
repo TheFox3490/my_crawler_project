@@ -1,0 +1,63 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's own detailed postmortem of the November 18, 2025 network-wide outage, describing cause, impact, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2025-11-18",
+ "title": "Cloudflare network-wide outage on 18 November 2025 caused by oversized Bot Management feature file",
+ "short_description": "A change to ClickHouse database permissions/grants caused the Bot Management feature file generation query to return duplicate rows, doubling the file's size beyond the 200-feature limit of the proxy software. When the bad feature file was propagated to all machines, the core proxy panicked and returned HTTP 5xx errors, disrupting core CDN and security traffic across Cloudflare's network.",
+ "symptoms": "Starting at ~11:20 UTC, core network traffic failed to be delivered and users saw Cloudflare error pages (HTTP 5xx). 5xx errors spiked and fluctuated every five minutes (good vs bad file), recovering then failing again. Impacted services included Core CDN/security (HTTP 5xx), Turnstile (failed to load), Workers KV (elevated 5xx on its front-end gateway), Dashboard (users unable to log in due to Turnstile), Email Security (loss of an IP reputation source, reduced spam detection, some Auto Move failures), and Access (widespread authentication failures until 13:05). Significant increases in CDN response latency occurred as debugging/observability systems consumed large amounts of CPU enhancing uncaught errors. Cloudflare's status page (hosted off its infrastructure) also went down coincidentally, initially raising suspicion of a DDoS attack.",
+ "root_cause": "At 11:05 a change was deployed to make implicit ClickHouse access to underlying `r0` tables explicit as part of an effort to run distributed queries under initial user accounts with finer-grained grants. A Bot Management feature file generation query against `system.columns` (filtering only on table name, not database) started returning duplicate columns from the `r0` database, more than doubling the rows and thus the size of the previously fixed-size feature configuration file. The proxy software preallocates memory for features and enforces a limit of 200 features (vs ~60 in use); when the oversized file exceeded that limit, the FL2 Rust code hit an unwrap() on an Err and the system panicked, triggering 5xx errors. The file was regenerated every five minutes via a query running on a ClickHouse cluster being gradually updated, so bad data was only produced when the query ran on an already-updated part of the cluster, causing intermittent recovery/failure. Both the FL and FL2 proxy engines were affected (FL2 returned 5xx; FL produced bot score zero, causing false positives for users blocking bots). The misattribution to a hyper-scale DDoS attack and the coincidental status page outage delayed diagnosis.",
+ "resolution": "At 13:04/13:05 a patch bypassed the core proxy for Workers KV and Cloudflare Access, reducing downstream impact. At 14:24 the team stopped creation and propagation of new Bot Management configuration files after identifying the module as the source of 5xx errors. A known-good earlier version of the feature file was manually inserted into the distribution queue and deployed globally at ~14:30, restoring main traffic flow, and the core proxy was restarted. Remaining services in a bad state were restarted over the following hours; Workers KV and Access bypasses were rolled back. A dashboard login backlog was mitigated by scaling control plane concurrency (~15:30). All systems were functioning normally by 17:06.",
+ "lessons_learned": "Follow-up hardening steps: apply the same rigorous validation to ingestion of Cloudflare-generated configuration files as for user-generated input; enable more global kill switches for features; eliminate the ability for core dumps or error reports to overwhelm system resources; and review failure modes for error conditions across all core proxy modules.",
+ "incident_categories": [
+  "Database",
+  "Configuration",
+  "Deployment",
+  "Application",
+  "Performance/Latency",
+  "Capacity",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "CDN",
+  "Network Provider",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "ClickHouse",
+  "ClickHouse Distributed table engine",
+  "default database",
+  "r0 database",
+  "Bot Management",
+  "FL (Frontline) core proxy",
+  "FL2 proxy",
+  "Pingora",
+  "Workers KV",
+  "Cloudflare Access",
+  "Turnstile",
+  "Cloudflare Dashboard",
+  "R2",
+  "WAF",
+  "Rust"
+ ],
+ "key_terms": [
+  "feature file",
+  "Bot Management feature configuration",
+  "system.columns query",
+  "duplicate rows",
+  "200 feature limit",
+  "preallocated memory",
+  "fl2_worker_thread panicked: called Result::unwrap() on an Err value",
+  "5xx errors",
+  "ClickHouse permissions/grants change",
+  "r0 underlying tables",
+  "global kill switch",
+  "known-good rollback"
+ ],
+ "usage": {
+  "input_tokens": 4699,
+  "output_tokens": 1729
+ }
+}

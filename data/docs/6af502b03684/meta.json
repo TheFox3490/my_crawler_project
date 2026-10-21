@@ -1,0 +1,53 @@
+{
+ "doc_id": "6af502b03684",
+ "url": "https://www.gps.gov/governance/advisory/meetings/2014-06/beutler1.pdf",
+ "wayback_url": "https://web.archive.org/web/20250903124227/https://www.gps.gov/governance/advisory/meetings/2014-06/beutler1.pdf",
+ "name": "GPS/GLONASS",
+ "title": null,
+ "description": "A bad update that caused incorrect orbital mechanics calculations caused GPS satellites that use GLONASS to broadcast incorrect positions for 10 hours. The bug was noticed and rolled back almost immediately due to (?) this didn't fix the issue.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20241205130430id_/https://www.gps.gov/governance/advisory/meetings/2014-06/beutler1.pdf",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20241205130430",
+ "fetched_at": "2026-10-21T19:32:58.857998+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 17479,
+  "title": "Physik am Samstag"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20250903124227id_/https://www.gps.gov/governance/advisory/meetings/2014-06/beutler1.pdf",
+   "final_url": "https://web.archive.org/web/20250903124227id_/https://www.gps.gov/governance/advisory/meetings/2014-06/beutler1.pdf",
+   "status": 429,
+   "error": null,
+   "snapshot": "20250903124227",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20241205130430id_/https://www.gps.gov/governance/advisory/meetings/2014-06/beutler1.pdf",
+   "final_url": "https://web.archive.org/web/20241205130430id_/https://www.gps.gov/governance/advisory/meetings/2014-06/beutler1.pdf",
+   "status": 200,
+   "error": null,
+   "snapshot": "20241205130430",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 17479,
+   "title": "Physik am Samstag"
+  }
+ ]
+}

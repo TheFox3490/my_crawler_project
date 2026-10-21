@@ -1,0 +1,58 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is an AWS postmortem describing a concrete power-loss outage in the Sydney Region that took down EC2 instances and EBS volumes, with described cause, impact, recovery and remediation.",
+ "document_kind": "postmortem",
+ "company": "Amazon (AWS)",
+ "incident_date": null,
+ "title": "AWS Sydney Region power loss outage affecting EC2 and EBS in a single Availability Zone",
+ "short_description": "Severe weather caused a loss of utility power at a regional substation, and in one AWS Sydney facility the power redundancy failed: DRUPS breakers did not isolate from the degraded grid, draining reserve energy and shutting down power to a significant number of EC2 instances and their EBS volumes in one Availability Zone.",
+ "symptoms": "Loss of power to a significant number of EC2 instances and associated EBS volumes in a single Availability Zone; both primary and secondary power line-ups failed. DNS resolution failures for some instances as internal DNS hosts came back online. Errors and delays when launching new instances or scaling auto-scaling groups; describe API calls delayed in showing state changes, with instances appearing stuck in pending or shutting down, and increased latency adding instances to ELB load balancers. A small number of EBS volumes (less than 0.01% in the AZ) could not be recovered.",
+ "root_cause": "Severe weather caused a utility power loss at a regional substation resulting in a total loss of utility power to multiple AWS facilities. In one facility the power redundancy did not work as designed. The utility power failure presented an unusually long voltage sag (rather than a complete outage), so a set of breakers responsible for isolating the DRUPS (diesel rotary uninterruptable power supply) from utility power failed to open quickly enough. The DRUPS energy reserve drained into the degraded power grid, the DRUPS shut down, and the generators that had started could not be engaged and connected to the datacenter racks, causing loss of both power line-ups. Contributing factors: a latent bug in AWS instance management software slowed automatic recovery of remaining instances; a small number of storage servers suffered failed hard drives causing loss of data on those servers, and where both EBS replicas were on failed servers the volume could not be restored.",
+ "resolution": "On-site technicians determined it was safe to manually re-engage the power line-ups and power was restored at 11:46 PM PDT. Automated systems then brought instances and EBS volumes back online, with over 80% recovered by 1:00 AM PDT. DNS error rates recovered by 2:49 AM PDT. Starting at 11:42 PM PDT the team completed a manual failover away from degraded services so customers could launch instances in unaffected Availability Zones. The team manually recovered remaining instances over several hours, with nearly all recovered by 8 AM PDT; the EBS team also manually recovered damaged storage servers.",
+ "lessons_learned": "Adding additional breakers to more quickly break connections to degraded utility power so generators activate before UPS systems are depleted, preventing recurrence of the correlated power delivery line-up failure. Fixing the latent issue that prevented automatic recovery of a subset of instances (fix in testing, deployed over coming days). Starting a program to regularly test recovery processes on unoccupied, long-running hosts to catch latent issues or configuration problems. Working on changes to make launch APIs more resilient, rolled out to the Sydney Region in July. Recommends running applications across multiple Availability Zones for highest availability.",
+ "incident_categories": [
+  "Hardware",
+  "Application",
+  "Network",
+  "Data Integrity/Corruption",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter",
+  "DNS"
+ ],
+ "tech_stack": [
+  "AWS EC2",
+  "AWS EBS",
+  "Elastic Load Balancing (ELB)",
+  "DRUPS (diesel rotary uninterruptable power supply)",
+  "UPS",
+  "diesel generators",
+  "flywheel",
+  "Availability Zone",
+  "describe API",
+  "auto-scaling groups",
+  "internal DNS hosts",
+  "Sydney Region"
+ ],
+ "key_terms": [
+  "DRUPS",
+  "voltage sag",
+  "power isolation breakers",
+  "power delivery line-ups",
+  "loss of utility power",
+  "Failed transfer to generators",
+  "EC2 instances",
+  "EBS volumes",
+  "Availability Zone",
+  "DNS resolution failures",
+  "describe API state propagation delays",
+  "latent instance management bug"
+ ],
+ "usage": {
+  "input_tokens": 3946,
+  "output_tokens": 2623
+ }
+}

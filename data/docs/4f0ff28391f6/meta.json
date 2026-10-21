@@ -1,0 +1,39 @@
+{
+ "doc_id": "4f0ff28391f6",
+ "url": "https://status.openai.com/incidents/z0tly13xsyyb",
+ "wayback_url": null,
+ "name": "OpenAI",
+ "title": "OpenAI API Outage",
+ "description": "Internal network connectivity issues in kubernetes cluster caused other healthy nodes to receive more traffic than they would be able to handle. Network issues also caused observability tooling to be unavailable. Resolution was to fix the networking issue, remove unhealthy nodes, and better understand behavior when hardware fails.",
+ "category": null,
+ "date_hint": "2023-03-21",
+ "sources": [
+  "jimmyl02"
+ ],
+ "secondary": false,
+ "final_url": "https://status.openai.com/incidents/z0tly13xsyyb",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:46:34.377873+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 1499,
+  "title": "Outage in API - OpenAI Status"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.openai.com/incidents/z0tly13xsyyb",
+   "final_url": "https://status.openai.com/incidents/z0tly13xsyyb",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 1499,
+   "title": "Outage in API - OpenAI Status"
+  }
+ ]
+}

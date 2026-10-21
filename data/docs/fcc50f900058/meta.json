@@ -1,0 +1,39 @@
+{
+ "doc_id": "fcc50f900058",
+ "url": "https://azure.microsoft.com/en-us/blog/summary-of-windows-azure-service-disruption-on-feb-29th-2012/",
+ "wayback_url": null,
+ "name": "Azure",
+ "title": null,
+ "description": "Certificates that were valid for one year were created. Instead of using an appropriate library, someone wrote code that computed one year to be the current date plus one year. On February 29th 2012, this resulted in the creation of certificates with an expiration date of February 29th 2013, which were rejected because of the invalid date. This caused an Azure global outage that lasted for most of a day.",
+ "category": "Time",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://azure.microsoft.com/en-us/blog/summary-of-windows-azure-service-disruption-on-feb-29th-2012/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:40.619938+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 19086,
+  "title": "Summary of Windows Azure Service Disruption on Feb 29th, 2012 | Microsoft Azure Blog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://azure.microsoft.com/en-us/blog/summary-of-windows-azure-service-disruption-on-feb-29th-2012/",
+   "final_url": "https://azure.microsoft.com/en-us/blog/summary-of-windows-azure-service-disruption-on-feb-29th-2012/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 19086,
+   "title": "Summary of Windows Azure Service Disruption on Feb 29th, 2012 | Microsoft Azure Blog"
+  }
+ ]
+}

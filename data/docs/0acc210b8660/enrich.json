@@ -1,0 +1,47 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed outage postmortem describing a concrete Fastly/Varnish VCL misconfiguration that caused all requests to be routed to the wrong backend.",
+ "document_kind": "postmortem",
+ "company": "npm",
+ "incident_date": "2014-01-28",
+ "title": "Fastly VCL change routed all requests to Manta, returning 403 Forbidden",
+ "short_description": "While simplifying the Varnish VCL config on Fastly, npm introduced a bug that caused all requests destined for CouchDB to be routed to the Manta backend instead. Since Manta could not handle requests like /pkgname, they returned 403 Forbidden, and the uncached errors triggered a thundering herd.",
+ "symptoms": "All requests were routed to Manta, including those that should have gone to CouchDB. Requests such as /pkgname returned 403 Forbidden responses. Because Fastly does not cache error codes, the proliferation of 403 responses led to a thundering herd that took some time to get under control.",
+ "root_cause": "The VCL config set req.backend inside a vcl_fetch function and then called restart to re-parse the rules. Calling restart resets req.backend to the first backend in the list, which was Manta rather than the load-balanced CouchDB servers.",
+ "resolution": "The root cause was identified with the help of the Fastly support team and the thundering herd was eventually brought under control.",
+ "lessons_learned": "Future changes to the Fastly VCL config will always explicitly set req.backend in the vcl_recv function, even after a restart. A separate Varnish instance is being set up to stage changes so that errors in the VCL configuration do not cause surprises.",
+ "incident_categories": [
+  "Configuration",
+  "Deployment",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "CDN",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Fastly",
+  "Varnish",
+  "VCL",
+  "Manta",
+  "CouchDB"
+ ],
+ "key_terms": [
+  "req.backend",
+  "vcl_fetch",
+  "vcl_recv",
+  "restart",
+  "VCL",
+  "Fastly",
+  "Manta",
+  "CouchDB",
+  "403 Forbidden",
+  "thundering herd",
+  "backend routing"
+ ],
+ "usage": {
+  "input_tokens": 1508,
+  "output_tokens": 1090
+ }
+}

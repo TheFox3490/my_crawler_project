@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's own detailed postmortem/analysis of a real production incident on 2020-11-02 in which a partial switch failure cascaded into API and dashboard unavailability.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2020-11-02",
+ "title": "Cloudflare API and dashboard outage caused by partial switch failure (Byzantine/omission fault)",
+ "short_description": "A network switch entered a partial failure state, causing an etcd cluster to develop conflicting views (a Byzantine/omission fault) that made it read-only. This triggered automatic promotion of database replicas which, due to a cluster management defect requiring replica rebuilds, overloaded the primary authentication database, degrading the Cloudflare API and dashboard for six hours and 33 minutes.",
+ "symptoms": "Availability of the Cloudflare API and dashboard was impacted for six hours and 33 minutes. API query success rate periodically dipped as low as 75%, and the dashboard was up to 80 times slower than normal. The etcd cluster went read-only, and the primary authentication database became overwhelmed after losing its replicas. The edge network kept working normally throughout.",
+ "root_cause": "A network switch began misbehaving (partially operating: LACP and BGP control plane protocols still worked, but vPC did not, and the data plane stopped forwarding all packets). Because LACP load-balances traffic, each server only saw issues for some traffic, making the failure invisible to connected nodes. This caused etcd cluster nodes to have conflicting views of reality (a Byzantine/omission fault): node 1 repeatedly initiated leader elections voting for itself while node 2 voted for node 3, producing ties and blocking writes, so etcd became read-only. Contributing factors: a defect in the cluster management system requiring all database replicas to be rebuilt when a new primary is promoted, and newly automated rapid database primary promotion that may have been worse than the underlying fault.",
+ "resolution": "The misbehaving switch recovered on its own after six minutes, but downstream effects persisted. Cloudflare shed load from the overwhelmed authentication database (dialing back SSL certificate pushes, emails, and other features) and manually diverted API read traffic to online read replicas in the secondary data center, which substantially improved API availability. Dashboard authentication calls were failed back fully to the primary data center. The first database replica finished rebuilding at 21:20 UTC, restoring normal performance; services that had been turned down were re-ramped to let asynchronous processing catch up, and the incident was marked over after monitoring.",
+ "lessons_learned": "A team was already working on fixing the limitation that requires a database replica rebuild upon promotion, and redesigning the inflexible user-session system that could not be moved across data centers. Cloudflare revisited auto-remediation configuration parameters and immediately adjusted the database promotion configuration so it is not invoked so quickly (the cure may be worse than the disease). They fixed the bug in the cluster management system and continued tuning each involved system to be more resilient to dependency failures. They also discussed Byzantine Fault Tolerance research and the tradeoffs versus PAXOS/RAFT-based protocols, and issued a postscript noting the failure is better characterized as an omission fault rather than a Byzantine fault.",
+ "incident_categories": [
+  "Network",
+  "Database",
+  "Configuration",
+  "Capacity",
+  "Performance/Latency",
+  "Authentication/Authorization"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "etcd",
+  "RAFT",
+  "PAXOS",
+  "vPC",
+  "LACP",
+  "BGP",
+  "Redis",
+  "RAID 10"
+ ],
+ "key_terms": [
+  "Byzantine fault",
+  "omission fault",
+  "partial switch failure",
+  "etcd read-only",
+  "RAFT leader election",
+  "vPC",
+  "LACP",
+  "cluster management system",
+  "database replica rebuild",
+  "primary database promotion",
+  "authentication database overload",
+  "control plane"
+ ],
+ "usage": {
+  "input_tokens": 3518,
+  "output_tokens": 1833
+ }
+}

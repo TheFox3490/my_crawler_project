@@ -1,0 +1,39 @@
+{
+ "doc_id": "da6d5f0e086e",
+ "url": "https://status.cloud.google.com/incidents/6PM5mNd43NbMqjCZ5REh",
+ "wayback_url": null,
+ "name": "Google",
+ "title": null,
+ "description": "Google Cloud Networking experienced issues with Google Cloud Load Balancing (GCLB) service resulting in impact to several downstream Google Cloud services. Impacted customers observed Google 404 errors on their websites. From preliminary analysis, the root cause of the issue was a latent bug in a network configuration service which was triggered during routine system operation.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://status.cloud.google.com/incidents/6PM5mNd43NbMqjCZ5REh",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:43:56.356503+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 11019,
+  "title": "Incident details | Google Cloud Service Health"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.cloud.google.com/incidents/6PM5mNd43NbMqjCZ5REh",
+   "final_url": "https://status.cloud.google.com/incidents/6PM5mNd43NbMqjCZ5REh",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 11019,
+   "title": "Incident details | Google Cloud Service Health"
+  }
+ ]
+}

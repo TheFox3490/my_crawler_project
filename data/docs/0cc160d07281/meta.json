@@ -1,0 +1,39 @@
+{
+ "doc_id": "0cc160d07281",
+ "url": "https://www.chef.io/blog/2014/07/10/supermarket-intermittent-unresponsiveness-postmortem/",
+ "wayback_url": null,
+ "name": "Chef.io",
+ "title": null,
+ "description": "The recipe community site Supermarket crashed two hours after launch due to intermittent unresponsiveness and increased latency. One of the main reasons for failure identified in the post mortem was very low health check timeouts.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://www.chef.io/blog/supermarket-intermittent-unresponsiveness-postmortem",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:52.030449+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 4371,
+  "title": "Supermarket Intermittent Unresponsiveness Postmortem - Chef Blog | Chef"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://www.chef.io/blog/2014/07/10/supermarket-intermittent-unresponsiveness-postmortem/",
+   "final_url": "https://www.chef.io/blog/supermarket-intermittent-unresponsiveness-postmortem",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 4371,
+   "title": "Supermarket Intermittent Unresponsiveness Postmortem - Chef Blog | Chef"
+  }
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's own postmortem describing a concrete network congestion outage between Cloudflare and AWS us-east-1 on August 21, 2025, with timeline, root cause and remediations.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2025-08-21",
+ "title": "Cloudflare congestion on links to AWS us-east-1 driven by a single customer's traffic surge",
+ "short_description": "A single customer's surge of requests originating in AWS us-east-1 saturated all direct peering connections between Cloudflare and AWS, causing high latency, packet loss and origin failures for customers with origins in AWS us-east-1. AWS's BGP prefix withdrawals to mitigate congestion rerouted traffic onto already-strained alternate peering paths, and a pre-existing half-capacity link plus an overdue DCI capacity upgrade made the impact worse.",
+ "symptoms": "Customers connecting to or from Cloudflare via AWS us-east-1 saw high latency, packet loss (timeouts) and failures to origins starting at 16:27 UTC. Ashburn (IAD) edge routers showed significantly growing network queues and continuously dropped high-priority packets. Latency SLO compliance dipped below an acceptable threshold in lock step with packet drops. Impact was substantially reduced by 19:38 UTC with intermittent latency increases continuing until 20:18 UTC; a long tail of latency occurred while AWS and Cloudflare normalized prefix advertisements.",
+ "root_cause": "A surge of requests from a single customer from AWS us-east-1 to Cloudflare generated response traffic that saturated all available direct peering connections between Cloudflare and AWS. AWS, trying to alleviate congestion, withdrew some BGP advertisements over congested links, which rerouted traffic to an additional set of peering links via an offsite interconnection switch that also became saturated. Impact worsened because one direct peering link was operating at half-capacity due to a pre-existing failure and the Data Center Interconnect (DCI) linking Cloudflare's edge routers to the offsite switch was due for a capacity upgrade. Cloudflare describes it as a network congestion event, not an attack or BGP hijack; global services were not affected.",
+ "resolution": "Cloudflare's incident team engaged with AWS. Rate limiting of the single customer causing the surge at 19:05 UTC decreased congestion, and additional traffic engineering actions by the network team fully resolved congestion at 19:27 UTC. AWS began reverting BGP withdrawals at 19:45 UTC and finished normalizing prefix announcements over IAD PNIs at 20:07 UTC, with impact ending at 20:18 UTC.",
+ "lessons_learned": "Short/medium term: develop a mechanism to selectively deprioritize a customer's traffic if it begins to congest the network; expedite Data Center Interconnect (DCI) upgrades for significantly more capacity; work with AWS so their and Cloudflare's BGP traffic engineering actions do not conflict. Long term: build an enhanced traffic management system that allots network resources on a per-customer budget and automates manual remediation actions. Key takeaways: architect for better customer isolation so no single entity can monopolize shared resources, and augment network capacity to meet demand.",
+ "incident_categories": [
+  "Network",
+  "Capacity",
+  "Performance/Latency",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "CDN",
+  "Third-party service",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "Cloudflare",
+  "AWS us-east-1",
+  "BGP",
+  "Private Network Interconnect (PNI)",
+  "Data Center Interconnect (DCI)",
+  "edge routers",
+  "AWS peering switch",
+  "offsite network interconnection switch",
+  "Ashburn (IAD)",
+  "reverse proxy",
+  "cache"
+ ],
+ "key_terms": [
+  "BGP prefix withdrawal",
+  "peering link saturation",
+  "PNI (Private Network Interconnect)",
+  "DCI capacity",
+  "packet loss",
+  "queue drops",
+  "high-priority packet drops",
+  "traffic surge",
+  "latency SLO",
+  "rate limiting",
+  "half-capacity link failure",
+  "AWS us-east-1 / IAD"
+ ],
+ "usage": {
+  "input_tokens": 2939,
+  "output_tokens": 1386
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "A status update sequence describing a concrete query-engine degradation with an identified cause and mitigation.",
+ "document_kind": "status_update",
+ "company": "Honeycomb",
+ "incident_date": "2022-08-03",
+ "title": "Costly query pattern degraded Honeycomb query performance and Trigger & SLO alerting",
+ "short_description": "Honeycomb's query engine came under pressure, causing longer query completion delays and elevated failure rates. A particularly costly query pattern was identified as the source, and a workaround limiting its impact restored normal performance.",
+ "symptoms": "Query engine under pressure with longer delays to complete queries and more elevated failure rates; performance described as spotty. Affected ui.honeycomb.io - US1 Querying and ui.honeycomb.io - US1 Trigger & SLO Alerting.",
+ "root_cause": "A particularly costly query pattern that put the query engine under pressure. Exact underlying mechanism not detailed in the updates.",
+ "resolution": "A fix was written to limit the impact of the costly query pattern, and a workaround was implemented. Querying capacity returned to normal; the team continued monitoring and exploring alternative mitigation mechanisms for a while until the fix was confirmed stable.",
+ "lessons_learned": "",
+ "incident_categories": [
+  "Performance/Latency",
+  "Application",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Honeycomb query engine",
+  "ui.honeycomb.io",
+  "US1",
+  "Trigger & SLO Alerting"
+ ],
+ "key_terms": [
+  "costly query pattern",
+  "query engine",
+  "query delays",
+  "elevated failure rates",
+  "ui.honeycomb.io",
+  "US1 Querying",
+  "Trigger & SLO Alerting",
+  "workaround",
+  "querying capacity"
+ ],
+ "usage": {
+  "input_tokens": 1355,
+  "output_tokens": 857
+ }
+}

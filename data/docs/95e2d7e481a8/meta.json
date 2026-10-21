@@ -1,0 +1,39 @@
+{
+ "doc_id": "95e2d7e481a8",
+ "url": "https://discuss.circleci.com/t/post-incident-report-april-4-2025-circleci-ui-loading-build-triggering-issues/53208",
+ "wayback_url": null,
+ "name": "CircleCI",
+ "title": null,
+ "description": "An IAM-role gap permitted out-of-band changes to AWS WAF outside of CircleCI's Terraform pipeline; an operator performing what they believed were read-only investigation actions modified WAF in a way that began blocking legitimate traffic to the `api.circleci.com` and `circleci.com` CloudFront distributions. Because the change wasn't recorded in Terraform, responders deprioritized WAF as a suspect and chased CORS errors and recent deploys until automated drift detection surfaced the discrepancy.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://discuss.circleci.com/t/post-incident-report-april-4-2025-circleci-ui-loading-build-triggering-issues/53208",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:43:44.060139+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 5787,
+  "title": "Post Incident Report: April 4, 2025 - CircleCI UI Loading &amp; build triggering issues - Announcements - CircleCI Discuss"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://discuss.circleci.com/t/post-incident-report-april-4-2025-circleci-ui-loading-build-triggering-issues/53208",
+   "final_url": "https://discuss.circleci.com/t/post-incident-report-april-4-2025-circleci-ui-loading-build-triggering-issues/53208",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 5787,
+   "title": "Post Incident Report: April 4, 2025 - CircleCI UI Loading &amp; build triggering issues - Announcements - CircleCI Discuss"
+  }
+ ]
+}

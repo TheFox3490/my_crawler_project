@@ -1,0 +1,53 @@
+{
+ "doc_id": "3abbde16b8db",
+ "url": "https://medium.com/medium-eng/the-curious-case-of-disappearing-polish-s-fa398313d4df",
+ "wayback_url": "https://web.archive.org/web/20160426163728/https://medium.com/medium-eng/the-curious-case-of-disappearing-polish-s-fa398313d4df",
+ "name": "Medium",
+ "title": null,
+ "description": "Polish users were unable to use their \"Ś\" key on Medium.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://medium.com/medium-eng/the-curious-case-of-disappearing-polish-s-fa398313d4df",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:50:13.705003+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 11665,
+  "title": "The curious case of the disappearing Polish S — Medium Engineering — Medium"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20160426163728id_/https://medium.com/medium-eng/the-curious-case-of-disappearing-polish-s-fa398313d4df",
+   "final_url": "https://web.archive.org/web/20160426163728id_/https://medium.com/medium-eng/the-curious-case-of-disappearing-polish-s-fa398313d4df",
+   "status": 429,
+   "error": null,
+   "snapshot": "20160426163728",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://medium.com/medium-eng/the-curious-case-of-disappearing-polish-s-fa398313d4df",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 11665,
+   "title": "The curious case of the disappearing Polish S — Medium Engineering — Medium"
+  }
+ ]
+}

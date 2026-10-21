@@ -1,0 +1,39 @@
+{
+ "doc_id": "7758e567f34d",
+ "url": "https://blog.cloudflare.com/route-leak-incident-january-22-2026/",
+ "wayback_url": null,
+ "name": "Cloudflare",
+ "title": null,
+ "description": "An automated routing policy configuration error removed prefix list filters from BGP export policies in Cloudflare's Miami router, causing it to advertise internal IPv6 prefixes to external peers and resulting in a route leak lasting 25 minutes.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://blog.cloudflare.com/route-leak-incident-january-22-2026/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:43:45.357352+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 12541,
+  "title": "Route leak incident on January 22, 2026 | Cloudflare Blog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://blog.cloudflare.com/route-leak-incident-january-22-2026/",
+   "final_url": "https://blog.cloudflare.com/route-leak-incident-january-22-2026/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 12541,
+   "title": "Route leak incident on January 22, 2026 | Cloudflare Blog"
+  }
+ ]
+}

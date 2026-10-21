@@ -1,0 +1,47 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a same-day status update describing a concrete production outage with cause, timeline and resolution.",
+ "document_kind": "status_update",
+ "company": "Basecamp",
+ "incident_date": "2018-11-08",
+ "title": "Basecamp 3 stuck in read-only mode after database integer column ran out of IDs",
+ "short_description": "An important tracking table in Basecamp 3's database used a regular integer column for ID numbers, which exhausted at 2147483647, leaving Basecamp 3 stuck in read-only mode for almost five hours. The fix was migrating the column to a big integer type.",
+ "symptoms": "Basecamp 3 stuck in read-only mode (could not write) for almost five hours; errors when posting new content; backlogs on processing incoming emails and intermittent slowdowns after recovery; after coming back online the intense load overwhelmed a caching server, causing another outage before failing over to backup caching servers.",
+ "root_cause": "A column in an important tracking database table was configured as a regular integer rather than a big integer, so it ran out of ID numbers at 2147483647. This was a known problem in the technical community; the Rails framework (which Basecamp created) changed its default from integer to big integer two years earlier, and Basecamp failed to heed that warning during its due diligence.",
+ "resolution": "Wrote and tested a database migration on a staging database, then changed the production column type from integer to big integer across all databases (migration estimated at ~1h40m, completed across 8 databases in two datacenters); verified all data 100% intact and in sync before restoring service. A subsequent overload of a caching server was resolved by switching to backup caching servers.",
+ "lessons_learned": "Basecamp acknowledged the issue was avoidable and that they should have done due diligence when Rails changed the integer-to-big-integer default two years earlier; they promised a detailed and complete postmortem and to work to regain customer trust.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Configuration",
+  "Application"
+ ],
+ "infrastructure": [
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Ruby on Rails",
+  "Basecamp 3",
+  "database",
+  "caching servers"
+ ],
+ "key_terms": [
+  "integer limit",
+  "big integer",
+  "2147483647",
+  "9223372036854775807",
+  "database migration",
+  "read-only mode",
+  "column type change",
+  "Rails default integer to big integer",
+  "caching server overload",
+  "8 databases",
+  "2 datacenters",
+  "verification/sync"
+ ],
+ "usage": {
+  "input_tokens": 2174,
+  "output_tokens": 1110
+ }
+}

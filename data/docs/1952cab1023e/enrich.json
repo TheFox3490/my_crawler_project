@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a broker's own postmortem of a concrete trading outage caused by leased line failures on 12th April 2018.",
+ "document_kind": "postmortem",
+ "company": "Zerodha",
+ "incident_date": "2018-04-12",
+ "title": "NSE CTCL leased line failure and flapping causing hanging orders (12th April 2018)",
+ "short_description": "Around 12:12 pm the primary NSE leased line on one of Zerodha's CTCLs went down; the backup leased line took over but flapped repeatedly for the next 60 minutes. Orders routed through the affected CTCL could not be placed on the exchange, leaving hanging positions, especially bracket and cover orders.",
+ "symptoms": "Orders through the affected CTCL were not placed on the exchange and showed pending states (open pending, validation pending, modify pending); hanging BO/CO positions that could not be exited normally because counter leg square off orders were never placed. Affected less than 0.3% of orders and around 1.5% of clients that traded that day.",
+ "root_cause": "The primary leased line on one CTCL went down, and the backup leased line flapped (went up and down) multiple times over the next 60 minutes. Underlying cause: poor leased line reliability in India, even from exchange-approved vendors. Only one backup line is allowed per CTCL.",
+ "resolution": "The affected CTCL was shut down completely so no new orders could be affected; orders in pending states were lapsed and reconciled with the exchange. Clients were advised to take opposite positions using MIS/NRML to exit hanging positions.",
+ "lessons_learned": "A new release by end of April would allow bracket and cover orders to be exited from the open position itself (not only from counter leg open orders), and the process of placing and validating orders was modified to account for unreliability of CTCL leased lines. Connectivity reliability itself could not be fundamentally improved since only one backup is allowed per CTCL and vendor line reliability in India is poor.",
+ "incident_categories": [
+  "Network",
+  "Third-party dependency",
+  "Application",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Network Provider",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "CTCL",
+  "NSE leased lines",
+  "leased line connectivity",
+  "MIS",
+  "NRML",
+  "bracket orders (BO)",
+  "cover orders (CO)"
+ ],
+ "key_terms": [
+  "CTCL",
+  "leased line",
+  "flapping",
+  "primary leased line",
+  "backup leased line",
+  "NSE",
+  "hanging orders",
+  "open pending",
+  "validation pending",
+  "modify pending",
+  "bracket order",
+  "cover order"
+ ],
+ "usage": {
+  "input_tokens": 1849,
+  "output_tokens": 778
+ }
+}

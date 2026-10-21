@@ -1,0 +1,46 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The status page report describes a concrete frontend bug that crashed the flag targeting web interface, with root cause, affected scope, and remediation.",
+ "document_kind": "incident_report",
+ "company": "LaunchDarkly",
+ "incident_date": null,
+ "title": "LaunchDarkly rule attribute selector bug crashed flag targeting web interface",
+ "short_description": "On September 30 a bug was introduced in LaunchDarkly's frontend code that displayed an error page when using the rule attribute selector (the first dropdown when creating or editing a targeting rule). It only affected environments where one or more private attributes had been declared in a LaunchDarkly SDK; the change was reverted to restore functionality.",
+ "symptoms": "Customers saw an error page when attempting to use the attribute selector on the flag targeting page. The failure was limited to environments where one or more private attributes had been declared within a LaunchDarkly SDK. Impacted area: Feature management (core functionality) - Flag targeting.",
+ "root_cause": "A bug introduced in the frontend code on September 30 caused the rule attribute selector to fail. The case of private attributes for this component was not covered by tests, so the bug was not caught during the development cycle.",
+ "resolution": "Once aware of the issue, they reverted the change to restore full functionality. A fix was implemented and they continued to monitor for lingering issues. The incident is resolved.",
+ "lessons_learned": "Implement both unit tests and integration tests that exercise this and other frontend code when private attributes are in use, since existing tests did not cover private attributes for this component.",
+ "incident_categories": [
+  "Application",
+  "Deployment",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "LaunchDarkly",
+  "LaunchDarkly SDK",
+  "flag targeting web interface",
+  "rule attribute selector",
+  "private attributes"
+ ],
+ "key_terms": [
+  "rule attribute selector",
+  "private attributes",
+  "flag targeting",
+  "targeting rule",
+  "error page",
+  "frontend bug",
+  "LaunchDarkly SDK",
+  "attribute selector",
+  "revert",
+  "unit tests",
+  "integration tests"
+ ],
+ "usage": {
+  "input_tokens": 1324,
+  "output_tokens": 2078
+ }
+}

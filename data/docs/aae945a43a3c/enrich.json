@@ -1,0 +1,73 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is AWS's official postmortem-style write-up of a concrete service disruption in the US-EAST-1 region on December 7, 2021, with a stated root cause, timeline and remediation.",
+ "document_kind": "postmortem",
+ "company": "Amazon (AWS)",
+ "incident_date": "2021-12-07",
+ "title": "AWS US-EAST-1 network congestion event (internal network to main AWS network)",
+ "short_description": "An automated capacity-scaling activity in the main AWS network triggered unexpected connection behavior from clients in AWS's internal network, creating a surge of connection activity that overwhelmed the networking devices connecting the internal network and the main AWS network. The resulting congestion increased latency and errors for many AWS control-plane services and APIs, in turn impacting customers across EC2, ELB, Route 53, STS, API Gateway, EventBridge, Fargate/ECS/EKS, CloudWatch, Amazon Connect and more.",
+ "symptoms": "Persistent congestion and performance issues on the networking devices between the internal and main AWS networks starting 7:30 AM PST; elevated internal DNS errors; real-time internal monitoring data unavailable, impairing operations; increased latency and errors for services communicating between the networks, which drove even more connection attempts and retries. Customer-facing impact: EC2 API error rates/latencies from 7:33 AM PST (new instance launches recovered by 2:40 PM PST); inability to create new resources in RDS, EMR, Workspaces; increased provisioning times for new ELBs and delayed instance registration; Route 53 API impaired 7:30 AM–2:30 PM PST (existing DNS answers unaffected); AWS Console login failures (restored 2:22 PM PST); STS elevated latencies for OIDC third-party identity providers causing auth failures (e.g., Redshift), full recovery 4:28 PM PST; CloudWatch monitoring delays and missing metric data; S3/DynamoDB access via VPC Endpoints impaired; API Gateway increased error rates with servers needing replacement and reduced recycling capacity; EventBridge elevated errors with event delivery disabled 12:35 PM–2:35 PM PST and elevated latency until 6:40 PM PST; Fargate/ECS/EKS increased API errors and Insufficient Capacity Errors (including for \"4 vCPU\" task sizes); Amazon Connect elevated failure rates for calls, chats and task contacts; Service Health Dashboard failover impaired and support case creation impacted 7:33 AM–2:25 PM PST.",
+ "root_cause": "At 7:30 AM PST an automated activity to scale capacity of one of the AWS services hosted in the main AWS network triggered an unexpected, previously unobserved behavior from a large number of clients inside the internal network. This produced a large surge of connection activity that overwhelmed the networking devices between the internal network and the main AWS network, causing delays and persistent congestion. The delays increased latency and errors for cross-network services, generating more connection attempts and retries that sustained the congestion. Contributing factors: a latent issue prevented networking clients' well-tested request back-off behaviors from adequately backing off during the event; the outage of internal real-time monitoring reduced operator visibility; internal deployment systems (hosted in the internal network) were impacted, slowing remediation; and operators had to be deliberate to avoid impacting still-functioning workloads.",
+ "resolution": "Operators worked with reduced visibility using logs, initially identifying elevated internal DNS errors and moving internal DNS traffic off the congested paths, completing this at 9:28 AM PST so DNS resolution errors fully recovered. Further remediation to reduce congestion included identifying top traffic sources to isolate onto dedicated network devices, disabling some heavy network traffic services, and bringing additional networking capacity online. Congestion significantly improved by 1:34 PM PST and all network devices fully recovered by 2:22 PM PST. Service-level recoveries followed: EC2 instance launches by 2:40 PM PST, Console by 2:22 PM PST, STS fully by 4:28 PM PST, API Gateway largely by 4:37 PM PST, EventBridge delivery latency until 6:40 PM PST, Fargate API error rates normalizing by 5:00 PM PST, and Amazon Connect by 4:41 PM PST.",
+ "lessons_learned": "AWS immediately disabled the scaling activities that triggered the event and will not resume them until all remediations are deployed (systems are scaled adequately in the near term); a fix for the latent client back-off issue is being developed and expected to deploy within two weeks; additional network configuration was deployed to protect potentially impacted networking devices against similar congestion events. The API Gateway team is working on mitigations to keep API Gateway servers healthy even when the internal network is unavailable and improving the recycling process to speed recovery. Planned enhancements to Support Services, a new Service Health Dashboard release (early next year) for clearer impact visibility, and a new support system architecture running across multiple AWS regions to avoid communication delays.",
+ "incident_categories": [
+  "Network",
+  "Performance/Latency",
+  "Capacity",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Network Provider",
+  "DNS"
+ ],
+ "tech_stack": [
+  "AWS US-EAST-1 Region",
+  "AWS internal network",
+  "AWS main network",
+  "EC2",
+  "EC2 control plane APIs",
+  "Elastic Load Balancer (ELB)",
+  "Route 53",
+  "AWS Console",
+  "AWS STS (Secure Token Service)",
+  "OpenID Connect (OIDC)",
+  "Redshift",
+  "CloudWatch",
+  "Amazon S3",
+  "DynamoDB",
+  "VPC Endpoints",
+  "AWS Lambda",
+  "API Gateway",
+  "EventBridge",
+  "Fargate",
+  "ECS",
+  "EKS",
+  "Amazon Connect",
+  "Amazon RDS",
+  "EMR",
+  "Workspaces",
+  "Service Health Dashboard",
+  "internal DNS",
+  "network address translation (NAT)"
+ ],
+ "key_terms": [
+  "internal network to main AWS network congestion",
+  "networking devices overloaded by connection surge",
+  "automated capacity scaling activity",
+  "latent back-off behavior failure",
+  "elevated internal DNS errors",
+  "insufficient capacity errors",
+  "API Gateway server recycling backlog",
+  "Insufficient Capacity Errors for 4 vCPU",
+  "US-EAST-1 December 7 2021",
+  "network address translation devices",
+  "internal monitoring unavailable",
+  "retry storm"
+ ],
+ "usage": {
+  "input_tokens": 5708,
+  "output_tokens": 1794
+ }
+}

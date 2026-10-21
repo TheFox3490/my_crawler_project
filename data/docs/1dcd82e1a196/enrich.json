@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is GitHub's first-person postmortem of their November 30 network outage, describing the bridge loop, the misconfigured partial link failure detection, and the vendor MAC-learning bug in detail.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2012-11-30",
+ "title": "GitHub network outage from misconfigured partial link failure detection and aggregation switch MAC-learning bug",
+ "short_description": "During a migration of GitHub's access switches to a new aggregation network, a misconfigured bridge-loop protection feature wrongly disabled redundant links, causing 18 minutes of complete downtime. The day-long performance degradation was later traced to a vendor bug that prevented the new aggregation switches from learning a large fraction of MAC addresses, so most traffic was flooded out every port and saturated the access/aggregation uplinks.",
+ "symptoms": "18 minutes of complete unavailability plus sporadic bursts of slow responses and intermittent errors for the entire day; traffic that should respond in under a millisecond took several times longer with spikes to hundreds of times longer; all links between access switches and aggregation switches completely saturated; during link testing, disconnecting one access/aggregation link caused the access switch to disable its redundant link as well; a fileserver pair was offline for a large part of the day (a side effect that affected a small percentage of repositories via broken HA clustering).",
+ "root_cause": "Two distinct issues. First, while completing the A-switch migration, a misconfiguration on the final pair of switches created a \"bridge loop\"; the switches' loop-detection feature disabled links, and during troubleshooting a misconfigured \"partial link failure\" detection setting (unsupported between the aggregation and access switch models) erroneously triggered, forcing all links on the switch to be disabled and causing the 18 minutes of hard downtime. Second, the underlying day-long degradation was a bug in the aggregation switches that prevented them from learning a significant percentage of MAC addresses, so frames for unknown destinations were flooded out all ports, and the aggregate traffic saturated every access/aggregation link. Contributing factors: rapid infrastructure growth straining the network, a maintenance plan assumed to be non-impactful, and tunnel-vision on the bridge-loop/broadcast-storm hypothesis.",
+ "resolution": "The bridge-loop issue was quickly resolved and the impacted B switch returned to service. Removing the misconfigured partial-link-failure setting restored proper failover (any single switch could be removed without impacting servers). The MAC-learning problem was escalated to the network vendor at highest severity; a workaround restarting some core processes on the aggregation switches was applied during a Saturday 06:00 Pacific maintenance window, after which traffic and performance returned to normal. The vendor identified the root cause and a permanent software fix was expected within about a week.",
+ "lessons_learned": "Provide diagnostics to the vendor and deploy the software update once available; while waiting, closely monitor aggregation-to-access capacity and keep a workaround ready. Build a duplicate network stack (routers through access-layer switches) as a staging environment to test such changes and catch vendor bugs. Add automated network monitoring to alert sooner. Be mindful of tunnel-vision during incident response and run scheduled incident response exercises with reinforcing scenarios. Contact the vendor's support team at the first sign of trouble rather than troubleshooting extensively first.",
+ "incident_categories": [
+  "Network",
+  "Configuration",
+  "Third-party dependency",
+  "Capacity",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "access switches",
+  "aggregation switches",
+  "A/B redundant switches",
+  "MAC address table",
+  "bridge loop detection",
+  "partial link failure detection",
+  "fileservers with HA clustering"
+ ],
+ "key_terms": [
+  "bridge loop",
+  "broadcast storm",
+  "MAC address table",
+  "MAC address learning",
+  "flooding",
+  "partial link failure detection",
+  "aggregation switch",
+  "access switch",
+  "redundant links",
+  "uplink saturation",
+  "ethernet frame",
+  "staging network stack"
+ ],
+ "usage": {
+  "input_tokens": 3513,
+  "output_tokens": 1890
+ }
+}

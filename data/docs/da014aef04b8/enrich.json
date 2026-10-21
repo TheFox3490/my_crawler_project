@@ -1,0 +1,55 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's own detailed postmortem of the September 12, 2025 dashboard and API outage, describing a concrete technical incident with causal analysis and remediation.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2025-09-12",
+ "title": "Cloudflare September 12, 2025 Dashboard and API Outage (Tenant Service Overload)",
+ "short_description": "A React useEffect hook in the Cloudflare Dashboard had a problematic object in its dependency array, causing it to re-run and fire excessive repeated calls (with retries) to the /organizations endpoint of the Tenant Service API. The overloaded Tenant Service, which is part of API request authorization, cascaded into broad API and dashboard failures.",
+ "symptoms": "Unusually high sustained usage of the Tenant Service; Dashboard availability dropped drastically throughout the incident and did not recover even after the API recovered. Cloudflare API was severely impacted in two separate periods, dropping and climbing to 98% before the second outage. Without Tenant Service, API request authorization could not be evaluated, so API requests returned 5xx status codes. A Thundering Herd occurred when the Tenant Service restarted and everyone's dashboard re-authenticated with the API.",
+ "root_cause": "A bug in the Cloudflare Dashboard: an API call managed by a React useEffect hook mistakenly included a problematic object in its dependency array. Because the object was recreated on every state or prop change, React treated it as 'always new', re-running the effect so the API call executed many times during a single render instead of once, triggering many calls to the /organizations endpoint including retries on failure. This coincided with a Tenant API Service update and compounded instability, overwhelming the service which then failed to recover. Tenant Service is part of API request authorization logic, so its failure caused authorization evaluation failures and 5xx API responses. Contributing factors: the Tenant Service was not allocated sufficient capacity for load spikes, and a follow-up patch that removed erroring codepaths degraded service further before being reverted.",
+ "resolution": "Reduced load and increased resources: installed a global rate limit on the Tenant Service, published a temporary ratelimiting rule, and increased the number of Kubernetes pods. Increasing resources helped API availability (climbed to 98%) but was insufficient to restore the dashboard. The problematic changes to the Tenant API Service were reverted at 19:12, returning Dashboard Availability to 100%. A hotfix for the thundering herd behavior was released shortly after impact ended.",
+ "lessons_learned": "Migrate the Tenant Service to Argo Rollouts for automatic rollback on detected errors (would have limited the second outage); priority increased. Introduce dashboard changes including random delays to spread out retries and reduce contention. Allocate substantially more resources to the Tenant Service and improve monitoring to be proactively alerted before it hits capacity limits. Add changes to dashboard API calls to include additional information such as whether a request is a retry or a new request, to improve visibility and distinguish retries from new requests.",
+ "incident_categories": [
+  "Application",
+  "Capacity",
+  "Configuration",
+  "Deployment",
+  "Authentication/Authorization",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Kubernetes",
+  "Cloud"
+ ],
+ "tech_stack": [
+  "React",
+  "React useEffect hook",
+  "Cloudflare Dashboard",
+  "Tenant Service API",
+  "GoLang",
+  "Kubernetes",
+  "Argo Rollouts",
+  "Cloudflare API",
+  "/organizations endpoint"
+ ],
+ "key_terms": [
+  "React useEffect dependency array",
+  "Tenant Service API",
+  "/organizations endpoint",
+  "Thundering Herd",
+  "5xx status codes",
+  "API request authorization",
+  "Argo Rollouts",
+  "global rate limit",
+  "Kubernetes pods",
+  "dashboard re-authentication",
+  "retry loop",
+  "control plane vs data plane"
+ ],
+ "usage": {
+  "input_tokens": 2535,
+  "output_tokens": 1001
+ }
+}

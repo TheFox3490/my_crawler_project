@@ -1,0 +1,39 @@
+{
+ "doc_id": "5520ba7c12d5",
+ "url": "https://status.discordapp.com/incidents/dj3l6lw926kl",
+ "wayback_url": null,
+ "name": "Discord",
+ "title": null,
+ "description": "A flapping service lead to a thundering herd reconnecting to it once it came up. This lead to a cascading error where frontend services ran out of memory due to internal queues filling up.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://discordstatus.com/incidents/dj3l6lw926kl",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:57.779255+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 9854,
+  "title": "Discord Status - Connectivity Issues"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.discordapp.com/incidents/dj3l6lw926kl",
+   "final_url": "https://discordstatus.com/incidents/dj3l6lw926kl",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 9854,
+   "title": "Discord Status - Connectivity Issues"
+  }
+ ]
+}

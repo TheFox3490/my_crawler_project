@@ -1,0 +1,50 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is GitHub's official availability report describing two concrete production incidents with root causes, mitigations and follow-ups.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2021-05-16",
+ "title": "Scoped-tokens foreign key exceeded max INT32, breaking GitHub Actions and Pages for 9h48m",
+ "short_description": "On May 16, 2021 a foreign key for scoped tokens exceeded the maximum INT32 value, causing high failure rates for GitHub Actions and GitHub Pages and blocking API and low-level git operations (push/pull) that used scoped tokens for 9 hours 48 minutes. It was mitigated by a long-running schema migration changing the foreign key to INT64; a separate May 8 incident was caused by a failing underlying MySQL database affecting the Container registry.",
+ "symptoms": "High failure rates for GitHub Actions and GitHub Pages; prevented access to operations against the GitHub API and low-level git commands such as \"push\" and \"pull\" using scoped tokens; invalid cached token records had to be slowly removed before new API tokens could generate records and API calls resumed. A single GitHub Action on a single repository briefly received unauthorized access grants, which were revoked. (May 8 incident: some operations timed out for the GitHub Container registry, with failures for customers viewing packages in the UI and using \"docker push\"/\"docker pull\".)",
+ "root_cause": "A foreign key for scoped tokens exceeded max INT32, causing an integer overflow. Contributing factor: existing alerting and linting to prevent integer overflows in the database were insufficient because the foreign key predated the linting. (May 8 incident: failures in an underlying MySQL database causing operations to time out for the GitHub Container registry.)",
+ "resolution": "Mitigated with a long-running schema migration to change the foreign key from INT32 to INT64; once the migration succeeded, teams slowly removed invalid token records stored in the cache layer so newly created API tokens could generate new records and API calls resumed working. For the May 8 incident, the affected systems were restored after a failover to one of the database replicas.",
+ "lessons_learned": "Manually auditing all INT32 columns and investigating further improvements to automation to prevent integer overflows; work on tooling to prevent database inconsistencies and improved alerting for faster remediation; for the May 8 incident, creating internal documentation, dashboards and enhanced alerts to triage operation failures, plus maintaining and increasing replicas in different regions and availability zones as a line of defense against region outages.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Authentication/Authorization"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "MySQL",
+  "GitHub Actions",
+  "GitHub Pages",
+  "GitHub API",
+  "scoped tokens",
+  "GitHub Container registry",
+  "Docker",
+  "cache layer"
+ ],
+ "key_terms": [
+  "max INT32",
+  "INT64",
+  "foreign key",
+  "scoped tokens",
+  "schema migration",
+  "integer overflow",
+  "cache layer",
+  "GitHub Actions",
+  "GitHub Pages",
+  "docker push",
+  "docker pull",
+  "unauthorized access grants"
+ ],
+ "usage": {
+  "input_tokens": 1892,
+  "output_tokens": 1594
+ }
+}

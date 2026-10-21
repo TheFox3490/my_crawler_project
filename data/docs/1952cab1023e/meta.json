@@ -1,0 +1,39 @@
+{
+ "doc_id": "1952cab1023e",
+ "url": "https://zerodha.com/marketintel/bulletin/105569/postmortem-trading-and-hanging-orders-on-12th-april-2018",
+ "wayback_url": null,
+ "name": "Zerodha",
+ "title": null,
+ "description": "A failure of the primary leased line to a CTCL between a stock broker and a stock exchange led to the activation of a backup leased line that was operating sporadically over the following hour, affecting bracket and cover orders. Subsequently, the process of placing and validating orders had been modified to incorporate the unreliability of the CTCL's leased lines, but the reliability of the primary and the backup leased lines was not fundamentally improved by the providers.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://zerodha.com/marketintel/bulletin/105569/postmortem-trading-and-hanging-orders-on-12th-april-2018",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:46:32.063021+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 2975,
+  "title": "Postmortem: Trading and hanging orders on 12th April 2018"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://zerodha.com/marketintel/bulletin/105569/postmortem-trading-and-hanging-orders-on-12th-april-2018",
+   "final_url": "https://zerodha.com/marketintel/bulletin/105569/postmortem-trading-and-hanging-orders-on-12th-april-2018",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 2975,
+   "title": "Postmortem: Trading and hanging orders on 12th April 2018"
+  }
+ ]
+}

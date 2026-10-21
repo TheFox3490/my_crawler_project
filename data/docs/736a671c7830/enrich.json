@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed blameless postmortem from trivago describing a concrete incident where all users lost access to the GitHub organization due to an accidentally deleted Azure Active Directory security group.",
+ "document_kind": "postmortem",
+ "company": "trivago",
+ "incident_date": "2021-09-07",
+ "title": "Accidental deletion of Azure Active Directory security group de-provisions all users from the trivago GitHub organization",
+ "short_description": "During a manual rights-management task, an engineer accidentally deleted the Azure Active Directory security group that controls membership of the GitHub organization github.com/trivago instead of removing a single user from it. SCIM provisioning then removed all synced user accounts (including all human organization owners) from GitHub, locking staff out of source code, pull requests and GitHub Actions for 1h 19min.",
+ "symptoms": "All employees lost access to the GitHub organization github.com/trivago and received a \"[GitHub] You've been removed from the \"trivago N.V.\" organization\" email. Users could not git pull/push, could not review or merge pull requests via the GitHub UI, and could not interact with GitHub Actions, though local development continued. Many reported the loss via Slack channels. SSH keys and Personal Access Tokens had to be re-enabled via SSO, and users had to accept a new invitation email to regain access.",
+ "root_cause": "Human error caused by a manual, repetitive task combined with missing concentration. While executing the multi-step procedure to re-invite a user (who had been auto-removed for not enabling enforced 2FA), the operator deleted the Azure Active Directory security group itself rather than removing the single user account from the group. This removed the AAD users from the \"GitHub Enterprise Application\" and de-provisioned all users of the group from GitHub via SCIM. Also, Azure Active Directory security groups have no restore option, which worsened recovery.",
+ "resolution": "Since AAD security groups cannot be restored, a new Azure Active Directory security group was created and assigned to the GitHub Enterprise Application. The SCIM sync bot account (directly assigned to the Enterprise App) was used to log in and re-promote the previous GitHub organization administrators. An email trace on Microsoft Exchange Online and the Azure GitHub Enterprise Application provisioning logs were used to build the list of de-provisioned users, who were re-added to the new security group and re-provisioned via SCIM. 430 users were re-invited; GitHub automatically restored repository and team permissions once invites were accepted. 5-10 invites failed (invite not found) and required manual removal/re-adding/re-provisioning. The prior GitHub admins were assigned directly to the Enterprise Application instead of via an AAD group to prevent recurrence.",
+ "lessons_learned": "Manual routine tasks will eventually fail and should be automated where possible; Azure Active Directory security groups have no restore option; GitHub automatically restores repository access and team roles when re-adding a previously enrolled account; GitHub admins are now assigned directly to the Enterprise Application rather than via an AAD security group so they won't be de-provisioned again if the group is deleted. Corrective actions: create regular automated backups of AAD security group membership; review users/access to AAD and consider more granular permissions and requiring re-login to a different account for destructive actions; automate the Rights Management ticket process via a self-service portal.",
+ "incident_categories": [
+  "Human Error/Operational",
+  "Authentication/Authorization",
+  "Configuration",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "GitHub",
+  "GitHub Enterprise Application",
+  "Azure Active Directory (AAD)",
+  "SCIM",
+  "SAML Single Sign-On",
+  "Microsoft Exchange Online",
+  "Slack",
+  "2FA"
+ ],
+ "key_terms": [
+  "Azure Active Directory security group",
+  "SCIM de-provisioning",
+  "GitHub Enterprise Application",
+  "organization github.com/trivago",
+  "You've been removed from the \"trivago N.V.\" organization",
+  "SAML single sign-on",
+  "2FA enforcement",
+  "Rights Management Ticket",
+  "provisioning logs",
+  "Invite not found",
+  "GitHub organization owner",
+  "email message trace"
+ ],
+ "usage": {
+  "input_tokens": 3390,
+  "output_tokens": 1400
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a Chromium bug-tracker incident report describing a concrete technical failure (Chrome Sync crashing clients) with an identified root cause, impact, and fix.",
+ "document_kind": "incident_report",
+ "company": "Google",
+ "incident_date": "2012-12-10",
+ "title": "Chrome Sync crashes on unrecognized throttled SyncDataType after quota service failure",
+ "short_description": "A faulty load balancing configuration change caused Google's per-datatype quota service to fail, so Chrome Sync Servers throttled \"all\" data types including types older clients did not understand; the Chrome client then crashed in the sync thread while parsing unknown throttled SyncDataType field numbers. The outage coincided with a Gmail outage and affected multiple services.",
+ "symptoms": "Gmail was down at the same time, and everyone's Chrome crashed in the sync thread (Chrome_SyncThread), with the process aborting via std::__throw_out_of_range / std::terminate in syncer::SyncerProtoUtil::PostClientToServerMessage (sync_protocol_error.h:65). Multiple duplicate issues were merged (165152, 165156, 165157, 165161, 165162, 165163, 165166, 165168, 165176, 165308, 163267). Crashes lacked chrome://crashes entries. The crash affected everything and appeared in versions before and during the outage.",
+ "root_cause": "A faulty load balancing configuration change to a core piece of Google infrastructure caused the quota service (which enforces per-datatype sync quotas) to experience traffic problems. Chrome Sync Servers reacted too conservatively by telling all clients to throttle \"all\" data types, including data types some clients do not support yet (especially stable clients). On the client, ConvertErrorPBToLocalType() called GetModelTypeFromSpecificsFieldNumber(), which returns UNSPECIFIED (== 0) for unknown protobuf field numbers; the EnumSet template (defined from FIRST_REAL_MODEL_TYPE, non-zero) computed a negative offset and threw an out_of_range error. This path had NOTREACHED() so it lacked unit test coverage.",
+ "resolution": "A server-side fix prevented sending throttled datatypes unknown to clients. Client-side, revision r172232 (\"[Sync] Handle invalid specifics field numbers gracefully\") changed GetModelTypeFromSpecificsFieldNumber() to not NOTREACHED() on an unknown field number, having callers compare the return value to UNSPECIFIED and handle it. This was merged to M24 (r172389, merge-merged-1312) and verified in 25.0.1357.0 canary (no crashes found in 1357 vs. some in 1354). A follow-up r172816 changed NOTREACHED() to DLOG(WARNING) and added tests. The issue was marked Fixed.",
+ "lessons_learned": "Add unit test coverage for the previously NOTREACHED() code path; use a separate function for \"untrusted\" input and handle the unknown case appropriately; the server sending down unknown/invalid field numbers is a valid event, so NOTREACHED() was replaced with DLOG(WARNING); prevent the server from sending throttled types unknown to the client. M23 merge was considered unnecessary given the server-side fix.",
+ "incident_categories": [
+  "Configuration",
+  "Application",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Chrome",
+  "Chrome Sync (syncer)",
+  "Gmail",
+  "protobuf",
+  "libc++abi",
+  "Chrome_SyncThread"
+ ],
+ "key_terms": [
+  "SyncDataType",
+  "throttled types",
+  "GetModelTypeFromSpecificsFieldNumber",
+  "ConvertErrorPBToLocalType",
+  "SyncerProtoUtil::PostClientToServerMessage",
+  "std::__throw_out_of_range",
+  "quota service",
+  "load balancing configuration",
+  "NOTREACHED",
+  "EnumSet",
+  "UNSPECIFIED",
+  "FIRST_REAL_MODEL_TYPE"
+ ],
+ "usage": {
+  "input_tokens": 5072,
+  "output_tokens": 2392
+ }
+}

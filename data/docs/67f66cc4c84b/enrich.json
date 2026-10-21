@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is PagerDuty's official postmortem of a concrete production outage in which degraded peering caused two datacenters to go offline and the notification dispatch system to lose quorum.",
+ "document_kind": "postmortem",
+ "company": "PagerDuty",
+ "incident_date": "2013-04-13",
+ "title": "PagerDuty notification outage from shared peering point failure between two AWS regions",
+ "short_description": "Two of PagerDuty's three datacenters (both AWS regions) went offline when a peering point they unknowingly shared in Northern California experienced network instability, causing high latency and connectivity loss. The remaining third datacenter (Linode) could not alone provide service, so PagerDuty lost its ability to dispatch notifications for 18 minutes (8:35am–8:53am) because the dispatch system could not establish quorum.",
+ "symptoms": "Delays in notifications and 500s on API endpoints; increased latency and error rates for notifications starting around 8:18am; complete loss of notification dispatch at 8:35am when quorum could not be established; the events API was still able to accept events. AWS reported connectivity issues began at 7:57am and ended at 9:23am due to a degrading peering point in Northern California.",
+ "root_cause": "A peering point in Northern California shared by two of PagerDuty's three datacenters degraded, taking both AWS-region datacenters offline simultaneously. Although the three datacenters were chosen for physical separation and no dependency among them, two shared a common peering point. The architecture was designed to survive a single datacenter failure but not the simultaneous failure of two. A contributing factor was a misconfiguration on the coordinator service that prevented quick recovery.",
+ "resolution": "At 8:53am the notification dispatch system was able to reach quorum and started processing all queued notifications; the underlying connectivity issue at the Northern California peering point ended at 9:23am per AWS. Failed coordinator processes were restarted manually during the outage.",
+ "lessons_learned": "Short term: add more logging aggregated into a single searchable source; add a process watcher to automatically restart coordinator processes (previously restarted manually); build a dashboard showing inter-host connectivity. Long term: train staff on Cassandra and ZooKeeper; investigate moving off one of the AWS regions and carefully pick a new hosting provider/datacenter to avoid a single point of failure.",
+ "incident_categories": [
+  "Network",
+  "Configuration",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter",
+  "Network Provider",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "AWS",
+  "Linode",
+  "Cassandra",
+  "ZooKeeper",
+  "notification dispatch system",
+  "coordinator service",
+  "events API",
+  "quorum"
+ ],
+ "key_terms": [
+  "peering point",
+  "Northern California",
+  "quorum",
+  "network latency",
+  "connectivity issue",
+  "notification dispatch system",
+  "coordinator service",
+  "AWS regions",
+  "Sev-1",
+  "Sev-2",
+  "500s",
+  "coordinator misconfiguration"
+ ],
+ "usage": {
+  "input_tokens": 2112,
+  "output_tokens": 1084
+ }
+}

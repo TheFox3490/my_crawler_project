@@ -1,0 +1,48 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Turso's official postmortem of a concrete incident where empty backup identifiers caused a data leak and, after the fix, possible data loss in free tier databases.",
+ "document_kind": "postmortem",
+ "company": "Turso",
+ "incident_date": "2023-12-04",
+ "title": "Data leak and loss in some free tier databases via empty backup identifiers",
+ "short_description": "A bug in Turso's database migration process caused 0.07% of free tier databases to be configured with an empty backup identifier, so they shared a single backup storage bucket (s3://bucket//). When such databases were recreated from backup, this caused both a data leak and data loss, and the conservative fix discarded writes made after December 1st.",
+ "symptoms": "Affected databases were pointing to a shared backup location (s3://bucket// instead of s3://bucket/backup_id/) and shared one backup storage bucket. When these databases failed to scale back from zero, they were recreated from the shared null-ID location rather than their own snapshot, leaking and losing data. The issue was reported on December 4th 8:10 AM UTC. 0.07% of managed databases were affected.",
+ "root_cause": "A change made on November 20th allowed an empty backup identifier to be used, and a bug in the process used to migrate databases to newer versions caused some newly created databases to be configured with an empty backup identifier. This made those databases point to a shared backup bucket (s3://bucket//, the null ID). On December 1st, internal procedures led to those shared backups being used to recreate databases; when some of these databases later failed to scale back to one, recreation happened from the shared location.",
+ "resolution": "The issue was fixed on December 4th 9:17 AM UTC by re-running the migration with the correct parameters and recreating the affected databases from their December 1st backup using the correct backup ID. Because data past December 1st was considered shared between those databases, any writes done after that point were discarded. Affected databases were identified by querying metadata for the faulty backup ID, and object store buckets were scanned to confirm no other databases were affected.",
+ "lessons_learned": "Turso committed to internal process improvements and mechanism improvements to ensure this never happens again, diverting a majority of engineering efforts to prevent future data loss and data leaks (their #0 goal). They noted several big-ticket items identified and already fixed and/or planned to be fixed ASAP, acknowledged the incident and pain caused to customers, and said they would be more rigorous about how they handle data and prevent these issues, with a focus going into the new year on better features for data isolation and multi-tenancy.",
+ "incident_categories": [
+  "Database",
+  "Configuration",
+  "Data Integrity/Corruption",
+  "Security/DDoS",
+  "Human Error/Operational",
+  "Deployment"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Turso",
+  "fly.io",
+  "S3"
+ ],
+ "key_terms": [
+  "empty backup identifier",
+  "null ID",
+  "s3://bucket//",
+  "backup storage bucket",
+  "scale to zero",
+  "recreate from S3 backup",
+  "database migration",
+  "backup ID",
+  "free tier databases",
+  "data leak",
+  "data loss"
+ ],
+ "usage": {
+  "input_tokens": 1851,
+  "output_tokens": 1272
+ }
+}

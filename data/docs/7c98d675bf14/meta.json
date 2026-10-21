@@ -1,0 +1,81 @@
+{
+ "doc_id": "7c98d675bf14",
+ "url": "https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/",
+ "wayback_url": "https://web.archive.org/web/20220529044310/https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/",
+ "name": "Basecamp",
+ "title": null,
+ "description": "In November 2018 a database hit the integer limit, leaving the service in read-only mode. Same-day status update during the incident: signalvnoise.com.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:49:40.348852+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 3914,
+  "title": "Postmortem on the read-only outage of Basecamp on November 9th, 2018 - Signal v. Noise"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220529044310id_/https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/",
+   "final_url": "https://web.archive.org/web/20220529044310id_/https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20220529044310",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20231206235142id_/https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/",
+   "final_url": "https://web.archive.org/web/20231206235142id_/https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20231206235142",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20190817103702id_/https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/",
+   "final_url": "https://web.archive.org/web/20190817103702id_/https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20190817103702",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 3914,
+   "title": "Postmortem on the read-only outage of Basecamp on November 9th, 2018 - Signal v. Noise"
+  }
+ ]
+}

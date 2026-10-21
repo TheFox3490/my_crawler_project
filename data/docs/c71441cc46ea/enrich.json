@@ -1,0 +1,50 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a detailed third-party analysis of a concrete outage: the 1990 AT&T long-distance network collapse caused by a C software bug, describing symptoms, root cause and lessons.",
+ "document_kind": "external_analysis",
+ "company": "AT&amp;T",
+ "incident_date": "1990-01-15",
+ "title": "1990 AT&amp;T Long Distance Network Collapse (4ESS switch race condition)",
+ "short_description": "A one-line bug in the recovery software of all 114 4ESS switches — a C break statement inside an if clause nested in a case of a switch statement — caused closely timed signalling messages to overwrite crucial communications data, triggering cascading switch resets that collapsed the AT&amp;T long-distance network for nine hours, blocking over 50 million calls.",
+ "symptoms": "At 2:25pm on January 15, 1990 red warning signals spread across the Network Operations Center display as the malfunction leapfrogged from switching center to switching center. Standard recovery procedures failed; for nine hours roughly 50% of calls placed through AT&amp;T did not go through, with over 50 million calls blocked. Service stabilized by 11:30pm when traffic loads were low enough. AT&amp;T alone lost more than $60 million in unconnected calls, plus unmeasured losses to airlines, hotels and rental car agencies.",
+ "root_cause": "In early December a software upgrade to speed processing of certain messages was installed on all 114 switches; it passed layers of testing but inadvertently included a one-line bug in the recovery software: a C `break` statement inside an `if` clause nested within a `switch` case. During a routine four-second maintenance reset, the New York switch distributed its backed-up resumption messages and sent two closely timed messages (less than ten milliseconds apart). Because the first message had not yet been processed, the receiving switch's software took the `else`/`break` path, dropped out of the case statement and ran optional parameter work that overwrote crucial communications data. Error-correction software detected the overwrite and reset the switch; the same pair of closely timed messages then shut down the backup processor too, and the recovering switch propagated this cycle of resets network-wide.",
+ "resolution": "A team of 100 technicians worked backwards through the data to identify the defect, tracing it to the New York switch and the software upgrade. The network was stabilized at 11:30pm once call loads dropped low enough to break the cascading cycle. (No further specific fix details are given in the document.)",
+ "lessons_learned": "Simple software errors can remain undetected despite rigorous and layered testing (the bug survived the busy Christmas season). The incident showed that bugs in self-healing software can bring down healthy systems and that all modules of a \"paranoid democracy\" can go \"crazy\" at once, and highlighted the difficulty of detecting obscure load- and time-dependent defects. Contributing factors cited: the use of C programs and compilers (a more structured language with stricter compilers would have made the defect obvious), and the routine practice of allowing switches to shut down and reset themselves (more fault-tolerant hardware/software could have reduced the effects). Despite this, AT&amp;T's attention to hardware survivability and testing made such severe disruptions rare.",
+ "incident_categories": [
+  "Application",
+  "Configuration",
+  "Human Error/Operational",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Network Provider",
+  "Bare-metal",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "4ESS electronic switches",
+  "Common Channel Signaling System No. 7 (SS7)",
+  "C programming language",
+  "AT&amp;T long-distance network",
+  "Network Operations Center (Bedminster, N.J.)"
+ ],
+ "key_terms": [
+  "break statement bug",
+  "race condition",
+  "4ESS switch",
+  "Common Channel Signaling System No. 7",
+  "maintenance reset",
+  "closely timed messages",
+  "overwrite of communications data",
+  "cascading switch resets",
+  "self-healing software",
+  "paranoid democracy",
+  "backup processor",
+  "50 million calls blocked"
+ ],
+ "usage": {
+  "input_tokens": 3043,
+  "output_tokens": 1139
+ }
+}

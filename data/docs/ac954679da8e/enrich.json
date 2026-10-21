@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is an official AWS postmortem describing the June 29, 2012 power-related outage in US East-1, including cause, impact, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Amazon (AWS)",
+ "incident_date": "2012-06-29",
+ "title": "AWS US East-1 datacenter generator failure causing power loss and service disruption",
+ "short_description": "During a large electrical storm in Northern Virginia, a voltage spike caused one US East-1 datacenter supporting a single Availability Zone to fail transferring to backup generators because the generators did not provide stable voltage. Servers ran on UPS until the UPSs depleted and power was lost, taking down EC2, EBS, RDS and ELB resources in that Availability Zone and degrading regional control planes.",
+ "symptoms": "A voltage spike at 7:24pm PDT triggered generator transfer; in one datacenter the generators started but each independently failed to provide stable voltage and did not pick up the load, so servers ran on UPS. Utility power failed a second time at 7:57pm PDT with the same failed transfer. UPSs depleted and servers began losing power at 8:04pm PDT, with full facility power restored only by 8:24pm PDT. Approximately 7% of EC2 instances in US East-1 were offline, plus a comparable share of EBS volumes; single-AZ RDS instances became unavailable. EC2/EBS/RDS/ELB control planes degraded Region-wide: from 8:04pm to 9:10pm PDT customers could not launch new EC2 instances, create EBS volumes, or attach volumes in any AZ. Some Multi-AZ RDS instances failed over, and a small number did not due to a bug. ELB control plane backlogged, delaying recovery.",
+ "root_cause": "Triggered by a large-scale electrical storm causing utility power fluctuations and a voltage spike in the electrical switching equipment of two datacenters supporting one Availability Zone. In one datacenter, the backup generators started but each independently failed to provide stable voltage when brought into service, so they did not pick up the load even though they had passed load tests two months earlier (May 12) and weekly power-on tests and were less than two years old. Contributing factors: EC2/EBS control planes could not rapidly fail over to a new primary datastore and flipped to read-only requiring manual assessment/hand-managed failover; an ELB bug caused a flood of scale-up requests that backlogged a shared regional ELB control plane queue; a Multi-AZ RDS failover software bug (introduced in April via storage failure handling changes) triggered a failsafe requiring manual intervention; and a bottleneck in the server booting process extended recovery times.",
+ "resolution": "Backup generator power was stabilized about ten minutes after servers began losing power; UPSs were restarted and power restoration began at 8:14pm PDT, with full facility power at 8:24pm PDT. The generators then ran flawlessly for over 30 hours until utility power was restored. EC2/EBS control plane functionality was restored Region-wide at 9:10pm PDT. Most EC2 instances came back online between 11:15pm PDT and just after midnight; the majority of EBS servers were up by 12:25am PDT Saturday and 90% of outstanding volumes were turned over to customers by 2:45am PDT. Most affected Single-AZ RDS instances were online by 10pm PDT and most remaining Multi-AZ failovers were completed by 11:00pm PDT. The equipment will be repaired, recertified, and retested at full load or replaced.",
+ "lessons_learned": "Prior to completing the engineering work, lengthen the time the electrical switching equipment gives generators to reach stable power before assessing readiness, and expand the power quality tolerances allowed when deciding to switch load to generators. Expand onsite 24x7 engineering staff so the switch to generator can be completed manually before UPSs discharge. Remove the server booting bottleneck to improve recovery times. Address the EC2/EBS control plane datastore failover so the flip to a new primary can happen automatically instead of requiring manual assessment. Break ELB processing into multiple queues to improve throughput for time-sensitive actions like traffic shifts and develop backup DNS re-weighting to shift ELB traffic away from an impacted AZ without contacting the control plane. Improve speed of processing recovered EBS volumes; a mitigation for the Multi-AZ RDS failover bug is in test and will roll out to production in the coming weeks.",
+ "incident_categories": [
+  "Hardware",
+  "Capacity",
+  "Data Integrity/Corruption",
+  "Application",
+  "Configuration",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "AWS US East-1",
+  "Availability Zones",
+  "Elastic Compute Cloud (EC2)",
+  "Elastic Block Store (EBS)",
+  "Relational Database Service (RDS)",
+  "Elastic Load Balancer (ELB)",
+  "Uninterruptable Power Supply (UPS)",
+  "backup generators",
+  "DNS"
+ ],
+ "key_terms": [
+  "generator failed to provide stable voltage",
+  "voltage spike",
+  "utility power failure",
+  "electrical switching equipment",
+  "UPS depletion",
+  "Single-AZ RDS unavailable",
+  "Multi-AZ RDS failover bug",
+  "EC2/EBS control plane read-only failover",
+  "ELB control plane backlog",
+  "EBS inconsistent state",
+  "US East-1 Availability Zone",
+  "server booting bottleneck"
+ ],
+ "usage": {
+  "input_tokens": 4571,
+  "output_tokens": 1770
+ }
+}

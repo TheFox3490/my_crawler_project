@@ -1,0 +1,50 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a Duo incident report describing a concrete outage on the DUO1 deployment with root cause, impact and remediation details.",
+ "document_kind": "incident_report",
+ "company": "Duo",
+ "incident_date": "2018-08-29",
+ "title": "DUO1 deployment capacity outage caused by database connection queue backlog",
+ "short_description": "From 14:11 to 15:13 UTC on August 29, 2018, the DUO1 deployment suffered performance degradation causing increased authentication latency and intermittent request timeouts. The application queued requests while waiting for a database connection, and the built-up backlog overloaded the insufficient database capacity, producing a cascading failure.",
+ "symptoms": "Elevated authentication latency and intermittent request timeouts for all customer applications protected by Duo on DUO1 from 14:11 to 15:13 UTC. An elevated number of slow and/or failed authentication requests. Affected services: Core Authentication Service, Push Delivery, Phone Call Delivery, SMS Message Delivery. Request limits proved ineffective, and the database could not recover even after traffic subsided and limits were in place.",
+ "root_cause": "A combination of factors (types of requests, background jobs, inefficient queries, automatic retry mechanisms) all contributing to capacity issues on the insufficiently sized database. Specifically, the way the application queues requests while waiting for a database connection allowed a large backlog to build up, so the database could not recover as it tried to process the backlog. Inadequate capacity planning and monitoring contributed; a recent software release had been an earlier contributor on August 20th, but the August 29th issue occurred without a new deployment.",
+ "resolution": "Applied request limits to manage inbound request influx (proved ineffective), then identified the queue backlog and flushed the queues on each application server, which immediately began to stabilize the platform. Implemented a max limit on the request queue so excess requests are proactively rejected instead of queued. Migrated a number of customer accounts off DUO1 for additional capacity, planned to double DUO1 database capacity on September 1st at 11:00 UTC, and re-architected the database tier to home customers to specific database servers.",
+ "lessons_learned": "Set up monitoring for request queue depth so the team is alerted when it starts to back up (a leading indicator). Incorporate lessons learned from these outages into ongoing capacity planning to ensure deployments always operate with necessary headroom. Re-architecting the database tier to allow adding capacity on demand per customer without affecting others, prioritized for production in Q4 2018.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Performance/Latency",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Duo",
+  "DUO1 deployment",
+  "Core Authentication Service",
+  "Push Delivery",
+  "Phone Call Delivery",
+  "SMS Message Delivery",
+  "database connection queue"
+ ],
+ "key_terms": [
+  "DUO1",
+  "request queue",
+  "database connection",
+  "cascading failure",
+  "capacity planning",
+  "increased authentication latency",
+  "request timeouts",
+  "queue depth monitoring",
+  "request limits",
+  "software rollback",
+  "inefficient queries",
+  "automatic retry mechanisms"
+ ],
+ "usage": {
+  "input_tokens": 2341,
+  "output_tokens": 1369
+ }
+}

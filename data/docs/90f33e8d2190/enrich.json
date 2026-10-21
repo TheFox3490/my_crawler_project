@@ -1,0 +1,38 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": false,
+ "relevance_reason": "This document is an IERS Bulletin C announcement of an upcoming leap second, not a description of a technical incident, outage or failure.",
+ "document_kind": "not_incident",
+ "company": "International Earth Rotation and Reference Systems Service (IERS), Earth Orientation Center, Observatoire de Paris",
+ "incident_date": null,
+ "title": "IERS Bulletin C 52: announcement of a positive leap second on 1 January 2017",
+ "short_description": "IERS Bulletin C 52 announces that a positive leap second will be inserted at the end of December 2016, so that the UTC second markers include 2016 December 31, 23h 59m 60s before 2017 January 1, 0h 0m 0s. No failure or incident is described; the document only communicates the scheduled UTC time step.",
+ "symptoms": "",
+ "root_cause": "",
+ "resolution": "",
+ "lessons_learned": "",
+ "incident_categories": [],
+ "infrastructure": [],
+ "tech_stack": [
+  "UTC",
+  "TAI",
+  "UT1-TAI",
+  "IERS Bulletin C"
+ ],
+ "key_terms": [
+  "leap second",
+  "UTC time step",
+  "2016 December 31 23h 59m 60s",
+  "2017 January 1 0h 0m 0s",
+  "UTC-TAI = -37s",
+  "UTC-TAI = -36s",
+  "Bulletin C 52",
+  "IERS",
+  "Earth Orientation Center",
+  "Christian Bizouard"
+ ],
+ "usage": {
+  "input_tokens": 1562,
+  "output_tokens": 1079
+ }
+}

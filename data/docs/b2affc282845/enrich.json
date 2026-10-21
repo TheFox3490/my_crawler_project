@@ -1,0 +1,41 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "A detailed first-person technical postmortem of a real incident where Google's Code Jam mail system sent a notification email more than 20 times to 2013 registrants.",
+ "document_kind": "postmortem",
+ "company": "Google",
+ "incident_date": null,
+ "title": "Code Jam 2014 registration email sent 20+ times to 2013 registrants",
+ "short_description": "A bug introduced during a refactoring of Google's Code Jam mail system caused the \"Registration Now Open for Google Code Jam 2014!\" email to be sent more than 20 times to a large number of 2013 registrants. The MailCheckWorker cron job found notifications still marked \"Waiting\" instead of \"Sending\", so it repeatedly restarted the same send.",
+ "symptoms": "A large number of Code Jam 2013 registrants received the same \"Registration Now Open for Google Code Jam 2014!\" email more than 20 times. The looping was only stopped after being alerted by a contestant and manually shutting down the system; it repeated several dozen times over hours.",
+ "root_cause": "A bug crept into a refactoring of the custom mail system built on App Engine's mail API. In the App Engine datastore, a \"notification\" object has a status of \"Waiting\", \"Sending\", or \"Sent\". The MailCheckWorker cron job should have marked notifications \"Sending\" once it started sending and \"Sent\" once all emails were sent, but after the refactoring it failed to mark them \"Sending\". Because the status update was not atomic with the sending, the cron job kept finding the same \"Waiting\" notifications and restarted the send each time it ran. Smaller-scale tests had always finished within a minute, so the worker only ever saw a \"Sent\" notification and never triggered the bug.",
+ "resolution": "The system was manually stopped after a contestant alerted the team. No permanent fix is described in the document.",
+ "lessons_learned": "The team committed to working hard to make sure this does not happen again. The incident highlights that tests run only at small scale (finishing within a minute) failed to exercise the long-running, multi-step state transition.",
+ "incident_categories": [
+  "Application",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "App Engine mail API",
+  "App Engine datastore",
+  "MailCheckWorker cron job",
+  "notification object with status property"
+ ],
+ "key_terms": [
+  "MailCheckWorker",
+  "notification status Waiting/Sending/Sent",
+  "cron job",
+  "non-atomic status update",
+  "mail system refactoring",
+  "Code Jam 2014",
+  "duplicate email",
+  "App Engine mail API"
+ ],
+ "usage": {
+  "input_tokens": 1667,
+  "output_tokens": 1012
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "doc_id": "de97a4858219",
+ "url": "https://m.signalvnoise.com/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/",
+ "wayback_url": "https://web.archive.org/web/20220530044506/https://m.signalvnoise.com/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/",
+ "name": "Basecamp",
+ "title": null,
+ "description": "In November 2018 a database hit the integer limit, leaving the service in read-only mode. Same-day status update during the incident: signalvnoise.com.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": true,
+ "final_url": "https://m.signalvnoise.com/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:49:41.766229+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 4487,
+  "title": "Update on Basecamp 3 being stuck in read-only as of Nov 8, 9:22am CST - Signal v. Noise"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220530044506id_/https://m.signalvnoise.com/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/",
+   "final_url": "https://web.archive.org/web/20220530044506id_/https://m.signalvnoise.com/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20220530044506",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20240110102404id_/https://m.signalvnoise.com/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/",
+   "final_url": "https://web.archive.org/web/20240110102404id_/https://m.signalvnoise.com/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20240110102404",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20190211164428id_/https://m.signalvnoise.com/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/",
+   "final_url": "https://web.archive.org/web/20190211164428id_/https://m.signalvnoise.com/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20190211164428",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://m.signalvnoise.com/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 4487,
+   "title": "Update on Basecamp 3 being stuck in read-only as of Nov 8, 9:22am CST - Signal v. Noise"
+  }
+ ]
+}

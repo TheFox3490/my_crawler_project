@@ -1,0 +1,39 @@
+{
+ "doc_id": "6b9d5d28f36d",
+ "url": "https://github.blog/news-insights/the-library/downtime-last-saturday/",
+ "wayback_url": null,
+ "name": "GitHub",
+ "title": null,
+ "description": "During an aggregation-switch ISSU upgrade, terminating an agent on one switch left the link up just long enough for the peer's MLAG failover to use the disruptive (rather than stateful) path, freezing the network for ~90 seconds. That spike caused fileserver Pacemaker/Heartbeat/DRBD pairs in different racks to exceed their heartbeats and STONITH each other, leaving many active/passive pairs with both nodes powered off; recovery required identifying the previously-active node from logs for each pair and took >5 hours.",
+ "category": "Conflicts",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://github.blog/news-insights/the-library/downtime-last-saturday/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:27.795065+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 11193,
+  "title": "Downtime last Saturday - The GitHub Blog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://github.blog/news-insights/the-library/downtime-last-saturday/",
+   "final_url": "https://github.blog/news-insights/the-library/downtime-last-saturday/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 11193,
+   "title": "Downtime last Saturday - The GitHub Blog"
+  }
+ ]
+}

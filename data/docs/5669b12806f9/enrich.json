@@ -1,0 +1,40 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a live incident status page describing ongoing issues and delays in evaluating triggers that impacted query performance and alerting.",
+ "document_kind": "status_update",
+ "company": "Honeycomb",
+ "incident_date": "2022-08-01",
+ "title": "Honeycomb trigger evaluation delays impacting Trigger & SLO Alerting",
+ "short_description": "Honeycomb experienced issues and delays in evaluating triggers, degrading query performance and Trigger & SLO Alerting. The issue was not transient, reoccurred over the day, and was traced to hosts with bad performance, which were replaced to re-stabilize trigger runs.",
+ "symptoms": "Possible delays and issues in evaluating triggers; degraded trigger performance; trigger runs became unstable and the issue was not transient, starting again after appearing to recover. Performance was not fully back to usual but was within acceptable ranges. Affected ui.honeycomb.io - US1 Trigger & SLO Alerting.",
+ "root_cause": "Identified hosts having bad performance, which were replaced. Several contributing factors were suspected but not yet solidly confirmed at the time of the updates; the underlying cause was still being investigated.",
+ "resolution": "Replaced the hosts exhibiting bad performance, which re-stabilized trigger runs, and continued monitoring to confirm the issue was transient and fully resolved.",
+ "lessons_learned": "",
+ "incident_categories": [
+  "Performance/Latency",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "ui.honeycomb.io",
+  "Triggers",
+  "SLO Alerting"
+ ],
+ "key_terms": [
+  "trigger evaluation delays",
+  "trigger performance",
+  "SLO alerting",
+  "trigger runs",
+  "US1",
+  "ui.honeycomb.io",
+  "bad performing hosts",
+  "query performance"
+ ],
+ "usage": {
+  "input_tokens": 1376,
+  "output_tokens": 807
+ }
+}

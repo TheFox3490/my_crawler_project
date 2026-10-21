@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed technical postmortem of a concrete 4-hour Platform.sh EU outage, describing the cause, symptoms, and resolution.",
+ "document_kind": "postmortem",
+ "company": "Platform.sh",
+ "incident_date": "2016-08-18",
+ "title": "Platform.sh EU region 4-hour outage during orchestration software maintenance",
+ "short_description": "During a scheduled maintenance to upgrade the orchestration software in Platform.sh's EU region, gateways were restarted before the orchestration software had fully started, causing websites to go down. Recovery was delayed by a Kazoo library bug that dropped ZooKeeper connections when the pipe buffer (64k queries) filled with EPIPE errors, and then by an oversized ZooKeeper node exceeding the max buffer size.",
+ "symptoms": "Git servers and UI down from 19:00 to 19:30 UTC; websites down from 19:30 UTC to 23:30 UTC (4 hours total). Gateways restarted and emptied their in-memory list of applications, then could not fetch it because the orchestration software was not available. Orchestration software randomly dropped connections to ZooKeeper; strace showed many EPIPE errors. After the Kazoo fix, drops became consistent instead of random; one ZooKeeper node exceeded the max node size. No data integrity issue — the environments holding applications were still working fine.",
+ "root_cause": "Three issues: (1) Gateways were restarted without waiting for the orchestration software to fully start. (2) Kazoo library bug: its internal pipe(2) buffer (64k, 1 byte per item) filled during startup when the software created an ephemeral &owner node under every ~1 million ZooKeeper nodes to acquire a global lock, causing os.write to fail with EPIPE and close the ZooKeeper connection (too many concurrent queries). (3) A ZooKeeper node was over the max node size/buffer. The large ZooKeeper node sizes also went unmonitored.",
+ "resolution": "Added a semaphore lock in the Kazoo client to write at most 1000 items to the pipe buffer before waiting for a free slot (exploring raising it to 64k); deployed to production at 23:15 UTC. Increased ZooKeeper max buffer size, restarted, and everything came back at 23:30 UTC.",
+ "lessons_learned": "Implemented automated checks to ensure the orchestration software is fully started before doing anything else during upgrades. Preparing and sent pull requests upstream to fix the Kazoo bug (and others) so it does not affect others. Added monitoring of node sizes: an alert is sent when a node size reaches 90% of ZooKeeper's max buffer size, with remediation (delete runaway nodes/fix software, or increase max buffer and split nodes; compression on ZooKeeper nodes was added to reduce sizes).",
+ "incident_categories": [
+  "Application",
+  "Human Error/Operational",
+  "Capacity",
+  "Third-party dependency",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service",
+  "Virtualization/Hypervisor"
+ ],
+ "tech_stack": [
+  "ZooKeeper",
+  "Kazoo",
+  "strace",
+  "platform.sh gateways",
+  "orchestration software"
+ ],
+ "key_terms": [
+  "EPIPE",
+  "Kazoo pipe buffer",
+  "64k pipe buffer",
+  "ephemeral node",
+  "&owner node",
+  "global lock",
+  "ZooKeeper max buffer size",
+  "semaphore lock",
+  "orchestration software startup",
+  "gateways restart",
+  "1 million ZooKeeper nodes",
+  "os.write"
+ ],
+ "usage": {
+  "input_tokens": 2720,
+  "output_tokens": 961
+ }
+}

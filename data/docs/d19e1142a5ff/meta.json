@@ -1,0 +1,53 @@
+{
+ "doc_id": "d19e1142a5ff",
+ "url": "https://flowdock-resources.s3.amazonaws.com/legal/Flowdock-RCA-For-Incident-On-2020-04-21.pdf",
+ "wayback_url": "https://web.archive.org/web/20220704223244/https://flowdock-resources.s3.amazonaws.com/legal/Flowdock-RCA-For-Incident-On-2020-04-21.pdf",
+ "name": "Flowdock",
+ "title": null,
+ "description": "Flowdock instant messaging was unavailable for approx 24 hrs between April 21-22 2020. The COVID-19 pandemic caused a sudden and drastic increase in working from home, which caused a higher usage of Flowdock, which caused high CPU usage, which caused the application database to hang. Some user data was permanently lost.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20200915190423id_/https://flowdock-resources.s3.amazonaws.com/legal/Flowdock-RCA-For-Incident-On-2020-04-21.pdf",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20200915190423",
+ "fetched_at": "2026-10-21T19:01:18.874407+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 7866,
+  "title": ""
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220704223244id_/https://flowdock-resources.s3.amazonaws.com/legal/Flowdock-RCA-For-Incident-On-2020-04-21.pdf",
+   "final_url": "https://web.archive.org/web/20220704223244id_/https://flowdock-resources.s3.amazonaws.com/legal/Flowdock-RCA-For-Incident-On-2020-04-21.pdf",
+   "status": 429,
+   "error": null,
+   "snapshot": "20220704223244",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20200915190423id_/https://flowdock-resources.s3.amazonaws.com/legal/Flowdock-RCA-For-Incident-On-2020-04-21.pdf",
+   "final_url": "https://web.archive.org/web/20200915190423id_/https://flowdock-resources.s3.amazonaws.com/legal/Flowdock-RCA-For-Incident-On-2020-04-21.pdf",
+   "status": 200,
+   "error": null,
+   "snapshot": "20200915190423",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 7866,
+   "title": ""
+  }
+ ]
+}

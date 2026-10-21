@@ -1,0 +1,53 @@
+{
+ "doc_id": "a27ca3043590",
+ "url": "https://slackhq.com/this-was-not-normal-really",
+ "wayback_url": "https://web.archive.org/web/20181208123409/https://slackhq.com/this-was-not-normal-really",
+ "name": "Slack",
+ "title": null,
+ "description": "A combination of factor results in a large number of Slack's users being disconnected to the server. The subsequent massive disconnection-reconnection process exceeded the database capacity and caused cascading connection failures, leading to 5% of Slack's users not being able to connect to the server for up to 2 hours.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://slackhq.com/this-was-not-normal-really",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:50:28.662387+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 5837,
+  "title": "This was not normal. Really. | The Official Slack Blog"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20181208123409id_/https://slackhq.com/this-was-not-normal-really",
+   "final_url": "https://web.archive.org/web/20181208123409id_/https://slackhq.com/this-was-not-normal-really",
+   "status": 429,
+   "error": null,
+   "snapshot": "20181208123409",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://slackhq.com/this-was-not-normal-really",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 5837,
+   "title": "This was not normal. Really. | The Official Slack Blog"
+  }
+ ]
+}

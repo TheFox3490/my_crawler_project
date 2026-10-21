@@ -1,0 +1,63 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Epic Games' official postmortem of the February 3-4, 2018 Fortnite outages triggered by extreme load at 3.4M concurrent users, detailing multiple concrete technical incidents and their causes.",
+ "document_kind": "postmortem",
+ "company": "Epic Games",
+ "incident_date": "2018-02-04",
+ "title": "Fortnite service outages at 3.4M concurrent users (February 3-4, 2018)",
+ "short_description": "Fortnite hitting a new peak of 3.4 million concurrent players caused extreme load that triggered 6 incidents over a weekend, with partial and total service disruptions across the MCP database, Account Service, XMPP, and cloud/IP capacity. Multiple services degraded or went fully down, blocking matchmaking, sign-in/out, and social presence.",
+ "symptoms": "MCP matchmaking shard queued writes waiting on writer resources, with db update times spiking to 40k+ ms per operation, blocking MCP threads and causing unusually long wait times for matchmaking and all other operations; db process became unresponsive requiring manual primary failover multiple times per hour. Account Service: Nginx saturated by Memcached instability, missed health checks caused the load balancer to pull all nodes out of rotation (full service downtime), sign-in/out mostly blocked and Epic Games Launcher signed players out with an error. XMPP: presence flow paralyzed, users showed as offline in UI (\"dark room\") even though they connected. Cloud capacity: hit the total instance limit in the region plus API rate limits. IP exhaustion: ran out of usable IPs in /24 subnets, extending load balancer recovery times.",
+ "root_cause": "Multiple contributing causes under extreme load. MCP: the matchmaking shard (a single MongoDB shard/collection) began queuing writes waiting on available writer resources, spiking db update times past 40k ms and blocking MCP threads; the root cause of the write queueing was unclear. MCP thread configuration: a pre-launch packaging bug limited available service threads below safe defaults; a performance pass corrected it, but in live production it caused db connection pool starvation (latency doubled from ms to seconds) diagnosed via real-time CPU sampling, unlike pre-production. Account Service: Memcached failed under load due to network and connection saturation; Nginx got stuck on 100ms Memcached timeouts, ran out of worker threads and couldn't serve other traffic, and missed health checks pulled all nodes out of rotation. XMPP: a recently introduced memory leak left it unstable, and the landrush of reconnecting users during failover killed a Friends Service load balancer on the critical path; the ELB could not recover quickly due to failover specifics and an outdated network configuration where the ELB subnet was short on free IPs. Supporting factors: /24 subnets (251 usable IPs) exhausted by shared subnets, instance changes and scaling; hitting the region's total instance limit and API rate limits.",
+ "resolution": "MCP: repeated manual primary failovers (multiple times per hour) to restore functionality, each causing a brief matchmaking instability window. MCP thread configuration: rolled back to the previous thread pool configuration. Account Service: mitigated during the incident; planned fixes included leveraging Level 7 routing in ALB to send non-verify traffic directly to the Java application, significantly increasing Memcached capacity, and removing the Nginx + Memcached component. XMPP: immediately failed over to a ready stand-by cluster via a green/blue deployment flipping all traffic to another set of endpoints. Capacity/IP: monitoring alerted quickly and service limits were adjusted and components shifted without interruption.",
+ "lessons_learned": "Identify and resolve the root cause of DB performance issues (Mongo experts flown on-site). Optimize/reduce/eliminate unnecessary backend calls (redundant entitlement verification, per-player session register/unregister, deferring XMPP connections, faster social feature recovery). Optimize matchmaking session data storage, prototyping in-memory databases and shardable data structures. Improve operational excellence (tools to compare API call patterns between builds, weekly performance reviews, expanded monitoring/alerting, better post-mortems). Improve alerting/monitoring of cloud provider limits and subnet IP utilization. Reduce blast radius by operating core services in multiple geographical locations and additional cloud providers. Rearchitect the core messaging stack. Fix VPC configuration for subnet capacity and upgrade the Friends Service load-balancer solution. MCP re-architecture (move functionality to microservices, event sourcing, actor-based user session modeling). Address XMPP full-mesh scaling limits (10 connections per node across 101 nodes).",
+ "incident_categories": [
+  "Database",
+  "Application",
+  "Configuration",
+  "Deployment",
+  "Capacity",
+  "Performance/Latency",
+  "Network",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service",
+  "Message Broker/Queue"
+ ],
+ "tech_stack": [
+  "MongoDB",
+  "MCP",
+  "Nginx",
+  "Memcached",
+  "Redis",
+  "XMPP",
+  "WebSockets",
+  "TCP",
+  "JAXRS",
+  "Java/JVM",
+  "AWS c4.8xlarge",
+  "ELB",
+  "ALB",
+  "Friends Service"
+ ],
+ "key_terms": [
+  "3.4M CCU",
+  "MCP matchmaking shard write queueing",
+  "40k+ ms db update times",
+  "manual primary failover",
+  "db connection pool starvation",
+  "MCP thread configuration rollback",
+  "Memcached instability saturating Nginx worker threads",
+  "missed health checks pulled nodes out of rotation",
+  "XMPP memory leak",
+  "Friends Service load balancer overload",
+  "presence flow dark room",
+  "subnet IP exhaustion (/24)"
+ ],
+ "usage": {
+  "input_tokens": 6213,
+  "output_tokens": 2427
+ }
+}

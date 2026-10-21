@@ -1,0 +1,49 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Bungie's official postmortem of the Destiny 2 Hotfix 2.7.1.1 outage and character-data rollback, describing cause, mitigation, and preventive measures.",
+ "document_kind": "postmortem",
+ "company": "Bungie",
+ "incident_date": "2020-02-11",
+ "title": "Destiny 2 Hotfix 2.7.1.1 character data corruption and rollback",
+ "short_description": "A game bug in the inventory clean-up process calculated the wrong cap quantity for stacked items, causing a small percentage of players to lose currency and materials. During the 2.7.1.1 hotfix, some WorldServers crashed on startup and skipped configuration verification, so they ran the old buggy code and re-introduced the character-corruption issue, forcing another account rollback.",
+ "symptoms": "A small percentage of players lost currency and materials and suffered character data corruption. Hundreds of thousands of players logged in before the game was taken down. The issue re-emerged after Hotfix 2.7.1.1 launched on Feb 11, following the first occurrence on Jan 28 with Hotfix 2.7.1.",
+ "root_cause": "A game bug in inventory management: the fix for quest-log timestamp sorting (disabling timestamp-resetting for quests) had side effects that disabled too much of the character clean-up process, causing the game to calculate the wrong cap quantity for stacked items so items above the cap were lost. This passed two domain-expert code reviews and was misdiagnosed by internal test teams as a tooling failure. The fix was hot-patched via a server setting override. Contributing factor: WorldServers crash on startup when many servers start simultaneously, overwhelming a backing database; the crashes plus manual restarts caused servers to skip loading the configuration override and the version-verification process, so a small percentage ran the old buggy code. Manual test accounts happened to hit only \"good\" servers.",
+ "resolution": "The game was taken down at 10:30 AM PST and all character data was restored from a backup taken just before the 2.7.1.1 patch, rolling accounts back to their state as of ~8:30 AM PST. Hotfix 2.7.1.2 was prepared with a planned release on February 13th (also fixing the infinite Dawnblade issue).",
+ "lessons_learned": "Seven safeguards were identified: (1) added further safeguards to the hot-patching process so servers cannot start with an unexpected version; (2) fixed the WorldServer crash-on-startup issue, to deploy with Season 10; (3) the permanent character-corruption fix will roll into the next update as an executable change removing the config override; (4) investigating ways to speed up rollback and recovery mechanisms; (5) in a future release, address the issue that lets servers skip loading configuration data; (6) add more protections to login-account clean-up code; (7) update development methodologies to catch such issues earlier in the release pipeline.",
+ "incident_categories": [
+  "Data Integrity/Corruption",
+  "Application",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Destiny 2",
+  "WorldServers",
+  "backing database",
+  "Hotfix 2.7.1",
+  "Hotfix 2.7.1.1",
+  "Hotfix 2.7.1.2",
+  "server configuration override",
+  "account rollback system"
+ ],
+ "key_terms": [
+  "WorldServer",
+  "character data corruption",
+  "inventory clean-up",
+  "timestamp reset on quests",
+  "stacked items cap",
+  "server configuration override",
+  "crash on startup",
+  "version-verification skip",
+  "rollback",
+  "Hotfix 2.7.1.1",
+  "Crimson Days"
+ ],
+ "usage": {
+  "input_tokens": 3386,
+  "output_tokens": 1719
+ }
+}

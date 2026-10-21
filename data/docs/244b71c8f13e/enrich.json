@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "First-hand account by the JPL flight software lead describing a concrete spacecraft failure (repeated computer resets on Mars), its root cause (VxWorks priority inversion) and the remote fix.",
+ "document_kind": "postmortem",
+ "company": "NASA (Jet Propulsion Laboratory, with Wind River Systems)",
+ "incident_date": null,
+ "title": "Mars Pathfinder spacecraft resets caused by VxWorks priority inversion in select()/pipe IPC",
+ "short_description": "A few days after landing on Mars (1997), NASA's Mars Pathfinder spacecraft repeatedly reset its onboard computer. The cause was a priority inversion in VxWorks: the high-priority bc_dist task was blocked by the low-priority ASI/MET task, which held a select() mutex semaphore created without priority inheritance. The team reproduced it in the lab and remotely patched the OS to enable priority inheritance.",
+ "symptoms": "The spacecraft reset repeatedly because it detected that the bc_dist task failed to complete before the higher-priority bc_sched task started (a hard deadline at the 8 Hz 1553 bus cycle). Each reset reinitialized all hardware and software and terminated the current ground-commanded activities, so the remainder of that day's activities were not accomplished until the next day. Already-collected data in RAM was not lost so long as power was maintained. The problem only manifested when ASI/MET data was being collected and intermediate tasks were heavily loaded.",
+ "root_cause": "Priority inversion in the VxWorks select()/pipe mechanism. The high-priority bc_dist task was blocked by the much lower-priority ASI/MET task, which held a shared resource: a mutual exclusion semaphore used internally by select() to protect the list of file descriptors to wait on. The ASI/MET task called select -> pipeIoctl() -> selNodeAdd(), which was mid-way through semGive() when it was preempted by several medium-priority tasks. bc_dist then tried to send ASI/MET data via pipeWrite(), which blocked taking the mutex, while medium-priority tasks kept running and prevented ASI/MET from resuming until bc_sched declared the deadline error and triggered the reset. The select semaphore was created without the priority inheritance option, which Wind River deliberately omitted by default in selectLib() for optimum performance. Higher-than-anticipated surface data rates and proportionally greater science activity aggravated the problem. The issue had been seen before landing but could not be reproduced at the time and was considered lower priority.",
+ "resolution": "Using a trace/log facility built into the flight software (developed by David Cummings, instrumented by Lisa Stanley of Wind River for pipe services, msgQ services, interrupt handling, select services and the tExec task), the team reproduced the failure in the lab in less than 18 hours, making the priority inversion obvious. They fixed it by changing a global VxWorks configuration variable so the select() semaphores created by selectLib() were created with the priority inheritance option enabled (semMCreate options). Wind River analyzed the impacts, concluding performance impact would be minimal and select() behavior would not change so long as only one task waits on any file descriptor (true in this system). After extensive testing, the fix was applied in flight by a specialized remote patching process that sends the differences between the onboard and the new Earth-based software, with onboard custom validation software modifying the onboard copy (not via the vxWorks shell).",
+ "lessons_learned": "A key lesson when flying COTS software: make sure you know how it works (the team missed the select/pipe semantics). Keep debugging/test tooling in the flight software ('test what you fly and fly what you test'). Before-launch testing was limited to the best-case high data rates and science activities; the 'better than we could have ever imagined' case was neither expected nor tested. The problem was seen before landing but could not be reproduced when investigated and was treated as lower priority. The design's robustness and built-in reset/recovery mechanisms allowed such problems to be designated lower priority.",
+ "incident_categories": [
+  "Application",
+  "Configuration",
+  "Third-party dependency",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "VxWorks",
+  "Wind River VxWorks port to RS6000 processor",
+  "select()",
+  "pipe()",
+  "semMCreate",
+  "priority inheritance",
+  "VME bus",
+  "MIL-STD-1553 bus",
+  "ASI/MET instrument"
+ ],
+ "key_terms": [
+  "priority inversion",
+  "priority inheritance",
+  "VxWorks",
+  "select()",
+  "pipe()",
+  "bc_dist",
+  "bc_sched",
+  "ASI/MET",
+  "mutual exclusion semaphore",
+  "1553 bus",
+  "system reset",
+  "semGive"
+ ],
+ "usage": {
+  "input_tokens": 4797,
+  "output_tokens": 3872
+ }
+}

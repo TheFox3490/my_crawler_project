@@ -1,0 +1,48 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The article is a detailed third-party analysis of a concrete failure — the 1628 sinking of the Swedish warship Vasa — with identified causes found through physical measurement of the wreck.",
+ "document_kind": "external_analysis",
+ "company": "null",
+ "incident_date": "1628-08-10",
+ "title": "Vasa warship sinks on its maiden voyage (1628)",
+ "short_description": "The Swedish warship Vasa, carrying 64 bronze cannons, heeled to port and sank less than a mile into its maiden voyage on August 10, 1628, killing 30 people. Researchers at the Vasa Museum found the hull was asymmetrical (heavier on the port side) and the ship was top-heavy, due to inconsistent measurement standards and an over-built, never-before-attempted two-gun-deck design.",
+ "symptoms": "Twenty minutes into her maiden voyage and less than a mile in, the ship was hit by two strong winds, heeled to port, water gushed in, and the ship sank. Thirty people died. An inquest soon after concluded the ship was unstable. The hull was found to be more asymmetrical than most ships of the day, with more structure on the port side than starboard; unballasted it would probably heel to port. The vessel was also top-heavy, with the above-water part too heavy relative to the submerged part.",
+ "root_cause": "Two contributing design flaws. (1) Asymmetry: examinations found four rulers used by workmen based on different standards — two in Swedish feet (12 inches) and two in Amsterdam feet (11 inches) — so carpenters used inconsistent measurements, visible as variations in the timbers, producing a hull heavier on the port side. (2) Top-heaviness: the deck structure was simply too heavy to carry the guns; shipbuilder Henrik Hybertsson, a Dutch man who had never built a ship with two gun decks or so many guns, erred on the side of caution and overbuilt the decks. As Hocker concluded, \"the design was simply flawed from the beginning.\" Measurements offered no evidence that King Gustav II Adolf had interfered with the ship's dimensions after construction began.",
+ "resolution": "Not resolved at the time — the ship sank on its maiden voyage and the cause remained debated for centuries. An inquest concluded the ship was unstable. The wreck sank in waters that preserved it for more than three centuries; it was raised and is now displayed at Stockholm's Vasa Museum, where researchers spent three years measuring every piece of wood to determine why it sank.",
+ "lessons_learned": "Understanding how the ship was built required measuring every single piece of wood. The incident highlights the dangers of inconsistent measurement standards among builders and of over-building unproven designs out of caution. The museum is now working on a more pressing problem: how to preserve the ship now that it is out of the water, so people can see it and hear its story for centuries to come.",
+ "incident_categories": [
+  "Configuration",
+  "Human Error/Operational",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Vasa warship",
+  "64 bronze cannons",
+  "two gun decks",
+  "wooden hull",
+  "Swedish foot ruler (12 inches)",
+  "Amsterdam foot ruler (11 inches)"
+ ],
+ "key_terms": [
+  "Vasa",
+  "Swedish warship",
+  "maiden voyage",
+  "heeled to port",
+  "asymmetrical hull",
+  "top-heavy",
+  "Swedish feet vs Amsterdam feet",
+  "inconsistent measurement standards",
+  "Henrik Hybertsson",
+  "two gun decks",
+  "64 bronze cannons",
+  "Gustav II Adolf"
+ ],
+ "usage": {
+  "input_tokens": 2228,
+  "output_tokens": 1766
+ }
+}

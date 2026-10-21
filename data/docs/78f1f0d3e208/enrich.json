@@ -1,0 +1,49 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is CCP Games' own dev blog postmortem explaining how an installer script error deleted the Windows system file C:\\boot.ini during the EVE Online: Trinity graphics content upgrade.",
+ "document_kind": "postmortem",
+ "company": "CCP Games",
+ "incident_date": "2007-12-05",
+ "title": "Installer script deleted C:\\boot.ini during EVE Online: Trinity graphics content upgrade",
+ "short_description": "The EVE Online: Trinity \"Classic to Premium\" graphics content upgrade installer deleted the Windows system file C:\\boot.ini on players' machines, preventing some computers from starting up. The cause was an installer script that called Delete \"boot.ini\" without a full path (assuming SetOutPath had set the working directory), combined with an internal EVE file sharing the name boot.ini.",
+ "symptoms": "Shortly after Trinity's release at 22:04 GMT on 5 December, users reported that the Classic to Premium graphics content upgrade deleted the file C:\\boot.ini, a Windows system startup file. In some cases the computer could not recover on the next startup and would not boot until the file was repaired. Fewer than 215 users were affected (170 by petition, 45 by phone).",
+ "root_cause": "The installer script set the output path with SetOutPath \"$INSTDIR\" and then called Delete \"boot.ini\" and Delete \"manifest.dat\" without a full path, incorrectly assuming the deletion would occur in the current working directory. In reality the Delete function must be given a full path (e.g. Delete \"$INSTDIR\\boot.ini\"); otherwise the file is deleted from the root of the drive, removing C:\\boot.ini. A contributing factor was a name conflict: EVE had an internal file named boot.ini (present since 2001 on the server and migrated to the client in 2002) matching the Windows system startup file. The error was not caught in code review or testing because the installer scripting language is hard to read, there was little time to test the graphics content upgrade thoroughly, and CCP's test machines mostly had Windows on the first partition of the boot drive, where Windows recovers automatically.",
+ "resolution": "The faulty upgrade was pulled from Tranquility a few hours after discovery, at around 03:40 GMT. The installer script was fixed in the early morning of 6 December at 06:08 GMT by implicitly overwriting the two files instead of explicitly deleting them, and a fixed graphics content upgrade was released shortly thereafter. CCP established phone support and arranged external support technicians such as Geek Squad to help affected customers.",
+ "lessons_learned": "CCP is reviewing all filenames and changing any that conflict with Windows system files. Testing procedures were revised to ensure this does not happen again, including greater variation in hardware and operating system setups. CCP noted it should have been more careful with Windows system files and regrets the incident.",
+ "incident_categories": [
+  "Deployment",
+  "Configuration",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "EVE Online: Trinity",
+  "boot.ini",
+  "manifest.dat",
+  "resDX9*.stuff",
+  "LZMA",
+  "third-party installer technology",
+  "third-party patching technology",
+  "Windows"
+ ],
+ "key_terms": [
+  "boot.ini",
+  "Delete \"boot.ini\" no full path",
+  "SetOutPath $INSTDIR",
+  "Classic to Premium graphics content upgrade",
+  "build 45017",
+  "Tranquility",
+  "Singularity",
+  "LZMA",
+  "manifest.dat",
+  "resDX9*.stuff",
+  "installer script"
+ ],
+ "usage": {
+  "input_tokens": 2479,
+  "output_tokens": 1591
+ }
+}

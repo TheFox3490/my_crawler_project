@@ -1,0 +1,39 @@
+{
+ "doc_id": "df1dc892c309",
+ "url": "https://circleci.statuspage.io/incidents/hr0mm9xmm3x6",
+ "wayback_url": null,
+ "name": "CircleCI",
+ "title": null,
+ "description": "A GitHub outage and recovery caused an unexpectedly large incoming load. For reasons that aren't specified, a large load causes CircleCI's queue system to slow down, in this case to handling one transaction per minute.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://circleci.statuspage.io/incidents/hr0mm9xmm3x6",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:52.610030+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 11494,
+  "title": "CircleCI Status - DB performance issue"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://circleci.statuspage.io/incidents/hr0mm9xmm3x6",
+   "final_url": "https://circleci.statuspage.io/incidents/hr0mm9xmm3x6",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 11494,
+   "title": "CircleCI Status - DB performance issue"
+  }
+ ]
+}

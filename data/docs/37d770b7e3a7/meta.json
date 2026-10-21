@@ -1,0 +1,81 @@
+{
+ "doc_id": "37d770b7e3a7",
+ "url": "https://www.bungie.net/en/News/Article/48723",
+ "wayback_url": "https://web.archive.org/web/20230504222953/https://www.bungie.net/en/News/Article/48723",
+ "name": "Bungie",
+ "title": null,
+ "description": "Side effects of a bug fix for wrong timestamps causes data loss; server misconfiguration for the hotfix causes the data loss to reappear in several servers in a following update.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://www.bungie.net/en/News/Article/48723",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:49:46.757629+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 10452,
+  "title": "Destiny 2 Outage and Rollback &gt; News | Bungie.net"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20230504222953id_/https://www.bungie.net/en/News/Article/48723",
+   "final_url": "https://web.archive.org/web/20230504222953id_/https://www.bungie.net/en/News/Article/48723",
+   "status": 429,
+   "error": null,
+   "snapshot": "20230504222953",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20230504222953id_/https://www.bungie.net/en/News/Article/48723",
+   "final_url": "https://web.archive.org/web/20230504222953id_/https://www.bungie.net/en/News/Article/48723",
+   "status": 429,
+   "error": null,
+   "snapshot": "20230504222953",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20200213032037id_/https://www.bungie.net/en/News/Article/48723",
+   "final_url": "https://web.archive.org/web/20200213032037id_/https://www.bungie.net/en/News/Article/48723",
+   "status": 429,
+   "error": null,
+   "snapshot": "20200213032037",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://www.bungie.net/en/News/Article/48723",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 10452,
+   "title": "Destiny 2 Outage and Rollback &gt; News | Bungie.net"
+  }
+ ]
+}

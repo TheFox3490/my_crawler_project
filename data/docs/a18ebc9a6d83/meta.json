@@ -1,0 +1,39 @@
+{
+ "doc_id": "a18ebc9a6d83",
+ "url": "https://aws.amazon.com/message/65648/",
+ "wayback_url": null,
+ "name": "Amazon",
+ "title": null,
+ "description": "Human error during a routine networking upgrade led to a resource crunch, exacerbated by software bugs, that ultimately resulted in an outage across all US East Availability Zones as well as a loss of 0.07% of volumes.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://aws.amazon.com/message/65648/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:39.583394+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 34881,
+  "title": "Summary of the Amazon EC2 and Amazon RDS Service Disruption in the US East Region"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://aws.amazon.com/message/65648/",
+   "final_url": "https://aws.amazon.com/message/65648/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 34881,
+   "title": "Summary of the Amazon EC2 and Amazon RDS Service Disruption in the US East Region"
+  }
+ ]
+}

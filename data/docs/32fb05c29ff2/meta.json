@@ -1,0 +1,39 @@
+{
+ "doc_id": "32fb05c29ff2",
+ "url": "https://incident.io/blog/database-performance",
+ "wayback_url": null,
+ "name": "incident.io",
+ "title": null,
+ "description": "Two weeks of intermittent app timeouts, with traces showing requests waiting up to 20s for a connection from Go's `database/sql` pool, but contention spread across many endpoints rather than a single slow query. After 24 deploys' worth of fixes (materialized views, indexes, lock timeouts, async Slack-webhook handling, and a custom `ngrok/sqlmw` middleware to attribute connection-pool hold time per operation), the root cause turned out to be an unnecessary transaction wrapping every Slack modal submission — many small fast transactions were in aggregate exhausting the pool.",
+ "category": "Database",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://incident.io/blog/database-performance",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:37.947062+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 12678,
+  "title": "Battling database performance | Blog | incident.io"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://incident.io/blog/database-performance",
+   "final_url": "https://incident.io/blog/database-performance",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 12678,
+   "title": "Battling database performance | Blog | incident.io"
+  }
+ ]
+}

@@ -22,6 +22,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
+from pipeline.common import canonical_url  # noqa: E402
 from search.qdrant_search_api import QdrantSearchAPI  # noqa: E402
 
 QUESTIONS_FILE = Path("eval/questions.jsonl")
@@ -35,7 +36,9 @@ def load_questions(path: Path) -> list[dict]:
 
 
 def score_question(gold: list[str], ranked_urls: list[str]) -> dict:
-    gold_set = set(gold)
+    # canonical form: the same document may be stored under its live URL or a Wayback snapshot URL
+    gold_set = {canonical_url(u) for u in gold}
+    ranked_urls = [canonical_url(u) for u in ranked_urls if u]
     first_rank = next((i + 1 for i, u in enumerate(ranked_urls) if u in gold_set), None)
     metrics = {"rr": 1.0 / first_rank if first_rank else 0.0, "first_rank": first_rank}
     for k in KS:

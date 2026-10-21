@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a detailed third-party (IEEE Spectrum) investigation of a concrete spacecraft loss, reconstructing its technical and organizational causes.",
+ "document_kind": "external_analysis",
+ "company": "NASA (Jet Propulsion Laboratory; contractor Lockheed Martin Astronautics)",
+ "incident_date": "1999-09-23",
+ "title": "Mars Climate Orbiter lost to pound-force/newton units error and navigation management failures",
+ "short_description": "NASA's $125 million Mars Climate Orbiter was destroyed on 23 September 1999 when it passed too low over Mars (~57 km instead of the intended ~200 km) and hit the atmosphere. The proximate cause was a units-of-measurement mix-up between English (pound-force) and metric (newton) units in the small forces model, compounded by organizational and procedural failures, including a forgoed final trajectory correction and ignored warnings.",
+ "symptoms": "The probe was about 100 km off course at the end of its 500-million-km voyage, more than enough to hit Mars' atmosphere. Every momentum dump introduced a velocity error of about 0.001 m/s and a bogus force four to five times too large into the navigation software, warping the curve fit. Midcourse burns were anomalously large (TCM-3 = 3.3 m/s, TCM-4 ~2 m/s vs 0.29 m/s or canceled on Mars Global Surveyor). Navigation estimates trended lower and lower (193 km, then 150-180 km, 110 km, 95 km, finally 57 km) with widening error bounds. Radio contact was never reacquired after the probe passed behind Mars; it was destroyed, likely exploding when its hydrazine tank self-ignited.",
+ "root_cause": "A units conversion error: spacecraft engineers at Lockheed Martin provided momentum-dump (angular momentum desaturation) cross-coupling force values in pound-force instead of the newton expected by JPL, making forces appear ~4.45x too large and injecting a non-existent force into the navigation (small forces model) software. A software error in implementing the small forces model was not fixed until April, and the model's testing was abbreviated ('had we done end-to-end testing, we believe this error would have been caught'). Contributing factors: overconfidence and inadequate robustness in processes/designs/operations, inadequate modeling and simulation, failure to heed early warnings, inadequate navigation team staffing (three simultaneous missions) and training, changing to face-on-sun orientation without navigation experts (added only two months before launch), reliance on unverifiable 30-year-old trajectory code, and management clinging to assumptions of 'goodness' and demanding doubters 'prove something was wrong'.",
+ "resolution": "The Mars Climate Orbiter was destroyed and lost—no recovery was possible. For the sister Mars Polar Lander, JPL suspended all correction maneuvers in early October pending assessment, then confirmed the lander lacked the same unit conversion error and resumed burns, performing the final one on 30 October 1999. NASA's final report was published 10 November 1999.",
+ "lessons_learned": "Safety must be established and re-established by sound analysis of all hazards rather than requiring doubters to 'prove it isn't safe'; early warnings and large uncertainty spreads (a 70-180 km range) should force action such as raising the fly-by altitude or performing the TCM-5 burn. Need proper software configuration and control (the error 'would never have gotten by the door'), end-to-end testing of navigation software, adequate navigation team staffing and training for small-team operations, and elimination of unverifiable legacy trajectory code.",
+ "incident_categories": [
+  "Application",
+  "Human Error/Operational",
+  "Configuration",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "RAD6000 processor",
+  "PowerPC (radiation-hardened)",
+  "momentum wheels",
+  "angular momentum desaturation (AMD) maneuver",
+  "small forces model",
+  "trajectory correction maneuvers (TCM)",
+  "hydrazine propellant",
+  "Delta-II booster",
+  "X-band 15-W transmitter",
+  "UHF relay",
+  "Mars Pathfinder navigation code",
+  "JPL 30-year-old trajectory code",
+  "Mars Global Surveyor navigation"
+ ],
+ "key_terms": [
+  "units conversion error",
+  "pound-force vs newton",
+  "small forces model",
+  "momentum dump / AMD maneuver",
+  "TCM-5",
+  "trajectory correction maneuver",
+  "cross-coupling into translation",
+  "RAD6000",
+  "Lockheed Martin Astronautics",
+  "Jet Propulsion Laboratory",
+  "barbecue mode",
+  "fly-by altitude"
+ ],
+ "usage": {
+  "input_tokens": 7879,
+  "output_tokens": 1738
+ }
+}

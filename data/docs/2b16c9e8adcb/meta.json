@@ -1,0 +1,53 @@
+{
+ "doc_id": "2b16c9e8adcb",
+ "url": "https://openai.com/blog/march-20-chatgpt-outage",
+ "wayback_url": "https://web.archive.org/web/20240426015133/https://openai.com/blog/march-20-chatgpt-outage",
+ "name": "OpenAI",
+ "title": null,
+ "description": "Queues for requests and responses in a Redis cache became corrupted and out of sequence, leading to some requests revealing other people's user data to some users, including app activity data and some billing info.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://openai.com/blog/march-20-chatgpt-outage",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:50:15.165359+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 6022,
+  "title": "March 20 ChatGPT outage: Here’s what happened"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20240426015133id_/https://openai.com/blog/march-20-chatgpt-outage",
+   "final_url": "https://web.archive.org/web/20240426015133id_/https://openai.com/blog/march-20-chatgpt-outage",
+   "status": 429,
+   "error": null,
+   "snapshot": "20240426015133",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://openai.com/blog/march-20-chatgpt-outage",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 6022,
+   "title": "March 20 ChatGPT outage: Here’s what happened"
+  }
+ ]
+}

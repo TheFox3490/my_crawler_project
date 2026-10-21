@@ -1,0 +1,39 @@
+{
+ "doc_id": "10f963d841aa",
+ "url": "https://blog.cloudflare.com/partial-cloudflare-outage-on-october-25-2022/",
+ "wayback_url": "https://web.archive.org/web/20221112015610/https://blog.cloudflare.com/partial-cloudflare-outage-on-october-25-2022/",
+ "name": "Cloudflare",
+ "title": null,
+ "description": "A change to our Tiered Cache system caused some requests to fail for users with status code 530. The impact lasted for almost six hours in total. We estimate that about 5% of all requests failed at peak. Because of the complexity of our system and a blind spot in our tests, we did not spot this when the change was released to our test environment.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20221112015610id_/https://blog.cloudflare.com/partial-cloudflare-outage-on-october-25-2022/",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20221112015610",
+ "fetched_at": "2026-10-21T18:00:56.961195+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 7506,
+  "title": "Partial Cloudflare outage on October 25, 2022"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20221112015610id_/https://blog.cloudflare.com/partial-cloudflare-outage-on-october-25-2022/",
+   "final_url": "https://web.archive.org/web/20221112015610id_/https://blog.cloudflare.com/partial-cloudflare-outage-on-october-25-2022/",
+   "status": 200,
+   "error": null,
+   "snapshot": "20221112015610",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 7506,
+   "title": "Partial Cloudflare outage on October 25, 2022"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "doc_id": "191805e3d350",
+ "url": "https://circleci.com/blog/jan-4-2023-incident-report/",
+ "wayback_url": null,
+ "name": "CircleCI",
+ "title": null,
+ "description": "By January 4, 2023, our internal investigation had determined the scope of the intrusion by the unauthorized third party and the entry path of the attack. To date, we have learned that an unauthorized third party leveraged malware deployed to a CircleCI engineer’s laptop in order to steal a valid, 2FA-backed SSO session. This machine was compromised on December 16, 2022. The malware was not detected by our antivirus software. Our investigation indicates that the malware was able to execute session cookie theft, enabling them to impersonate the targeted employee in a remote location and then escalate access to a subset of our production systems.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://circleci.com/blog/jan-4-2023-incident-report/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:52.733491+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 15099,
+  "title": "CircleCI Jan 4, 2023 security incident report - CircleCI"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://circleci.com/blog/jan-4-2023-incident-report/",
+   "final_url": "https://circleci.com/blog/jan-4-2023-incident-report/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 15099,
+   "title": "CircleCI Jan 4, 2023 security incident report - CircleCI"
+  }
+ ]
+}

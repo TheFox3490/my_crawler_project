@@ -1,0 +1,67 @@
+{
+ "doc_id": "f233c9ed0247",
+ "url": "https://medium.com/xandr-tech/2013-09-17-outage-postmortem-586b19ae4307",
+ "wayback_url": "https://web.archive.org/web/20250505112812/https://medium.com/xandr-tech/2013-09-17-outage-postmortem-586b19ae4307",
+ "name": "AppNexus",
+ "title": null,
+ "description": "A double free revealed by a database update caused all \"impression bus\" servers to crash simultaneously. This wasn't caught in staging and made it into production because a time delay is required to trigger the bug, and the staging period didn't have a built-in delay.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20201202234555id_/https://medium.com/xandr-tech/2013-09-17-outage-postmortem-586b19ae4307",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20201202234555",
+ "fetched_at": "2026-10-21T17:49:37.552801+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 8563,
+  "title": "2013–09–17 Outage Postmortem. On September 17, 2013 starting at 17:54… | by Xandr Engineering | Xandr-Tech | Medium"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20250505112812id_/https://medium.com/xandr-tech/2013-09-17-outage-postmortem-586b19ae4307",
+   "final_url": "https://web.archive.org/web/20250505112812id_/https://medium.com/xandr-tech/2013-09-17-outage-postmortem-586b19ae4307",
+   "status": 429,
+   "error": null,
+   "snapshot": "20250505112812",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20250505112812id_/https://medium.com/xandr-tech/2013-09-17-outage-postmortem-586b19ae4307",
+   "final_url": "https://web.archive.org/web/20250505112812id_/https://medium.com/xandr-tech/2013-09-17-outage-postmortem-586b19ae4307",
+   "status": 429,
+   "error": null,
+   "snapshot": "20250505112812",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20201202234555id_/https://medium.com/xandr-tech/2013-09-17-outage-postmortem-586b19ae4307",
+   "final_url": "https://web.archive.org/web/20201202234555id_/https://medium.com/xandr-tech/2013-09-17-outage-postmortem-586b19ae4307",
+   "status": 200,
+   "error": null,
+   "snapshot": "20201202234555",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 8563,
+   "title": "2013–09–17 Outage Postmortem. On September 17, 2013 starting at 17:54… | by Xandr Engineering | Xandr-Tech | Medium"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a concrete bug report describing a destructive incident where Steam's launcher script recursively deleted all of a user's files, with a diagnosed root cause and community-proposed fixes.",
+ "document_kind": "incident_report",
+ "company": "Valve",
+ "incident_date": null,
+ "title": "Steam client's steam.sh deleted all user files via rm -rf \"$STEAMROOT/\"*",
+ "short_description": "After a user moved ~/.local/share/steam and symlinked it to a new drive, launching Steam triggered steam.sh's reset path to run rm -rf \"$STEAMROOT/\"*, which (because $STEAMROOT was empty) evaluated to rm -rf /* and recursively deleted everything owned by the user. Multiple users reported the same total loss of their home directory.",
+ "symptoms": "Steam failed to launch, offered to browse, crashed, then reinstalled itself; on inspection it had recursively deleted everything owned by the user from the root directory, including a 3TB external backup drive mounted under /media. Other users reported their entire home directory being deleted, and SELinux context violations (removal attempts of /boot/efi/grub/efistub) were observed. Behavior was reported on Ubuntu 14.04 with an NTFS target drive and linked to --reset / missing ~/.steam dir paths.",
+ "root_cause": "In steam.sh, STEAMROOT is computed by cd'ing into the script's directory and echoing $PWD (\"STEAMROOT=\\\"$(cd \\\"${0%/*}\\\" && echo $PWD)\\\"\"). When the Steam folder was moved/symlinked, this returned empty, so the reset line `rm -rf \"$STEAMROOT/\"*` evaluated as `rm -rf \"/*\"`, deleting everything. The script lacked an exists/not-null check on $STEAMROOT and no readlink resolution. The buggy line was introduced in a commit on Sep 10, 2013. Version at the time of the report was Ubuntu 14.04. Contributing factor: the reset_steam code path is also invoked when the .steam directory is removed (which sets INITIAL_LAUNCH), so the hazard was not limited to the --reset flag.",
+ "resolution": "The GitHub issue was locked as resolved and conversation limited to collaborators on Jun 2, 2021, after maintainers stated the investigation had concluded years earlier. Community-proposed mitigations included adding an exists/not-null check on $STEAMROOT, using `STEAMROOT=$(readlink -nf \"${0%/*}\")`, and failing with an error rather than resetting when the path is ambiguous.",
+ "lessons_learned": "A script accidentally running `rm -rf /*` is unacceptable in any scenario. The destructive line minimally requires an exists and not-null check for $STEAMROOT, and it should use readlink -nf to resolve the real path. Suggested allowing users to pick an install directory initially, as on Windows. Referenced the similar MrMEEE/bumblebee bug (#123) as precedent. Mentioned Valve's Windows overeager deletion behavior in a support KB article.",
+ "incident_categories": [
+  "Application",
+  "Data Integrity/Corruption",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Bare-metal",
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Steam",
+  "steam.sh",
+  "ubuntu12_32/steam",
+  "Ubuntu 14.04",
+  "NTFS",
+  "SELinux",
+  "Bash"
+ ],
+ "key_terms": [
+  "rm -rf \"$STEAMROOT/\"*",
+  "STEAMROOT empty variable",
+  "rm -rf /*",
+  "symlink ~/.local/share/steam",
+  "readlink -nf",
+  "reset_steam",
+  "INITIAL_LAUNCH",
+  "--reset flag",
+  "STEAM_DEBUG=1",
+  "steam.sh line 468",
+  "SELinux context violation"
+ ],
+ "usage": {
+  "input_tokens": 3146,
+  "output_tokens": 1484
+ }
+}

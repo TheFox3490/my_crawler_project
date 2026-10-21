@@ -1,0 +1,39 @@
+{
+ "doc_id": "2f6707b13293",
+ "url": "https://en.wikipedia.org/wiki/Northeast_blackout_of_2003",
+ "wayback_url": null,
+ "name": "FirstEnergy / General Electric",
+ "title": null,
+ "description": "FirstEnergy had a local failure when some transmission lines hit untrimmed foliage. The normal process is to have an alarm go off, which causes human operators to re-distribute power. But the GE system that was monitoring this had a bug which prevented the alarm from getting triggered, which eventually caused a cascading failure that eventually affected 55 million people.",
+ "category": "Hardware/Power Failures",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://en.wikipedia.org/wiki/Northeast_blackout_of_2003",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:22.966985+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 71046,
+  "title": "Northeast blackout of 2003 - Wikipedia"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://en.wikipedia.org/wiki/Northeast_blackout_of_2003",
+   "final_url": "https://en.wikipedia.org/wiki/Northeast_blackout_of_2003",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 71046,
+   "title": "Northeast blackout of 2003 - Wikipedia"
+  }
+ ]
+}

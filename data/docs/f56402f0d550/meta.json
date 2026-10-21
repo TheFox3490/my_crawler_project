@@ -1,0 +1,85 @@
+{
+ "doc_id": "f56402f0d550",
+ "url": "https://enomstatus.com/incidents/03q064h6rb7x",
+ "wayback_url": null,
+ "name": "Enom",
+ "title": null,
+ "description": "On January 15, 2022, at 9:00 AM ET, Tucows’ engineering team began planned maintenance work to migrate the Enom platform to a new cloud infrastructure. Due to the complexity of the cutover, the team encountered many issues resulting in continuous delays. The maintenance window was extended multiple times to address issues related to data replication, network routing, and DNS resolution issues impacting website accessibility and email delivery.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20220117130927id_/https://enomstatus.com/incidents/03q064h6rb7x",
+ "status": 429,
+ "method": "wayback",
+ "wayback_snapshot": "20220117130927",
+ "fetched_at": "2026-10-21T18:22:00.263765+00:00",
+ "validation": {
+  "ok": false,
+  "reasons": [
+   "http_429"
+  ],
+  "text_chars": 603,
+  "title": ""
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://enomstatus.com/incidents/03q064h6rb7x",
+   "final_url": "https://www.enomstatus.com/client-setup",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 0,
+   "title": ""
+  },
+  {
+   "method": "browser",
+   "url": "https://enomstatus.com/incidents/03q064h6rb7x",
+   "final_url": "https://www.enomstatus.com/incidents/03q064h6rb7x",
+   "status": 302,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 444,
+   "title": "Enom"
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260113233242id_/https://enomstatus.com/incidents/03q064h6rb7x",
+   "final_url": "https://web.archive.org/web/20260113233242id_/https://enomstatus.com/incidents/03q064h6rb7x",
+   "status": 200,
+   "error": null,
+   "snapshot": "20260113233242",
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 435,
+   "title": "Enom"
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220117130927id_/https://enomstatus.com/incidents/03q064h6rb7x",
+   "final_url": "https://web.archive.org/web/20220117130927id_/https://enomstatus.com/incidents/03q064h6rb7x",
+   "status": 429,
+   "error": null,
+   "snapshot": "20220117130927",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  }
+ ]
+}

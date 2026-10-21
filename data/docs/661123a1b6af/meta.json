@@ -1,0 +1,39 @@
+{
+ "doc_id": "661123a1b6af",
+ "url": "https://discuss.circleci.com/t/post-incident-report-april-4-2025-delays-in-starting-workflows/53113",
+ "wayback_url": null,
+ "name": "CircleCI",
+ "title": null,
+ "description": "A blue/green upgrade of the workflows database succeeded mechanically, but the post-cutover database was running every query against disk because its statistics tables had not been updated. The team ran `ANALYZE` early in the upgrade procedure, but a second major-version upgrade in the same deployment then made those statistics stale, leaving the planner without usable indexes after the cutover. Workflows latency spiked, jobs were dropped after exhausting their 10-minute retry, and the team eventually re-promoted the old (blue) database to recover.",
+ "category": "Database",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://discuss.circleci.com/t/post-incident-report-april-4-2025-delays-in-starting-workflows/53113",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:32.687939+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 3039,
+  "title": "Post Incident Report: April 4, 2025 - Delays in starting workflows - Announcements - CircleCI Discuss"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://discuss.circleci.com/t/post-incident-report-april-4-2025-delays-in-starting-workflows/53113",
+   "final_url": "https://discuss.circleci.com/t/post-incident-report-april-4-2025-delays-in-starting-workflows/53113",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 3039,
+   "title": "Post Incident Report: April 4, 2025 - Delays in starting workflows - Announcements - CircleCI Discuss"
+  }
+ ]
+}

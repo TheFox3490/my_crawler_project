@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed third-party case-study analysis of a concrete trading incident at Knight Capital on August 1, 2012, describing the cause, symptoms and resolution.",
+ "document_kind": "external_analysis",
+ "company": "Knight Capital Group",
+ "incident_date": "2012-08-01",
+ "title": "Knight Capital SMARS deployment error triggers $440M trading loss",
+ "short_description": "On August 1, 2012, a faulty deployment to Knight Capital's SMARS order router left dead \"Power Peg\" code activated by a repurposed configuration flag on one of eight servers. The server flooded the market with erroneous buy-high/sell-low child orders, causing a loss of about $440 million.",
+ "symptoms": "Starting at 9:30 a.m. EST, the defective server continuously sent thousands of child orders per second for each parent order, ignoring confirmed executions. In ~45 minutes SMARS produced over 4 million executions in 154 stocks totaling more than 397 million shares, assuming a net long position of ~$3.5 billion in 80 stocks and a net short position of ~$3.15 billion in 74 stocks. For 75 stocks Knight's executions moved prices more than 5% and made up more than 20% of volume; for 37 stocks prices moved more than 10% and Knight exceeded 50% of volume. NYSE noticed volumes double normal level by 9:34 a.m. At 8:01 a.m. BNET had generated 97 low-priority emails reading \"Power Peg disabled.\" Knight could not pay for the ~$7 billion of shares it bought and ultimately lost ~$440 million.",
+ "root_cause": "Combination of factors: (1) the new RLP code in SMARS repurposed a flag formerly used to activate the retired Power Peg algorithm instead of using a new flag; (2) unused \"dead\" Power Peg code (a test program that bought high and sold low, unused since 2003) remained present and executable in production; (3) years of SMARS refactoring without thorough regression testing — the 2005 move of the cumulative quantity function disconnected it from Power Peg, removing the throttle that limited order routing; (4) a manual deployment error where an engineer failed to copy the new code to one of eight servers, with no second-engineer review, no automated discrepancy alert and no supervisory review procedure. The repurposed flag therefore activated Power Peg on the eighth server, which sent unlimited child orders without throttling.",
+ "resolution": "Knight tried to have the trades canceled, but the SEC allowed cancellation only for six stocks that moved more than 30% from the reference price; the rest stood. The error was compounded when Knight reverted all servers to the \"old\" code, spreading the defective Power Peg code to all eight servers, before engineers identified the root cause and shut down SMARS on all servers at 9:58 a.m. Goldman Sachs bought Knight's entire unwanted position at a cost of $440 million to Knight. A week later Knight received a $400 million cash infusion; it was acquired by Getco LLC the following summer and by Virtu LLC in July 2017.",
+ "lessons_learned": "Adopt DevOps best practices: version control (prune dead code, do not repurpose configuration flags — activate new features with new flags); write unit tests; conduct code reviews; implement automated tests and test automation; use an automated deployment process; provide a step-by-step deployment guide; push back on hyper-aggressive schedules in favor of a phased rather than Big Bang delivery; and strengthen risk management (compare orders exiting SMARS with those entering, improve PMON post-execution monitoring with automated alerts, and add circuit breakers/kill switches). The SEC concluded firms must keep pace with compliance and risk management as trading is increasingly automated.",
+ "incident_categories": [
+  "Deployment",
+  "Human Error/Operational",
+  "Configuration",
+  "Application"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "SMARS (Smart Market Access Routing System)",
+  "Power Peg algorithm",
+  "Retail Liquidity Program (RLP)",
+  "BNET",
+  "PMON",
+  "NYSE",
+  "SEC",
+  "Goldman Sachs",
+  "Getco LLC",
+  "Virtu LLC"
+ ],
+ "key_terms": [
+  "SMARS",
+  "Power Peg",
+  "Repurposed flag",
+  "Dead code",
+  "Power Peg disabled",
+  "BNET 97 emails",
+  "Cumulative quantity function",
+  "Retail Liquidity Program (RLP)",
+  "4 million executions",
+  "8 servers deployment",
+  "PMON post-execution monitoring",
+  "Kill switch/circuit breakers"
+ ],
+ "usage": {
+  "input_tokens": 5473,
+  "output_tokens": 1859
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "A first-hand postmortem of a Razorpay production incident describing an RDS Multi-AZ failover, data loss, and replica replication crash with a concrete root cause (wrong MySQL config).",
+ "document_kind": "postmortem",
+ "company": "Razorpay",
+ "incident_date": "null",
+ "title": "RDS Multi-AZ failover caused 5 seconds of MySQL data loss and replication crash on Razorpay's API database",
+ "short_description": "An RDS (MySQL) master instance for Razorpay's \"API\" application went through a Multi-AZ failover, causing the application to throw 5xx errors and 5 seconds of transactional data to be lost. The failover also crashed replication on all 5 replicas with duplicate-key errors because of an incorrect MySQL configuration variable (innodb_flush_log_at_trx_commit set to 2).",
+ "symptoms": "Unusually high numbers of 5xx errors from the API application; application unable to connect to its RDS (MySQL) database; master instance automatically recovered after ~110 seconds via Multi-AZ failover. All 5 replicas failed replication with duplicate-key errors. Master CPU load increased by 50% after moving replica traffic to it. Full snapshot creation took over 6 hours instead of the usual 15-20 minutes. Data loss discovered: a few records present in application trace logs but missing from the database (5 seconds of data missing).",
+ "root_cause": "RDS Multi-AZ failover replaced the old master with a new machine. During failover, data written to the primary committed to the master but was not flushed to the primary EBS because the MySQL configuration variable innodb_flush_log_at_trx_commit was set to 2 (write logs after each commit, flush to disk once per second) instead of the correct value 1 (flush after every commit, required for full ACID compliance). The standby (new primary) therefore never received this data, causing loss of 5 seconds of data at failover. Because sync_binlog was correctly set to 1, the data was written to binary logs and reached the replicas; when the application failed over and re-inserted a row reusing the same auto-increment id (X+1), the replica threw a duplicate-key error and replication crashed.",
+ "resolution": "Traffic to the failed replicas was shifted to the master, then all 5 replicas were recreated. A full snapshot (because it was the first snapshot from the newly replaced master) took 6 hours, after which replicas were recreated and traffic redirected back. On the following day, the lost data was identified by matching database logs with application trace logs and digging through the binary logs; after an 8-hour marathon meeting the missing data was corrected. Old replica snapshots were used to prove the lost data had been present in the replicas. Finally, innodb_flush_log_at_trx_commit was changed from 2 to 1 on the master instance.",
+ "lessons_learned": "The incident showed the team was vulnerable to data loss because of an incorrect setting of a configuration variable (innodb_flush_log_at_trx_commit should be 1 for full ACID compliance rather than 2). The team learned how RDS manages Multi-AZ setup and failovers, and proved the theory using retained snapshots of the old replicas.",
+ "incident_categories": [
+  "Database",
+  "Configuration",
+  "Data Integrity/Corruption",
+  "Hardware"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Amazon RDS",
+  "MySQL",
+  "Multi-AZ",
+  "EBS",
+  "InnoDB",
+  "binary logs",
+  "AWS"
+ ],
+ "key_terms": [
+  "Multi-AZ failover",
+  "innodb_flush_log_at_trx_commit",
+  "sync_binlog",
+  "duplicate-key error",
+  "5xx errors",
+  "replication crash",
+  "EBS",
+  "binary logs",
+  "auto-increment",
+  "snapshot",
+  "data loss",
+  "5 replicas"
+ ],
+ "usage": {
+  "input_tokens": 3175,
+  "output_tokens": 1699
+ }
+}

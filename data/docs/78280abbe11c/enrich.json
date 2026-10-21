@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a detailed analysis of the loss of NASA's Mars Climate Orbiter spacecraft, including its cause.",
+ "document_kind": "external_analysis",
+ "company": "NASA",
+ "incident_date": "1999-09-23",
+ "title": "Mars Climate Orbiter lost to metric vs. US customary unit mismatch",
+ "short_description": "NASA's Mars Climate Orbiter was lost during Mars orbital insertion on September 23, 1999, when it encountered the planet at a far lower altitude than planned and was destroyed in the atmosphere. The primary cause was a units mismatch: Lockheed Martin ground software output thruster impulse in pound-force seconds while NASA's trajectory software expected newton-seconds, producing trajectory errors (a factor of 4.45).",
+ "symptoms": "Communication was lost at 09:04:52 UTC, 49 seconds earlier than expected, when the spacecraft passed behind Mars during the orbital insertion main engine burn; contact was never reestablished. The navigation team had reported the insertion altitude could be much lower than planned (150-170 km, then 110 km 24 hours prior vs. the planned 226 km); post-failure calculations showed the trajectory would have brought it within 57 km of the surface, below the 80 km minimum survivable altitude.",
+ "root_cause": "One piece of ground software supplied by Lockheed Martin produced results in US customary units (pound-force seconds for total impulse from thruster firings), contrary to its Software Interface Specification (SIS), while a second NASA-supplied system expected the results in SI units (newton-seconds) per the SIS. The trajectory calculation software used the incorrect values (wrong by a factor of 4.45) to update the spacecraft's predicted position. Contributing factors: NASA's systems engineering and checks/balances failed to detect the error; navigators who noticed the position discrepancy had their concerns dismissed for not following the rules on documenting concerns, and a planned Trajectory Correction Maneuver-5 (TCM-5) agreed to in a meeting was never executed. Underlying causes cited include inadequate funding (Mars Surveyor '98 underfunded by at least 30%) and poor management.",
+ "resolution": "No further attempts to contact were made; the mission was declared a loss on September 25, 1999, and the spacecraft was destroyed (either burned up in Mars's atmosphere or re-entered heliocentric space). NASA's Mars Climate Orbiter Mishap Investigation Board released its Phase I report on November 10, 1999, detailing the suspected issues.",
+ "lessons_learned": "NASA did not place responsibility on Lockheed Martin, stating NASA itself was at fault for failing to perform the checks and tests that would have caught the discrepancy. The mishap highlighted the failure of systems engineering and process checks and balances to detect such an error, and issues with organizational/procedural handling of raised concerns. Other mission objectives were later completed by Mars Reconnaissance Orbiter.",
+ "incident_categories": [
+  "Application",
+  "Human Error/Operational",
+  "Configuration",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Lockheed Martin ground software",
+  "NASA trajectory calculation software",
+  "Software Interface Specification (SIS)",
+  "IBM RAD6000 processor",
+  "POWER1 ISA",
+  "LEROS 1B main engine",
+  "Deep Space Network",
+  "Delta II 7425",
+  "hydrazine monopropellant thrusters",
+  "nickel-hydrogen batteries",
+  "Cassini radio transponder"
+ ],
+ "key_terms": [
+  "metric vs. US customary units",
+  "pound-force seconds",
+  "newton-seconds",
+  "factor of 4.45",
+  "Software Interface Specification (SIS)",
+  "Trajectory Correction Maneuver-4 (TCM-4)",
+  "Trajectory Correction Maneuver-5 (TCM-5)",
+  "orbital insertion",
+  "aerobraking",
+  "226 km insertion altitude",
+  "57 km trajectory",
+  "Mishap Investigation Board"
+ ],
+ "usage": {
+  "input_tokens": 5546,
+  "output_tokens": 1499
+ }
+}

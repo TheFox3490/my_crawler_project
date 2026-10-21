@@ -1,0 +1,57 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's own postmortem of a concrete backbone network outage that dropped ~50% of traffic for 27 minutes on July 17, 2020.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2020-07-17",
+ "title": "Cloudflare backbone BGP route leak outage caused by Atlanta router configuration error (July 17, 2020)",
+ "short_description": "While responding to congestion on the Newark-to-Chicago backbone link, a Cloudflare engineer made a one-line configuration error on an Atlanta router that deactivated the prefix-list instead of the term, leaking all BGP routes into the backbone with local-preference 200. This attracted all backbone traffic to Atlanta, overwhelming it and causing Cloudflare network locations to fail for 27 minutes with ~50% traffic drop.",
+ "symptoms": "Traffic dropped about 50% across Cloudflare's network during a 27-minute outage (21:12 to 21:39 UTC). Atlanta router CPU utilization reached overload while affected data centers saw CPU drop to near zero as they stopped handling traffic. Affected locations: San Jose, Dallas, Seattle, Los Angeles, Chicago, Washington DC, Richmond, Newark, Atlanta, London, Amsterdam, Frankfurt, Paris, Stockholm, Moscow, St. Petersburg, São Paulo, Curitiba and Porto Alegre. Later (21:47-22:10) core congestion caused some logs to be dropped while the edge continued operating. Outage was localized to certain geographies rather than the entire network.",
+ "root_cause": "During troubleshooting of a loss of the backbone link between Newark (EWR) and Chicago (ORD) that was causing congestion between Atlanta (ATL) and Washington DC (IAD), the network engineering team intended to remove some of Atlanta's backbone traffic. Instead of deactivating the policy term, a one-line change deactivated the prefix-list 6-SITE-LOCAL within policy-statement 6-BBONE-OUT term 6-SITE-LOCAL. Removing the prefix-list condition made the router send all its BGP routes to all other backbone routers with an increased local-preference of 200 (transitive on iBGP sessions). Since local routes from compute nodes had a local-preference of 100, the higher preference won and all traffic meant for local compute nodes was sent to Atlanta compute nodes. The correct change would have been to deactivate the term instead of the prefix-list. Not caused by an attack or breach.",
+ "resolution": "Once the outage was understood, the Atlanta router (ATL) was disabled and dropped from the backbone, and traffic began flowing normally again at 21:39 UTC. A follow-on core congestion episode caused some logs and metrics to be dropped until full recovery at 22:10 UTC. A global change to the backbone configuration was made to prevent recurrence.",
+ "lessons_learned": "Introduce a maximum-prefix limit on backbone BGP sessions (would have shut down the backbone in Atlanta, but the network is built to function without a backbone), planned for deployment Monday, July 20. Change the BGP local-preference for local server routes to prevent a single location from similarly attracting other locations' traffic; this change was deployed following the incident.",
+ "incident_categories": [
+  "Configuration",
+  "Network",
+  "Human Error/Operational",
+  "Capacity",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Network Provider",
+  "CDN"
+ ],
+ "tech_stack": [
+  "BGP",
+  "iBGP",
+  "backbone network",
+  "routers",
+  "prefix-list",
+  "local-preference",
+  "BGP communities",
+  "policy-statement 6-BBONE-OUT",
+  "traffic manager",
+  "compute nodes",
+  "edge network"
+ ],
+ "key_terms": [
+  "BGP route leak",
+  "prefix-list 6-SITE-LOCAL",
+  "local-preference 200",
+  "6-BBONE-OUT",
+  "ATL01",
+  "EWR-ORD backbone link",
+  "ATL-IAD congestion",
+  "maximum-prefix limit",
+  "iBGP transitive local-preference",
+  "SITE-LOCAL-ROUTE community",
+  "Atlanta datacenter",
+  "log drop"
+ ],
+ "usage": {
+  "input_tokens": 2408,
+  "output_tokens": 1546
+ }
+}

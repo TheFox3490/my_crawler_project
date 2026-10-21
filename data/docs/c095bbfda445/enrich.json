@@ -1,0 +1,59 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Roblox's official postmortem of a concrete 73-hour production outage (Oct 28–31, 2021) with detailed root causes in Consul and BoltDB.",
+ "document_kind": "postmortem",
+ "company": "Roblox",
+ "incident_date": "2021-10-28",
+ "title": "Roblox 73-hour outage caused by Consul streaming contention and BoltDB freelist performance issue",
+ "short_description": "Starting Oct 28, 2021, an unhealthy Consul cluster took down Roblox for 73 hours. Enabling Consul's new streaming feature under high read/write load caused excessive Go-channel contention, while an unrelated pathological BoltDB freelist growth slowed Raft writes; a single Consul cluster serving many workloads acted as a single point of failure.",
+ "symptoms": "Vault performance degraded and one Consul server showed high CPU at 10/28 13:37; Consul KV write 50th-percentile latency rose from a typical <300ms to ~2s. At 16:35 online players dropped to 50% of normal, followed by a complete system outage. Services could not perform service discovery, Nomad could not schedule containers, and Vault could not issue production secrets. The Consul leader was regularly out of sync with other voters and leaders showed 2–3s Raft write times. Impact: 73-hour outage affecting 50 million daily players; no user data loss reported.",
+ "root_cause": "Two primarily unrelated issues. (1) A relatively new Consul streaming feature, enabled on a traffic-routing backend service on Oct 27 (with 50% more nodes), used fewer Go concurrency channels than long polling, so under both very high read and write load it exacerbated contention on a single Go channel, blocking KV writes; this was worse on dual-socket NUMA 128-core servers. (2) Consul's use of BoltDB to store Raft logs exposed a pathological freelist issue: the 4.2GB log store held only 489MB of real data with 3.8GB empty space and a 7.8MB freelist (~1M free page ids) written on every log append, causing 2–3s writes and cluster consistency problems. Contributing factors: a single Consul cluster supporting multiple workloads (single point of failure), circular dependency between telemetry systems and Consul hampering triage, and high internal reconnect load.",
+ "resolution": "After ruling out hardware and load theories and resetting the cluster from a pre-incident snapshot (with iptables traffic blocking), the team disabled the Consul streaming feature at 15:51 on 10/30, dropping KV write latency back to 300ms. Slow leaders were worked around by preventing problematic leaders from staying elected; later BoltDB was compacted using existing BoltDB tooling, resolving the performance issue. The unhealthy caching system was redeployed (fixing incorrect Consul KV scheduling data, an unhealthy node over-scheduled by Nomad, and a deployment tool unsuited to bootstrapping from scratch), reaching healthy state at 05:00 on 10/31. Players were reintroduced via DNS steering in ~10% increments, reaching 100% at 16:45 on Oct 31 (73 hours).",
+ "lessons_learned": "Removed the circular dependency between telemetry systems and Consul and extended telemetry visibility into Consul and BoltDB performance; expanded to additional availability zones and a geographically distinct data center; sharded Consul to reduce central cluster load and migrated inappropriate KV data; deleted obsolete KV data; working with HashiCorp to deploy Consul with bbolt (replacing BoltDB) in Q1; improved cache bootstrapping, machine configuration, and Nomad large-job turn-up tools; plan to carefully reintroduce streaming once the new implementation is validated at scale. HashiCorp is building new benchmarks to reproduce the streaming contention, which manifests from a combination of many streams and high churn.",
+ "incident_categories": [
+  "Performance/Latency",
+  "Database",
+  "Configuration",
+  "Capacity",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Bare-metal",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Consul 1.10 (upgraded from 1.9)",
+  "Consul streaming feature",
+  "Nomad",
+  "Vault",
+  "HashiCorp",
+  "BoltDB",
+  "bbolt",
+  "Raft",
+  "Go channels",
+  "iptables",
+  "NVMe SSD",
+  "NUMA dual-socket servers",
+  "DNS steering",
+  "Consul KV store"
+ ],
+ "key_terms": [
+  "Consul streaming contention",
+  "BoltDB freelist growth",
+  "BoltDB compaction",
+  "Raft log store",
+  "KV write latency 2 seconds",
+  "leader out of sync",
+  "slow leader election",
+  "NUMA dual socket 128 cores",
+  "cluster snapshot reset iptables",
+  "TCP Zero Window",
+  "caching system redeployment",
+  "DNS steering player reintroduction"
+ ],
+ "usage": {
+  "input_tokens": 7404,
+  "output_tokens": 1953
+ }
+}

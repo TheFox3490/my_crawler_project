@@ -1,0 +1,55 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is CircleCI's detailed incident report describing how its database provider MongoHQ was compromised and CircleCI's MongoDB database (holding customer tokens and keys) was accessed.",
+ "document_kind": "incident_report",
+ "company": "CircleCI",
+ "incident_date": "2013-10-27",
+ "title": "CircleCI MongoDB database accessed via MongoHQ breach; all customer OAuth tokens, API tokens, IAM keys and SSH keys revoked",
+ "short_description": "CircleCI's database provider MongoHQ was compromised, and CircleCI's MongoDB database was among those accessed by the attackers. The database held customer GitHub OAuth tokens, Heroku API tokens, AWS IAM keys, and SSH deploy/user keys, so CircleCI shut down its site and all builds and revoked/cycled every exposed credential.",
+ "symptoms": "On Monday October 28th at 3:46pm Pacific an IAM key was noticed deleted, prompting investigation. On Tuesday October 29th at 2:07pm MongoHQ announced it had been compromised; at 5:03pm CircleCI learned its database had been accessed by one of the IPs responsible for the intrusion, occurring late at night UTC on October 27th. GitHub, Heroku, and AWS tokens/keys stored in the database were potentially exposed; no evidence the keys and tokens were actually exploited.",
+ "root_cause": "CircleCI's database provider MongoHQ was breached; MongoHQ's databases including CircleCI's MongoDB were accessed by attackers using one of the intrusion IPs on the night of October 27th (UTC). The database contained GitHub OAuth tokens, Heroku API tokens, AWS IAM keys, and SSH deploy/user keys.",
+ "resolution": "CircleCI shut down its website (redirecting to its status page at https://circleci.statuspage.io/), stopped all running builds and disabled scheduled builds and GitHub hooks. It revoked all API tokens and SSH keys, starting with GitHub (all CircleCI OAuth tokens revoked by 9:35pm; all SSH deploy keys by 11:28pm; all SSH user keys by 11:43pm), Heroku API tokens (all revoked by 9:32pm) and SSH keys, and AWS IAM keys (contacted Amazon at 9:37pm to revoke). It deleted all caches and cycled all its keys by 11:44pm, and notified affected users.",
+ "lessons_learned": "CircleCI urged customers to secure systems accessible by SSH keys and API tokens stored in CircleCI env vars, GitHub repos, and deployments; to verify their applications and code were unaltered (check git sha1s, Heroku env vars and database credentials); and to contact GitHub, Heroku, hosting providers or consult logs to check for access. CircleCI committed to continuing to work with customers to provide more detail on the incident and actions going forward.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Third-party dependency",
+  "Authentication/Authorization",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "MongoDB",
+  "MongoHQ",
+  "GitHub",
+  "GitHub OAuth tokens",
+  "GitHub hooks",
+  "Heroku",
+  "Heroku API tokens",
+  "AWS IAM",
+  "SSH keys",
+  "CircleCI",
+  "statuspage.io"
+ ],
+ "key_terms": [
+  "MongoHQ breach",
+  "deleted IAM key",
+  "MongoDB database access",
+  "GitHub OAuth token revocation",
+  "Heroku API token revocation",
+  "AWS IAM key revocation",
+  "SSH deploy keys",
+  "SSH user keys",
+  "attacker IP addresses",
+  "key and cache cycling",
+  "GitHub security",
+  "OAuth tokens"
+ ],
+ "usage": {
+  "input_tokens": 2371,
+  "output_tokens": 1428
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "doc_id": "939adb4558e9",
+ "url": "https://labs.spotify.com/2013/06/04/incident-management-at-spotify/",
+ "wayback_url": null,
+ "name": "Spotify",
+ "title": null,
+ "description": "Lack of exponential backoff in a microservice caused a cascading failure, leading to notable service degradation.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://engineering.atspotify.com/2013/6/incident-management-at-spotify",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:45:56.550264+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 7474,
+  "title": "Incident Management at Spotify | Spotify Engineering"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://labs.spotify.com/2013/06/04/incident-management-at-spotify/",
+   "final_url": "https://engineering.atspotify.com/2013/6/incident-management-at-spotify",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 7474,
+   "title": "Incident Management at Spotify | Spotify Engineering"
+  }
+ ]
+}

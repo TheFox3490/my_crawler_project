@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed technical diagnosis on LKML of a concrete Linux kernel leap-second bug that caused early timer expiration and load spikes on many production systems.",
+ "document_kind": "incident_report",
+ "company": null,
+ "incident_date": "2012-07-01",
+ "title": "Linux kernel leap-second bug: CLOCK_REALTIME hrtimers expire one second early, causing load spikes",
+ "short_description": "When a leap second occurred on Linux, CLOCK_REALTIME was set back by one second without calling clock_was_set(), so the hrtimer base.offset for CLOCK_REALTIME was not updated and ran one second ahead of the timekeeping core. This made TIMER_ABSTIME CLOCK_REALTIME timers expire one second early, and sub-second timers return immediately, causing applications to spin-wait and generating high load across many systems.",
+ "symptoms": "All TIMER_ABSTIME CLOCK_REALTIME timers expired one second early. Sub-second TIMER_ABSTIME CLOCK_REALTIME timers returned immediately; when such timer calls were done in a loop (e.g. futex_wait or other timeouts) the applications spin-waited without sleeping, producing load spikes. On affected machines a test loop printing time and delta showed output streaming quickly with negative diff values as clock_nanosleep returned immediately. This state persisted until clock_was_set() was called, and high load hit many systems and web services.",
+ "root_cause": "When a leap second occurred, CLOCK_REALTIME was set back one second, but clock_was_set() was not called, so the hrtimer base.offset value for CLOCK_REALTIME was not updated. Its sense of wall time was therefore one second ahead of the timekeeping core's. At interrupt time (T), the hrtimer code expired all CLOCK_REALTIME based timers set for T+1s and before, causing early expiration of timers between T and T+1s, and making sub-second timers return immediately. The bug was likely present since commit 746976a301ac9c9aa10d7d42454f8d6cdad8ff2b in v2.6.22 and reproduced in v3.5-rc4, v2.6.37 and v2.6.32.59.",
+ "resolution": "The state persisted until clock_was_set() was called (most easily via settimeofday()). The proposed fix was to call clock_was_set() when applying a leap second; with this fix in place John Stultz no longer saw the issue.",
+ "lessons_learned": "Applying a leap second must invoke clock_was_set() so that the hrtimer base.offset for CLOCK_REALTIME is updated alongside the timekeeping core, keeping the hrtimer wall-time view consistent. The accompanying leaptest-timer.c test case was provided to reproduce the leap-second effect on CLOCK_REALTIME hrtimers.",
+ "incident_categories": [
+  "Performance/Latency",
+  "Application"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Linux kernel",
+  "CLOCK_REALTIME",
+  "hrtimer",
+  "clock_was_set()",
+  "settimeofday()",
+  "clock_nanosleep",
+  "adjtimex",
+  "futex_wait",
+  "TIMER_ABSTIME",
+  "timekeeping core",
+  "gcc"
+ ],
+ "key_terms": [
+  "leap second",
+  "hrtimer base.offset",
+  "CLOCK_REALTIME",
+  "clock_was_set()",
+  "TIMER_ABSTIME",
+  "clock_nanosleep",
+  "futex_wait",
+  "sub-second timers",
+  "load spikes",
+  "settimeofday()",
+  "v3.5-rc4",
+  "v2.6.22"
+ ],
+ "usage": {
+  "input_tokens": 2538,
+  "output_tokens": 2603
+ }
+}

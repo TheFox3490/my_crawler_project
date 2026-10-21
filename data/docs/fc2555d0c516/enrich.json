@@ -1,0 +1,59 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "Detailed Cloudflare postmortem of a concrete outage where a buggy cleanup sub-task wrongly withdrew ~1,100 BYOIP prefixes, including root cause, timeline and remediation.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2026-02-20",
+ "title": "Cloudflare BGP withdrawal of ~1,100 BYOIP prefixes by buggy cleanup sub-task",
+ "short_description": "A new automated cleanup sub-task in Cloudflare's Addressing API queried `/v1/prefixes?pending_delete` with an empty value, so the API returned all BYOIP prefixes instead of only those pending deletion. The system then treated all of them as queued for deletion and systematically deleted BYOIP prefixes and their service bindings, causing ~1,100 prefixes to be withdrawn from BGP.",
+ "symptoms": "~1,100 of 4,306 BYOIP prefixes (25%) withdrawn from BGP between 17:56 and 18:46 UTC out of 6,500 total prefixes advertised; affected BYOIP customers' services unreachable from the Internet due to BGP Path Hunting, with connection timeouts and failures. Core CDN and Security Services stopped attracting traffic, Spectrum apps failed to proxy traffic, Dedicated Egress could not send traffic out, Magic Transit apps were unreachable. one.one.one.one returned HTTP 403 \"Edge IP Restricted\" errors. ~300 prefixes could not be self-remediated because service bindings were removed from the edge. Total incident duration 6 hours 7 minutes.",
+ "root_cause": "A configuration change automating the manual removal of BYOIP prefixes (part of Code Orange: Fail Small) ran as a regular cleanup sub-task. Its API query passed the `pending_delete` parameter with no value; the server's `Query().Get(\"pending_delete\")` returned an empty string (\"\") which did not match the `v != \"\"` check, so the API fell through and returned all BYOIP prefixes instead of only those pending deletion. The system interpreted all returned prefixes as queued for deletion and began systematically deleting BYOIP prefixes and dependent objects including service bindings, until an engineer identified and stopped the sub-task. Contributing factors: inadequate staging/mock data and incomplete test coverage (no scenario where the task-runner independently modifies user data), and lack of controlled health-mediated rollouts.",
+ "resolution": "Engineers terminated the broken sub-task and disabled its regular execution at 18:46 UTC. The change was reverted and prefixes stopped being withdrawn. Customers self-remediated by re-advertising prefixes via the Cloudflare dashboard (guidance published 19:19 UTC). At ~20:20 UTC many advertisement changes were reverted restoring 800 prefixes; ~300 prefixes whose service configurations had been removed from the edge by the software bug required a global machine configuration rollout, completed manually at 23:03 UTC restoring all prefix configurations and ending impact.",
+ "lessons_learned": "API schema standardization so flags like pending_delete are not ambiguous strings, enabling validation of well-formed API calls. Better separation between operational and configured state: snapshot data applied to Production as health-mediated deployments for near-instant rollback of individual or all customers, with layers between customer configuration and Production. Better arbitration of large withdrawal actions: monitoring to detect changes happening too fast or too broadly (e.g., rapid BGP prefix withdrawal/deletion) and a circuit breaker to disable snapshot deployment, plus monitoring of customer service health signals. All part of Code Orange: Fail Small requiring controlled rollouts, improved break-glass procedures, and tested failure modes.",
+ "incident_categories": [
+  "Configuration",
+  "Network",
+  "Deployment",
+  "Human Error/Operational",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Network Provider",
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Cloudflare Addressing API",
+  "BGP",
+  "BYOIP",
+  "BGP Control",
+  "service bindings",
+  "1.1.1.1 Public Resolver",
+  "one.one.one.one",
+  "Code Orange: Fail Small",
+  "Cloudflare dashboard",
+  "Magic Transit",
+  "Spectrum",
+  "Gateway Dedicated Egress",
+  "Core CDN and Security Services",
+  "DNS over HTTPS"
+ ],
+ "key_terms": [
+  "/v1/prefixes?pending_delete",
+  "pending_delete",
+  "BYOIP prefixes",
+  "prefix withdrawal",
+  "BGP Path Hunting",
+  "Addressing API",
+  "ip_prefixes_deleted",
+  "FetchPrefixesPendingDeletion",
+  "service bindings",
+  "HTTP 403 Edge IP Restricted",
+  "cleanup sub-task",
+  "task-runner service"
+ ],
+ "usage": {
+  "input_tokens": 4779,
+  "output_tokens": 1165
+ }
+}

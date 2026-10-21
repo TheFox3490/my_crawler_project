@@ -1,0 +1,81 @@
+{
+ "doc_id": "014667ed2b50",
+ "url": "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+ "wayback_url": "https://web.archive.org/web/20220621124002/https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+ "name": "Cloudflare",
+ "title": null,
+ "description": "An incorrect ordering of the disabled BGP advertised prefixes caused malfunction on 19 datacenters.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:48:58.959183+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 10250,
+  "title": "Cloudflare outage on June 21, 2022"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220621124002id_/https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+   "final_url": "https://web.archive.org/web/20220621124002id_/https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20220621124002",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260922124954id_/https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+   "final_url": "https://web.archive.org/web/20260922124954id_/https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20260922124954",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220621124002id_/https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+   "final_url": "https://web.archive.org/web/20220621124002id_/https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20220621124002",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 10250,
+   "title": "Cloudflare outage on June 21, 2022"
+  }
+ ]
+}

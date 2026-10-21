@@ -1,0 +1,60 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is CCP Games' own detailed dev blog postmortem of the July 15, 2015 EVE Online cluster downtime, including timeline, root cause investigation and resolution.",
+ "document_kind": "postmortem",
+ "company": "CCP Games",
+ "incident_date": "2015-07-15",
+ "title": "EVE Online Tranquillity cluster failed to start due to sovereignty campaign logging channel killing nodes",
+ "short_description": "During deployment of the first follow-up patch to Aegis Sovereignty on July 15, 2015, the EVE Online Tranquillity (TQ) cluster of ~250 nodes repeatedly failed to start, with dozens of nodes stuck in the \"-1\" startup stage and later dying off. The cause turned out to be the logging channel used by the sovereignty campaign system, which degraded node performance enough that nodes timed out and dropped out of the cluster. TQ was down for 699 minutes.",
+ "symptoms": "Repeated startup failures of the ~250-node TQ cluster: first 12, then 41, then 53, then 51 nodes stuck in the \"-1\" state, preventing the cluster from reaching stage 0. During live console experiments, issuing a campaign load command made the cluster slow and unresponsive for minutes, after which several nodes died and dropped out of the cluster (down to ~200 of 250 nodes); solar systems on dead nodes were remapped to survivors. A second, no-op campaign load caused even more nodes to die. Players could not access EVE Online for 699 minutes. A duplicate campaign was later found and cleaned up.",
+ "root_cause": "The logging channel used by the sovereignty campaign system on Tranquillity degraded node performance to the point that nodes timed out and dropped out of the cluster. Removing all logging within the campaign system (Hotfix #5) allowed a clean startup, and re-enabling the logging in a live console test reproduced the node deaths. The exact reason the behavior occurs only on TQ and only on specific log channels was not determined and remained under investigation. Earlier theories (a data/config/SQL blocking condition, or a cross-node deadlock between solar-system nodes loading campaigns and alliance nodes propagating the configurable capital-system delay) were tested and disproven; eliminating cross-node alliance-capital calls made no difference.",
+ "resolution": "After progressively isolating the problem, Hotfix #5 (requested 21.48, deployed to TQ at 22.07) removed all logging within the campaign system. Startup succeeded by 22.22; VIP checks confirmed no sovereignty data damage (one duplicate campaign was cleaned up); CREST was brought back online at 22.38 and VIP lifted to reopen TQ to all players at 22.41.",
+ "lessons_learned": "Investigations continued after the incident into why this logging behavior only affects TQ and only specific log channels; the document states the investigation continues, noting the behavior was never reproduced on any test server. The scale of hardware was suspected but experiments suggested it is not simply a matter of number of nodes. The team noted that relying on simple logging actions that can kill a production server is dangerous.",
+ "incident_categories": [
+  "Application",
+  "Performance/Latency",
+  "Configuration",
+  "Database"
+ ],
+ "infrastructure": [
+  "Bare-metal",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "EVE Online",
+  "Tranquillity (TQ)",
+  "Singularity (Sisi)",
+  "Duality",
+  "Multiplicity",
+  "Polaris master node",
+  "Python",
+  "Splunk",
+  "Perforce",
+  "CREST",
+  "Aegis Sovereignty",
+  "Entosis campaigns",
+  "IBM blade servers",
+  "IMM/AMM",
+  "IBM USB Remote NDIS Network Device",
+  "Windows"
+ ],
+ "key_terms": [
+  "stuck nodes at -1 stage",
+  "Polaris master node",
+  "startup stage sequence -4 to 0",
+  "sovereignty campaign logging channel",
+  "cross-node deadlock",
+  "alliance capital system delay",
+  "Entosis campaigns",
+  "live python console experiment",
+  "Hotfix #5",
+  "VIP access",
+  "~250 node cluster",
+  "699 minutes downtime"
+ ],
+ "usage": {
+  "input_tokens": 5658,
+  "output_tokens": 1732
+ }
+}

@@ -1,0 +1,54 @@
+{
+ "doc_id": "228759208cb8",
+ "url": "https://help.salesforce.com/apex/HTViewSolution?urlname=Root-Cause-Message-for-Disruption-of-Service-on-NA14-May-2016&language=en_US",
+ "wayback_url": null,
+ "name": "Salesforce",
+ "title": null,
+ "description": "Initial disruption due to power failure in one datacenter led to cascading failures with a database cluster and file discrepancies resulting in cross data center failover issues.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://help.salesforce.com/s/articleView?id=Root-Cause-Message-for-Disruption-of-Service-on-NA14-May-2016&type=1",
+ "status": 301,
+ "method": "browser",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:46:09.274709+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 1788,
+  "title": "Salesforce Help | Article"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://help.salesforce.com/apex/HTViewSolution?urlname=Root-Cause-Message-for-Disruption-of-Service-on-NA14-May-2016&language=en_US",
+   "final_url": "https://help.salesforce.com/s/articleView?id=Root-Cause-Message-for-Disruption-of-Service-on-NA14-May-2016&language=en_US&type=1",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "bot_challenge",
+    "too_little_text"
+   ],
+   "text_chars": 46,
+   "title": "Salesforce Help"
+  },
+  {
+   "method": "browser",
+   "url": "https://help.salesforce.com/apex/HTViewSolution?urlname=Root-Cause-Message-for-Disruption-of-Service-on-NA14-May-2016&language=en_US",
+   "final_url": "https://help.salesforce.com/s/articleView?id=Root-Cause-Message-for-Disruption-of-Service-on-NA14-May-2016&type=1",
+   "status": 301,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 1788,
+   "title": "Salesforce Help | Article"
+  }
+ ]
+}

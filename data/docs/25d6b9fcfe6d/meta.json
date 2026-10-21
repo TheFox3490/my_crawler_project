@@ -1,0 +1,39 @@
+{
+ "doc_id": "25d6b9fcfe6d",
+ "url": "https://launchdarkly.com/blog/what-happened-what-we-learned-and-how-were-improving/",
+ "wayback_url": null,
+ "name": "Launchdarkly",
+ "title": null,
+ "description": "The AWS us-east-1 outage degraded EC2/Lambda/DynamoDB/Route 53, leaving Launchdarkly's US web app, API, and client-side streaming SDKs unable to autoscale and dropping events. After AWS recovered, an internal change meant to shed load reverted flag-delivery to a legacy routing path with cold caches; SDKs hammered the streaming service with retries, the load balancer became unresponsive, and EC2 provisioning issues prevented scale-out, taking server-side streaming globally to ~99% errors and keeping US streaming down for another ~12 hours.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://launchdarkly.com/blog/what-happened-what-we-learned-and-how-were-improving/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:45:27.262831+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 6210,
+  "title": "Our October 20 Service Disruption: What Happened, What We Learned and How We’re Improving | LaunchDarkly"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://launchdarkly.com/blog/what-happened-what-we-learned-and-how-were-improving/",
+   "final_url": "https://launchdarkly.com/blog/what-happened-what-we-learned-and-how-were-improving/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 6210,
+   "title": "Our October 20 Service Disruption: What Happened, What We Learned and How We’re Improving | LaunchDarkly"
+  }
+ ]
+}

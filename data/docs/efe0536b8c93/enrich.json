@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a detailed third-party analysis of a concrete incident where the WebKit Subversion repository became unavailable due to SHA-1 colliding files and Subversion's representation sharing feature.",
+ "document_kind": "external_analysis",
+ "company": "WebKit",
+ "incident_date": null,
+ "title": "Subversion SHA-1 collision breaks WebKit repository via representation sharing",
+ "short_description": "A developer committed two PDFs produced by Google's SHA-1 collision research (identical SHA-1, different content) into the WebKit Subversion repository as test data. Subversion's Representation Sharing feature stored only a pointer to the first file, so checking out the second file failed a checksum consistency check, making that file (and parts of the repo) unavailable.",
+ "symptoms": "The second file could not be checked out or updated; a normal SVN checkout/update on the affected project/folder fails with a checksum mismatch error: 'svn: E200014: Checksum mismatch for 'shattered-2.pdf': expected: 5bd9d8cabc46041579a311230539b8d1 / actual: ee4aa52b139d925f8d8884402b0a750c'. Only the project or folders containing these files are impacted; tools like svnsync or git-svn that replay every transaction also fail on the revision where the file was committed and cannot proceed.",
+ "root_cause": "Subversion 1.6's Representation Sharing feature deduplicates file content by SHA-1: before writing bytes to disk it consults a small SQLite database and, on a SHA-1 match, stores only a pointer to the already-stored data instead of the bytes. Because the two test files have different content but the same SHA-1, the first file was stored while the second was effectively lost (only a pointer to the first kept). On checkout the client's expected size/checksum (MD5) for the reassembled file no longer matches the actual data, triggering an error. The two files had different MD5 sums, so the internal consistency check failed.",
+ "resolution": "The WebKit repository used a Subversion permission rule (authz) to block access to the bad file(s), which works with svnsync and git-svn since the server never tries to send the file; this can be combined with svnsync to transfer full history to a new repository and a later cutover for a permanent fix. Other remediation options described: delete the second file (fixes normal SVN usage but not svnsync/git-svn replay) or remove the offending revision via svnadmin dump/load. When replacing a repository served via Apache, restart Apache afterward to avoid stale in-memory file caches.",
+ "lessons_learned": "Prevention options: disable representation sharing by setting 'enable-rep-sharing = false' under '[rep-sharing]' in db/fsfs.conf (costs only the disk-space savings; affects only future commits), or install a pre-commit hook that detects the shared signature byte sequence of known colliding files (not recommended for most due to slowdown on large commits, and won't help with future variants). Subversion itself will be fixed so representation sharing recognizes these as two different files. Note a client-side caveat: SVN client 1.7+ working copy format stores each pristine file by SHA-1, so with two same-SHA1 files a working copy silently keeps only one copy with no error; a workaround for security researchers is to version a zip and extract files at test time.",
+ "incident_categories": [
+  "Data Integrity/Corruption",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Subversion",
+  "SHA-1",
+  "MD5",
+  "SQLite",
+  "FSFS",
+  "svnadmin",
+  "svnsync",
+  "git-svn",
+  "authz",
+  "Apache",
+  "PDF"
+ ],
+ "key_terms": [
+  "SHA-1 collision",
+  "Representation Sharing",
+  "rep-sharing",
+  "fsfs.conf",
+  "svn: E200014 checksum mismatch",
+  "shattered-2.pdf",
+  "svnadmin dump",
+  "svnsync",
+  "git-svn",
+  "authz rule",
+  "pre-commit hook",
+  "SQLite deduplication"
+ ],
+ "usage": {
+  "input_tokens": 3734,
+  "output_tokens": 1591
+ }
+}

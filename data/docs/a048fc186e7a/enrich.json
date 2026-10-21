@@ -1,0 +1,47 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a Stack Exchange outage postmortem describing a concrete SQL Server bugcheck that caused read-only mode and a full site outage.",
+ "document_kind": "postmortem",
+ "company": "Stack Exchange",
+ "incident_date": "2017-01-24",
+ "title": "Stack Exchange outage: SQL Server bugcheck on primary SQL Server (NY-SQL02)",
+ "short_description": "The primary SQL Server (NY-SQL02) triggered a bugcheck on the SQL Server process, putting SQL into a read-only state and then taking the Stack Overflow and Stack Exchange network fully offline because application-level failovers were disabled by a bug. A restart of the SQL service restored read-only service, and the sites were later returned to read-write mode.",
+ "symptoms": "Starting 17:53 UTC on January 24, 2017: system degradation (read-only) followed by site outage. The Stack Exchange network went read-only for ~5 minutes, then offline for 12 minutes. It took 2 minutes to notice, 5 minutes to locate the source, and 10 minutes to restore service. Approximately 3.5 seconds of data may have been lost as uncommitted transactions were rolled back.",
+ "root_cause": "The primary SQL Server (NY-SQL02) triggered a bugcheck on the SQL Server process, which initially put the SQL server into a read-only state. The reason SQL Server caused the bugcheck is unknown, but logs indicate a potential bad DIMM. Contributing factor: automatic SQL Server failovers are not permitted (relying instead on application-level logic to query standby SQL servers in read-only mode), but due to a bug application-level failovers were disabled, so the whole network went offline completely when the primary SQL server failed.",
+ "resolution": "Restarting the SQL service on NY-SQL02 brought the network back online in read-only mode. After a sanity check on SQL health, the sites were put back into read-write mode. NY-SQL02 was taken out of production and put down for testing (including a memory test), with all normal load handled by NY-SQL01. The SQL cluster was also brought up to 2016 SP1 CU1.",
+ "lessons_learned": "At their memory capacity (384GB), they opted to bring the network online rather than waiting for the memory dump to complete. Follow-ups: NY-SQL02 taken out of production for testing (including a memory test), load moved to NY-SQL01, and the SQL cluster upgraded to 2016 SP1 CU1.",
+ "incident_categories": [
+  "Database",
+  "Configuration",
+  "Application",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "SQL Server",
+  "SQL Server 2016 SP1 CU1",
+  "NY-SQL02",
+  "NY-SQL01",
+  "Stack Overflow",
+  "Stack Exchange network"
+ ],
+ "key_terms": [
+  "bugcheck",
+  "NY-SQL02",
+  "read-only mode",
+  "application-level failover",
+  "bad DIMM",
+  "memory dump",
+  "standby SQL servers",
+  "read-write mode",
+  "SQL service restart",
+  "2016 SP1 CU1"
+ ],
+ "usage": {
+  "input_tokens": 1492,
+  "output_tokens": 1502
+ }
+}

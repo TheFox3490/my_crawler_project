@@ -1,0 +1,46 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is GitHub's official availability report describing a concrete 36-minute outage with root cause, impact, and remediation.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2024-08-14",
+ "title": "GitHub.com read operations outage due to erroneous database configuration change",
+ "short_description": "An erroneous configuration change rolled out to GitHub.com databases prevented the databases from responding to health check pings from the routing service, so the production read-only database endpoint was marked unhealthy and became inaccessible. With critical read data unreachable, all GitHub.com services were inaccessible to all users for 36 minutes.",
+ "symptoms": "All GitHub services on GitHub.com were inaccessible for all users between 23:02 and 23:38 UTC on August 14. Database hosts were considered unhealthy, the production read-only database endpoint became inaccessible, and the application could no longer connect to critical data for read operations. No data loss or corruption occurred.",
+ "root_cause": "At 22:59 UTC an erroneous configuration change rolled out to GitHub.com databases that impacted the ability of the databases to respond to health check pings from the routing service. The hosts were therefore considered unhealthy and the production read-only database endpoint became inaccessible, breaking read operations from 23:02 UTC.",
+ "resolution": "The configuration change was reverted and restored connectivity to the databases was confirmed. Traffic resumed at 23:38 UTC and all services recovered to full health; out of caution, monitoring continued before the incident was resolved at 00:30 UTC on August 15.",
+ "lessons_learned": "Additional guardrails were implemented in the database change management process. Several repair items are being prioritized, such as faster rollback functionality and more resilience to dependency failures; given the severity, all repair items are being worked at the highest priority.",
+ "incident_categories": [
+  "Configuration",
+  "Database",
+  "Human Error/Operational",
+  "Application"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "GitHub.com",
+  "GitHub routing service",
+  "read-only database endpoint",
+  "health check pings",
+  "database change management"
+ ],
+ "key_terms": [
+  "erroneous configuration change",
+  "health check pings",
+  "routing service",
+  "production read-only database endpoint",
+  "unhealthy hosts",
+  "read operations outage",
+  "configuration revert",
+  "23:02-23:38 UTC",
+  "36 minutes",
+  "no data loss"
+ ],
+ "usage": {
+  "input_tokens": 1608,
+  "output_tokens": 1136
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The Medium engineering post describes a concrete, reproduced bug (Polish users unable to type Ś), its root cause analysis, and the fix that was deployed.",
+ "document_kind": "postmortem",
+ "company": "Medium",
+ "incident_date": null,
+ "title": "Polish users unable to type the letter Ś in the Medium editor",
+ "short_description": "In Medium's web editor, Polish users could type every letter except Ś — pressing the Ś key produced nothing. Medium's editor intercepted Ctrl+S / Command+S to suppress the browser save dialog via preventDefault, but on Windows the Right Alt key is internally mapped to Ctrl+Alt, so Right Alt+S (the way Polish users type Ś) was also being blocked.",
+ "symptoms": "Reported by a user: \"I can type in every letter, except Ś. When I press the key for Ś, the letter just doesn't appear. It only happens on Medium.\" The character failed to appear in the editor; other Polish diacritics worked; issue was isolated to Medium and to the specific Ś keystroke.",
+ "root_cause": "Combination of four historical/technical factors: (1) Polish typists use Right Alt+S to type Ś via the legacy \"programmer's layout\"; (2) Windows internally maps Right Alt to Ctrl+Alt for compatibility with keyboards lacking a Right Alt, making Right Alt+S appear as Ctrl+Alt+S; (3) that collides with the familiar Ctrl+S save shortcut; and (4) Medium's editor code intercepted Ctrl+S/Command+S and called preventDefault to block the browser's save dialog, blindly suppressing the action without checking for the Alt key — thereby swallowing the letter Ś.",
+ "resolution": "Once the root cause was identified, the patch was trivial: instead of blindly blocking Ctrl+S, the code blocks Ctrl+S only when the Alt key is not pressed. Fixed \"last week\" (relative to the article); code was then copiously commented to explain the opaque conditional.",
+ "lessons_learned": "As Medium is used in more countries, it will keep hitting thick, arbitrary internationalization and localization issues like this one; the fix was documented with comments so future engineers understand the non-obvious conditional. The author notes no one will usually be around to explain such opaque historical backstories.",
+ "incident_categories": [
+  "Application",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Medium editor",
+  "Microsoft Windows (3.x/95 keyboard support)",
+  "macOS (Command key)",
+  "right Alt key",
+  "Ctrl+S / Command+S keyboard shortcuts",
+  "JavaScript keydown handling"
+ ],
+ "key_terms": [
+  "Ś",
+  "Ctrl+S",
+  "Right Alt+S",
+  "Ctrl+Alt+S",
+  "preventDefault",
+  "metaKey",
+  "programmer's layout",
+  "typist's keyboard layout",
+  "Polish diacritics",
+  "browser save dialog",
+  "Windows Right Alt mapping",
+  "Alt key check"
+ ],
+ "usage": {
+  "input_tokens": 3693,
+  "output_tokens": 1424
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Microsoft's official root cause analysis postmortem of the February 29, 2012 Windows Azure global outage caused by a leap-day date-calculation bug.",
+ "document_kind": "postmortem",
+ "company": "Microsoft (Windows Azure)",
+ "incident_date": "2012-02-29",
+ "title": "Windows Azure Leap Day 2012 transfer certificate bug outage",
+ "short_description": "The Windows Azure Guest Agent computed the valid-to date of transfer certificates by simply adding one to the current year, so certificates created on the leap day of February 29, 2012 got an invalid expiration date of February 29, 2013 and failed to create. This caused a cascade of servers into Human Investigate and a global Compute outage, with a secondary outage when an incompatible Host Agent/networking plugin package was blasted to seven clusters.",
+ "symptoms": "Transfer certificate creation failed on new VMs; Guest Agents terminated, VMs failed to connect to Host Agents and were reinitialized; after three 25-minute GA timeouts clean servers were marked faulty and moved to Human Investigate state, triggering service healing that reproduced the bug in a cascade of servers. Impacted Windows Azure Compute and dependent services: Access Control Service (ACS), Windows Azure Service Bus, SQL Azure Portal, and Data Sync Services; Storage and SQL Azure were not impacted. Some applications had single or multiple VMs offline; most multi-VM apps maintained availability with reduced capacity. Service management (deploy, update, stop, scale) was disabled worldwide, and later seven clusters lost all VM networking causing ACS and Service Bus outages.",
+ "root_cause": "The Guest Agent generated transfer certificates with a one-year validity range using midnight UTC of the current day as valid-from and one year later as valid-to, but computed valid-to by simply adding one to the year of the current date. On February 29, 2012 this produced the invalid date February 29, 2013, causing certificate creation to fail. Contributing factors: the Host Agent incorrectly assumed hardware, not the GA, was faulty and moved servers to Human Investigate, propagating the fault via automatic service healing; an in-progress FC/HA/GA rollout accelerated the impact; and the 75-minute (3×25 min) timeout delayed detection. A secondary outage occurred because, eager to deploy a fix as a \"blast\" update to seven partially updated clusters, the team used an older HA package that included a networking plugin written for the newer HA, an incompatible combination that removed all VM networking capability.",
+ "resolution": "Developers identified the bug at 6:38PM PST on Feb 28. Service management was disabled worldwide at 6:55PM PST. A fixed GA was coded, tested and rolled out to all clusters by ~2:11AM PST, and service management was restored to the majority of clusters by 5:23AM PST. For the seven partially-updated clusters a different fix (older FC/HA with fixed GA) was blasted at 2:47AM PST but broke networking; a corrected HA package with verified VM connectivity was blasted at 5:40AM PST, with clusters largely operational by 8:00AM PST; remaining corrupted servers were manually restored and validated. All Windows Azure services were reported healthy at 2:15AM PST, March 1.",
+ "lessons_learned": "Four improvement areas. Prevention: improve testing and code analysis to detect time/date-related bugs, better fault isolation so GA faults aren't mistaken for hardware failures, and finer-grained graceful degradation controls. Detection: fail fast by better classifying GA errors instead of waiting 75 minutes. Response: improve the Windows Azure Service Dashboard (intermittent availability, situation summary, detail and transparency), customer support staffing, and use of blog/Facebook/Twitter/email channels. Recovery: better internal tooling, dependency-aware recovery prioritizing infrastructure services like ACS and Service Bus, and more visibility into recovery progress. A 33% service credit was offered to Compute, Access Control, Service Bus and Caching customers.",
+ "incident_categories": [
+  "Application",
+  "Deployment",
+  "Configuration",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Windows Azure",
+  "Fabric Controller (FC)",
+  "Host Agent (HA)",
+  "Guest Agent (GA)",
+  "transfer certificate",
+  "Access Control Service (ACS)",
+  "Windows Azure Service Bus",
+  "SQL Azure",
+  "Data Sync Services",
+  "Update Domains",
+  "HA networking plugin",
+  "Windows Azure Dashboard",
+  "Service Level Agreement (SLA)"
+ ],
+ "key_terms": [
+  "leap day bug",
+  "transfer certificate",
+  "Guest Agent",
+  "Host Agent",
+  "Fabric Controller",
+  "Human Investigate (HI)",
+  "service healing",
+  "invalid date February 29 2013",
+  "blast update",
+  "networking plugin",
+  "25-minute GA timeout",
+  "valid-to date"
+ ],
+ "usage": {
+  "input_tokens": 4870,
+  "output_tokens": 1506
+ }
+}

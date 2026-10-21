@@ -1,0 +1,47 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Resend's official incident report describing a concrete production outage caused by a failed database migration on February 21st, 2024.",
+ "document_kind": "incident_report",
+ "company": "Resend",
+ "incident_date": "2024-02-21",
+ "title": "Resend Core Outage — Failed Database Migration Dropped All Production Tables",
+ "short_description": "A database migration command run locally inadvertently targeted the production environment and dropped all production database tables. The API and dashboard were unavailable for about 12 hours (05:01–17:05 UTC) while data was restored from backups, and a 5-minute window of data was permanently lost.",
+ "symptoms": "All users were unable to send emails, use the API, or access the Resend dashboard from 05:01 to 17:05 UTC (about 12 hours). No API requests were being accepted and no data was being stored during the outage. For data created prior to the migration, there were 5 minutes of data loss from when the migration started and the database went offline, from 04:50:00 to 04:56:27 UTC.",
+ "root_cause": "While building a feature, a database migration command was performed locally but incorrectly pointed to the production environment instead, which dropped all tables in production. The first restoration attempt also failed as a contributing factor because of a wrong selection of the backup timestamp.",
+ "resolution": "Restoration from backup was started immediately (05:01). The first restore completed at 11:02 but had failed due to the wrong backup timestamp; an older backup was then restored starting at 12:05, after increasing compute (database memory from 128GB to 256GB and CPU from 32-core ARM to 64-core ARM) to speed up recovery. The second restoration completed at 17:01, the API began receiving requests at 17:02, and the dashboard was accessible again at 17:05, resolving the incident.",
+ "lessons_learned": "Next steps and improvements: re-populate data from the 5-minute window of data loss; ensure no accessible user role has write privileges on the production database; improve local development to reduce risks related to database migrations; create redundancy to preserve the sending function even during a database outage; increase the cadence of disaster recovery tests; implement an incident banner on the Resend dashboard to inform users quickly.",
+ "incident_categories": [
+  "Database",
+  "Data Integrity/Corruption",
+  "Human Error/Operational",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Resend API",
+  "Resend dashboard",
+  "Resend status page",
+  "ARM compute (32-core)",
+  "ARM compute (64-core)",
+  "database backups"
+ ],
+ "key_terms": [
+  "database migration",
+  "production tables dropped",
+  "restore from backup",
+  "backup timestamp",
+  "5-minute data loss",
+  "128GB to 256GB memory",
+  "32-core ARM",
+  "64-core ARM",
+  "05:01 to 17:05 UTC",
+  "12-hour outage"
+ ],
+ "usage": {
+  "input_tokens": 1979,
+  "output_tokens": 1389
+ }
+}

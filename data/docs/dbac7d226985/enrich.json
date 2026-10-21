@@ -1,0 +1,46 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a Stack Exchange outage postmortem describing a concrete 34-minute site outage with root cause, timeline and follow-up actions.",
+ "document_kind": "postmortem",
+ "company": "Stack Exchange (Stack Overflow / Stack Exchange Network)",
+ "incident_date": "2016-07-20",
+ "title": "Stack Exchange outage caused by expensive regex backtracking on a malformed post",
+ "short_description": "A malformed post containing ~20,000 consecutive whitespace characters caused a trim regular expression to consume high CPU on the web servers. Because the post appeared in the homepage list, each home page view triggered the expensive regex, slowing the home page and failing the load balancer health check, taking the whole site down for 34 minutes.",
+ "symptoms": "34-minute outage starting 14:44 UTC. High CPU on web servers; the home page stopped responding fast enough. The home page is used as the load balancer health check, so the load balancer removed servers from rotation and the entire site became unavailable. It took 10 minutes to identify the cause, 14 minutes to write a fix, and 10 minutes to roll it out.",
+ "root_cause": "A malformed post in the homepage list contained roughly 20,000 consecutive whitespace characters on a comment line starting with \"-- play happy sound for player to enjoy\". The regex used to trim unicode whitespace from the start and end of a line (^[\\s\\u200c]+|[\\s\\u200c]+$, simplified as \\s+$) caused O(n²) backtracking: the regex engine re-attempted matching from each successive space position, performing ~199,990,000 character-class checks. This consumed high CPU on web servers, slowed the home page, and failed the load balancer health check. Contributing factor: the home page was used as the health check endpoint.",
+ "resolution": "The offending regular expression was replaced with a substring function. The fix was written in 14 minutes and rolled out in 10 minutes, restoring Stack Overflow.",
+ "lessons_learned": "Audit regular expressions and the post validation workflow for similar issues; add controls to the load balancer to disable the health check (since everything but the home page would likely have been accessible without it); create a \"what to do during an outage\" checklist because the StackStatus Twitter notification was later than desired.",
+ "incident_categories": [
+  "Application",
+  "Performance/Latency",
+  "Capacity",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "regular expression engine (backtracking)",
+  "load balancer",
+  "web servers",
+  "Stack Overflow home page",
+  "StackStatus Twitter"
+ ],
+ "key_terms": [
+  "catastrophic backtracking",
+  "O(n²) regex",
+  "\\s+$",
+  "unicode whitespace trim",
+  "malformed post",
+  "20,000 whitespace characters",
+  "health check failure",
+  "load balancer out of rotation",
+  "home page availability",
+  "substring replacement"
+ ],
+ "usage": {
+  "input_tokens": 1846,
+  "output_tokens": 854
+ }
+}

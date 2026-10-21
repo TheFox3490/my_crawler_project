@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a Google Cloud status-page incident report describing a concrete GCLB outage with root cause, timeline, impact and remediation.",
+ "document_kind": "postmortem",
+ "company": "Google",
+ "incident_date": "2021-11-16",
+ "title": "Google Cloud Load Balancing (GCLB) global 404 outage from corrupted configuration caused by race condition",
+ "short_description": "On 2021-11-16 Google Cloud Networking's Google External Proxy Load Balancing (GCLB) served 404 errors to most global endpoints after a race condition in the configuration pipeline pushed a corrupted configuration file. The outage impacted downstream Google Cloud services (Cloud Run, App Engine, App Engine Flex, Cloud Functions, Apigee, Firebase) and also blocked customer load balancer configuration changes for over an hour.",
+ "symptoms": "Between 09:35 and 10:08 PT, most endpoints served by global GCLB load balancers returned 404 errors; impacted customers observed Google 404 errors on their web pages. Cloud Run saw a 25% decrease in traffic in us-central1, and App Engine an 80% decrease in us-central and europe-west1. From ~10:04/10:10 to 11:28 PT customers could not make changes to their load balancing configuration (config pushes not taking effect). Cloud Run, App Engine, App Engine Flex (deployments experienced failures), Cloud Functions, Apigee and Firebase customers using GCLB received 404 errors. Total impact duration 1 hour 53 minutes.",
+ "root_cause": "A latent bug in the configuration pipeline that propagates customer configuration rules to GCLB. Introduced ~6 months earlier, the bug allowed a race condition (behavior depending on timing of data accesses) that in very rare cases pushed a corrupted configuration file to GCLB near the end of the pipeline, past its extensive validation checks. A Google engineer discovered the bug on 12 November and the team froze part of the configuration system and rolled out two patches gradually (patch A closing the race condition; patch B adding input validation). While patch A's rollout was within 30 minutes of completing, the race condition manifested in an unpatched cluster. Patch B's validation did not prevent the actual race condition's different form of error from being accepted.",
+ "resolution": "Engineers rolled back to the last known good configuration, completing at 10:08 PT, which resolved the 404 errors. To avoid recurrence they suspended customer-initiated GCLB configuration changes from ~10:04 to 11:28 PT, during which they validated the fix and deployed additional proctoring and monitoring. By 11:28 PT customer configuration pushes resumed and normal service was restored. The underlying bug was fixed and verified to eliminate recurrence risk.",
+ "lessons_learned": "Google added additional alerting to detect similar issues faster, is adding safeguards with strengthened automated correctness-checking of configurations before they are applied, and is accelerating planned architectural changes to improve isolation and resolution of such issues. Google also noted the incident does not affect their preparedness or platform reliability going into Black Friday/Cyber Monday (BFCM).",
+ "incident_categories": [
+  "Network",
+  "Configuration",
+  "Data Integrity/Corruption",
+  "Deployment"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Google Cloud Load Balancing (GCLB)",
+  "Google External Proxy Load Balancing",
+  "Google Cloud Networking",
+  "Google Cloud Run",
+  "Google App Engine",
+  "Google App Engine Flex",
+  "Google Cloud Functions",
+  "Apigee",
+  "Firebase",
+  "serverless network endpoint groups"
+ ],
+ "key_terms": [
+  "GCLB",
+  "404 errors",
+  "race condition",
+  "corrupted configuration file",
+  "configuration pipeline",
+  "rollback to last known good configuration",
+  "patch A",
+  "patch B",
+  "load balancer configuration changes",
+  "serverless network endpoint groups",
+  "us-central1",
+  "europe-west1"
+ ],
+ "usage": {
+  "input_tokens": 3498,
+  "output_tokens": 1896
+ }
+}

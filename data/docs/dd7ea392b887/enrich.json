@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is ThousandEyes' third-party analysis of a concrete outage, detailing how Facebook and Instagram went down on January 26, 2015 and tracing the network paths.",
+ "document_kind": "external_analysis",
+ "company": "Facebook",
+ "incident_date": "2015-01-26",
+ "title": "Facebook and Instagram outage from a configuration-system change (ACL update causing TCP timeouts)",
+ "short_description": "In the late evening of January 26, 2015, Facebook had its largest outage in over four years; both Facebook and Instagram were completely down for about an hour after a change to Facebook's configuration systems caused packets to be dropped within its network, taking down other sites such as Tinder and HipChat.",
+ "symptoms": "At 10:10pm Pacific, TCP connections to Facebook timed out and there was near complete packet loss, with only ThousandEyes' Denver agent still reaching a web server. Path traces showed traffic timing out at the aggregation switches inside Prineville before ever reaching the racks. Instagram was unavailable returning 503 'service unavailable' errors, but its TCP connections completed to web servers and its network paths looked healthy.",
+ "root_cause": "Facebook's postmortem stated the outage occurred \"after we introduced a change that affected our configuration systems.\" ThousandEyes found packets were dropped within Facebook's network, likely by an update to their Access Control List (ACL). Instagram's differing behavior (completed TCP connections but 503 errors) was attributed to it being hosted on Amazon Web Services and not requiring the same network isolation to tackle the configuration issues.",
+ "resolution": "At approximately 11:05pm Facebook began allowing TCP connections again, with full service restored around 11:20pm.",
+ "lessons_learned": "",
+ "incident_categories": [
+  "Configuration",
+  "Network",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter",
+  "Bare-metal",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Facebook data centers (Prineville OR, Forest City NC, Luleå Sweden, Altoona IA)",
+  "DNS-based global load balancing",
+  "Facebook fiber network",
+  "aggregation switches",
+  "cluster switches",
+  "Access Control List (ACL)",
+  "Fabric architecture",
+  "Amazon Web Services US-East",
+  "SoftLayer (Northern Virginia)",
+  "Instagram",
+  "WhatsApp"
+ ],
+ "key_terms": [
+  "Access Control List (ACL)",
+  "aggregation switches",
+  "TCP connection timeouts",
+  "packet loss",
+  "configuration systems",
+  "503 service unavailable",
+  "Prineville",
+  "Forest City",
+  "AWS US-East",
+  "DNS-based global load balancing",
+  "path trace",
+  "network isolation"
+ ],
+ "usage": {
+  "input_tokens": 1901,
+  "output_tokens": 1361
+ }
+}

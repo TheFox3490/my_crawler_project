@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a Travis CI incident report detailing a database truncation outage, its cause, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Travis CI",
+ "incident_date": "2018-03-13",
+ "title": "Accidental production database truncation during tests wipes all tables at travis-ci.com",
+ "short_description": "A developer ran a test suite from an old tmux terminal window that still had DATABASE_URL set to the production database, causing the Database Cleaner gem to truncate all production tables. travis-ci.com was non-operational for about 5.5 hours, with user account/data corruption and a build backlog.",
+ "symptoms": "travis-ci.com non-operational for ~5.5 hours starting 12:14 UTC, with a build backlog for another 3.5 hours. Customers saw blank/missing account data and were logged in as wrong users (blank profiles; new user records created with sequence-generated primary keys). Build backlogs on Mac and sudo-enabled (GCE) infrastructures. Cron scheduler not restarted, causing errors triggering scheduled cron jobs.",
+ "root_cause": "A truncate query run during tests using the Database Cleaner gem; the shell the tests ran in had DATABASE_URL unknowingly set to the production database (an old tmux terminal window used earlier for inspecting production data). Contributing factors: tooling/processes made it difficult to connect to the read-only follower database, so connecting to the primary database with write access was a common shortcut; user-facing applications were left running after the truncation, creating replicated user ids; certain alerts were left off, so the non-operational cron scheduler went unnoticed.",
+ "resolution": "Applications were taken offline, the database restored to its original state from a snapshot, and the database reattached. A replacement database was provisioned from a snapshot (about 100% then fully functional estimates). All affected signed tokens/login credentials were revoked by 14:22 UTC on Wednesday, 14 March. Affected customers were contacted; credentials rotation advised. The entire production database was recovered with only ~15 minutes of data loss.",
+ "lessons_learned": "Steps to avoid accidental truncation: revoked truncate permission on databases; patched internal spec helpers to check for DATABASE_URL; added a shell prompt warning when DATABASE_URL is set; submitted a PR to the Database Cleaner gem to safeguard against remote DATABASE_URL. Steps to avoid compounding issues: created an alias for the follower database to ease connecting for testing against production data; automated database failover and maintenance. Also planned short and long term improvements for resilience. Held an internal incident retrospective.",
+ "incident_categories": [
+  "Database",
+  "Data Integrity/Corruption",
+  "Human Error/Operational",
+  "Application",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "PostgreSQL",
+  "Database Cleaner gem",
+  "tmux",
+  "GitHub",
+  "GCE",
+  "EC2",
+  "Mac infrastructure",
+  "localStorage"
+ ],
+ "key_terms": [
+  "DATABASE_URL",
+  "truncate all tables",
+  "Database Cleaner gem",
+  "PostgreSQL id sequence",
+  "tmux session",
+  "revoked login tokens",
+  "cron scheduler",
+  "database snapshot restore",
+  "sequence-generated primary keys",
+  "localStorage signed token",
+  "read-only follower database",
+  "sudo-enabled builds"
+ ],
+ "usage": {
+  "input_tokens": 2896,
+  "output_tokens": 1162
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "doc_id": "b28328e70992",
+ "url": "https://discord.com/blog/authentication-outage",
+ "wayback_url": null,
+ "name": "Discord",
+ "title": "Dicsord Authentication Outage",
+ "description": "Due to planned maintainence + hardware failure, a syclladb cluster responsible for authentication suffered degraded performance. Other factors like low row cache hit rates and a retry storm further exacerbated the issue. The resolution was to wait for the healthy zone to complete its rebuild to regain quorum.",
+ "category": null,
+ "date_hint": "2023-11-06",
+ "sources": [
+  "jimmyl02"
+ ],
+ "secondary": false,
+ "final_url": "https://discord.com/blog/authentication-outage",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:46:34.512180+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 13788,
+  "title": "25% or 6 to 4: The 11/6/23 Authentication Outage"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://discord.com/blog/authentication-outage",
+   "final_url": "https://discord.com/blog/authentication-outage",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 13788,
+   "title": "25% or 6 to 4: The 11/6/23 Authentication Outage"
+  }
+ ]
+}

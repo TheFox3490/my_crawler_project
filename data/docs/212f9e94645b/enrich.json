@@ -1,0 +1,63 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's own detailed postmortem of a concrete production outage caused by misdeployed credentials during a key rotation.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2025-03-21",
+ "title": "Cloudflare R2 credential rotation outage: new storage credentials deployed to wrong Worker environment",
+ "short_description": "While rotating storage credentials for the R2 Gateway Worker, the R2 team omitted the --env production flag on wrangler secret put and wrangler deploy, deploying the new credentials to the default (non-production) Worker instead of production. After the old credentials were deleted from storage infrastructure, the production R2 Gateway failed to authenticate with storage, causing a 1 hour 7 minute outage globally affecting R2 and dependent services.",
+ "symptoms": "From 21:38 to 22:45 UTC on March 21, 2025, R2 saw 100% of write operations fail and approximately 35% of reads fail globally; metadata-only operations (head, list) were unaffected. Cache-cached public reads via custom domains saw reduced error rates, and an intermediate cache in front of storage mitigated read impact. Dependent services impacted: Billing (invoice downloads), Cache Reserve (increased origin requests), Email Security (metrics not updating), Images (100% uploads failed, delivery dropped to ~25%), Key Transparency Auditor (100% operations failed), Log Delivery/Logpush/Logpull (delays up to 70 minutes), Stream (100% uploads failed, video delivery dropped to 94%, Stream Live down), and Vectorize (all inserts/upserts failed, elevated read errors). R2 global availability alerts triggered at 21:45 UTC (2% error budget burn rate). No data loss or corruption.",
+ "root_cause": "Human error during credential rotation: the R2 engineering team omitted the --env production parameter on both wrangler secret put and wrangler deploy commands, so the new storage credentials (ID and key pair) were deployed to the default environment Worker instead of the production R2 Gateway Worker. Both wrangler commands default to the default environment when --env is not specified. When the old credentials were removed from the storage infrastructure to complete the rotation, the production R2 Gateway still held the old credentials and could not authenticate with the storage backend. The impact was gradual and discovery was delayed because of a delay in propagating the credential deletion to storage infrastructure, and because there was no visibility into which credentials the Gateway Worker was actually using.",
+ "resolution": "Once the root cause was identified at 22:36 UTC by reviewing production Worker release history, the team deployed the new credentials to the correct production R2 Gateway Worker at 22:45 UTC, resulting in immediate recovery of R2 availability; the incident was considered resolved at 22:54 UTC.",
+ "lessons_learned": "Added logging tags including the suffix of the credential ID the R2 Gateway Worker uses to authenticate with storage infrastructure, enabling explicit confirmation of which credential is in use. Internal processes now require explicit confirmation that the suffix of the new token ID matches storage infrastructure logs before deleting the previous token. Key rotation must go through hotfix release tooling (which enforces environment configuration and includes safety checks) instead of manual wrangler commands. SOPs updated to explicitly require at least two humans to validate changes. In progress: extend the closed-loop health check system to test new keys, automate status reporting via alerting, and ensure global propagation before releasing the gateway Worker; and update the observability platform with views of upstream success rates that bypass caching to expedite triage.",
+ "incident_categories": [
+  "Authentication/Authorization",
+  "Human Error/Operational",
+  "Configuration",
+  "Deployment",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Serverless",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Cloudflare R2",
+  "R2 Gateway Worker",
+  "Cloudflare Workers",
+  "Wrangler",
+  "wrangler secret put",
+  "wrangler deploy",
+  "Workers environments",
+  "--env parameter",
+  "R2 storage infrastructure",
+  "Cache Reserve",
+  "Cloudflare Images",
+  "Cloudflare Stream",
+  "Log Delivery (Logpush/Logpull)",
+  "Vectorize",
+  "Email Security",
+  "Key Transparency Auditor",
+  "Billing"
+ ],
+ "key_terms": [
+  "credential rotation",
+  "R2 Gateway",
+  "--env production",
+  "wrangler secret put",
+  "wrangler deploy",
+  "default environment vs production",
+  "authentication failure",
+  "100% write errors",
+  "35% read errors",
+  "storage infrastructure",
+  "key pair rotation",
+  "availability metrics"
+ ],
+ "usage": {
+  "input_tokens": 3888,
+  "output_tokens": 1198
+ }
+}

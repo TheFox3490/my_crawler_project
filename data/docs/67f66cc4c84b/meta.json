@@ -1,0 +1,39 @@
+{
+ "doc_id": "67f66cc4c84b",
+ "url": "https://www.pagerduty.com/blog/outage-post-mortem-april-13-2013/",
+ "wayback_url": "https://web.archive.org/web/20211019062735/https://www.pagerduty.com/blog/outage-post-mortem-april-13-2013/",
+ "name": "PagerDuty",
+ "title": null,
+ "description": "In April 2013, PagerDuty, a cloud service proving application uptime monitoring and real-time notifications, suffered an outage when two of its three independent cloud deployments in different data centers began experiencing connectivity issues and high network latency. It was found later that the two independent deployments shared a common peering point which was experiencing network instability. While the third deployment was still operational, PagerDuty's applications failed to establish quorum due to to high network latency and hence failed in their ability to send notifications.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20211019062735id_/https://www.pagerduty.com/blog/outage-post-mortem-april-13-2013/",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20211019062735",
+ "fetched_at": "2026-10-21T17:50:17.788010+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 4097,
+  "title": "Outage Post-Mortem – April 13, 2013 | PagerDuty"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20211019062735id_/https://www.pagerduty.com/blog/outage-post-mortem-april-13-2013/",
+   "final_url": "https://web.archive.org/web/20211019062735id_/https://www.pagerduty.com/blog/outage-post-mortem-april-13-2013/",
+   "status": 200,
+   "error": null,
+   "snapshot": "20211019062735",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 4097,
+   "title": "Outage Post-Mortem – April 13, 2013 | PagerDuty"
+  }
+ ]
+}

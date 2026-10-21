@@ -1,0 +1,47 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The article reports a concrete outage caused by a fire at a Telstra exchange that disrupted mobile, fixed, NBN and SMS services and delayed Jetstar flights.",
+ "document_kind": "external_analysis",
+ "company": "Telstra",
+ "incident_date": "2017-02-02",
+ "title": "Fire at Telstra Chatswood exchange disrupts mobile, fixed, NBN and SMS services",
+ "short_description": "A fire at a Telstra exchange in Chatswood, Sydney, damaged some power infrastructure, causing loss of service for a number of mobile and fixed customers across multiple state capitals, and disrupting SMS messaging. The outage also hit Jetstar, forcing manual check-in and delaying at least nine flights.",
+ "symptoms": "Customers experienced loss of service; problems reported in various state capitals including Melbourne, Brisbane, Perth and Adelaide; NBN connections, landline and mobile services (including SMS) failing; SMS messages held during the issue; Jetstar forced to manually check in customers with at least nine Australian flights delayed about 45 minutes and check-in paused for some flights.",
+ "root_cause": "A fire at a Telstra exchange in Chatswood, in Sydney's north; the fire was contained but damaged some of the power infrastructure, causing loss of service. A related issue impacting SMS messaging was also under investigation.",
+ "resolution": "The fire was contained and technicians were completing a full assessment of the impact while working to resolve the issue ASAP; SMS messages were held while the SMS issue was resolved.",
+ "lessons_learned": "",
+ "incident_categories": [
+  "Hardware",
+  "Network"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Network Provider",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Telstra exchange",
+  "SMS",
+  "NBN",
+  "mobile services",
+  "landline/fixed services"
+ ],
+ "key_terms": [
+  "Telstra exchange",
+  "Chatswood",
+  "fire",
+  "power infrastructure damage",
+  "SMS messaging",
+  "loss of service",
+  "NBN",
+  "mobile and fixed services",
+  "Jetstar",
+  "flight delays",
+  "manual check-in"
+ ],
+ "usage": {
+  "input_tokens": 1521,
+  "output_tokens": 1129
+ }
+}

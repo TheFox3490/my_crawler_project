@@ -1,0 +1,39 @@
+{
+ "doc_id": "9dc4ee17da04",
+ "url": "https://aws.amazon.com/message/680587/",
+ "wayback_url": null,
+ "name": "Amazon",
+ "title": null,
+ "description": "Elastic Load Balancer ran into problems when \"a maintenance process that was inadvertently run against the production ELB state data\".",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://aws.amazon.com/message/680587/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:40.980189+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 7058,
+  "title": "Summary of the December 24, 2012 Amazon ELB Service Event in the US-East Region"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://aws.amazon.com/message/680587/",
+   "final_url": "https://aws.amazon.com/message/680587/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 7058,
+   "title": "Summary of the December 24, 2012 Amazon ELB Service Event in the US-East Region"
+  }
+ ]
+}

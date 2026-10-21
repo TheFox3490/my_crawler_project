@@ -1,0 +1,48 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a Twilio status page incident documenting a concrete SMS delivery filtering failure towards the AT&T network with a cause, timeline and resolution.",
+ "document_kind": "status_update",
+ "company": "Twilio",
+ "incident_date": "2021-10-27",
+ "title": "High SMS filtering towards AT&T network in the United States",
+ "short_description": "Twilio experienced high filtering on SMS destined for the AT&T network in the United States, affecting all senders across short codes, long codes and toll-free numbers. Engineers worked with their carrier partner and the incident was resolved later that day.",
+ "symptoms": "High filtering on SMS towards AT&T network in the United States for all senders. Recovery was seen for short codes and long codes, but increased filtering continued for toll-free. Affected CARRIER NETWORK (SMS Long Code, North America; SMS Short Code, North America; SMS Toll-Free, North America) and PROGRAMMABLE MESSAGING (SMS).",
+ "root_cause": "Not explicitly stated; Twilio engineers worked with their carrier partner to resolve the issue involving the AT&T network.",
+ "resolution": "Twilio engineers worked with their carrier partner; recovery was observed across short code, long code and toll-free traffic, and the incident was fully resolved at Oct 27, 2021 14:24 PDT.",
+ "lessons_learned": "",
+ "incident_categories": [
+  "Third-party dependency",
+  "Network"
+ ],
+ "infrastructure": [
+  "Third-party service",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "Twilio",
+  "SMS",
+  "AT&T",
+  "SMS Short Code",
+  "SMS Long Code",
+  "SMS Toll-Free",
+  "Programmable Messaging",
+  "Carrier Network"
+ ],
+ "key_terms": [
+  "high filtering",
+  "SMS",
+  "AT&T network",
+  "United States",
+  "toll-free",
+  "long code",
+  "short code",
+  "carrier partner",
+  "Programmable Messaging",
+  "North America"
+ ],
+ "usage": {
+  "input_tokens": 1624,
+  "output_tokens": 1166
+ }
+}

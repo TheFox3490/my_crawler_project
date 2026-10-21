@@ -17,3 +17,7 @@ logs/
 **/qdrant_local_data/.lock
 newkey.txt
 *key*.txt
+
+# Pipeline raw downloads (re-creatable)
+data/docs/**/raw.html
+data/*.log

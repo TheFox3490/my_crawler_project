@@ -1,0 +1,39 @@
+{
+ "doc_id": "42e72cc38127",
+ "url": "https://googleblog.blogspot.com/2009/01/this-site-may-harm-your-computer-on.html",
+ "wayback_url": null,
+ "name": "Google",
+ "title": null,
+ "description": "`/` was checked into the URL blacklist, causing every URL to show a warning.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://googleblog.blogspot.com/2009/01/this-site-may-harm-your-computer-on.html",
+ "status": 200,
+ "method": "browser",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T18:36:31.520791+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 3766,
+  "title": "Official Google Blog: \"This site may harm your computer\" on every search result?!?!"
+ },
+ "attempts": [
+  {
+   "method": "browser",
+   "url": "https://googleblog.blogspot.com/2009/01/this-site-may-harm-your-computer-on.html",
+   "final_url": "https://googleblog.blogspot.com/2009/01/this-site-may-harm-your-computer-on.html",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 3766,
+   "title": "Official Google Blog: \"This site may harm your computer\" on every search result?!?!"
+  }
+ ]
+}

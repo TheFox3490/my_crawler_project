@@ -1,0 +1,59 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is AWS's official incident analysis of the November 25, 2020 Kinesis disruption in US-EAST-1, describing a concrete outage, its root cause, and cascade to other services.",
+ "document_kind": "postmortem",
+ "company": "Amazon (AWS)",
+ "incident_date": "2020-11-25",
+ "title": "Amazon Kinesis US-EAST-1 disruption triggered by front-end fleet capacity addition exceeding OS thread limits",
+ "short_description": "A relatively small capacity addition to the Kinesis front-end fleet in the Northern Virginia (US-EAST-1) Region caused every front-end server to exceed the maximum number of operating system threads allowed by configuration, breaking shard-map cache construction and preventing request routing, which cascaded to Cognito, CloudWatch, Lambda, EventBridge, ECS and EKS.",
+ "symptoms": "Starting 5:15 AM PST alarms fired for errors putting and getting Kinesis records. Front-end servers ended up with useless shard-maps and could not route requests to back-end clusters. Cognito customers experienced elevated API failures and increased latency for User Pools and Identity Pools, preventing external users from authenticating or obtaining temporary AWS credentials. CloudWatch saw increased error rates and latencies for PutMetricData and PutLogEvents and alarms transitioned to the INSUFFICIENT_DATA state (gaps in metric data). Reactive AutoScaling policies relying on CloudWatch metrics were delayed. Lambda invocation error rates increased from 6:15 AM PST due to memory contention on underlying service hosts. CloudWatch Events/EventBridge experienced increased API errors and event-processing delays; ECS and EKS saw impacted cluster provisioning, delayed scaling and task de-provisioning. Delays also occurred in communicating status to customers on the Service Health Dashboard.",
+ "root_cause": "The trigger (though not root cause) was a small addition of capacity to the Kinesis front-end fleet beginning 2:44 AM PST and finishing 3:47 AM PST. Each front-end server creates operating system threads for every other front-end server in the fleet to communicate across the fleet, so thread count is directly proportional to fleet size. The new capacity caused all servers in the fleet to exceed the maximum number of threads allowed by an operating system configuration. As this limit was exceeded, shard-map cache construction failed to complete and front-end servers ended up with useless shard-maps unable to route requests to back-end clusters. Contributing factors: resources used to populate the shard-map compete with resources for processing incoming requests, making restarts slow; and cellularization of the front-end fleet (which would isolate failure and keep thread use in a tested range) had not yet been completed. A latent bug in Cognito's Kinesis buffering code and Lambda's local metric buffering amplified downstream impact.",
+ "resolution": "The team began removing the added capacity as a precaution while investigating. At 9:39 AM PST the root cause was confirmed as the OS thread-limit breach, not memory pressure; since the extra capacity had just been removed, thread count would no longer exceed the limit, so the front-end fleet was restarted. First group of front-end servers took Kinesis traffic at 10:07 AM PST, adding servers at a few hundred per hour across many thousands of servers. Kinesis error rate steadily dropped from noon and Kinesis fully returned to normal at 10:23 PM PST. Cognito deployment of a change reducing Kinesis dependency began at 10:15 AM PST, error rates fell significantly by 12:15 PM PST and Cognito operated normally by 2:18 PM PST. CloudWatch saw early recovery signs at 5:47 PM PST and fully recovered by 10:31 PM PST with backfill over subsequent hours. Lambda memory contention was mitigated at 10:36 AM PST and EventBridge/ECS/EKS issues were mostly resolved by 4:15 PM PST.",
+ "lessons_learned": "For Kinesis: move to larger CPU and memory servers to reduce total server count and hence threads each server must maintain; add fine-grained alarming for thread consumption; finish testing an increase in OS thread count limits; make changes to radically improve front-end fleet cold-start time; move the front-end server cache to a dedicated fleet; move large services like CloudWatch to a separate, partitioned front-end fleet; accelerate cellularization of the front-end fleet to isolate failure and operate within a tested range of total threads. For Cognito: modify webservers so they can sustain Kinesis API errors without exhausting buffers. For CloudWatch: persist 3 hours of metric data in the local metrics data store (completed in US-EAST-1, to be deployed globally) so users and dependent services including AutoScaling can access recent metrics. For support: change training so support engineers are regularly trained on the backup tool for posting to the Service Health Dashboard.",
+ "incident_categories": [
+  "Capacity",
+  "Configuration",
+  "Performance/Latency",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Amazon Kinesis",
+  "Kinesis Data Streams",
+  "Kinesis front-end fleet",
+  "Kinesis back-end cell-clusters",
+  "shard-map",
+  "DynamoDB",
+  "Amazon Cognito",
+  "Amazon CloudWatch",
+  "AWS Lambda",
+  "CloudWatch Events",
+  "Amazon EventBridge",
+  "Amazon ECS",
+  "Amazon EKS",
+  "AutoScaling",
+  "AWS Service Health Dashboard",
+  "AWS Personal Health Dashboard"
+ ],
+ "key_terms": [
+  "OS thread limit exceeded",
+  "shard-map",
+  "front-end fleet",
+  "back-end cell-clusters",
+  "capacity addition",
+  "cellularization",
+  "PutMetricData",
+  "PutLogEvents",
+  "INSUFFICIENT_DATA",
+  "Cognito User Pools",
+  "Lambda memory contention",
+  "cold-start time"
+ ],
+ "usage": {
+  "input_tokens": 3835,
+  "output_tokens": 2113
+ }
+}

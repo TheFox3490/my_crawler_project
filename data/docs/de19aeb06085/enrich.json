@@ -1,0 +1,43 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is Basecamp's own technical postmortem of a concrete DDoS outage, detailing timeline, attack types, impact, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Basecamp",
+ "incident_date": "2014-03-24",
+ "title": "Basecamp DDoS network attack (March 24, 2014)",
+ "short_description": "Criminals launched a multi-vector DDoS attack on Basecamp's network, taking Basecamp and other services fully offline for 45 minutes within a 100-minute attack window. Restoration was further delayed because other providers placed Basecamp in network quarantine.",
+ "symptoms": "Basecamp and other services were completely unavailable for 45 minutes and intermittently up/down or slow for the rest of the 1h40m attack (8:32–10:12 central time). Basecamp was put in network quarantine by other providers, so access was not restored for everyone everywhere until 11:08. The off-site status site also had availability problems due to record traffic.",
+ "root_cause": "A criminal DDoS attack combining SYN flood, DNS reflection, ICMP flooding, and NTP amplification, with a combined flow in excess of 20Gbps. Restoration was delayed by other providers placing Basecamp in network quarantine.",
+ "resolution": "Mitigation strategy of filtering through a single provider and working with that provider to remove bogus traffic; network quarantine was lifted and access restored for all by 11:08. No data was compromised.",
+ "lessons_learned": "Formed a DDoS Survivors group to collaborate with other attacked sites; exploring vendor shields to mitigate future attacks faster; contacted law enforcement and added a statement to their case file. Communication improvements: reduce the 20-minute first-report delay to a maximum of 5 minutes, and upgraded the servers powering the off-site status site plus planned additional load and availability testing.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Network",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "Basecamp",
+  "Twitter",
+  "off-site status site",
+  "network provider filtering"
+ ],
+ "key_terms": [
+  "DDoS",
+  "SYN flood",
+  "DNS reflection",
+  "ICMP flooding",
+  "NTP amplification",
+  "20Gbps",
+  "network quarantine",
+  "status site",
+  "traffic filtering"
+ ],
+ "usage": {
+  "input_tokens": 1690,
+  "output_tokens": 976
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "doc_id": "b5203f2dd4a0",
+ "url": "https://aws.amazon.com/message/656481/",
+ "wayback_url": null,
+ "name": "Amazon",
+ "title": null,
+ "description": "Utility power was lost at a São Paulo AZ; during failover a breaker opened in front of one generator and a second generator independently failed mechanically, leaving the remaining healthy generators overloaded so they also shut down. The site's automated power-control system then malfunctioned, forcing operators to bring generators online manually. After power was restored, a network technician brought a device back up with a bad config that advertised an invalid route, degrading internet connectivity for both AZs in SA-EAST-1 for ~20 minutes.",
+ "category": "Hardware/Power Failures",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://aws.amazon.com/message/656481/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:19.665998+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 6971,
+  "title": "Summary of the December 17th event in the South America Region (SA-EAST-1)"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://aws.amazon.com/message/656481/",
+   "final_url": "https://aws.amazon.com/message/656481/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 6971,
+   "title": "Summary of the December 17th event in the South America Region (SA-EAST-1)"
+  }
+ ]
+}

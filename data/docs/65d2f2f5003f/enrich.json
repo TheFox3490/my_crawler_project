@@ -1,0 +1,50 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a PagerDuty postmortem describing a concrete notification-delivery incident with a stated cause, timeline and follow-ups.",
+ "document_kind": "postmortem",
+ "company": "PagerDuty",
+ "incident_date": "2017-02-28",
+ "title": "Delayed or Duplicate Notifications Due to AWS US-East-1 Disruption and Third-Party Provider Rate Limiting",
+ "short_description": "On February 28, 2017, PagerDuty suffered a partial degradation of service in which notifications (phone, SMS, email and push) were delayed or duplicated. The trigger was an AWS US-East-1 disruption that spiked traffic to PagerDuty, combined with degradation and rate limiting at a third-party voice/SMS provider, overloading an internal notification component that could not scale elastically.",
+ "symptoms": "Between 20:15 and 22:30 UTC some customers received delayed or duplicate notifications. 32% of total notifications were delayed with an average delay of 12 minutes; 3.2% (status page: 3.5%) of the user base was impacted. The PagerDuty API, Web and Mobile apps and REST/events APIs remained available and fully functional; phone, SMS, email and push notifications were delayed.",
+ "root_cause": "Approximately two hours before the incident, Amazon Web Services began a service disruption in US-East-1. Although PagerDuty does not have infrastructure in US-East-1, many customers do, causing a large increase in traffic. Concurrently, a third-party voice/SMS provider suffered its own degradation, and although PagerDuty automatically failed over to secondary/tertiary providers, the extra volume triggered rate limiting on a backup provider. The combined increased volume and impaired delivery caused an internal notification component to become unhealthy, exacerbating delays; the component could not be scaled elastically to handle the volume.",
+ "resolution": "Throttles were applied to the inbound event processing system to reduce the rate of incoming data to the overloaded component. All late notifications were ultimately delivered and normal service was restored by 22:30 UTC. All systems returned to operational status.",
+ "lessons_learned": "Immediate improvements to eliminate specific bottlenecks that caused or contributed to the delays; a review of internal systems to identify components that cannot scale elastically on-demand and give them that ability (or proactively scale them up); capacity planning for the internal notification component to find and remove pipeline bottlenecks; working with providers to ensure rate limits are not in place; and bringing an extra voice-call provider on-stream.",
+ "incident_categories": [
+  "Application",
+  "Performance/Latency",
+  "Capacity",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "AWS US-East-1",
+  "PagerDuty API",
+  "REST API",
+  "events API",
+  "PagerDuty Web app",
+  "PagerDuty Mobile app",
+  "third-party voice/SMS providers"
+ ],
+ "key_terms": [
+  "delayed notifications",
+  "duplicate notifications",
+  "rate limiting",
+  "throttling",
+  "inbound event processing",
+  "notification pipeline",
+  "elastic scaling",
+  "secondary/tertiary provider failover",
+  "US-East-1",
+  "internal notification component"
+ ],
+ "usage": {
+  "input_tokens": 2037,
+  "output_tokens": 1257,
+  "billed_cost_rub": 0.12422673195075
+ }
+}

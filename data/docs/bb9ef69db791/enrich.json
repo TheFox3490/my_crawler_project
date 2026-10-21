@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a Google Cloud status dashboard incident (#15056) documenting a concrete outage with detailed impact, root cause and remediation.",
+ "document_kind": "postmortem",
+ "company": "Google",
+ "incident_date": "2015-08-13",
+ "title": "Google Compute Engine Persistent Disk I/O errors and data loss in europe-west1-b",
+ "short_description": "Four successive lightning strikes on the utilities grid powering Google's European datacenter caused a brief loss of power to the storage systems hosting GCE disk capacity in the europe-west1-b zone. Standard Persistent Disks returned sporadic I/O errors and, in a very small fraction of cases, suffered permanent data loss.",
+ "symptoms": "Approximately 5% of Standard Persistent Disks in europe-west1-b experienced at least one I/O read or write failure; affected disks sporadically returned I/O errors to attached GCE instances and returned errors for management operations such as snapshot creation. Some PDs showed degraded performance and read failures on some blocks. Data loss was permanent for less than 0.000001% of PD space in the zone; only Standard Persistent Disks existing at 09:19 PDT were affected, while SSD Persistent Disks, disk snapshots and Local SSDs were unaffected.",
+ "root_cause": "At 09:19 PDT on Thursday 13 August 2015, four successive lightning strikes on the local utilities grid powering the European datacenter caused a brief loss of power to storage systems hosting disk capacity for GCE instances in europe-west1-b. Although auxiliary systems restored power quickly and storage systems had battery backup, some recently written data was located on storage systems more susceptible to power failure from extended or repeated battery drain. In a very few cases recent writes were unrecoverable, leading to permanent data loss. Contributing factors spanned the full hardware and software storage stack.",
+ "resolution": "Google engineers carried out data recovery operations, progressively reducing the number of affected disks until only a very small number remained affected (under 0.000001% of PD space), where full recovery was not possible. The service was partially recovered; affected customers could restore their disks from snapshots to regain full availability. Cloud Support reached out to affected customers.",
+ "lessons_learned": "Ongoing program to upgrade to storage hardware less susceptible to the power-failure mode that triggered the incident. A wide-ranging review across electrical distribution, computing hardware and the GCE persistent disk software identified opportunities to increase resilience: continue upgrading hardware to improve cache data retention during transient power loss, implement multiple orthogonal schemes to increase Persistent Disk data durability, and improve system engineer response procedures. Customers were reminded that GCE instances and Persistent Disks in a zone exist in a single datacenter and should use multiple zones plus GCE snapshots and Google Cloud Storage for maximum availability and durability.",
+ "incident_categories": [
+  "Hardware",
+  "Data Integrity/Corruption",
+  "Performance/Latency",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Google Compute Engine",
+  "Standard Persistent Disks",
+  "SSD Persistent Disks",
+  "Local SSDs",
+  "GCE snapshots",
+  "Google Cloud Storage",
+  "europe-west1-b"
+ ],
+ "key_terms": [
+  "Persistent Disk",
+  "I/O errors",
+  "europe-west1-b",
+  "lightning strikes",
+  "power loss",
+  "battery drain",
+  "permanent data loss",
+  "snapshot creation failure",
+  "read failures",
+  "storage systems",
+  "utilities grid",
+  "GCE"
+ ],
+ "usage": {
+  "input_tokens": 5026,
+  "output_tokens": 1456
+ }
+}

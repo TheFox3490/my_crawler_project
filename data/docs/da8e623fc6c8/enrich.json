@@ -1,0 +1,48 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's official first-party incident report/postmortem describing a concrete memory-leak bug in its edge server HTML parser, its root cause, impact and resolution.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2017-02-18",
+ "title": "Cloudflare edge server memory leak (\"Cloudbleed\") caused by a Ragel parser buffer overrun",
+ "short_description": "A pointer error (buffer overrun) in Cloudflare's use of its Ragel-based HTML parser caused edge servers to run past the end of a buffer and return uninitialized memory containing private information such as HTTP cookies, authentication tokens, HTTP POST bodies and other sensitive data. Some of the leaked data had been cached by search engines.",
+ "symptoms": "Corrupted web pages returned by some HTTP requests through Cloudflare; edge servers returned memory containing private information including HTTP cookies, authentication tokens, HTTP POST bodies, HTTP headers, POST data (possibly passwords), JSON for API calls, URI parameters, API keys and OAuth tokens; a machine-to-machine encryption private key and a small number of internal Cloudflare secrets were leaked. About 1 in every 3,300,000 HTTP requests (≈0.00003%) during the impact window potentially leaked memory; 770 unique URIs across 161 unique domains were found cached by search engines and were purged. Leaked memory could reveal data from unrelated Cloudflare customer sites due to shared infrastructure. No evidence of malicious exploitation was found.",
+ "root_cause": "A pointer error (buffer overrun) in Cloudflare's use of Ragel (the bug was in Cloudflare's use of Ragel, not Ragel itself). Reaching the end of a buffer was checked with an equality operator (if (++p == pe)) instead of >=, so a pointer could step past the end of the buffer and the check would be missed. In the Ragel code for script_consume_attr, the $lerr error handler did a fgoto but lacked the fhold (p--) that the @{ } transition had, so when an error occurred at the end of the buffer p became pe+1 (past the buffer) and EOF checking was skipped. This latent bug had been present for years but was dormant because when only the old parser was present the final data-containing buffer had last_buf=0, so eof was NULL and $lerr was not executed. Introducing the new cf-html parser changed the internal NGINX buffer buffering so last_buf=1 and eof was set to pe, causing $lerr to run and the memory leakage to begin. Additional contributing conditions: the final data buffer had to end in a malformed script or img tag (broken tags at end occur on ~0.06% of sites), the buffer had to be <4k (otherwise NGINX would crash), and the customer had to have Email Obfuscation enabled (uses both parsers) or Automatic HTTPS Rewrites/Server-Side Excludes in combination with an old-parser feature; Server-Side Excludes also only executes for poor-reputation client IPs.",
+ "resolution": "Cloudflare identified the problem and disabled the three features using the affected parser chain: Email Obfuscation global kill activated 47 minutes after receiving details (0119 UTC), Automatic HTTPS Rewrites global kill 3h05m later (0424 UTC), and a newly implemented global kill for Server-Side Excludes (which lacked one) deployed via a worldwide patch. An fhold was added to the error handler to fix the bug. A SAFE_CHAR macro was added to check every pointer access and log \"email filter tried to access char past EOF\" errors, deployed globally 2017-02-20 2159. Search engine caches were scrubbed (770 URIs across 161 domains purged with help from Google, Yahoo, Bing). The three features (Automatic HTTPS Rewrites, Server-Side Excludes, Email Obfuscation) were re-enabled worldwide 2017-02-21 1803. SSL private keys were not leaked because Cloudflare terminates SSL through an isolated NGINX instance unaffected by the bug.",
+ "lessons_learned": "Engineers had spent hours verifying the new cf-html parser for security problems, but the latent security bug was in the ancient Ragel-based software and only surfaced during migration away from it. Cloudflare's internal infosec team is now undertaking a project to fuzz older software for potential other security problems. Explicit pointer checks (SAFE_CHAR) were added to every pointer access in the generated code and errors fed to global error logging for analysis and trending.",
+ "incident_categories": [
+  "Application",
+  "Security/DDoS",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "CDN",
+  "Cloud"
+ ],
+ "tech_stack": [
+  "NGINX",
+  "Ragel",
+  "cf-html",
+  "C (generated code)",
+  "Cloudflare edge servers"
+ ],
+ "key_terms": [
+  "buffer overrun",
+  "pointer overrun",
+  "Ragel parser",
+  "cf-html",
+  "fhold",
+  "ngx_http_email_parse_email",
+  "SAFE_CHAR",
+  "last_buf",
+  "Email Obfuscation",
+  "Automatic HTTPS Rewrites",
+  "Server-Side Excludes",
+  "Cloudbleed"
+ ],
+ "usage": {
+  "input_tokens": 5691,
+  "output_tokens": 2643
+ }
+}

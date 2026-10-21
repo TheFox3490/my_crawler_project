@@ -1,0 +1,62 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "Cloudflare's own postmortem detailing a 37-minute outage caused by a deployment tool bug in Workers KV on October 30, 2023.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2023-10-30",
+ "title": "Workers KV deployment tool bug routes production traffic to staging build, returning HTTP 401 and cascading across Cloudflare services",
+ "short_description": "A progressive deployment tool used by Workers KV had a latent bug that returned releases from both staging and production environments together, causing the production environment to reference a staging build version that was not authorized for production. This black-holed traffic, with KV returning HTTP 401 (Unauthorized) for all get/put/delete/list operations, causing cascading failures across Cloudflare products for 37 minutes.",
+ "symptoms": "For 37 minutes (impact 19:54–20:31 UTC) dependent services received HTTP 401 (Unauthorized) for any KV get, put, delete, or list operation. Impact varied by product: Workers KV apps and REST/Workers API failed; Pages applications were unreachable and returned HTTP 500 (also for new deployments); Access unauthenticated users could not log in, /certs-based JWT validation failed, and device posture policies failed; WARP/Zero Trust could not register devices or connect to posture/session-timeout-enforced resources; Images API returned errors; single-file Cache Purge partially unavailable; Worker uploads/edits errored; AI Gateway could not proxy requests; Waiting Room config unavailable (failed open, then queuing on recovery); Turnstile api.js could not be served so widgets failed closed and Challenge Pages blocked users; parts of the Cloudflare dashboard returned errors. Automated alerting detected the issue immediately, but rollback was delayed because internal tooling (dashboard, CI access) depended on KV/Access.",
+ "root_cause": "A latent bug in the specialized progressive deployment tool used by the Workers KV team: instead of returning releases from a single environment, the tool returned a broader list combining production and staging releases. When promoting a build to production, a script deployed to the staging account was incorrectly referenced instead of the pre-production version, pointing the production environment to a version not running anywhere in production and therefore not authorized for production access — effectively black-holing traffic and returning HTTP 401. The rollback was delayed because multiple internal tools (dashboard, CI authentication) rely on Workers KV and Cloudflare Access, forcing use of break-glass mechanisms.",
+ "resolution": "Cloudflare engineers manually switched (via break-glass mechanisms) the production route to the previous known-good version of Workers KV, immediately eliminating the failing request path. Workers KV error rates returned to pre-incident levels at 20:29 UTC and impacted services recovered within the following minute, with impact resolved at 20:31 UTC.",
+ "lessons_learned": "Cloudflare plans to reduce the blast radius of critical dependencies (Workers KV underpins many products). Key follow-ups: onboard KV deployments to standardized Workers deployment models with automated impact detection and recovery; ensure rollback has access to a known good deployment identifier and works when Cloudflare Access is down; add pre-checks to validate deployment input parameters to prevent version mismatches; harden progressive deployment tooling for a multi-tenant model (current design assumes single-tenant); add validation to deployment scripts to verify the deployment matches the app environment (production, staging, etc.).",
+ "incident_categories": [
+  "Deployment",
+  "Configuration",
+  "Application",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "CDN",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Workers KV",
+  "Cloudflare Workers",
+  "Cloudflare Pages",
+  "Cloudflare Access",
+  "WARP",
+  "Zero Trust",
+  "Cloudflare Images",
+  "AI Gateway",
+  "Waiting Room",
+  "Turnstile",
+  "Challenge Pages",
+  "Cache Purge",
+  "Cloudflare Dashboard",
+  "JWT / /certs endpoint",
+  "progressive deployment API",
+  "CI system",
+  "break-glass mechanisms"
+ ],
+ "key_terms": [
+  "HTTP 401 Unauthorized",
+  "HTTP 500",
+  "Workers KV",
+  "progressive deployment API",
+  "staging build GUID",
+  "deployment automation bug",
+  "black-holing traffic",
+  "break glass mechanisms",
+  "production route rollback",
+  "version mismatch",
+  "single-tenant vs multi-tenant",
+  "JWT /certs validation"
+ ],
+ "usage": {
+  "input_tokens": 3329,
+  "output_tokens": 1546
+ }
+}

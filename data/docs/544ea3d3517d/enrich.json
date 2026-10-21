@@ -1,0 +1,47 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "A detailed incident report of a concrete production outage where MongoDB servers were overloaded and a mistaken configuration change sent all read traffic to the primary, impacting Mailgun services.",
+ "document_kind": "incident_report",
+ "company": "Mailgun",
+ "incident_date": null,
+ "title": "MongoDB secondary overload and accidental failover to primary overload API, SMTP and tracking services",
+ "short_description": "MongoDB secondary servers used for read operations became overloaded by a gradual increase in connections, degrading click/open tracking services. While rolling back related MongoDB configuration changes, human error inadvertently routed all API and SMTP read traffic from the secondaries to the primary MongoDB server, overloading it and causing elevated errors across API, SMTP and the website.",
+ "symptoms": "Alerts for click/open tracking services and primary MongoDB clusters in one production region; MongoDB secondary servers under heavy load and failing to serve requests in a timely manner; elevated errors in tracking services; gradual increase in connections to the secondaries; after the mistaken change, API, SMTP and website experienced elevated error rates starting 15:55 UTC; the primary MongoDB server was unable to keep up with request volume and had stability issues; during mitigation the region served only ~75% of typical API request throughput.",
+ "root_cause": "A gradual increase in connections to the MongoDB secondary servers caused their performance degradation, closely coinciding with several MongoDB configuration changes made in the environment the previous day. The underlying cause of the connection increase was not identified: recovered cluster logs showed broad degradation but no clear set of queries responsible. A contributing factor was human error during the rollback of those configuration changes: new pull requests both reversed the changes and inadvertently introduced a new change that moved API and SMTP services from using the secondaries to the primary, overloading the primary server.",
+ "resolution": "Engineers rolled back the previous day's MongoDB configuration changes starting 15:15 UTC. From 16:00 to 19:00 UTC they resized MongoDB servers and deployed server-level connection limits, restoring ~75% of normal API throughput in the region. At 20:28 UTC they deployed per-service limits on connections to the primary MongoDB server and re-deployed configuration to prefer secondary servers for reads; the MongoDB server stabilized and services in the region resumed normal operations at 20:35 UTC.",
+ "lessons_learned": "Deployed redundant click/open tracking infrastructure across two independent regions (previously single-region). Rolled out connection limits across all services to limit the damage one service can cause to others relying on the database. Permanently increased the size of the primary Mongo cluster and rolled it out to other data centers. Planned: improved failure handling for tracking services so click redirection works even if downstream services fail.",
+ "incident_categories": [
+  "Database",
+  "Performance/Latency",
+  "Capacity",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "MongoDB",
+  "MongoDB replica set (primary/secondary)",
+  "API service",
+  "SMTP service",
+  "click/open tracking services",
+  "website"
+ ],
+ "key_terms": [
+  "MongoDB primary",
+  "MongoDB secondary",
+  "connection count increase",
+  "connection limits",
+  "prefer secondary for reads",
+  "region",
+  "click tracking",
+  "open tracking",
+  "rollback pull requests",
+  "server resize"
+ ],
+ "usage": {
+  "input_tokens": 1821,
+  "output_tokens": 1468
+ }
+}

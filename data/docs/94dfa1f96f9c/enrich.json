@@ -1,0 +1,60 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "Detailed first-party Datadog postmortem describing a concrete multi-hour service degradation caused by a faulty service discovery configuration change.",
+ "document_kind": "postmortem",
+ "company": "Datadog",
+ "incident_date": "2020-09-24",
+ "title": "Datadog US region outage caused by failure of internal service discovery and dynamic configuration system",
+ "short_description": "A faulty configuration change made a data intake cluster depend on the local DNS resolver (a caching proxy to Datadog's service discovery system) instead of a local file. When a dependent latency-measuring cluster was recycled, NXDOMAIN responses that aren't cached caused a DNS request flood that caused the service discovery cluster to lose quorum, degrading most of the US region's services.",
+ "symptoms": "Between Sep 24 14:27 UTC and Sep 25 00:40 UTC the Datadog US region (app.datadoghq.com) was degraded. Web tier and API endpoints intermittently available with error rates 60-90%; dashboards refreshed successfully only 10-40% of the time. Services affected: web tier (recovered 20:18 UTC), Logs (20:22 UTC), network performance monitoring (21:40 UTC), Alerts (01:00 UTC), infrastructure monitoring (01:25 UTC), APM (03:00 UTC). Services were disabled, degraded, or intermittently available; incoming data was still ingested and processed.",
+ "root_cause": "A faulty configuration change (applied late August during a migration of the data intake cluster) made the intake cluster use the local DNS resolver (a caching proxy to the service discovery system) instead of a local file for DNS resolution. Through a missed change-review impact, it went unnoticed because the resolver cached DNS queries and did not change any service level indicator. The exception: NXDOMAIN responses are not cached in order to propagate service deregistration quickly. When the dependent latency-measuring cluster was recycled (scaled down and back up) its nodes became unreachable long enough for the intake cluster to issue a flood of DNS requests (volume multiplied by 10 in 10 seconds). This overloaded the service discovery cluster, causing it to lose quorum, and after local DNS caches expired a \"thundering herd\" amplified the issue to its breaking point. Services could not find dependencies or load runtime configuration at startup.",
+ "resolution": "The service discovery team stabilized the cluster by cutting it off from all its clients and controlling re-admission, while all other teams iteratively eliminated their dependency on service discovery and dynamic configuration (there was no break-the-glass automation for this). Adding more capacity to the service discovery cluster was ineffective because distributed consensus systems require a quorum and each node was already too loaded. Services recovered as they either got their dependencies/runtime configuration from a local file or could again rely on service discovery. Web tier went from 60-80% error rate down to almost 0 once service discovery was stabilized.",
+ "lessons_learned": "Priorities to prevent recurrence: further decouple the control plane from the data plane (split service discovery and dynamic configuration into separate services; build additional cache layers for service discovery DNS; harden all components so services fail \"closed\" and continue working without degradation during a prolonged loss; regularly test these failure types). Improve resilience of service discovery (no single point of failure). Improve resilience of the web tier (minimize hard dependencies; regular tests that pages load when soft dependencies fail). Improve external response (dedicated role with clear processes for disseminating updates; clearer communication on impact). Provide a clear playbook for regional failure, including contingency options for customers.",
+ "incident_categories": [
+  "Configuration",
+  "Network",
+  "Performance/Latency",
+  "Capacity",
+  "Human Error/Operational",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "DNS"
+ ],
+ "tech_stack": [
+  "Datadog US region (app.datadoghq.com)",
+  "service discovery system",
+  "dynamic configuration system",
+  "local DNS resolver / caching proxy",
+  "data intake cluster",
+  "latency-measuring cluster",
+  "web tier",
+  "distributed consensus cluster / quorum",
+  "DNS / NXDOMAIN",
+  "APM",
+  "Logs",
+  "Network Performance Monitoring",
+  "Infrastructure Monitoring",
+  "Alerts"
+ ],
+ "key_terms": [
+  "service discovery",
+  "dynamic configuration",
+  "thundering herd",
+  "quorum loss",
+  "NXDOMAIN not cached",
+  "DNS resolver caching proxy",
+  "faulty configuration change",
+  "scaled down cluster recycle",
+  "60-90% error rate",
+  "thundering herd on service discovery",
+  "availability zones",
+  "break-the-glass automation"
+ ],
+ "usage": {
+  "input_tokens": 3615,
+  "output_tokens": 1471
+ }
+}

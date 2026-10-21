@@ -1,0 +1,46 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Google Cloud's official incident report/postmortem describing a concrete Filestore API outage with root cause, impact, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Google (Google Cloud)",
+ "incident_date": "2022-09-13",
+ "title": "Cloud Filestore ListInstances API failed with error code 429 globally",
+ "short_description": "An internal Google service managing a large number of GCP projects malfunctioned and overloaded the Cloud Filestore API with requests, triggering a global quota that throttled the API. As a result, all read-only Filestore API access failed with error code 429 globally for about 3 hours.",
+ "symptoms": "ListInstances API requests failed with error code 429 globally. Read-only API access was unavailable for all customers in all locations due to a global quota. Console (Pantheon), gcloud CLI, and API calls (List, GetOperation, etc.) all failed for 3 hours, 12 minutes. Mutate operations (CreateInstance, UpdateInstance, CreateBackup, etc.) still succeeded, but customers could not check on operation progress.",
+ "root_cause": "Filestore enforces a global limit on API requests to limit impact in overload scenarios. The outage was triggered when an internal Google service managing a large number of GCP projects malfunctioned and overloaded the Filestore API with requests, causing global throttling of the Filestore API. This continued until the internal service was manually paused. A contributing factor was the use of global quotas, where a local overload caused a global impact.",
+ "resolution": "Engineers were alerted via automated alerts at 07:47 US/Pacific. Once the nature and scope became clear, Google engineers began shutting down the internal service overloading the APIs at 10:33, and the issue was completely resolved at 10:42 US/Pacific. The issue was fully mitigated for all affected users as of 2022-09-13 10:42 US/Pacific.",
+ "lessons_learned": "Implemented action items to prevent recurrence: removal of the global quotas which resulted in a local overload causing a global impact; and improving alerting and monitoring to respond more promptly when approaching internal limits, improving time to detection and mitigation.",
+ "incident_categories": [
+  "Capacity",
+  "Performance/Latency",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Google Cloud Filestore",
+  "gcloud CLI",
+  "Google Cloud Console (Pantheon)",
+  "Filestore API"
+ ],
+ "key_terms": [
+  "error 429",
+  "ListInstances API",
+  "global quota",
+  "global throttling",
+  "read-only API access",
+  "internal service overload",
+  "GetOperation",
+  "CreateInstance",
+  "CreateBackup",
+  "Pantheon",
+  "Filestore API",
+  "quota removal"
+ ],
+ "usage": {
+  "input_tokens": 2448,
+  "output_tokens": 1085
+ }
+}

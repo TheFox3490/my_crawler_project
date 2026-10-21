@@ -1,0 +1,55 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is AWS's own summary of a concrete power and network outage in the SA-EAST-1 (São Paulo) region, with a described cause, impact and recovery.",
+ "document_kind": "postmortem",
+ "company": "Amazon (AWS)",
+ "incident_date": "2013-12-17",
+ "title": "Utility power loss and cascading generator failures in AWS SA-EAST-1 Availability Zone",
+ "short_description": "A fault at the local utility provider's substation caused an AWS South America (São Paulo, SA-EAST-1) Availability Zone to lose utility power on December 17, 2013. During generator failover a breaker opened on one generator and a second generator failed mechanically; the remaining healthy generators became overloaded and shut down, and the site's automated power-control system then malfunctioned, forcing manual generator bring-up. After power was restored, a network technician misconfigured a device that advertised an invalid route, degrading Internet connectivity for both SA-EAST-1 Availability Zones for 20 minutes.",
+ "symptoms": "The impacted Availability Zone lost utility power and later lost all generator power, taking down instances in that AZ. Both Availability Zones in SA-EAST-1 experienced a total of 20 minutes of degraded network connectivity / degraded Internet connectivity. Instances in the second AZ had no power issues but shared the network degradation.",
+ "root_cause": "Utility power was lost due to a fault at the local utility provider's substation. During failover to backup generators, a breaker in front of one generator opened, making it unavailable, and shortly thereafter a second generator independently failed due to a mechanical issue. The combined loss of utility power and two generators meant load exceeded the capacity of the remaining healthy generators, which then also shut down. Contributing factor: the facility's automated control system that aggregates power from multiple generators was not functioning properly, hindering the power restoration. A separate contributing factor for the network degradation was a bad configuration introduced by a network technician when manually bringing a network device back up, causing it to advertise an invalid network route.",
+ "resolution": "The facilities team began restoring failed generators; after identifying that the automated control system was malfunctioning, they bypassed it and manually brought generators online step by step. Once sufficient generator capacity was available, all impacted instances were recovered. For the network issue, the misconfigured device was taken out of service, restoring full connectivity to the region, after which all services and full customer access were restored.",
+ "lessons_learned": "Forensics on the breaker opening and generator mechanical failure were not yet complete; AWS called the double failure extremely unusual and was deeply reviewing the operational records of the failed components. AWS committed to taking steps so this Brazil Availability Zone can better withstand a similar power failure in the future.",
+ "incident_categories": [
+  "Hardware",
+  "Capacity",
+  "Configuration",
+  "Human Error/Operational",
+  "Network",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter",
+  "Third-party service",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "AWS South America Region (SA-EAST-1)",
+  "Availability Zone",
+  "backup generators",
+  "automated power control system",
+  "breaker",
+  "utility substation",
+  "network device"
+ ],
+ "key_terms": [
+  "SA-EAST-1",
+  "Availability Zone (AZ)",
+  "utility power loss",
+  "substation fault",
+  "generator failover",
+  "breaker opened",
+  "generator mechanical failure",
+  "automated power control system malfunction",
+  "generator overload",
+  "invalid route advertisement",
+  "network device misconfiguration",
+  "degraded Internet connectivity"
+ ],
+ "usage": {
+  "input_tokens": 2628,
+  "output_tokens": 1479
+ }
+}

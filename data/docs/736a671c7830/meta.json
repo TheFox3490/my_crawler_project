@@ -1,0 +1,53 @@
+{
+ "doc_id": "736a671c7830",
+ "url": "https://tech.trivago.com/2021/10/05/postmortem-removing-all-users-from-github.com/trivago/",
+ "wayback_url": null,
+ "name": "trivago",
+ "title": null,
+ "description": "Due to a human error, all engineers lost access to the central source code management platform (GitHub organization). An Azure Active Directory Security group controls the access to the GitHub organization. This group was removed during the execution of a manual and repetitive task.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://tech.trivago.com/post/2021-10-05-postmortem-removing-all-users-from-github-trivago",
+ "status": 301,
+ "method": "browser",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:46:49.452845+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 11058,
+  "title": "Postmortem: Removing all users from github.com/trivago · ..."
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://tech.trivago.com/2021/10/05/postmortem-removing-all-users-from-github.com/trivago/",
+   "final_url": "https://tech.trivago.com/2021/10/05/postmortem-removing-all-users-from-github.com/trivago",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 0,
+   "title": ""
+  },
+  {
+   "method": "browser",
+   "url": "https://tech.trivago.com/2021/10/05/postmortem-removing-all-users-from-github.com/trivago/",
+   "final_url": "https://tech.trivago.com/post/2021-10-05-postmortem-removing-all-users-from-github-trivago",
+   "status": 301,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 11058,
+   "title": "Postmortem: Removing all users from github.com/trivago · ..."
+  }
+ ]
+}

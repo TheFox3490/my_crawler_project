@@ -1,0 +1,39 @@
+{
+ "doc_id": "31bce7dac1da",
+ "url": "https://github.com/blog/2106-january-28th-incident-report",
+ "wayback_url": null,
+ "name": "GitHub",
+ "title": null,
+ "description": "On January 28th, 2016 GitHub experienced a disruption in the power at their primary datacenter.",
+ "category": "Hardware/Power Failures",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://github.blog/news-insights/company-news/january-28th-incident-report/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:26.476724+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 9161,
+  "title": "January 28th Incident Report - The GitHub Blog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://github.com/blog/2106-january-28th-incident-report",
+   "final_url": "https://github.blog/news-insights/company-news/january-28th-incident-report/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 9161,
+   "title": "January 28th Incident Report - The GitHub Blog"
+  }
+ ]
+}

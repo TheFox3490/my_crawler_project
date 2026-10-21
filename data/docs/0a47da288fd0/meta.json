@@ -1,0 +1,57 @@
+{
+ "doc_id": "0a47da288fd0",
+ "url": "https://blog.skyliner.io/post-mortem-outages-on-1-19-17-and-1-23-17-3f65cc6f693e",
+ "wayback_url": "https://web.archive.org/web/20251230063242/https://blog.skyliner.io/post-mortem-outages-on-1-19-17-and-1-23-17-3f65cc6f693e",
+ "name": "Skyliner",
+ "title": null,
+ "description": "A memory leak in a third party library lead to Skyliner being unavailable on two occasions.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20251230063242id_/https://blog.skyliner.io/post-mortem-outages-on-1-19-17-and-1-23-17-3f65cc6f693e",
+ "status": 429,
+ "method": "wayback",
+ "wayback_snapshot": "20251230063242",
+ "fetched_at": "2026-10-21T21:16:56.547372+00:00",
+ "validation": {
+  "ok": false,
+  "reasons": [
+   "http_429"
+  ],
+  "text_chars": 603,
+  "title": ""
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20251230063242id_/https://blog.skyliner.io/post-mortem-outages-on-1-19-17-and-1-23-17-3f65cc6f693e",
+   "final_url": "https://web.archive.org/web/20251230063242id_/https://blog.skyliner.io/post-mortem-outages-on-1-19-17-and-1-23-17-3f65cc6f693e",
+   "status": 200,
+   "error": null,
+   "snapshot": "20251230063242",
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 62,
+   "title": "skyliner.io"
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20251230063242id_/https://blog.skyliner.io/post-mortem-outages-on-1-19-17-and-1-23-17-3f65cc6f693e",
+   "final_url": "https://web.archive.org/web/20251230063242id_/https://blog.skyliner.io/post-mortem-outages-on-1-19-17-and-1-23-17-3f65cc6f693e",
+   "status": 429,
+   "error": null,
+   "snapshot": "20251230063242",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  }
+ ]
+}

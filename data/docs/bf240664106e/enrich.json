@@ -1,0 +1,43 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document describes a concrete two-hour-and-32-minute GitHub outage with a detailed cause and impact.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2020-10-09",
+ "title": "Split-brain in ZooKeeper and Kafka during routine reprovisioning causes background-job write failures",
+ "short_description": "During routine ZooKeeper reprovisioning, new hosts were added too quickly, electing a second leader and creating a logically distinct second ZooKeeper cluster. A Kafka broker of the internal background-job system connected to the new cluster and elected itself controller, resulting in two Kafka clusters serving conflicting state and ~10% of background-job writes failing for 2h32m.",
+ "symptoms": "Write failures for approximately 10% of requests to the background job service, causing a backup of jobs as traffic and worker capacity were migrated to a secondary job processing system. Degraded availability of issues, pull requests, webhooks, GitHub Actions, and GitHub Pages. No background jobs were lost, but significant queue backups occurred for some systems. Lasted from October 9 21:30 UTC for two hours and 32 minutes.",
+ "root_cause": "While reprovisioning ZooKeeper nodes as part of routine upgrades, new hosts were introduced too quickly, resulting in the election of a second leader and effectively creating a logically distinct second ZooKeeper cluster. A single Kafka broker powering the internal background job system connected to the newly-formed second ZooKeeper cluster and elected itself as the Kafka controller, leaving two distinct Kafka clusters serving conflicting cluster state to clients, which caused the write failures.",
+ "resolution": "Traffic and worker capacity were migrated to the secondary job processing system. Client retry behavior and the presence of redundant queueing systems mitigated queue-backup issues, and no background jobs were lost.",
+ "lessons_learned": "Updated the ZooKeeper provisioning checklist to avoid this class of failure and plan to introduce automation to perform ZooKeeper and Kafka cluster maintenance.",
+ "incident_categories": [
+  "Configuration",
+  "Deployment",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Message Broker/Queue"
+ ],
+ "tech_stack": [
+  "ZooKeeper",
+  "Kafka"
+ ],
+ "key_terms": [
+  "ZooKeeper",
+  "Kafka",
+  "second leader election",
+  "split-brain",
+  "Kafka controller",
+  "reprovisioning",
+  "provisioning checklist",
+  "background job system",
+  "conflicting cluster state",
+  "write failures",
+  "queue backup"
+ ],
+ "usage": {
+  "input_tokens": 1646,
+  "output_tokens": 1230
+ }
+}

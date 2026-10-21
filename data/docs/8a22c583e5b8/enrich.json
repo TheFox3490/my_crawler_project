@@ -1,0 +1,45 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a Heroku status page incident (incident 1091) with concrete technical symptoms, cause, and resolution for elevated errors in the EU region.",
+ "document_kind": "status_update",
+ "company": "Heroku",
+ "incident_date": null,
+ "title": "Heroku EU region H10/H19/H21/H26 errors after dyno cache desync from scheduled maintenance",
+ "short_description": "Following scheduled EU maintenance on April 3rd, the dyno cache on a subset of Heroku's EU routing nodes drifted out of sync with the database, causing elevated H10 \"App Crashed\" (plus H19, H21, H26) errors for EU apps, particularly triggered by new releases (deploys and rollbacks). The errors were kept to under 1% of EU traffic and returned to normal after manual resyncs and engineer-pushed mitigations.",
+ "symptoms": "Between April 3rd 17:20 UTC and April 6th 10:00 UTC, EU customers saw elevated H10, H19, H21, and H26 errors, accounting for less than 1% of EU traffic. H10 \"App Crashed\" errors were more likely to be triggered during new releases (deploys and rollbacks), and Heroku recommended holding off non-essential deploys. As part of ongoing maintenance, EU apps could also see H19 errors for some requests. After engineer-pushed changes, some applications saw a large performance drop, ~5000ms connect times in the majority of requests, or H21 errors instead of H10.",
+ "root_cause": "Following the scheduled EU maintenance on April 3rd, the dyno cache on a subset of EU routing nodes drifted out of sync with the database, leading some applications to see an increase in H10 errors (identified in incident 1089). A manual resync brought H10 errors back to normal, but in incident 1090 the number of H10s rose again, appearing to relate to app releases (deploys and rollbacks) throughout the day in the EU region.",
+ "resolution": "Engineers applied a manual resync of the dyno cache on the affected EU routing nodes, bringing H10 errors back to normal levels, and continued to mitigate manually while investigating the root cause. Engineers then pushed changes aimed at mitigating the causes of the H10 errors, after which EU H10 and H21 errors returned to normal levels and stayed stable for 10 hours; after an extended monitoring period the incident was declared resolved and deploys deemed safe.",
+ "lessons_learned": "Heroku recommended holding off non-essential deploys until the incident was finished and stated a full analysis would be published on the incident page of the Heroku Status site.",
+ "incident_categories": [
+  "Configuration",
+  "Deployment",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Heroku",
+  "dynos",
+  "EU routing nodes",
+  "dyno cache",
+  "Heroku EU region"
+ ],
+ "key_terms": [
+  "H10 App Crashed",
+  "H19",
+  "H21",
+  "H26",
+  "dyno cache desync",
+  "EU routing nodes",
+  "EU maintenance",
+  "deploys/rollbacks",
+  "incident 1089",
+  "incident 1090"
+ ],
+ "usage": {
+  "input_tokens": 1807,
+  "output_tokens": 2327
+ }
+}

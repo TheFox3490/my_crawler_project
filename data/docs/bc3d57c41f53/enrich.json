@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed public postmortem by Travis CI describing a concrete multi-day OS X build outage caused by leaked VMs after an incomplete vSphere password rotation.",
+ "document_kind": "postmortem",
+ "company": "Travis CI",
+ "incident_date": "2015-08-04",
+ "title": "Travis CI OS X build VM leak from incomplete vSphere password rotation",
+ "short_description": "An incomplete vSphere account password rotation left the vsphere-janitor service unable to authenticate, so it stopped deleting completed build VMs and \"leaked\" them until the OS X Xserve cluster held 6326 VMs. This exhausted resources and caused power-on failures, high re-queue rates and a large OS X build backlog.",
+ "symptoms": "Higher than normal re-queue rates and a large backlog of OS X builds for both .com and .org; VM creation service logging errors about being unable to power on new virtual machines because the vSphere cluster could not satisfy resource reservations; over 6000 virtual machines on the Xserve cluster versus a normal peak of no more than 200 (6326 VMs found); power-on/boot failures for new build VMs under high load; reduced build throughput and repeated global pauses of OS X builds.",
+ "root_cause": "The vSphere account password for the services was rotated on Friday July 31 in response to vSphere's default 90-day password expiration policy, but the configuration for the vsphere-janitor service was not updated. It could no longer authenticate to the vSphere API and therefore could not clean up any build VMs, leaking VMs from 2015-07-31 to 2015-08-04. Contributing factor: a defect in vsphere-janitor causing it to keep reporting the last detected total VM count (instead of 0) when it could not authenticate, so existing alerting never fired. A further underlying issue was misconfigured CPU Reservations for build VMs, which made the cluster unable to boot the configured maximum number of VMs once the backlog drove load to that maximum for the first time.",
+ "resolution": "Fixed the vsphere-janitor configuration issue, restarted the service and cleaned up the backlog; because leaked VMs due to power-on failure were skipped by normal cleanup, an aggressive cleanup mode was run with builds paused that deleted all 6326 VMs. Worked with infrastructure provider MacStadium to investigate boot failures; operated at reduced build capacity while processing the backlog. On 2015-08-06 implemented MacStadium's recommended change to the CPU Reservations configuration (relying on VM resource sizing instead of the reservation system) and validated it with load testing that exceeded previous maximum throughput.",
+ "lessons_learned": "Improve collection of metrics when creating, running and deleting build VMs and how those metrics are reported under failure conditions, to build better alerts; prepare well-defined load tests of the OS X infrastructure with representative build jobs and more detailed metrics (with a scheduled maintenance announcement); improve the global stop/start of builds and re-queueing to reduce impact on running builds via fundamental build agent software improvements.",
+ "incident_categories": [
+  "Configuration",
+  "Capacity",
+  "Performance/Latency",
+  "Human Error/Operational",
+  "Application"
+ ],
+ "infrastructure": [
+  "Virtualization/Hypervisor",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Travis CI",
+  "MacStadium",
+  "vSphere 6.0",
+  "vSphere API",
+  "vsphere-janitor",
+  "EMC SAN",
+  "Xserve hosts",
+  "OS X build environment"
+ ],
+ "key_terms": [
+  "vsphere-janitor",
+  "leaked VMs",
+  "password rotation",
+  "vSphere API authentication",
+  "CPU Reservations",
+  "resource reservations",
+  "power-on failures",
+  "6326 VMs",
+  "Xserve cluster",
+  "OS X build backlog",
+  "re-queue rate",
+  "90 day password expiration"
+ ],
+ "usage": {
+  "input_tokens": 4032,
+  "output_tokens": 1566,
+  "billed_cost_rub": 0.113919365905488
+ }
+}

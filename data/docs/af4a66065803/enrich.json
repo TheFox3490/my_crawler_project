@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This dev blog recounts the investigation and resolution of a concrete long-standing defect in EVE Online's Stackless Python tasklet scheduling code.",
+ "document_kind": "postmortem",
+ "company": "CCP Games",
+ "incident_date": null,
+ "title": "Sleeping Beauty: Stackless Python tasklet sleep bug in EVE Online",
+ "short_description": "One of the oldest bugs in EVE Online caused tasklets to occasionally go to sleep and never wake up, leaving them in a limbo state that was neither scheduled nor blocked. It was caused by a prematurely recycled channel object whose memory got reused by a new sleeping tasklet, and it manifested as UI elements (such as the drone window) silently stopping updates.",
+ "symptoms": "The drone window sometimes stopped updating when drones were recalled, and the UI would \"go to sleep\" and never wake up. Investigation showed it failed at the least expected line: tasklets were not returning from their sleep. The affected tasklet was in a limbo state - neither scheduled nor blocked. The bug was very hard to reproduce and appeared more often after mass tests or heavy fights on Tranquility. The overview not updating, and the shield, armor and structure bars not updating, were believed to be symptoms of the same underlying issue.",
+ "root_cause": "A tasklet that goes to sleep on the same tick as another tasklet is killed exactly when it wanted to wake up could receive the same, freed channel pointer as the killed tasklet. When a channel object was deleted its memory became free and available for reuse; because RemoveSleeper identified sleepers by comparing channel objects, it removed the wrong tasklet (the one that had just called SleepWallclock) from the heap and killed its channel, leaving it in a non-scheduled, non-blocked state. The reference counting moved Py_DECREF of the channel out of Synchro::Tick/RemoveSleeper such that channels could be recycled prematurely.",
+ "resolution": "The fix was to move the Py_DECREF calls into SleepWallclock, ensuring channel objects are not recycled prematurely and localizing the reference counting in one function. The bug had been reproduced somewhat reliably using CCP karkur's script that generated 500,000 sleeping tasklets with tracking to identify those that never finished.",
+ "lessons_learned": "Never assume that any part of the code base is 100% correct, even in a battle-tested code base almost 14 years old. Finding a bug in such a fundamental function was surprising. High confidence in the higher-level code (thanks to time spent by CCP karkur and others) allowed the author to pursue the hypothesis that Sleep was broken, being stubborn until the rare edge case was found. The heap code around sleepers remains on the to-do list to add unit tests for, as it is old custom code with no unit tests.",
+ "incident_categories": [
+  "Application",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "EVE Online",
+  "Stackless Python",
+  "tasklets",
+  "PyScheduler",
+  "PyStackless_RunWatchdogEx",
+  "Synchro",
+  "PyChannel",
+  "C++",
+  "Jessica",
+  "Tranquility"
+ ],
+ "key_terms": [
+  "tasklet sleep bug",
+  "Synchro::SleepWallclock",
+  "RemoveSleeper",
+  "Py_DECREF",
+  "channel reference counting",
+  "premature memory reuse",
+  "PyChannel_New",
+  "mWallclockSleepers heap",
+  "drone window not updating",
+  "PyScheduler::Run",
+  "Stackless Python",
+  "tasklet limbo"
+ ],
+ "usage": {
+  "input_tokens": 3170,
+  "output_tokens": 1723
+ }
+}

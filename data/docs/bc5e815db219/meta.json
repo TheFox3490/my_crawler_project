@@ -1,0 +1,53 @@
+{
+ "doc_id": "bc5e815db219",
+ "url": "https://kickstarter.engineering/the-day-the-replication-died-e543ba45f262",
+ "wayback_url": "https://web.archive.org/web/20170728131458/https://kickstarter.engineering/the-day-the-replication-died-e543ba45f262",
+ "name": "Kickstarter",
+ "title": null,
+ "description": "Primary DB became inconsistent with all replicas, which wasn't detected until a query failed. This was caused by a MySQL bug which sometimes caused `order by` to be ignored.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://kickstarter.engineering/the-day-the-replication-died-e543ba45f262",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:50:12.537518+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 5590,
+  "title": "The Day the Replication Died – Kickstarter Engineering"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20170728131458id_/https://kickstarter.engineering/the-day-the-replication-died-e543ba45f262",
+   "final_url": "https://web.archive.org/web/20170728131458id_/https://kickstarter.engineering/the-day-the-replication-died-e543ba45f262",
+   "status": 429,
+   "error": null,
+   "snapshot": "20170728131458",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://kickstarter.engineering/the-day-the-replication-died-e543ba45f262",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 5590,
+   "title": "The Day the Replication Died – Kickstarter Engineering"
+  }
+ ]
+}

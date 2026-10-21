@@ -1,0 +1,88 @@
+{
+ "doc_id": "cd3e87e104a3",
+ "url": "https://engineering.strava.com/the-upload-outage-of-july-29-2014/",
+ "wayback_url": null,
+ "name": "Strava",
+ "title": null,
+ "description": "Hit the signed integer limit on a primary key, causing uploads to fail.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20150906045221id_/https://engineering.strava.com/the-upload-outage-of-july-29-2014/",
+ "status": 429,
+ "method": "wayback",
+ "wayback_snapshot": "20150906045221",
+ "fetched_at": "2026-10-21T21:29:26.469993+00:00",
+ "validation": {
+  "ok": false,
+  "reasons": [
+   "http_429"
+  ],
+  "text_chars": 603,
+  "title": ""
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://engineering.strava.com/the-upload-outage-of-july-29-2014/",
+   "final_url": "https://labs.strava.com/the-upload-outage-of-july-29-2014",
+   "status": 404,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "http_404",
+    "soft_404",
+    "too_little_text"
+   ],
+   "text_chars": 26,
+   "title": "404 Not Found"
+  },
+  {
+   "method": "browser",
+   "url": "https://engineering.strava.com/the-upload-outage-of-july-29-2014/",
+   "final_url": "https://labs.strava.com/the-upload-outage-of-july-29-2014",
+   "status": 301,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "soft_404",
+    "too_little_text"
+   ],
+   "text_chars": 26,
+   "title": "404 Not Found"
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20150906045221id_/https://engineering.strava.com/the-upload-outage-of-july-29-2014/",
+   "final_url": "https://web.archive.org/web/20150906045221id_/https://engineering.strava.com/the-upload-outage-of-july-29-2014/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20150906045221",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20140803152721id_/https://engineering.strava.com/the-upload-outage-of-july-29-2014/",
+   "final_url": "https://web.archive.org/web/20140803152721id_/https://engineering.strava.com/the-upload-outage-of-july-29-2014/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20140803152721",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  }
+ ]
+}

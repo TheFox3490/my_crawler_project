@@ -1,0 +1,39 @@
+{
+ "doc_id": "3f8e4b9ed03d",
+ "url": "https://status.openai.com/incidents/6bwlxnvdncnm",
+ "wayback_url": null,
+ "name": "OpenAI",
+ "title": "High error rates for ChatGPT, APIs, and Sora",
+ "description": "Azure had a major outage due to a power failure in a datacenter. This caused databases where the primary was located in the affected region to fail. The failover process was elongated due to the size of the databases. As a remediation, there will be work done to improve resiliency for failovers and ensuring they are able to completed much faster.",
+ "category": null,
+ "date_hint": "2024-12-26",
+ "sources": [
+  "jimmyl02"
+ ],
+ "secondary": false,
+ "final_url": "https://status.openai.com/incidents/6bwlxnvdncnm",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:46:32.880126+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 3496,
+  "title": "High error rates for ChatGPT, APIs, and Sora - OpenAI Status"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.openai.com/incidents/6bwlxnvdncnm",
+   "final_url": "https://status.openai.com/incidents/6bwlxnvdncnm",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 3496,
+   "title": "High error rates for ChatGPT, APIs, and Sora - OpenAI Status"
+  }
+ ]
+}

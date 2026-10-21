@@ -1,0 +1,55 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Discord's official postmortem describing a concrete multi-hour outage caused by a Redis node failure that cascaded into a full system restart.",
+ "document_kind": "postmortem",
+ "company": "Discord",
+ "incident_date": null,
+ "title": "Discord API and real-time system cascading failure after Redis node migration",
+ "short_description": "A Redis primary node in a highly-available cluster used by Discord's API services was automatically migrated by Google Cloud Platform and incorrectly dropped offline, triggering a bug in how API instances handle Redis failover and degrading the API. Unnoticed issues on other services then caused a cascading failure through Discord's real-time system, forcing a full service restart that reconnected millions of clients over 20 minutes.",
+ "symptoms": "Abnormal latency on API endpoints, degraded overall API performance, a non-critical Cassandra cluster falling over under load, some Discord \"guilds\" appearing offline for users, misbehaving \"guilds\" and \"sessions\" cluster nodes, a system failure in the \"push\" component, and ultimately a full system failure requiring all users to reconnect. Outage ran roughly 14:01 to 16:52 PDT.",
+ "root_cause": "The initial trigger was an outage of a single node in a highly-available Redis cluster: Google Cloud Platform automatically migrated the Redis primary, which incorrectly caused the node to drop offline, forcing the cluster to rebalance and triggering a known bug in how API instances handle Redis failover. This degraded API integrity and uncovered a previously unknown misconfigured edge caching rule for an expensive API route. The exact reason the partial API outage cascaded into a full system failure was not known at the time, though it was determined that the initial failure caused nodes of other services to behave incorrectly and eventually run out of memory and fail, triggering a cascading failure despite safeguards. A human-error misconfiguration of an important API setting for user reconnection also contributed during recovery.",
+ "resolution": "Engineers failed over to the Redis secondary and escalated a P1 with GCP support. Rolling restarts of all API instances were performed, the misconfigured edge caching rule was corrected, the problematic API endpoint was disabled on the upstream edge network, and the Cassandra cluster was recovered. A misbehaving \"guilds\" node was forcefully removed from the service hashring and restarted, and a full service restart was executed to force users to reconnect and reset invalid state. A \"push\" component failure was addressed via investigation and traffic blacklisting, and the improperly configured API reconnect setting was corrected. Service fully recovered by 16:52.",
+ "lessons_learned": "Action items: increased priority of fixing known Redis failover issues; modified the improperly cached route to handle such errors without degrading other services; added monitoring around signals that would have provided earlier warning of the cascading failure; continued planning to improve overall reliability and failure handling of affected services. A later update noted potential flaws in a library used by the service, with an update being rolled out, and that the same issue was caught by new alerts on Saturday.",
+ "incident_categories": [
+  "Database",
+  "Configuration",
+  "Performance/Latency",
+  "Capacity",
+  "Third-party dependency",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Redis",
+  "Google Cloud Platform (GCP)",
+  "Cassandra",
+  "Discord API instances",
+  "guilds cluster",
+  "sessions cluster",
+  "push",
+  "edge caching / upstream edge network",
+  "hashring"
+ ],
+ "key_terms": [
+  "Redis failover",
+  "highly-available cluster",
+  "GCP automatic migration",
+  "Redis rebalance",
+  "misconfigured edge caching rule",
+  "Cassandra cluster fallover",
+  "guilds cluster",
+  "sessions cluster",
+  "push component failure",
+  "hashring removal",
+  "out of memory node failure",
+  "full service restart"
+ ],
+ "usage": {
+  "input_tokens": 2738,
+  "output_tokens": 1312
+ }
+}

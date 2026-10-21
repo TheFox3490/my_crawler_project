@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's official postmortem of a real outage that took 19 data centers offline due to a BGP prefix advertisement policy misconfiguration.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2022-06-21",
+ "title": "Cloudflare outage on June 21, 2022: BGP prefix policy reordering took 19 MCP data centers offline",
+ "short_description": "A network configuration change that reordered terms in the AGGREGATES-OUT prefix advertisement policy moved the site-local prefixes behind the REJECT-THE-REST term, causing BGP to withdraw them and take 19 MCP data centers offline. Although these locations are only 4% of Cloudflare's network, the outage impacted 50% of total requests for about 75 minutes.",
+ "symptoms": "19 data centers went offline starting 06:27 UTC, impacting 50% of total global HTTP requests and a large share of egress bandwidth despite being only 4% of the network. Cloudflare engineers had difficulty reaching the affected locations to revert the change. Removal of site-local prefixes removed direct access to the locations and the ability of servers to reach origin servers, and caused the internal load balancing system Multimog to stop working, so smaller compute clusters received the same traffic as the largest clusters and overloaded. First data center restored at 06:58 UTC; all locations back online by 07:42 UTC; incident closed at 09:00 UTC.",
+ "root_cause": "While rolling out a change to standardize BGP communities on site-local prefixes, a re-ordering of policy terms caused the 4-ADV-SITE-LOCALS and 6-ADV-SITE-LOCALS terms in the AGGREGATES-OUT policy statement to move from the top to the bottom, placing them behind the explicit REJECT-THE-REST reject term. This immediately stopped advertising the site-local prefixes, withdrawing them from BGP. Contributing factors: the change's stepped/stagger rollout did not include an MCP data center until the final step, so the error was not caught before hitting all spines; the steps weren't small enough; and a procedural gap in how MCP data centers were updated. The reverts were also delayed because engineers walked over each other's changes, re-reverting and making the problem re-appear sporadically.",
+ "resolution": "The root cause was identified at 06:58 UTC and the problematic change was reverted; because engineers could not easily reach the affected locations, existing backup procedures were used to take control of them. The first data center came back online at 06:58 UTC and the last revert completed at 07:42 UTC, restoring all locations; the incident was closed at 09:00 UTC.",
+ "lessons_learned": "Process: change procedures and automation must include MCP-specific test and deploy procedures. Architecture: the policy statement that caused the incorrect routing advertisement will be redesigned to prevent unintended incorrect ordering. Automation: enforce an improved stagger policy for network configuration rollouts (would have lessened impact) and provide automated \"commit-confirm\" rollback (would have greatly reduced Time-to-Resolve).",
+ "incident_categories": [
+  "Configuration",
+  "Network",
+  "Deployment",
+  "Human Error/Operational",
+  "Application"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "BGP",
+  "Multi-Colo PoP (MCP)",
+  "Clos network",
+  "spines",
+  "Multimog load balancer",
+  "Unimog load balancer",
+  "BGP communities",
+  "site-local prefixes"
+ ],
+ "key_terms": [
+  "AGGREGATES-OUT",
+  "REJECT-THE-REST",
+  "4-ADV-SITE-LOCALS",
+  "6-ADV-SITE-LOCALS",
+  "BGP prefix withdrawal",
+  "site-local prefixes",
+  "MCP (Multi-Colo PoP)",
+  "spines",
+  "Multimog",
+  "stagger policy",
+  "commit-confirm rollback",
+  "4-COGENT-TRANSIT-OUT"
+ ],
+ "usage": {
+  "input_tokens": 3404,
+  "output_tokens": 1716
+ }
+}

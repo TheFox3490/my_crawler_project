@@ -1,0 +1,81 @@
+{
+ "doc_id": "f817030e3d71",
+ "url": "https://stackstatus.net/post/96025967369/outage-post-mortem-august-25th-2014",
+ "wayback_url": "https://web.archive.org/web/20201020103424/https://stackstatus.net/post/96025967369/outage-post-mortem-august-25th-2014",
+ "name": "Stack Overflow",
+ "title": null,
+ "description": "A bad firewall config blocked stackexchange/stackoverflow.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://stackstatus.net/post/96025967369/outage-post-mortem-august-25th-2014",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:49:20.222417+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 3094,
+  "title": "Stack Exchange Network Status — Outage Post-Mortem: August 25th, 2014"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20201020103424id_/https://stackstatus.net/post/96025967369/outage-post-mortem-august-25th-2014",
+   "final_url": "https://web.archive.org/web/20201020103424id_/https://stackstatus.net/post/96025967369/outage-post-mortem-august-25th-2014",
+   "status": 429,
+   "error": null,
+   "snapshot": "20201020103424",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220928194609id_/https://stackstatus.net/post/96025967369/outage-post-mortem-august-25th-2014",
+   "final_url": "https://web.archive.org/web/20220928194609id_/https://stackstatus.net/post/96025967369/outage-post-mortem-august-25th-2014",
+   "status": 200,
+   "error": null,
+   "snapshot": "20220928194609",
+   "ok": false,
+   "reasons": [
+    "too_little_text_js"
+   ],
+   "text_chars": 46,
+   "title": "Status"
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20140831011650id_/https://stackstatus.net/post/96025967369/outage-post-mortem-august-25th-2014",
+   "final_url": "https://web.archive.org/web/20140831011650id_/https://stackstatus.net/post/96025967369/outage-post-mortem-august-25th-2014",
+   "status": 429,
+   "error": null,
+   "snapshot": "20140831011650",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://stackstatus.net/post/96025967369/outage-post-mortem-august-25th-2014",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 3094,
+   "title": "Stack Exchange Network Status — Outage Post-Mortem: August 25th, 2014"
+  }
+ ]
+}

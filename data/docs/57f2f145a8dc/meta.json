@@ -1,0 +1,59 @@
+{
+ "doc_id": "57f2f145a8dc",
+ "url": "https://netflixtechblog.com/post-mortem-of-october-22-2012-aws-degradation-efcee3ab40d5",
+ "wayback_url": null,
+ "name": "Netflix",
+ "title": null,
+ "description": "An EBS outage in one availability zone was mitigated by migrating to other availability zones.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://netflixtechblog.com/post-mortem-of-october-22-2012-aws-degradation-efcee3ab40d5",
+ "status": 307,
+ "method": "browser",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T19:59:00.286190+00:00",
+ "validation": {
+  "ok": false,
+  "reasons": [
+   "too_little_text_js"
+  ],
+  "text_chars": 342,
+  "title": "Один момент…"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://netflixtechblog.com/post-mortem-of-october-22-2012-aws-degradation-efcee3ab40d5",
+   "final_url": "https://netflixtechblog.com/post-mortem-of-october-22-2012-aws-degradation-efcee3ab40d5",
+   "status": 403,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "http_403",
+    "bot_challenge",
+    "too_little_text_js"
+   ],
+   "text_chars": 41,
+   "title": "Just a moment..."
+  },
+  {
+   "method": "browser",
+   "url": "https://netflixtechblog.com/post-mortem-of-october-22-2012-aws-degradation-efcee3ab40d5",
+   "final_url": "https://netflixtechblog.com/post-mortem-of-october-22-2012-aws-degradation-efcee3ab40d5",
+   "status": 307,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "too_little_text_js"
+   ],
+   "text_chars": 342,
+   "title": "Один момент…"
+  }
+ ]
+}

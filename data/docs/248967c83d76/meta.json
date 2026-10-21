@@ -1,0 +1,81 @@
+{
+ "doc_id": "248967c83d76",
+ "url": "https://blog.travis-ci.com/2016-09-30-the-day-we-deleted-our-vm-images/",
+ "wayback_url": "https://web.archive.org/web/20221220114914/https://blog.travis-ci.com/2016-09-30-the-day-we-deleted-our-vm-images/",
+ "name": "TravisCI",
+ "title": null,
+ "description": "A configuration issue (automated age-based Google Compute Engine VM image cleanup job) caused stable base VM images to be deleted.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://blog.travis-ci.com/2016-09-30-the-day-we-deleted-our-vm-images/",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:49:23.944466+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 6423,
+  "title": "The Travis CI Blog: The day we deleted our VM images"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20221220114914id_/https://blog.travis-ci.com/2016-09-30-the-day-we-deleted-our-vm-images/",
+   "final_url": "https://web.archive.org/web/20221220114914id_/https://blog.travis-ci.com/2016-09-30-the-day-we-deleted-our-vm-images/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20221220114914",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20221220114914id_/https://blog.travis-ci.com/2016-09-30-the-day-we-deleted-our-vm-images/",
+   "final_url": "https://web.archive.org/web/20221220114914id_/https://blog.travis-ci.com/2016-09-30-the-day-we-deleted-our-vm-images/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20221220114914",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20170311101931id_/https://blog.travis-ci.com/2016-09-30-the-day-we-deleted-our-vm-images/",
+   "final_url": "https://web.archive.org/web/20170311101931id_/https://blog.travis-ci.com/2016-09-30-the-day-we-deleted-our-vm-images/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20170311101931",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://blog.travis-ci.com/2016-09-30-the-day-we-deleted-our-vm-images/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 6423,
+   "title": "The Travis CI Blog: The day we deleted our VM images"
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "doc_id": "c0d245a45831",
+ "url": "https://razorpay.com/blog/day-of-rds-multi-az-failover/",
+ "wayback_url": "https://web.archive.org/web/20250207075402/https://razorpay.com/blog/day-of-rds-multi-az-failover/",
+ "name": "Razorpay",
+ "title": null,
+ "description": "A RDS hardware failure highlighted an incorrect MySQL configuration which resulted in major data loss in a financial system.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20250207075402id_/https://razorpay.com/blog/day-of-rds-multi-az-failover/",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20250207075402",
+ "fetched_at": "2026-10-21T17:49:13.030756+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 9558,
+  "title": "The Day of the RDS Multi-AZ Failover - Razorpay Tech"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20250207075402id_/https://razorpay.com/blog/day-of-rds-multi-az-failover/",
+   "final_url": "https://web.archive.org/web/20250207075402id_/https://razorpay.com/blog/day-of-rds-multi-az-failover/",
+   "status": 200,
+   "error": null,
+   "snapshot": "20250207075402",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 9558,
+   "title": "The Day of the RDS Multi-AZ Failover - Razorpay Tech"
+  }
+ ]
+}

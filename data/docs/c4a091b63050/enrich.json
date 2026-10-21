@@ -1,0 +1,66 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is incident.io's first-person postmortem describing the concrete failures they experienced during the AWS us-east-1 outage on October 20, 2025.",
+ "document_kind": "postmortem",
+ "company": "incident.io",
+ "incident_date": "2025-10-20",
+ "title": "incident.io service disruption during the AWS us-east-1 outage",
+ "short_description": "During the AWS us-east-1 outage (07:11–10:53 UTC), incident.io's Google-Cloud-hosted platform largely held up, but third-party AWS-hosted dependencies cascaded into a complex multi-team response. Their telecom provider's outage backed up the on-call notification queue (~30x normal load, notification jobs at 60x normal duration), the deployment pipeline was wedged because the build system transitively pulled golang:1.24.9-alpine from Docker Hub (which runs on AWS), and Postgres dead tuples in the escalation-acquisition index made scaling up workers reduce net throughput.",
+ "symptoms": "On-call notifications delayed because the telecom provider was down (07:20–09:26 UTC), delaying SMS and phone calls and unexpectedly also Email, Slack, APNS and Android push. Failing telecom requests plus client retries made notification jobs take up to 30s (60x normal), and with up to 30x normal load the shared notification queue grew. The deployment pipeline failed with \"golang:1.24.9-alpine: failed to resolve source metadata for docker.io/library/golang:1.24.9-alpine ... 500 Internal Server Error\". Scribe (AI note taker) could not join new calls (transcription provider down 07:34–10:07 and 12:40–17:37 UTC). SAML authentication was degraded (07:17–09:28 UTC) with intermittent login failures worsening when Slack also degraded. Status Pages saw a burst of about 4% error rate from 07:54 to 08:19 UTC affecting probes from europe-west3 and australia-southeast1. Escalation acquisition crept from ~3% to ~50% of worker capacity, and scaling up workers decreased net escalation throughput. Status pages traffic rose 4x, peaking around 4.5M requests/hour.",
+ "root_cause": "Third-party provider risk ran deeper than expected: several dependencies (telecom provider, SAML provider, transcription provider, Status Pages distribution provider) were hosted in or dependent on AWS us-east-1. The deployment pipeline was blocked because the build system implicitly and transitively pulled the golang:1.24.9-alpine base image from Docker Hub, whose registry runs on AWS, returning 500 errors; Buildkite containers also needed Docker registry images so even workarounds failed, and the daemon still made failing HEAD requests to Docker even for cached images. The notification queue backed up because slow telecom requests (retries) shared capacity across queues. The escalation system's Postgres index for finding the next escalation filled with dead tuples due to a burst of escalations and frequent row updates; because tuple visibility is absent from Postgres indexes, the database scanned old rows before finding the next candidate, making acquisition expensive. The internal traffic rate-limiter (traffic) only applied limits to the top 10 organisations by traffic volume due to a recent usability change.",
+ "resolution": "Reworked the transcription implementation so Scribe can dynamically transition workloads to a different AWS region (in place by 17:36 UTC). Reconciled the container build to use mirror.gcr.io and ultimately captured a base image once Docker Hub partially recovered at 09:45 UTC to restore the deployment pipeline, then removed the Docker Hub dependency entirely. Combat acquisition cost by lowering autovacuum thresholds and changing escalation acquisition logic to avoid row churn (released late because of the deployment pipeline). Used the custom rate-limiter traffic to set phone/SMS limits to 0. Status Pages service fully restored at 08:19 UTC; SAML degraded until Slack recovered. Notification methods were temporarily no-op'd for SMS/phone and queues were split into isolated worker pools via two PRs.",
+ "lessons_learned": "Third-party provider risk can run much deeper than expected and produce unpredictable failure cascades even with safeguards and playbooks; game-days and pressure testing cannot fully replicate a major cloud outage. Actions taken: removed the implicit Docker Hub dependency and consolidated all direct and transitive build/deployment dependencies within GCP; added full region-switching capabilities to Scribe and clearer failure modes; ensured multiple telecom providers across different clouds/regions; optimised escalation acquisition to reduce dead tuples with more sensitive alerting, applied aggressive autovacuum settings, split notification-sending worker capacity from the escalation worker system and segmented senders by provider, and pre-emptively scaled several deployments to handle burst traffic at \"AWS us-east-1 outage\" scale.",
+ "incident_categories": [
+  "Third-party dependency",
+  "Database",
+  "Performance/Latency",
+  "Capacity",
+  "Configuration",
+  "Deployment"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Kubernetes",
+  "CDN",
+  "Third-party service",
+  "Message Broker/Queue"
+ ],
+ "tech_stack": [
+  "Google Cloud",
+  "AWS us-east-1",
+  "Kubernetes",
+  "Postgres",
+  "Docker Hub",
+  "docker.io registry-1.docker.io",
+  "golang:1.24.9-alpine",
+  "Google Container Registry",
+  "Google Artifact Registry",
+  "mirror.gcr.io",
+  "Buildkite",
+  "SAML",
+  "Slack",
+  "Microsoft Teams",
+  "APNS",
+  "Scribe",
+  "traffic (internal rate-limiter)"
+ ],
+ "key_terms": [
+  "golang:1.24.9-alpine",
+  "Docker Hub 500 Internal Server Error",
+  "registry-1.docker.io HEAD request",
+  "Postgres dead tuples",
+  "autovacuum thresholds",
+  "escalation acquisition index",
+  "notification queue backlog",
+  "mirror.gcr.io",
+  "AWS us-east-1 outage",
+  "SAML authentication degraded",
+  "Scribe transcription region switch",
+  "traffic rate-limiter top 10 organisations"
+ ],
+ "usage": {
+  "input_tokens": 4324,
+  "output_tokens": 1957
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "doc_id": "04f2cd55691b",
+ "url": "https://aws.amazon.com/message/061323/",
+ "wayback_url": null,
+ "name": "Amazon",
+ "title": null,
+ "description": "As the Lambda Frontend fleet scaled in response to normal daily traffic growth, it crossed a capacity threshold within a single cell that had never been reached before, triggering a latent software defect that caused Execution Environments to be successfully allocated but never fully utilized. Lambda invocations failed in the affected cell, cascading into STS, EKS, EventBridge, Connect, and the AWS Management Console for several hours.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://aws.amazon.com/message/061323/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:41.970427+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 13089,
+  "title": "Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://aws.amazon.com/message/061323/",
+   "final_url": "https://aws.amazon.com/message/061323/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 13089,
+   "title": "Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region"
+  }
+ ]
+}

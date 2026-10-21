@@ -1,0 +1,39 @@
+{
+ "doc_id": "142cf6db8d5f",
+ "url": "https://aws.amazon.com/message/56489/",
+ "wayback_url": null,
+ "name": "Amazon",
+ "title": null,
+ "description": "A bug in third-party datacenter control system code caused excessive interactions during a control-host failover, making the cooling control system unresponsive. Most of the datacenter correctly failed cooling into \"max cooling\" mode, but in a small portion the cooling units shut down instead, and the operator-initiated \"purge\" mode also failed because the PLCs controlling the air handlers had become unresponsive too. EC2 servers in one Tokyo AZ overheated and powered off; customers using ALB + AWS WAF or sticky sessions saw cross-AZ impact despite running multi-AZ.",
+ "category": "Hardware/Power Failures",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://aws.amazon.com/message/56489/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:20.416041+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 35077,
+  "title": "Summary of the Amazon EC2 Issues in the Asia Pacific (Tokyo) Region (AP-NORTHEAST-1)"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://aws.amazon.com/message/56489/",
+   "final_url": "https://aws.amazon.com/message/56489/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 35077,
+   "title": "Summary of the Amazon EC2 Issues in the Asia Pacific (Tokyo) Region (AP-NORTHEAST-1)"
+  }
+ ]
+}

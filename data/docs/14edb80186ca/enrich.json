@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The Google Cloud Status Dashboard page documents a concrete GCS outage (#19002) with duration, error metrics, root cause and remediation.",
+ "document_kind": "status_update",
+ "company": "Google",
+ "incident_date": "2019-03-12",
+ "title": "Google Cloud Storage Incident #19002: elevated error rate from blob service configuration change",
+ "short_description": "A configuration change intended to reduce metadata storage resource usage overloaded a key part of the internal blob storage lookup system, causing a cascading failure. This produced elevated error rates in Google Cloud Storage and dependent GCP and user-facing Google services for 4 hours and 10 minutes.",
+ "symptoms": "Internal blob storage service saw elevated error rates averaging 20% with a short peak of 31%. User-visible Google services Gmail, Photos and Google Drive saw elevated error rates (reduced by caching/redundancy). Customer impact: Google Cloud Storage had elevated long tail latency and an average error rate of 4.8% across all bucket locations and storage classes; Stackdriver Monitoring had up to 5% errors retrieving historical time series data (alerting not impacted); App Engine Blobstore API had elevated latency with up to 21% errors fetching blob data, App Engine deployments saw errors peaking at 90%, and static file serving also had elevated errors. Issue affected customers in all regions. Duration 4h10m from 18:40 to 22:50 PDT.",
+ "root_cause": "On Monday 11 March 2019, Google SREs were alerted to a significant increase in storage resources for metadata used by the internal blob service. On Tuesday 12 March, to reduce resource usage, SREs made a configuration change which had the side effect of overloading a key part of the system that looks up the location of blob data. The increased load eventually led to a cascading failure.",
+ "resolution": "SREs were alerted at 18:56 PDT and immediately stopped the job making configuration changes. To recover from the cascading failure, SREs manually reduced traffic levels to the blob service so tasks could start up without crashing under high load. The issue was resolved for all affected projects as of 2019-03-12 23:18 US/Pacific after the underlying storage infrastructure gradually recovered.",
+ "lessons_learned": "Prevention measures committed to: improve isolation between regions of the storage service so failures are less likely to have global impact; improve ability to more quickly provision resources to recover from a cascading failure triggered by high load; add software measures to prevent configuration changes that overload key parts of the system; improve load shedding behavior of the metadata storage system so it degrades gracefully under overload.",
+ "incident_categories": [
+  "Configuration",
+  "Capacity",
+  "Performance/Latency",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Google Cloud Storage (GCS)",
+  "Google Cloud Platform (GCP)",
+  "Stackdriver Monitoring",
+  "App Engine",
+  "App Engine Blobstore API",
+  "Gmail",
+  "Google Photos",
+  "Google Drive",
+  "internal blob storage service"
+ ],
+ "key_terms": [
+  "blob storage service",
+  "metadata storage",
+  "configuration change",
+  "cascading failure",
+  "blob data location lookup",
+  "elevated error rate 20%",
+  "Google Cloud Storage",
+  "load shedding",
+  "region isolation",
+  "long tail latency",
+  "Stackdriver Monitoring",
+  "App Engine Blobstore API"
+ ],
+ "usage": {
+  "input_tokens": 3564,
+  "output_tokens": 2904
+ }
+}

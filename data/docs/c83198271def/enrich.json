@@ -1,0 +1,59 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is AWS's official postmortem of a concrete multi-service outage (EBS, EC2, RDS, ELB) in the US-East Region with a detailed root cause.",
+ "document_kind": "postmortem",
+ "company": "Amazon (AWS)",
+ "incident_date": "2012-10-22",
+ "title": "AWS US-East EBS outage caused by latent memory leak in data collection agent (October 22, 2012)",
+ "short_description": "A latent memory leak bug in the operational data collection agent on EBS storage servers was triggered when a fraction of servers could not contact a failed data collection server due to a DNS record that did not propagate. The resulting memory exhaustion made many EBS volumes in one US-East Availability Zone stuck, which cascaded to EC2, RDS and ELB, and an overly aggressive API throttling policy further degraded customer API access.",
+ "symptoms": "Starting 10:00AM PDT, a small number of EBS volumes in one US-East Availability Zone saw degraded performance and became \"stuck\" (unable to process further I/O requests). Memory pressure grew, servers lost ability to process customer requests and stuck volumes increased quickly; by ~11:00AM PDT a large number of volumes in the AZ were stuck. Failover to healthy servers was impossible because many servers were memory-exhausted simultaneously. Many customers had difficulty using service APIs (launch/create activity looked healthy, but Describe* calls were heavily throttled), the AWS Management Console was affected, some Single-AZ RDS databases became inaccessible, some Single-AZ ELB load balancers became impaired, and a small number of Multi-AZ RDS instances failed to failover automatically.",
+ "root_cause": "Root cause: a latent memory leak bug in the operational data collection agent running on EBS storage servers. When a data collection server in the affected AZ had a hardware failure and was replaced, the DNS record update did not successfully propagate to all internal DNS servers, so a fraction of storage servers kept trying to contact the failed server. Because the data collection service is tolerant of missing data, this caused no immediate alarms, but the reporting agent, rather than gracefully handling the failed connection, kept retrying in a way that slowly consumed system memory. Contributing factors: monitoring failed to alarm on the memory leak because EBS servers make very dynamic use of all available memory, making accurate memory alarms difficult; and the EBS failover logic led to rapid deterioration when many servers became memory-exhausted at once. Additional independent bugs impacted other services: an overly aggressive API throttling policy disproportionate for some customers; two RDS Multi-AZ failover bugs (unhandled stuck I/O condition, and masters disconnected from standbys before volumes stuck); an ELB traffic-shifting bug and an EIP capacity shortage that stalled ELB recovery workflows.",
+ "resolution": "At 11:10AM PDT the team reduced the failover rate, removing load; by 11:35AM PDT the system began automatically recovering many volumes and by 1:40PM PDT about 60% had recovered. At 3:10PM PDT the team identified the underlying issue and freed the excess memory consumed by the misbehaving collection agent; by 4:15PM PDT nearly all affected volumes were restored. The aggressive API throttling policy was in effect from 12:06PM PDT to 2:33PM PDT when it was considerably reduced. Single-AZ RDS instances recovered as EBS volumes unstuck (most restored by 6:35PM PDT). ELB recovery was completed and the EIP shortage remediated at 9:50PM PDT. AWS issued credits: 100% of EC2/EBS/ELB usage for three hours to customers throttled between 12:06PM and 2:33PM PDT, and 10 days of charges for Multi-AZ RDS instances that took longer than 20 minutes to fail over.",
+ "lessons_learned": "AWS deployed monitoring that alarms on this specific memory leak in production EBS servers, and will deploy a fix for the memory leak. They are modifying EBS storage server memory monitoring to alarm on each process's memory consumption and deploying resource limits so low-priority processes can't consume excess resources. They are updating internal DNS configuration to ensure DNS changes propagate reliably and that monitoring alarms surface issues more quickly. They are evaluating changes to EBS failover logic to reduce impact of correlated failures. Operational procedures changed to never use the more aggressive throttling policy during future events, and the operational dashboard is being modified to add per-customer throttling monitoring. They are rolling out a fix for the RDS stuck I/O failover bug and a fix (targeted by December) to favor the standby when the master is in an impaired AZ. For ELB: ensure additional EIP capacity is always available, reduce ELB/EBS interdependency, improve recovery workflows, fixed the traffic-shifting bug, improve traffic-shifting sensitivity, and expose traffic shifting to customers.",
+ "incident_categories": [
+  "Application",
+  "Capacity",
+  "Configuration",
+  "Data Integrity/Corruption",
+  "Deployment",
+  "Network",
+  "Performance/Latency",
+  "Human Error/Operational",
+  "Unknown"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "DNS",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Amazon Elastic Block Store (EBS)",
+  "Amazon Elastic Compute Cloud (EC2)",
+  "Amazon Relational Database Service (RDS)",
+  "Amazon Elastic Load Balancing (ELB)",
+  "Elastic IP addresses (EIPs)",
+  "AWS Management Console",
+  "AWS service APIs (DescribeInstances, DescribeImages)",
+  "internal DNS",
+  "EBS storage servers / data collection agents"
+ ],
+ "key_terms": [
+  "latent memory leak",
+  "data collection agent",
+  "EBS storage server",
+  "stuck volumes",
+  "DNS record not propagated",
+  "memory exhaustion",
+  "failover rate",
+  "aggressive API throttling",
+  "Multi-AZ failover bug",
+  "EIP shortage",
+  "traffic shifting bug",
+  "Availability Zone US-East"
+ ],
+ "usage": {
+  "input_tokens": 5136,
+  "output_tokens": 1488
+ }
+}

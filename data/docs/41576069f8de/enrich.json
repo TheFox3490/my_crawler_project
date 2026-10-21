@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "Detailed first-party Mozilla postmortem of a concrete two-hour Firefox outage with a described root cause, timeline, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Mozilla",
+ "incident_date": "2022-01-13",
+ "title": "Firefox outage: HTTP/3 default change plus viaduct lower-cased Content-Length header triggers infinite loop in Necko",
+ "short_description": "On January 13, 2022, GCP silently changed its load balancers to default to HTTP/3, so some Firefox connections to Mozilla's internal services switched from HTTP/2 to HTTP/3. A combination of HTTP/3, the viaduct networking layer (which lower-cases headers), and case-sensitivity in Necko's HTTP/3 code caused an infinite loop that blocked the socket thread, making Firefox unresponsive and unable to load web content for nearly two hours worldwide.",
+ "symptoms": "Firefox became unusable/unresponsive for close to two hours for users worldwide, unable to load web content. A spike in crashes reported via the crash reporter and many reports (internal and external) of the browser hanging. The client was hanging inside a network request to one of the Firefox internal services. All network requests go through a single socket thread, so the loop blocked any further network communication.",
+ "root_cause": "At 07:28 UTC on January 13, 2022, GCP deployed an unannounced change making HTTP/3 the default on load balancers that Mozilla had left on the \"Automatic (default)\" setting, so some connections to Mozilla's service infrastructure (notably Telemetry) began using HTTP/3 instead of HTTP/2. This exposed a bug deep in Necko's HTTP/3 code: Rust components that need direct network access call into Necko via the intermediate library viaduct, which lower-cases each header before passing it on. Necko's higher-level APIs check for the Content-Length header case-insensitively and auto-add it if absent, but the lower-level HTTP/3 code looks it up case-sensitively. Because viaduct had lower-cased Content-Length, the HTTP/3 code failed to find it, determined the request complete, and left the real request body unsent. The code only terminated when there was no additional content to send, so this unexpected state caused it to loop indefinitely rather than return an error, blocking the single socket thread. Telemetry happened to be the only Rust-based Firefox Desktop component using the network stack that adds a Content-Length header, which is why disabling Telemetry worked around the issue though the problem was not related to Telemetry functionality.",
+ "resolution": "HTTP/3 was explicitly disabled on GCP at 09:12 UTC, which unblocked users. The root cause was identified afterward through debugging and reproduction using Firefox with the Telemetry staging server.",
+ "lessons_learned": "GCP's deployment of HTTP/3 as default was unannounced; Mozilla is working with them to improve this, noting an announcement would likely have triggered more controlled experiments (e.g. in staging). The \"Automatic (default)\" load balancer setting instead of an explicit choice allowed the deployment to take place automatically; all service configurations are being reviewed. The combination of HTTP/3 and viaduct on Firefox Desktop was not covered in continuous integration; the choice of HTTP version is a fairly major change that should have been tested, as well as the additional networking layer viaduct. Current HTTP/3 tests cover low-level protocol behavior and Necko as used by web content; more system tests with different HTTP versions should be run. They are also investigating action points to make the browser more resilient and incident response faster.",
+ "incident_categories": [
+  "Application",
+  "Configuration",
+  "Third-party dependency",
+  "Network",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Firefox",
+  "Firefox Desktop",
+  "Necko",
+  "HTTP/3",
+  "HTTP/2",
+  "viaduct",
+  "Rust",
+  "Google Cloud Platform (GCP)",
+  "GCP load balancers",
+  "Telemetry",
+  "crash reporter"
+ ],
+ "key_terms": [
+  "Content-Length",
+  "viaduct",
+  "Necko",
+  "HTTP/3",
+  "socket thread",
+  "case-sensitive header lookup",
+  "lower-cased headers",
+  "infinite loop",
+  "beConservative flag",
+  "GCP load balancer default",
+  "Automatic (default) setting",
+  "Telemetry staging server"
+ ],
+ "usage": {
+  "input_tokens": 2723,
+  "output_tokens": 1500
+ }
+}

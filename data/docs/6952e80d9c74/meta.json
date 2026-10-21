@@ -1,0 +1,39 @@
+{
+ "doc_id": "6952e80d9c74",
+ "url": "https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/",
+ "wayback_url": null,
+ "name": "Datadog",
+ "title": null,
+ "description": "After an automatic upgrade, all network rules were removed and caused a 24h duration outage of all their Cilium protected Kubernetes clusters in all their regions and cloud providers.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:56.185876+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 12013,
+  "title": "2023-03-08 Incident: Infrastructure connectivity issue affecting multiple regions | Datadog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/",
+   "final_url": "https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 12013,
+   "title": "2023-03-08 Incident: Infrastructure connectivity issue affecting multiple regions | Datadog"
+  }
+ ]
+}

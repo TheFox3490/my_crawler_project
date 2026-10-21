@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "OpenAI's detailed technical write-up of the March 20 ChatGPT outage and data-exposure bug, including root cause, timeline and remediation.",
+ "document_kind": "postmortem",
+ "company": "OpenAI",
+ "incident_date": "2023-03-20",
+ "title": "ChatGPT outage and cross-user data exposure caused by redis-py connection corruption",
+ "short_description": "A bug in the open-source redis-py client for Redis Cluster, combined with a spike in Redis request cancellations, caused corrupted connection data so that some ChatGPT users saw other active users' chat titles and, for 1.2% of ChatGPT Plus subscribers, payment-related information. ChatGPT was taken offline while the bug was patched.",
+ "symptoms": "Some users could see titles from another active user's chat history, and the first message of a newly-created conversation could be visible in someone else's chat history if both users were active around the same time. Subscription confirmation emails generated between 1 a.m. and 10 a.m. Pacific on Monday March 20 were sent to the wrong users, containing another user's credit card type and last four digits. Users clicking \"My account\" then \"Manage my subscription\" in that window could see another active ChatGPT Plus user's first and last name, email address, payment address, credit card type and last four digits, and credit card expiration date. Payment-related information of 1.2% of ChatGPT Plus subscribers active during a specific nine-hour window was potentially exposed. Full credit card numbers were not exposed. In most cases the corruption resulted in an unrecoverable server error requiring the user to retry.",
+ "root_cause": "In the redis-py open-source library's Asyncio Redis Cluster client, requests and responses behave as two queues; if a request is canceled after being pushed onto the incoming queue but before its response is popped from the outgoing queue, the connection becomes corrupted and the next response dequeued for an unrelated request can receive leftover data. In most cases this yields an unrecoverable server error, but sometimes the corrupted data matched the expected data type and appeared valid even though it belonged to another user. At 1 a.m. Pacific on Monday March 20, OpenAI inadvertently introduced a change to its server that caused a spike in Redis request cancellations, creating a small probability for each connection to return bad data.",
+ "resolution": "The bug in redis-py's Asyncio Redis Cluster client was patched via a fix submitted to the Redis open-source maintainers. ChatGPT service and later its chat history feature were restored, with the exception of a few hours of history. OpenAI notified affected users that their payment information may have been exposed and stated there was no ongoing risk to users' data.",
+ "lessons_learned": "OpenAI took several actions: extensively tested the fix to the underlying bug; added redundant checks to ensure data returned by the Redis cache matches the requesting user; programmatically examined logs so all messages are only available to the correct user; correlated several data sources to precisely identify affected users for notification; improved logging to detect this and confirm it stopped; and improved the robustness and scale of the Redis cluster to reduce connection errors at extreme load.",
+ "incident_categories": [
+  "Application",
+  "Database",
+  "Data Integrity/Corruption",
+  "Deployment",
+  "Third-party dependency",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Redis",
+  "Redis Cluster",
+  "redis-py",
+  "Python",
+  "Asyncio",
+  "ChatGPT"
+ ],
+ "key_terms": [
+  "redis-py",
+  "Redis Cluster",
+  "connection pool corruption",
+  "request cancellation",
+  "Asyncio two-queue request/response",
+  "cross-user data exposure",
+  "chat history exposure",
+  "payment information exposure",
+  "ChatGPT Plus",
+  "incoming/outgoing queue",
+  "connection recycling",
+  "1.2% of subscribers"
+ ],
+ "usage": {
+  "input_tokens": 2367,
+  "output_tokens": 1033
+ }
+}

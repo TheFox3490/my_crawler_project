@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Bintray's own status-page incident report describing a concrete security incident where malicious Maven packages impersonating Jake Wharton were published in JCenter.",
+ "document_kind": "incident_report",
+ "company": "Bintray",
+ "incident_date": "2017-07",
+ "title": "Malicious Maven packages impersonating Jake Wharton published in Bintray JCenter",
+ "short_description": "In July 2017 a user impersonating Jake Wharton got a malicious Maven package approved into JCenter, and the malvertising abuse reports to the Bintray team were lost due to a monitoring failure, letting the malicious packages remain for over a year and infect Android apps via their dependencies.",
+ "symptoms": "A technically valid but malicious package (and many related artifacts under the fake namespace /jakewhaarton/timber/) lived in JCenter for over a year (July 2017 to December 2018). Abuse reports filed via the Bintray reporting system in February 2018 did not reach the Bintray team's monitoring system due to a technical failure. The malicious packages were pulled in as dependencies and reportedly affected several Android apps, injecting malware code. The issue only became public in December 2018 via a blog post by Marton Braun.",
+ "root_cause": "A user impersonated Jake Wharton and requested inclusion of a package in JCenter; the Support team reviewing the inclusion request failed to detect the impersonation and approved it, and the package also contained malicious code. Abuse reports filed via the Bintray reporting system did not reach the monitoring system because of a technical failure, so the Bintray team never received them. Contributing factor: the inclusion request process (which included steps for dealing with impersonation attempts) was not followed.",
+ "resolution": "After seeing Marton Braun's blog post, Bintray immediately banned the fake user from Bintray and removed the malicious packages they created, including any links to those packages in JCenter (with a listed set of deleted files). Observability of the reporting system was improved with added monitoring alerts and more logs, and the inclusion request process for Support was refreshed.",
+ "lessons_learned": "Bintray relies on community feedback, so reporting input must not be lost again; the reporting system now has monitoring alerts and more logs. The inclusion request process was refreshed to include steps for dealing with impersonation attempts. Bintray is creating a dedicated moderation team to closely inspect and moderate inclusion requests, including investigation and validation of authors and their namespace claims, and to ensure swift turnaround for community moderation signals from both the Bintray reporting system and social channels such as Twitter. Bintray apologized to the community and to Jake Wharton as the impersonated party.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Third-party dependency",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Bintray",
+  "JCenter",
+  "Maven",
+  "Android",
+  "Timber (com.jakewharton.timber)",
+  "Picasso",
+  "bitcoinj",
+  "ethereumj",
+  "async-http-client",
+  "litecoinj",
+  "AndroidAudioRecorder"
+ ],
+ "key_terms": [
+  "JCenter",
+  "Bintray",
+  "Maven package",
+  "impersonation",
+  "malicious code",
+  "Jake Wharton",
+  "Marton Braun",
+  "abuse report",
+  "monitoring failure",
+  "inclusion request",
+  "/jakewhaarton/timber",
+  "dependency malware"
+ ],
+ "usage": {
+  "input_tokens": 6291,
+  "output_tokens": 1839
+ }
+}

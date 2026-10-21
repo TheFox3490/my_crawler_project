@@ -1,0 +1,45 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is an official Basecamp postmortem describing a concrete, dated outage with a stated root cause and resolution.",
+ "document_kind": "postmortem",
+ "company": "Basecamp",
+ "incident_date": "2018-11-09",
+ "title": "Basecamp read-only outage from events table hitting the 2,147,483,647 integer limit",
+ "short_description": "Basecamp 3 was in read-only mode for almost five hours on November 9th, 2018, after the events database table reached the 32-bit integer ceiling of 2,147,483,647 records. Because almost every activity is tracked in the events table, no new writes could be made, freezing all user actions.",
+ "symptoms": "Basecamp 3 was in read-only mode for almost five hours, from 7:21am CST to 12:11pm CST. Users could access existing messages, todo lists, and files, but no new information could be entered and no existing information could be altered. When new events could not be written, nearly every attempt to do anything in Basecamp was halted. Uptime record dropped from 99.998% to 99.978%.",
+ "root_cause": "The very busy events table hit the ceiling of 2,147,483,647 records (a 32-bit integer limit). The team was actively working on expanding the capacity of the events table in the days prior but failed to properly account for how quickly they were running out of headroom. Contributing factor: the Rails 5.1 default (released 2017) would have lifted the headroom from 2,147,483,647 to 9,223,372,036,854,775,807, but this was not adopted/verified earlier — an avoidable issue that should have been addressed years before.",
+ "resolution": "They expanded the capacity of the events table, applying the same fix the Rails 5.1 default would have provided (lifting the record headroom from 2,147,483,647 to 9,223,372,036,854,775,807), which ended the read-only outage at 12:11pm CST.",
+ "lessons_learned": "The outage was avoidable; the CTO accepted full responsibility for not being more vigilant with the database schema when Rails 5.1 announced the new default, and for not following up with the right questions once remediation work began. Maintaining timely, transparent status updates (status.basecamp.com and a blog play-by-play) was emphasized. Acknowledged the need to better track database headroom and act on known schema risks sooner.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Application"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Basecamp 3",
+  "Ruby on Rails",
+  "Ruby on Rails 5.1",
+  "events table",
+  "status.basecamp.com"
+ ],
+ "key_terms": [
+  "events table",
+  "2,147,483,647",
+  "9,223,372,036,854,775,807",
+  "read-only mode",
+  "integer limit",
+  "database schema",
+  "Rails 5.1 default",
+  "32-bit integer ceiling",
+  "record headroom",
+  "capacity expansion"
+ ],
+ "usage": {
+  "input_tokens": 2030,
+  "output_tokens": 1286
+ }
+}

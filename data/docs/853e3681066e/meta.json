@@ -1,0 +1,39 @@
+{
+ "doc_id": "853e3681066e",
+ "url": "https://github.blog/news-insights/company-news/addressing-githubs-recent-availability-issues/",
+ "wayback_url": null,
+ "name": "GitHub",
+ "title": null,
+ "description": "May 9: a connection-saturation config rollout to the Git database triggered a failover; the rollback then failed due to an internal infrastructure error, causing >10h of degraded pull-request/push consistency. May 10: an inefficient GitHub App permissions API endpoint with a retry-on-timeout caller produced a 7× write-latency spike on the auth-token cluster, peaking at 76% token-issuance failure. May 11: a Git database crash auto-failed-over but the read replicas weren't reattached, leaving the primary unable to serve full read load.",
+ "category": "Database",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://github.blog/news-insights/company-news/addressing-githubs-recent-availability-issues/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:35.813257+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 7940,
+  "title": "Addressing GitHub’s recent availability issues - The GitHub Blog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://github.blog/news-insights/company-news/addressing-githubs-recent-availability-issues/",
+   "final_url": "https://github.blog/news-insights/company-news/addressing-githubs-recent-availability-issues/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 7940,
+   "title": "Addressing GitHub’s recent availability issues - The GitHub Blog"
+  }
+ ]
+}

@@ -1,0 +1,50 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is an official AAIB serious incident report describing a concrete technical failure (a check-in system software flaw producing incorrect load sheets) with cause, impact and resolution.",
+ "document_kind": "incident_report",
+ "company": "TUI",
+ "incident_date": "2020-07-21",
+ "title": "Boeing 737-8K5 G-TAWG took off with understated mass due to check-in system misreading title 'Miss' as child",
+ "short_description": "A fault in the operator's upgraded check-in/reservation system interpreted the title 'Miss' as a child, allocating a 35 kg child weight instead of the 69 kg female standard weight. With 38 adult females misclassified as children, the G-TAWG load sheet understated the actual takeoff mass by 1,244 kg, so the crew computed performance with an incorrect takeoff weight.",
+ "symptoms": "On the incident flight the load sheet showed a TOW of 64,889 kg vs the flight plan's 66,495 kg, a 1,606 kg discrepancy, with 65 children indicated instead of the expected 29. The actual takeoff mass was 1,244 kg more than stated on the load sheet. Subsequent recalculation showed all departure airspeeds (V1, V2, VR) should have been 1 kt greater and thrust should have been 88.9% N1 instead of the 88.3% N1 used. Three flights by three different aircraft departed with inaccurate load sheets on 21 July 2020; the aircraft departed normally with no injuries or damage.",
+ "root_cause": "A simple programming flaw in the integrated check-in/reservation system from which the load sheet was produced: the title 'Miss' was interpreted as a child rather than an adult female because in the country where the system was programmed 'Miss' denotes a child and 'Ms' an adult female. The issue was not identified in the initial risk analysis or during User Acceptance Testing; the relationship between passenger title and standard weight was not tested. Contributing factors: the manual correction process (changing 'Miss' to 'Ms') was handled by teams not working over the weekend; online check-in opened 24 hours ahead on Monday 20 July; and a software 'fix' being applied that day may have prevented detection before the 21 July flight. The 1,244 kg error exceeded the 500 kg last-minute-change limit above which a new load sheet should have been produced.",
+ "resolution": "A manual fix was introduced: a team identified upcoming flights and changed adult females titled 'Miss' to 'Ms', performed every afternoon/evening for the next day's flights and rechecked each morning. Ground Operations asked check-in staff to watch for female passengers shown as children or 'Miss'. The upgrade programmers adapted software to change 'Miss' to 'Ms' automatically before check-in, implemented 17 July 2020. A formalised procedure for a Customer Care Executive to check bookings was instituted on 24 July 2020. Safe operation of the aircraft was not compromised because the required thrust (88.2% N1) was marginally less than that used (88.3% N1). An upgrade of the load sheet producing system was carried out to prevent reoccurrence.",
+ "lessons_learned": "Following this serious incident the operator: had a member of the Systems team manually check flights daily to ensure 'Miss' was amended to 'Ms'; instigated a secondary check with the Operations department against booked passenger loads; gave a reminder briefing to Ground Handling Agents to be alert at check-in or boarding for adult females showing as Miss or a child; and instituted a formalised Customer Care Executive booking-check procedure on 24 July 2020. The report also implies testing of passenger-title-to-weight mappings should have been included in UAT and risk analysis.",
+ "incident_categories": [
+  "Application",
+  "Human Error/Operational",
+  "Data Integrity/Corruption",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Boeing 737-8K5",
+  "CFM56-7B27E engines",
+  "Boeing Onboard Performance Tool (OPT)",
+  "integrated check-in/reservation system",
+  "load sheet system",
+  "Ground Operations Manual",
+  "Operations Manual"
+ ],
+ "key_terms": [
+  "title 'Miss' interpreted as child",
+  "load sheet",
+  "G-TAWG",
+  "child standard weight 35 kg",
+  "female standard weight 69 kg",
+  "1,244 kg discrepancy",
+  "last-minute change (LMC) 500 kg limit",
+  "Boeing Onboard Performance Tool (OPT)",
+  "65 children vs 29 expected",
+  "N1 thrust 88.3%",
+  "takeoff weight 64,889 kg",
+  "check-in system upgrade"
+ ],
+ "usage": {
+  "input_tokens": 4167,
+  "output_tokens": 2416
+ }
+}

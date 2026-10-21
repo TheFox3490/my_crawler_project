@@ -1,0 +1,39 @@
+{
+ "doc_id": "b2affc282845",
+ "url": "https://gist.github.com/jomo/2bae3821acb433d0446d",
+ "wayback_url": null,
+ "name": "Google",
+ "title": null,
+ "description": "A mail system emailed people more than 20 times. This happened because mail was sent with a batch cron job that sent mail to everyone who was marked as waiting for mail. This was a non-atomic operation and the batch job didn't mark people as not waiting until all messages were sent.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://gist.github.com/jomo/2bae3821acb433d0446d",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:45:04.634278+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 2661,
+  "title": "Accidental repeated emails: sorry! - Google Code Jam · GitHub"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://gist.github.com/jomo/2bae3821acb433d0446d",
+   "final_url": "https://gist.github.com/jomo/2bae3821acb433d0446d",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 2661,
+   "title": "Accidental repeated emails: sorry! - Google Code Jam · GitHub"
+  }
+ ]
+}

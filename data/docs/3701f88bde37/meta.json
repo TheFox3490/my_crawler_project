@@ -1,0 +1,39 @@
+{
+ "doc_id": "3701f88bde37",
+ "url": "https://status.openai.com/incidents/ctrsv3lwd797",
+ "wayback_url": null,
+ "name": "OpenAI",
+ "title": "API, ChatGPT & Sora Facing Issues",
+ "description": "The release of a new telemetry service caused kubernetes control plane to be overloaded. This caused significant problems as operators could no longer administrate the cluster and eventually DNS caches expired causing service discovery to fail. As a remediation, there will be increased investments in phased rollouts, testing, and decoupling of the data plane and control plane",
+ "category": null,
+ "date_hint": "2024-12-11",
+ "sources": [
+  "jimmyl02"
+ ],
+ "secondary": false,
+ "final_url": "https://status.openai.com/incidents/ctrsv3lwd797",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:46:32.984758+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 11106,
+  "title": "API, ChatGPT &amp; Sora Facing Issues - OpenAI Status"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.openai.com/incidents/ctrsv3lwd797",
+   "final_url": "https://status.openai.com/incidents/ctrsv3lwd797",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 11106,
+   "title": "API, ChatGPT &amp; Sora Facing Issues - OpenAI Status"
+  }
+ ]
+}

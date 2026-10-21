@@ -1,0 +1,50 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is the official Stack Exchange outage post-mortem describing a concrete, dated outage caused by a bad firewall configuration change.",
+ "document_kind": "postmortem",
+ "company": "Stack Exchange",
+ "incident_date": "2014-08-25",
+ "title": "Bad iptables change on HAProxy load balancers takes down all Stack Exchange sites",
+ "short_description": "An incorrect change to the iptables firewall configuration on Stack Exchange's HAProxy load balancers blocked the SYN/ACK response traffic needed to complete connections to the IIS web servers, causing a 6-minute outage of all Q&A and Careers sites. The change was driven by a misleading comment in the config and was applied by Puppet ~25 minutes after being pushed to Git.",
+ "symptoms": "All Stack Exchange sites (Q&A sites and Careers) were unreachable from 7:26 pm to 7:32 pm UTC (~6 minutes). The active HAProxy load balancer in the New York data center could not complete connections to the IIS web servers because the response SYN/ACK packets were being blocked, prompting an on-call page.",
+ "root_cause": "An incorrect change to iptables firewall configuration on the HAProxy load balancers. While trying to enable web servers to reach internal API endpoints directly (instead of via the ASA firewalls), a misleading comment in the iptables configuration caused staff to make a harmful change. The change prevented HAProxy from completing connections to the IIS web servers by blocking the SYN/ACK response packet. Contributing factor: the SHA change was pushed to Git and automatically applied by Puppet on the next run (~25 minutes later).",
+ "resolution": "Within 2 minutes of the outage start, the change was reverted and pushed to Git (b55e654d9f). TeamCity pushed the revert to the Puppet masters (~30 seconds), then Puppet was run — first on the inactive load balancer, then on the active one — restoring service at 19:32 UTC.",
+ "lessons_learned": "Corrective actions taken/planned: cleaned up the misleading comments in the iptables config; build a mechanism to access the secondary/inactive load balancers so changes can be applied there first (already planned, now prioritized); migrate configs from a static Puppet-managed file at /etc/sysconfig/iptables to the Puppet Labs firewall module and perform a full readability/cleanup audit of the rules.",
+ "incident_categories": [
+  "Configuration",
+  "Network",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "iptables",
+  "HAProxy",
+  "Puppet",
+  "Git",
+  "TeamCity",
+  "IIS",
+  "Cisco ASA firewalls",
+  "Puppet Labs firewall module"
+ ],
+ "key_terms": [
+  "iptables",
+  "HAProxy load balancer",
+  "SYN/ACK blocked",
+  "Cisco ASA firewall",
+  "Puppet",
+  "Git",
+  "TeamCity",
+  "/etc/sysconfig/iptables",
+  "IIS web servers",
+  "firewall configuration change",
+  "da2d38d6a1",
+  "b55e654d9f"
+ ],
+ "usage": {
+  "input_tokens": 1860,
+  "output_tokens": 1103
+ }
+}

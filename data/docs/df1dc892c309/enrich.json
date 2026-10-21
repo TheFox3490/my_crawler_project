@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a CircleCI postmortem/status page describing a concrete severe outage where a GitHub hook flood locked the build queue database.",
+ "document_kind": "postmortem",
+ "company": "CircleCI",
+ "incident_date": null,
+ "title": "GitHub hook surge locks CircleCI build queue database, stalling all builds",
+ "short_description": "When GitHub push hooks resumed after an unrelated GitHub outage, they returned far above normal peak intensity. The resulting rapid insert/write load made CircleCI's database-backed build queue go from healthy to fully unresponsive within about 2 minutes, degrading dequeueing to roughly one build per minute and standing the entire platform still.",
+ "symptoms": "Build queue at a complete standstill with dequeueing reduced from many builds per second to about one build per minute; long list of queued builds aging and losing value; each DB query taking a massive amount of time with many queries timing out; significant resource contention across everything accessing the same DB; slow builds; build capacity not fully utilized despite rising queue length; after a primary stepdown the new primary was quickly overwhelmed and failed builds were re-enqueued; thousands of queued operations and a fully locked DB; platform-wide performance issue affecting all customers.",
+ "root_cause": "GitHub push hooks returned after an outage at an intensity several multiples of CircleCI's normal peak (more customers than previous occurrences, and it happened during West-coast daytime, the busiest period). The rapid insertion of new builds and associated DB writes caused non-linear DB performance degradation, going from fine to fully unresponsive in about 2 minutes. The build queue is not a simple queue but is built on top of the main database (accounting for customer plans and container allocation), and new build scheduling infrastructure designed to reduce load was not yet fully deployed - a contributing factor to the cascade.",
+ "resolution": "Purged the queue: first stopped new builds joining, then turned off automatic re-enqueueing of builds on infrastructure failures and killed builder machines to reduce DB load; pulled slow query logs and dealt with worst-offending queries (some run too often, some with poor query plans exacerbated by large queue sizes); used Clojure live patching via the production REPL to disable queries and fix bugs; ran scripts to kill the 'usage queue' (over an hour) then the 'run queue' (additional ~30 minutes); switched over to new DB hardware; re-enabled features/services, cycled the fleet back to clean pre-baked images and merged the patched code through review. Nearly all stuck builds were cleared and service returned to normal.",
+ "lessons_learned": "A number of simple architecture changes were made in the days after the incident to prevent a recurrence, plus major improvements to put architecture and capacity far ahead of growth. The load balancer is not a safe place to throttle GitHub hooks because they vastly outnumber customer traffic. Clojure live patching (REPL) proved valuable for changing production code during the fire, but Immutable Architecture's pre-baked images limited speed. Extended failure mode is a cascading effect where the original cause is no longer the fire to fight. They continued to monitor the queue closely.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Performance/Latency",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "Clojure",
+  "Lisp",
+  "Clojure REPL",
+  "GitHub push hooks",
+  "Immutable Architecture",
+  "pre-baked machine images",
+  "main database",
+  "secondary/primary DB replication",
+  "load balancer",
+  "builders",
+  "containers"
+ ],
+ "key_terms": [
+  "build queue lockup",
+  "DB lock",
+  "one build per minute dequeue",
+  "GitHub push hooks",
+  "usage queue",
+  "run queue",
+  "stepdown and promote secondary",
+  "slow query logs",
+  "live patching via Clojure REPL",
+  "requeueing builds",
+  "non-linear DB degradation",
+  "new DB hardware switchover"
+ ],
+ "usage": {
+  "input_tokens": 3543,
+  "output_tokens": 1719
+ }
+}

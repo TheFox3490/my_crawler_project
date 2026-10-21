@@ -1,0 +1,59 @@
+{
+ "doc_id": "0148ba375771",
+ "url": "https://help.salesforce.com/s/articleView?id=000396429&type=1",
+ "wayback_url": null,
+ "name": "Salesforce",
+ "title": null,
+ "description": "On September 20, 2023, a service disruption affected a subset of customers across multiple services beginning at 14:48 Coordinated Universal Time (UTC). As a result, some customers were unable to login and access their services. A policy change executed as a part of our standard security controls review and update cycle to be the trigger of this incident. This change inadvertently blocked access to resources beyond its intended scope.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://help.salesforce.com/s/articleView?language=en_US&id=000396429&type=1",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T20:33:21.631371+00:00",
+ "validation": {
+  "ok": false,
+  "reasons": [
+   "bot_challenge",
+   "too_little_text"
+  ],
+  "text_chars": 46,
+  "title": "Salesforce Help"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://help.salesforce.com/s/articleView?id=000396429&type=1",
+   "final_url": "https://help.salesforce.com/s/articleView?language=en_US&id=000396429&type=1",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "bot_challenge",
+    "too_little_text"
+   ],
+   "text_chars": 46,
+   "title": "Salesforce Help"
+  },
+  {
+   "method": "browser",
+   "url": "https://help.salesforce.com/s/articleView?id=000396429&type=1",
+   "final_url": "https://help.salesforce.com/s/articleView?id=000396429&type=1",
+   "status": null,
+   "error": "Unexpected error in _crawl_web at line 559 in wrap_api_call (.venv\\Lib\\site-packages\\playwright\\_impl\\_connection.py):\nError: Page.content: Unable to retrieve content because the page is navigating and changing the content.\n\nCode context:\n 554           parsed_st = _extract_stack_trace_information_from_stack(st, is_internal, title)\n 555           self._api_zone.set(parsed_st)\n 556           try:\n 557               return await cb()\n 558           except Exception as error:\n 559 →             raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\n 560           finally:\n 561               self._api_zone.set(None)\n 562   \n 563       def wrap_api_call_sync(\n 564           self, cb: Callable[[], Any], is_internal: bool = False, title: str = None",
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "fetch_error: Unexpected error in _crawl_web at line 559 in wrap_api_call (.venv\\Lib\\site-packages\\playwright\\_impl\\_connection.py):\nError: Page.content: Unable to retrieve content because the page is navigating and changing the content.\n\nCode context:\n 554           parsed_st = _extract_stack_trace_information_from_stack(st, is_internal, title)\n 555           self._api_zone.set(parsed_st)\n 556           try:\n 557               return await cb()\n 558           except Exception as error:\n 559 →             raise rewrite_error(error, f\"{parsed_st['apiName']}: {error}\") from None\n 560           finally:\n 561               self._api_zone.set(None)\n 562   \n 563       def wrap_api_call_sync(\n 564           self, cb: Callable[[], Any], is_internal: bool = False, title: str = None"
+   ],
+   "text_chars": 0,
+   "title": ""
+  }
+ ]
+}

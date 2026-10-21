@@ -1,0 +1,58 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is GitHub's official July 2024 availability report describing four concrete incidents with causes and mitigations, including the Copilot outage caused by a partner service's resource cleanup job.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2024-07-13",
+ "title": "GitHub Availability Report: July 2024 (Webhooks, Copilot, Actions/Pages incidents)",
+ "short_description": "GitHub's July 2024 availability report covers four incidents. The featured one on July 13 was caused by a resource cleanup job executed by a partner service that mistakenly targeted a resource group holding essential resources, removing them and degrading GitHub Copilot; Copilot Chat error rates peaked at 63% and code scanning autofix lost suggested fixes. Three other incidents affected Webhooks, Copilot Chat (100% errors), and network-dependent Actions/Copilot/Pages services.",
+ "symptoms": "July 13: Copilot degradation 00:01–19:27 UTC; Copilot code completions error rate reached 1.16% and Copilot Chat peaked at 63%; Copilot Chat completions generally stayed below 1%; customers saw delays, errors and timeouts; code scanning autofix dropped suggested fixes 00:01–12:38 UTC and delayed fixes 12:38–21:38 UTC. July 5: Webhooks deliveries delayed by an average of 24 minutes (max 71 minutes), then GitHub Actions runs on pull requests delayed (average 45s, max 1m54s). July 16: Copilot Chat rejected all requests with near-100% error rate. July 18: up to 50% of Actions workflow jobs stuck queuing including Pages deployments, users could not enable Actions or register self-hosted runners, up to 2% of Copilot Chat and 0.5% of Copilot Completions requests errored.",
+ "root_cause": "July 13: a resource cleanup job executed by a partner service mistakenly targeted a resource group containing essential resources, leading to their removal; the job was stopped in time to preserve some resources. July 5: a configuration change removed authentication from Webhooks' background job requests so they were rejected; a secondary issue followed with failing health probes in the background job processing service causing a crash loop in the background job API layer and reduced capacity. July 16: routine maintenance from a service provider disconnected GitHub services, and reconnections overwhelmed the dependent service. July 18: network issues within an upstream provider caused an unreachable backend resource in the central US region; the geo-replication configuration prevented resiliency when one region was unavailable.",
+ "resolution": "July 13: Copilot Chat traffic was rerouted (01:00–02:00 UTC) reducing error rates below 6%; the cleanup job was stopped and resources progressively restored. July 5: Webhooks delivery resumed after the configuration was repaired, and the secondary issue was resolved with a service deployment. July 16: mitigated after the provider maintenance/reconnection event. July 18: updating the replication configuration allowed successful requests while one region was unavailable; Copilot Chat requests were rerouted to other regions after 20 minutes and Copilot Completions after 45 minutes; large-hosted runners fully recovered at 2:38 UTC, standard hosted runners and self-hosted workflows healthy by 2:10 UTC.",
+ "lessons_learned": "July 5: updated dashboards, improved health checks, introduced new alerts, and focused on better workload isolation. July 13: collaborating with partner services to implement safeguards against future incidents and enhancing traffic rerouting processes. July 16: improving reconnection and circuit-breaking logic to dependent services. July 18: enhancing replication and failover workflows to handle such situations and reduce recovery time.",
+ "incident_categories": [
+  "Configuration",
+  "Human Error/Operational",
+  "Third-party dependency",
+  "Network",
+  "Capacity",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "GitHub Copilot",
+  "Copilot Chat",
+  "Copilot code completions",
+  "code scanning autofix",
+  "GitHub Actions",
+  "GitHub Pages",
+  "Webhooks",
+  "self-hosted runners",
+  "large-hosted runners",
+  "background job processing service",
+  "background job API"
+ ],
+ "key_terms": [
+  "resource cleanup job",
+  "resource group removal",
+  "partner service",
+  "63% Copilot Chat error rate",
+  "rerouting Copilot Chat traffic",
+  "crash loop",
+  "failing health probes",
+  "authentication removed from background job requests",
+  "geo-replication configuration",
+  "queuing state Actions jobs",
+  "circuit-breaking logic",
+  "Webhooks delivery delay 24 minutes"
+ ],
+ "usage": {
+  "input_tokens": 2297,
+  "output_tokens": 1912
+ }
+}

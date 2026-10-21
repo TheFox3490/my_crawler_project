@@ -1,0 +1,48 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is GitHub's official incident report describing a concrete two-hour outage caused by a power and firmware failure in their primary datacenter.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2016-01-28",
+ "title": "GitHub outage from datacenter power disruption and firmware-induced boot failures",
+ "short_description": "A brief disruption in the power supply systems of GitHub's primary datacenter caused over 25% of servers and several network devices to reboot. Servers in one hardware class failed to boot because a known firmware issue left their physical drives unrecognized, and a hard dependency on the Redis cluster in the application boot path kept GitHub offline for two hours and six minutes.",
+ "symptoms": "GitHub was unavailable for two hours and six minutes. More than 25% of servers and several network devices rebooted; load balancers and many frontend application servers were unaffected but their dependencies were down, so the application returned HTTP 503 responses (the unicorn error image). Alerts fired to multiple on-call engineers, Redis connectivity exceptions spiked and there were increased connection attempts that suggested a network problem. status.github.com was not set to status red until 00:32am UTC, eight minutes after the site became inaccessible. Application processes failed to start, so backend capacity was missing and HAProxy kept servers out of the backend pool.",
+ "root_cause": "A brief disruption in the systems supplying power to servers and equipment in GitHub's primary datacenter at 00:23am UTC caused many servers and network devices to reboot. All the offline servers shared the same hardware class, and a known firmware issue meant that after power-cycling those servers could no longer see their own physical drives, so they would not boot. Because the Redis clusters' members were distributed across many racks, several clusters lost all their members at once, and the application code had inadvertently been given a hard dependency on the Redis cluster being available within its boot path, so application processes could not start. Response was further complicated by many ChatOps systems residing on rebooted servers and by crucial internal systems (such as server provisioning) being on the offline hardware.",
+ "resolution": "One group of engineers worked with on-site facilities technicians to bring failed servers back up by draining flea power and starting them from a cold state so the disks became visible. Another group rebuilt the affected Redis clusters on alternate hardware, restoring the Redis cluster data onto standby equipment and bringing Redis-server processes back online. Internal checks showed application processes recovering, and a healthy response allowed the HAProxy load balancers to return application servers to the backend pool. After verifying site operation the maintenance page was removed and status moved to yellow, two hours and six minutes after the initial outage. Subsequent hours were spent confirming normal system performance and verifying no data loss.",
+ "lessons_learned": "Updating the known firmware issue across the fleet and improving tooling to automatically open issues when new firmware updates are available so changelogs are reviewed against the environment. Updating the application test suite to ensure application processes start even when external systems are unavailable and improving circuit breakers to gracefully degrade when backend services are down. Reviewing the availability requirements of internal systems responsible for crucial operations (such as provisioning new servers) so they match user-facing systems. Implementing less technical improvements: strengthening cross-team communications, predefining escalation strategies for all-hands situations, and improving messaging to users during incidents.",
+ "incident_categories": [
+  "Hardware",
+  "Application",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "Redis",
+  "HAProxy",
+  "ChatOps",
+  "status.github.com"
+ ],
+ "key_terms": [
+  "power disruption",
+  "HTTP 503",
+  "unicorn error page",
+  "Redis cluster",
+  "hard dependency in boot path",
+  "firmware issue",
+  "physical drives not recognized",
+  "flea power drain",
+  "HAProxy backend pool",
+  "ChatOps",
+  "DDoS defenses",
+  "status red"
+ ],
+ "usage": {
+  "input_tokens": 2803,
+  "output_tokens": 1654,
+  "billed_cost_rub": 0.12062933205265802
+ }
+}

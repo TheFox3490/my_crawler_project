@@ -1,0 +1,59 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Elastic's own detailed incident report/postmortem describing the February 4, 2019 Elastic Cloud outage in AWS us-east-1, with root cause, timeline, impact and action items.",
+ "document_kind": "postmortem",
+ "company": "Elastic",
+ "incident_date": "2019-02-04",
+ "title": "Elastic Cloud outage in AWS us-east-1 due to ZooKeeper coordination layer failure during routine patching",
+ "short_description": "During routine patching of the coordination layer (Apache ZooKeeper) in Elastic Cloud's AWS us-east-1 region, the ensemble went into leader election and lost quorum, causing a major service disruption. Cascading failures in the proxy layer and Kibana extended impact, with Elasticsearch deployments partially or completely unavailable from 02:50 to 09:28 UTC and Kibana access disrupted until 18:44 UTC.",
+ "symptoms": "Elasticsearch Service deployments in us-east-1 partially/completely unavailable 02:50-09:28 UTC; Kibana access disrupted 02:50-18:44 UTC; Elastic Cloud User Console degraded 02:50-07:17 UTC with increased timeouts viewing deployments; increase in HTTP 5xx errors on the load balancer; high CPU/IO/memory load, client connection failures and reconnections across the ZooKeeper ensemble; high load on proxy layer from request influx (three-fold increase); CPU softlocks and kernel OOPS on ensemble hosts; Kibana host CPU usage high, socket leaks filling the nf_conn_track table.",
+ "root_cause": "During routine maintenance (replacing underlying hosts) of the Elasticsearch Service coordination layer in AWS us-east-1, an engineer encountered an unfamiliar error despite following the documented procedure; service metrics reported hosts healthy but were insufficient to convey individual host and coordination-layer state, leading to unanticipated instability. The ZooKeeper ensemble came under high load, underwent a leader election, and the leader was overwhelmed by incoming connections and shut down, so quorum could not be re-established. Contributing factors: a bug in runc that, when entering the network namespace of a TLS proxying service container, triggered a kernel OOPS and CPU softlocks spanning minutes (first-seen runc bugs), and the coordination layer's dependency relationship with the proxy and other platform components. A separate set of cascading issues affected Kibana, including a bug in the internal TLS proxying service and a socket leak in Kibana causing connection leaks and HTTP request amplification to the load-balancing layer.",
+ "resolution": "Quorum in the ZooKeeper ensemble was re-established by removing client load, letting the ensemble stabilize, then gradually re-introducing client load (stable at 07:10, control plane back online 07:17). The proxy ZooKeeper observer layer was stabilized by increasing the initLimit setting, flowing down to the proxy layer, and the proxy fleet was scaled up/out to handle the larger request volume, restoring Elasticsearch availability at 09:28 UTC. Extended Kibana issues were resolved by restarting the internal proxying container and affected Kibana instances en masse and applying sysctl limits to prevent recurrence, fully restoring Kibana access at 18:44 UTC.",
+ "lessons_learned": "Action items: reduced ZooKeeper ensemble dataset size by over 60% (completed); reduced health-check count/intervals for proxy nodes to join the load-balancing layer (completed); revamp proxy health-checks to decouple them from ZooKeeper connectivity (in progress); canarying the proxy v2 rewrite that decouples the proxy from ZooKeeper state (in progress); improve ZooKeeper visibility via logging and better metrics (in progress); improve Kibana route discovery resiliency (in progress); fix Kibana internal HTTP request amplification and connection leaking (in progress); fixed internal monitoring agents lacking backoff with jitter (completed); formalized a maintenance matrix to limit exposure of critical services per region (completed); improved decision-criteria matrix in runbooks (in progress); established a feedback loop with support leadership for communications (completed).",
+ "incident_categories": [
+  "Configuration",
+  "Deployment",
+  "Application",
+  "Performance/Latency",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Elastic Cloud",
+  "Elasticsearch Service",
+  "Apache ZooKeeper",
+  "Kibana",
+  "APM",
+  "AWS us-east-1",
+  "runc",
+  "TLS",
+  "nf_conn_track",
+  "sysctl",
+  "load balancer",
+  "proxy layer",
+  "ZooKeeper observer layer",
+  "initLimit"
+ ],
+ "key_terms": [
+  "ZooKeeper leader election",
+  "quorum loss",
+  "runc kernel OOPS",
+  "CPU softlock",
+  "nf_conn_track table",
+  "initLimit",
+  "internal TLS proxying service",
+  "proxy ZooKeeper observer layer",
+  "socket/connection leak",
+  "HTTP 5xx",
+  "coordination layer",
+  "proxy layer"
+ ],
+ "usage": {
+  "input_tokens": 4005,
+  "output_tokens": 1742
+ }
+}

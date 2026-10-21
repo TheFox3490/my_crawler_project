@@ -1,0 +1,60 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is CircleCI's official incident report describing a concrete security breach where malware stole an employee's SSO session and led to exfiltration of customer secrets.",
+ "document_kind": "incident_report",
+ "company": "CircleCI",
+ "incident_date": "2023-01-04",
+ "title": "CircleCI security incident: malware-based session cookie theft and exfiltration of customer secrets",
+ "short_description": "An unauthorized third party used malware on a CircleCI engineer's laptop to steal a valid 2FA-backed SSO session, impersonate the employee, and escalate access to a subset of production systems, exfiltrating customer environment variables, tokens, and keys. CircleCI disclosed the incident on January 4, 2023 and rotated all customer secrets.",
+ "symptoms": "Suspicious GitHub OAuth activity reported by a customer on December 29, 2022; a customer's GitHub OAuth token was compromised on December 30, 2022. Investigation showed the attacker impersonated a targeted employee from a remote location, escalated to a subset of production systems, and exfiltrated data (including customer environment variables, tokens, and keys) from databases and stores. All exfiltrated data was encrypted at rest but encryption keys were extracted from a running process. Fewer than 5 customers reported unauthorized access to third-party systems.",
+ "root_cause": "Malware deployed to a CircleCI engineer's laptop on December 16, 2022 stole a valid, 2FA-backed SSO session via session cookie theft (the malware was not detected by antivirus software). The attacker used the stolen session to impersonate the targeted employee in a remote location and escalate access to a subset of production systems. Because the employee had privileges to generate production access tokens as part of regular duties, the attacker could access and exfiltrate data from a subset of databases and stores; encryption keys were extracted from a running process despite encryption at rest. Contributing factor: CircleCI characterizes a security incident as a systems failure requiring layered safeguards.",
+ "resolution": "Actions taken: shut down all access for the compromised employee (Jan 4 16:35 UTC); shut down production access for nearly all employees (Jan 4 18:30 UTC); rotated all potentially exposed production hosts (Jan 4 22:30 UTC); revoked all Project API Tokens (Jan 5 03:26 UTC); revoked all Personal API Tokens created before Jan 5 00:00 UTC (Jan 6 05:00 UTC); rotated all Bitbucket tokens with Atlassian (completed Jan 6 10:15 UTC); completed GitHub OAuth token rotation begun Dec 31 (Jan 7 07:30 UTC); notified customers of affected AWS tokens with AWS (complete Jan 12). Added MDM/AV detection and blocking, restricted production access, added step-up authentication, and implemented monitoring/alerting. Provided customers tooling to find secrets rotation, SHA-256 signatures for checkout keys, updated_at on Contexts API, and audit logs for all plans.",
+ "lessons_learned": "Going forward: periodic automatic OAuth token rotation for all customers; shift from OAuth to GitHub apps for more granular token permissions; comprehensive analysis of all tooling configurations including a third-party review; expanding alerting, reducing session trust, adding additional authentication factors, more regular access rotations; making system permissions more ephemeral to limit token value. Also, make advanced security features (OIDC, IP ranges, Contexts, runners) easier to adopt, plus exploring automatic token expiration and notifications for unused secrets. Lesson: a security incident is a systems failure requiring layered safeguards even when an individual laptop was exploited.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Authentication/Authorization",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "CircleCI",
+  "GitHub OAuth",
+  "Bitbucket",
+  "Atlassian",
+  "AWS",
+  "SSO",
+  "2FA",
+  "MDM",
+  "antivirus",
+  "CircleCI API",
+  "Contexts API",
+  "OIDC",
+  "IP ranges",
+  "runners",
+  "SSH keys",
+  "Project API Tokens",
+  "Personal API Tokens"
+ ],
+ "key_terms": [
+  "session cookie theft",
+  "2FA-backed SSO session",
+  "malware",
+  "PTX-Player.dmg",
+  "PTX.app",
+  "potrax[.]com",
+  "repo.download_zip",
+  "GitHub OAuth token",
+  "encryption keys extracted from running process",
+  "data exfiltration",
+  "production access tokens",
+  "T1098"
+ ],
+ "usage": {
+  "input_tokens": 4323,
+  "output_tokens": 2105
+ }
+}

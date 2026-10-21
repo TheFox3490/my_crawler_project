@@ -1,0 +1,48 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "Status page write-up describing a concrete ChatGPT outage caused by a misconfigured Redis cluster connection limit, with cause and resolution.",
+ "document_kind": "status_update",
+ "company": "OpenAI",
+ "incident_date": null,
+ "title": "ChatGPT failure after cutover to new Redis cluster with misconfigured maximum connections setting",
+ "short_description": "A deploy of the ChatGPT service at 10:55am on March 15 cut traffic over to a new Redis cluster added for extra capacity, but that cluster had a misconfigured maximum connections setting. The misconfiguration was not caught on staging, canary, or during production dual writing because connection thresholds had not yet been reached, causing elevated error rates until traffic was rolled back to the original Redis cluster.",
+ "symptoms": "Elevated error rates on the ChatGPT service after the deploy cut over to the new Redis cluster; the connection limit was only hit in production, not in staging, canary, or dual-write testing.",
+ "root_cause": "The new Redis cluster used for additional capacity had a misconfigured maximum connections setting. This was missed in staging, canary, and production dual writing because connection thresholds had not yet been reached. An internal audit found this setting was the only relevant configuration difference between the two Redis clusters.",
+ "resolution": "Rollback redirected traffic back to the original Redis cluster, restoring service; the fix was deployed and elevated error rates stopped. The incident was marked resolved.",
+ "lessons_learned": "Increase telemetry/monitoring on Redis to catch connection-limit problems earlier, and audit all relevant configuration templates to ensure no other configuration updates are needed.",
+ "incident_categories": [
+  "Database",
+  "Configuration",
+  "Deployment",
+  "Application"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Redis",
+  "ChatGPT",
+  "staging environment",
+  "canary deployment",
+  "production dual writing"
+ ],
+ "key_terms": [
+  "Redis maximum connections setting",
+  "misconfigured max connections",
+  "Redis cluster cutover",
+  "connection threshold",
+  "rollback to original Redis cluster",
+  "ChatGPT deploy",
+  "canary",
+  "staging",
+  "production dual writing",
+  "elevated error rates",
+  "Redis telemetry",
+  "configuration template audit"
+ ],
+ "usage": {
+  "input_tokens": 1305,
+  "output_tokens": 1459
+ }
+}

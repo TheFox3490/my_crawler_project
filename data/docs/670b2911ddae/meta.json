@@ -1,0 +1,39 @@
+{
+ "doc_id": "670b2911ddae",
+ "url": "https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/",
+ "wayback_url": "https://web.archive.org/web/20230727225235/https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/",
+ "name": "Reddit",
+ "title": null,
+ "description": "Outage for over 5 hours when a critical Kubernetes cluster upgrade failed. The failure was caused by node metadata that changed between versions which brought down workload networking.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20230727225235id_/https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20230727225235",
+ "fetched_at": "2026-10-21T17:50:24.207524+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 22510,
+  "title": "You Broke Reddit: The Pi-Day Outage : RedditEng"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20230727225235id_/https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/",
+   "final_url": "https://web.archive.org/web/20230727225235id_/https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/",
+   "status": 200,
+   "error": null,
+   "snapshot": "20230727225235",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 22510,
+   "title": "You Broke Reddit: The Pi-Day Outage : RedditEng"
+  }
+ ]
+}

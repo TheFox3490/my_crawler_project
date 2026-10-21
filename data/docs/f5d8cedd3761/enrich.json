@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a formal Stack Exchange outage postmortem describing a concrete production outage with a timeline, root cause, and resolution.",
+ "document_kind": "postmortem",
+ "company": "Stack Exchange",
+ "incident_date": "2015-03-31",
+ "title": "StackEgg rollout overloads HAProxy load balancers, causing a 6-minute Stack Overflow outage",
+ "short_description": "Enabling StackEgg for all logged-in users across the Stack Exchange network added an extra AJAX request per page load to fetch game state, which combined with 15s HTTP Keep-Alive built up concurrent sessions past the 40,000 HAProxy cap on the frontend. This caused a 6-minute public outage on Stack Overflow and general site slowness.",
+ "symptoms": "General site slowness observed at 11:32 UTC; load balancer traffic \"bouncing\" against the 40,000 concurrent session limit; sporadic load durations from session oscillation; TCP connect queueing and potential TCP connection timeouts; StackEgg traffic peaked at 3,444 req/s (7,752,882 requests by 12:15); combined traffic peaked at 6,608 req/s; Pingdom reported Stack Overflow offline at 13:41:15 and back online at 13:47:00 (~6-minute public outage).",
+ "root_cause": "The StackEgg feature introduced an additional per-page-load AJAX request to fetch game state across all sites and all logged-in users. Although asynchronous, these instantaneous requests raised concurrent load: at 3,444 req/s with a 15-second HTTP Keep-Alive, the system attempted to sustain ~51,660 concurrent sessions, exceeding the 40,000 concurrent session cap configured in HAProxy on the affected frontend, after which sessions queued waiting on TCP connect.",
+ "resolution": "Raised the HAProxy concurrent session limit on the frontend via a Puppet change to relieve immediate pressure; reduced StackEgg HTTP requests by embedding needed data directly in the page instead of an initial AJAX call and by shifting to websockets for fresh game data; hard-killed the old JavaScript route in HAProxy and split the StackEgg data route to differentiate traffic; disabled StackEgg temporarily then re-enabled it. On 2015-04-01, HTTP Keep-Alive was temporarily lowered from 15s to 5s via HAProxy reload, dropping concurrent sessions from ~59,500 to ~19,000 and stabilizing at ~19,689 by 15:37.",
+ "lessons_learned": "Keep monitoring performance in the data center and measure the effect of Keep-Alive duration via client timings now that StackEgg has passed; maintain an open internal discussion about any user-facing outages.",
+ "incident_categories": [
+  "Capacity",
+  "Performance/Latency",
+  "Configuration",
+  "Application",
+  "Deployment"
+ ],
+ "infrastructure": [
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "StackEgg",
+  "HAProxy",
+  "HTTP Keep-Alive",
+  "AJAX",
+  "websockets",
+  "Puppet",
+  "Bosun",
+  "Pingdom",
+  "Stack Overflow",
+  "Stack Exchange network"
+ ],
+ "key_terms": [
+  "StackEgg",
+  "HAProxy concurrent session limit 40,000",
+  "HTTP Keep-Alive 15s",
+  "51,660 concurrent sessions",
+  "3,444 requests/sec",
+  "6,608 requests/sec combined",
+  "TCP connection timeouts",
+  "load balancer traffic bouncing",
+  "Puppet HAProxy change",
+  "Bosun frontend alerts",
+  "Pingdom Stack Overflow offline",
+  "web tier CPU"
+ ],
+ "usage": {
+  "input_tokens": 2446,
+  "output_tokens": 1416
+ }
+}

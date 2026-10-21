@@ -1,0 +1,39 @@
+{
+ "doc_id": "bb980e127210",
+ "url": "https://incident.io/blog/intermittent-downtime",
+ "wayback_url": null,
+ "name": "incident.io",
+ "title": null,
+ "description": "A bad event (poison pill) in the async workers queue triggered unhandled panics that repeatedly crashed the app. This combined poorly with Heroku infrastructure, making it difficult to find the source of the problem. Applied mitigations that are generally interesting to people running web services, such as catching corner cases of Go panic recovery and splitting work by type/class to improve reliability.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://incident.io/blog/intermittent-downtime",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:45:18.434241+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 14377,
+  "title": "Intermittent downtime from repeated crashes | Blog | incident.io"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://incident.io/blog/intermittent-downtime",
+   "final_url": "https://incident.io/blog/intermittent-downtime",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 14377,
+   "title": "Intermittent downtime from repeated crashes | Blog | incident.io"
+  }
+ ]
+}

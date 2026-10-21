@@ -1,0 +1,32 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is Reddit's official announcement thread titled \"Why reddit was down on Aug 11,\" describing a concrete outage that occurred on that date.",
+ "document_kind": "postmortem",
+ "company": "Reddit",
+ "incident_date": "2016-08-11",
+ "title": "Reddit outage and degraded performance on August 11, 2016",
+ "short_description": "Reddit suffered a 1.5-hour outage followed by another 1.5 hours of degraded performance on Thursday, August 11, 2016. The failure was caused by an error during a migration of a critical backend system.",
+ "symptoms": "Reddit was down/unavailable for approximately 1.5 hours, followed by roughly 1.5 hours of degraded performance.",
+ "root_cause": "An error that occurred during a migration of a critical backend system.",
+ "resolution": "",
+ "lessons_learned": "",
+ "incident_categories": [
+  "Deployment"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [],
+ "key_terms": [
+  "Reddit outage",
+  "August 11 2016",
+  "critical backend system migration",
+  "1.5 hour outage",
+  "degraded performance"
+ ],
+ "usage": {
+  "input_tokens": 4296,
+  "output_tokens": 3102
+ }
+}

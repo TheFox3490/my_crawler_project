@@ -1,0 +1,60 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is CircleCI's own detailed postmortem of a ~12-hour incident caused by a RabbitMQ upgrade, including timeline, root cause, and remediation.",
+ "document_kind": "postmortem",
+ "company": "CircleCI",
+ "incident_date": "2021-05-21",
+ "title": "RabbitMQ 3.8.16 upgrade causes 15-minute consumer ack timeout, blocking Docker and Machine executor jobs for ~12 hours",
+ "short_description": "A routine RabbitMQ upgrade from 3.8.9 to 3.8.16 on May 20, 2021 introduced a 15-minute consumer acknowledgment timeout that the changelog described as scoped to quorum queues but actually affected all queue types. Consumers on one VM-destroyer queue were gradually disconnected until the queue had zero consumers, so VMs in a specific region stopped being deleted; this backed up VM creation and blocked Docker, Machine (Windows, Mac, Arm, GPU) and remote-Docker jobs until May 22.",
+ "symptoms": "Starting May 21, 2021 at 13:30 UTC, customers running Docker, Machine executor (Windows, Mac, Arm, GPU) and remote-Docker jobs saw delayed or blocked pipelines. One VM destroyer service queue had no consumers (first noticed 02:31 UTC), then dropped consumers again from 03:10; a queue-destroying-VMs alert fired at 10:11 (misconfigured, did not page). By 13:00 engineers were paged for excessive job-start delays and found VMs failing to provision, hitting GCP CPU quotas. Increased wait times especially for Docker jobs. Later RDS databases exhausted their Burst Balance, IO decreased and DB connections timed out and dropped. System became 'wedged' in a cycle of creating VMs but unable to remove them due to GCP quota limits. Impact lasted until May 22, 2021 01:18 UTC (~12 hours).",
+ "root_cause": "RabbitMQ was upgraded from 3.8.9 to 3.8.16 on May 20, 2021 (08:37 UTC). The upgrade introduced a change (from RabbitMQ 3.8.15) that applies a 15-minute acknowledgment timeout to consumers that do not acknowledge messages. The changelog and RabbitMQ documentation described this change as scoped to quorum queues (which CircleCI does not use), but it actually affected all queue types (GitHub issue #2990). As a result some messages hit the ack timeout and the associated RabbitMQ channel/consumer was closed; consumers on one VM-destroyer queue gradually dropped until zero remained, so VMs in a specific region stopped being deleted, backing up VM creation and blocking jobs. Contributing factors: automated retries driving GCP quota exhaustion, coupling between the Docker executor fleet and the VM service, and a misconfigured alert that did not page and only fired at a threshold.",
+ "resolution": "VM services deployment was reset to re-establish queue connectivity so queues drained. RDS databases exhausted Burst Balance (used ~30% in 15 minutes), so the instance was rebooted, then scaled up (18:20 and 19:15) for more memory/CPU and burst balance; engineers also load-shed (blocked Linux machine jobs at 14:13, cancelled workflows at 17:22, blocked remote-docker jobs via a revised distribution backend at 21:57, scaled down provisioning pods at 21:00/22:21). Components were brought back online one at a time from 22:36; by 00:39 all infrastructure was back and mitigation code changes were reversed. Incident moved to monitoring at 01:00 and resolved at 01:18 on May 22. Root cause confirmed Monday May 24 after reviewing RabbitMQ source; RabbitMQ confirmed the timeout affects all queue types and will apply a larger timeout plus better documentation in the next release.",
+ "lessons_learned": "Remediation focuses on (1) detecting this specific failure sooner and (2) improving VM service resiliency: improve VM provisioning to be more robust against load changes and recover from thundering herds; make VM provisioning independent so its failure does not impact Docker jobs; review and enhance observability around RabbitMQ and production queues; batch requests to avoid hitting GCP API rate limits; enhance incident response for longer-running issues.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Configuration",
+  "Third-party dependency",
+  "Performance/Latency",
+  "Deployment"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Kubernetes",
+  "Message Broker/Queue",
+  "Third-party service",
+  "Virtualization/Hypervisor"
+ ],
+ "tech_stack": [
+  "RabbitMQ 3.8.9",
+  "RabbitMQ 3.8.16",
+  "RabbitMQ 3.8.15",
+  "GCP",
+  "RDS",
+  "GP2",
+  "Kubernetes",
+  "Docker",
+  "Machine executor",
+  "remote Docker",
+  "VM destroyer service"
+ ],
+ "key_terms": [
+  "15-minute acknowledgment timeout",
+  "quorum queues",
+  "RabbitMQ 3.8.16 upgrade",
+  "VM destroyer queue",
+  "zero consumers",
+  "channel closed",
+  "GitHub issue #2990",
+  "GCP CPU quotas",
+  "RDS Burst Balance",
+  "GP2 credits",
+  "VM provisioning",
+  "remote-docker jobs"
+ ],
+ "usage": {
+  "input_tokens": 3476,
+  "output_tokens": 1783
+ }
+}

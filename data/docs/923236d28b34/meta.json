@@ -1,0 +1,53 @@
+{
+ "doc_id": "923236d28b34",
+ "url": "https://www.around.com/ariane.html",
+ "wayback_url": "https://web.archive.org/web/20120829114850/https://www.around.com/ariane.html",
+ "name": "European Space Agency",
+ "title": null,
+ "description": "An overflow occurred when converting a 16-bit number to a 64-bit numer in the Ariane 5 intertial guidance system, causing the rocket to crash. The actual overflow occurred in code that wasn't necessary for operation but was running anyway. According to one account, this caused a diagnostic error message to get printed out, and the diagnostic error message was somehow interpreted as actual valid data. According to another account, no trap handler was installed for the overflow.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": true,
+ "final_url": "https://web.archive.org/web/20110410061846id_/https://www.around.com/ariane.html",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20110410061846",
+ "fetched_at": "2026-10-21T18:41:15.669589+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 6459,
+  "title": "A Bug and a Crash by James Gleick"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20120829114850id_/https://www.around.com/ariane.html",
+   "final_url": "https://web.archive.org/web/20120829114850id_/https://www.around.com/ariane.html",
+   "status": 429,
+   "error": null,
+   "snapshot": "20120829114850",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20110410061846id_/https://www.around.com/ariane.html",
+   "final_url": "https://web.archive.org/web/20110410061846id_/https://www.around.com/ariane.html",
+   "status": 200,
+   "error": null,
+   "snapshot": "20110410061846",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 6459,
+   "title": "A Bug and a Crash by James Gleick"
+  }
+ ]
+}

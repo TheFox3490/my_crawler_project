@@ -1,0 +1,46 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Google Cloud's official public postmortem describing a concrete incident in which a customer's GCVE Private Cloud was automatically deleted.",
+ "document_kind": "postmortem",
+ "company": "Google Cloud",
+ "incident_date": null,
+ "title": "Auto-deletion of a customer's Google Cloud VMware Engine (GCVE) Private Cloud due to a blank provisioning parameter",
+ "short_description": "During initial provisioning of a customer's Google Cloud VMware Engine (GCVE) Private Cloud with an internal tool, a Google operator left an input parameter blank, which silently defaulted the Private Cloud to a fixed 1 year term with automatic deletion. At the end of that term the customer's GCVE Private Cloud was deleted without any customer notification.",
+ "symptoms": "One customer in one cloud region lost one of its multiple GCVE Private Clouds (spanning two zones) when it was automatically deleted after a 1 year term expired. Network and security configurations, applications and data were affected on that Private Cloud. No deletion notification was sent to the customer because the deletion was not triggered by a customer request. Other Google Cloud services, other customers, the customer's other GCVE Private Clouds, and its backups in Google Cloud Storage (GCS) in the same region were not impacted.",
+ "root_cause": "Google operators provisioned a customer's GCVE Private Cloud using an internal capacity-management tool and left one input parameter blank. As a result the system assigned a then-unknown default fixed 1 year term value to that parameter, which set the Private Cloud for automatic deletion at the end of the term. No notification was sent because the deletion was system-triggered due to the blank parameter rather than a customer-initiated deletion request (which would have been preceded by a notification).",
+ "resolution": "The customer's teams and Google Cloud teams worked 24x7 over several days to recover the GCVE Private Cloud: restore the network and security configurations, restore its applications and recover data to restore full operations. Recovery was aided by the customer's resilient architecture, its Google Cloud Storage (GCS) backups in the same region (which were not affected) and third party backup software. Google then deprecated the internal tool, scrubbed the system database and manually reviewed all GCVE Private Clouds, and corrected the system behavior that set GCVE Private Clouds for deletion.",
+ "lessons_learned": "Google Cloud took actions to prevent recurrence: deprecated the internal tool that triggered the sequence of events (now fully automated and controlled by customers via the UI, even for specific capacity management); scrubbed the system database and manually reviewed all GCVE Private Clouds to ensure no other deployments are at risk; and corrected the system behavior that sets GCVE Private Clouds for deletion in such workflows. Google states strong safeguards (soft delete, advance notification, human-in-the-loop) remain in place, that this is not a systemic issue, and that resilient risk management with fail-safes is essential for rapid recovery.",
+ "incident_categories": [
+  "Configuration",
+  "Human Error/Operational",
+  "Deployment"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Virtualization/Hypervisor"
+ ],
+ "tech_stack": [
+  "Google Cloud VMware Engine (GCVE)",
+  "GCVE Private Cloud",
+  "Google Cloud Storage (GCS)",
+  "VMware",
+  "third party backup software"
+ ],
+ "key_terms": [
+  "GCVE Private Cloud",
+  "blank input parameter",
+  "fixed 1 year term",
+  "automatic deletion",
+  "internal capacity management tool",
+  "default fixed term",
+  "no customer notification",
+  "UniSuper",
+  "system database scrub",
+  "legacy provisioning option"
+ ],
+ "usage": {
+  "input_tokens": 2158,
+  "output_tokens": 1623
+ }
+}

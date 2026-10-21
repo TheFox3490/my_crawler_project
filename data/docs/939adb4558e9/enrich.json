@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is Spotify's own postmortem of a major outage (OPS-6000) caused by a cascading failure from missing exponential backoff in a client, with detailed symptoms, root cause and remediations.",
+ "document_kind": "postmortem",
+ "company": "Spotify",
+ "incident_date": "2013-04-27",
+ "title": "Spotify Popcount outage (OPS-6000) caused by retry storm without exponential backoff",
+ "short_description": "Spotify's Popcount service (storing playlist subscriber lists) was overwhelmed by client retries with no backoff, causing a cascading failure. A piece of legacy desktop-client code retried every timed-out request with no backoff, driving Popcount into a state where recovery was nearly impossible and degrading playback and login for a large chunk of European users.",
+ "symptoms": "For a few hours music playback experience was damaged: high latency when playing music and some users unable to log in. Popcount became overloaded and unable to recover (the slower it got, the more requests it received). Popcount request queues built up in the Accesspoints, and excessive error logging made Accesspoints die like flies with nonexistent I/O responsiveness. Most Accesspoints became unreachable or responded extremely slowly.",
+ "root_cause": "A piece of legacy code in the Spotify desktop client did not fail fast: it retried fetching Popcount information for every request that timed out and had no backoff logic, so the slower Popcount became, the more requests it received. Contributing factors: after a first Popcount incident two months earlier, Spotify prioritized the fast-fail mitigation in Popcount over the root cause (the client backoff bug) and mis-assigned its severity. At the time of the second outage, the new Discovery service (Bartender) had unknowingly added a dependency on Popcount, and Popcount was underprovisioned. Intentionally verbose error logging in the Accesspoints caused an I/O problem that killed them, and busy Saturday-night traffic made it worse. The earlier fast-fail logic (returning empty subscriber lists) did not prevent Popcount from being hammered with more requests than it could handle.",
+ "resolution": "An initial fix two months earlier made Popcount fast-fail and return an empty subscriber list, allowing forward progress. For the April 27 outage, removing the Bartender->Popcount dependency via hotfix was not enough; the Accesspoints had to be firewalled off (with hard resets for the most unresponsive ones), which triggered the clients' exponential backoff when disconnected and let the service make forward progress. Firewall blocks were then removed and service returned to normal. Longer-term remediations: statically cache Discovery data with a TTL, fix the faulty Popcount retry behavior in the desktop client, move valuable Accesspoint log messages to a separate log with rate limiting, and syslog fixes to prevent too-frequent disk flushes.",
+ "lessons_learned": "Prioritize fixing the backoff bug in the client after the first incident; fast-fail alone was not enough under high latency. Logging too much can be damaging when many errors/warnings are produced. Spend more time testing extreme cases (high latency, low bandwidth) for backend systems. Things done to understand problems better (like extra logging) can come back to bite you. Educating the company on why and how they failed is as important as the fixes.",
+ "incident_categories": [
+  "Application",
+  "Capacity",
+  "Performance/Latency",
+  "Human Error/Operational",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Popcount",
+  "Bartender (Discovery service)",
+  "Accesspoints",
+  "desktop client",
+  "IRC",
+  "syslog",
+  "firewall",
+  "TTL caching"
+ ],
+ "key_terms": [
+  "OPS-6000",
+  "Popcount",
+  "Bartender",
+  "Accesspoints",
+  "exponential backoff",
+  "retry storm",
+  "fast fail",
+  "cascading failure",
+  "underprovisioned",
+  "excessive logging",
+  "I/O responsiveness",
+  "request queue buildup"
+ ],
+ "usage": {
+  "input_tokens": 2613,
+  "output_tokens": 1755
+ }
+}

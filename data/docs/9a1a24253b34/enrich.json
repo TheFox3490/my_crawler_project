@@ -1,0 +1,60 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "Official GitHub engineering postmortem-style write-up by the CTO describing three concrete availability incidents (Feb 2, Feb 9, Mar 5), their root causes, impact and remediation.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2026-02-09",
+ "title": "GitHub availability incidents: overloaded auth/user-management database cluster on February 9, plus Actions outages on February 2 and March 5",
+ "short_description": "A core database cluster supporting authentication and user management was overwhelmed on February 9 when a cache refresh TTL for user settings had been shortened from 12 to 2 hours on February 7 and two popular client applications had unintentionally increased their read traffic more than tenfold. The combined cache write amplification and read load during Monday peak traffic cascaded to every service depending on that cluster; two separate GitHub Actions incidents (February 2, March 5) involved insufficient or faulty failover.",
+ "symptoms": "Significant availability and performance degradation across multiple GitHub services and weeks; the February 9 incident took down the core auth/user-management database cluster and cascaded into any service depending on it (api.github.com, github.com, GitHub Actions, Git over HTTPS, Copilot). February 2: a cascading series of events triggered by a telemetry gap applied existing security policies to key internal storage accounts in all regions, blocking access to VM metadata on VM creates and halting hosted runner lifecycle operations. March 5: an automated Redis failover for the cluster used by Actions job orchestration performed as expected but left the cluster with no writable primary, so writes failed and failover could not be used as mitigation. Read load kept increasing while the TTL change was already identified as a culprit, prolonging the February 9 incident, and there were no sufficiently granular alarms or load-shedding switches to block the offending traffic higher up the stack.",
+ "root_cause": "February 9: a core database cluster for authentication and user management was overloaded by the combination of (1) two very popular client-side applications released in early February whose unintentional changes drove a more-than-tenfold increase in read traffic, only visible as users upgraded, (2) a deployment on Saturday, February 7 of a new model to a narrower set of customers that required changing the refresh TTL on the user-settings cache from 12 to 2 hours, increasing rewrite/write volume, and (3) regular Monday peak load plus many customers updating the client apps plus another model release. Insufficiently granular alarms hid the issue over the low weekend load. User settings had grown from a few bytes per user to kilobytes in a cluster originally chosen for simplicity, with governance controls only visible during model/policy rollouts and masked by the TTL. February 2: a cascading set of events triggered by a telemetry gap caused existing security policies to be applied to key internal storage accounts affecting all regions. March 5: a latent configuration issue in the Actions Redis cluster was exposed by a production failover event, leaving the cluster with no writable primary. Contributor factors across incidents: insufficient isolation between critical path components, inadequate load-shedding and throttling safeguards, and gaps in end-to-end validation, monitoring of earlier signals, and partner coordination during incident response, as well as unexpected single points of failure.",
+ "resolution": "February 9: the TTL change was quickly identified as a culprit, but it took much longer to understand why read load kept increasing; the extra load had to be blocked further up the stack despite lacking sufficiently granular switches. March 5: with writes failing and failover unavailable, the cluster state was corrected manually. Near-term stabilization includes redesigning the user cache system in a segmented database cluster that can handle much higher volume, expediting capacity planning and a full health audit of critical data and compute infrastructure, further isolating key dependencies so GitHub Actions and Git are not impacted by shared infrastructure issues, and protecting downstream components during spikes while prioritizing critical traffic. Longer-term: migrating infrastructure to Azure (12.5% of GitHub traffic already served from Azure Central US, target 50% by July) and breaking apart the monolith into more isolated services and data domains.",
+ "lessons_learned": "More granular alarms and load-shedding switches are needed; failover procedures should be dry-run rigorously in production; unexpected single points of failure must be protected; critical paths need better isolation and end-to-end validation; earlier monitoring signals and partner coordination during incident response need improvement; continuous tactical repair work from every incident, plus transparency through status page summaries and monthly availability reports.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Performance/Latency",
+  "Configuration",
+  "Deployment",
+  "Human Error/Operational",
+  "Authentication/Authorization"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "GitHub (github.com)",
+  "GitHub API",
+  "GitHub Actions",
+  "GitHub Actions hosted runners",
+  "Actions job orchestration",
+  "Git over HTTPS",
+  "Copilot",
+  "Redis",
+  "user settings cache",
+  "core authentication/user-management database cluster",
+  "Azure",
+  "Azure Central US region",
+  "cloud VM metadata service",
+  "internal storage accounts"
+ ],
+ "key_terms": [
+  "refresh TTL 12h to 2h",
+  "write amplification",
+  "10x read traffic increase",
+  "core auth/user-management database cluster",
+  "user settings cache",
+  "load shedding and throttling",
+  "Redis failover",
+  "no writable primary",
+  "telemetry gap",
+  "VM metadata on VM creates",
+  "insufficiently granular alarms",
+  "cascading failure isolation"
+ ],
+ "usage": {
+  "input_tokens": 2963,
+  "output_tokens": 3443
+ }
+}

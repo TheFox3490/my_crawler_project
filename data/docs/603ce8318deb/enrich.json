@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This Forbes article is a detailed third-party analysis of a concrete technical failure: Sun Enterprise servers crashing due to faulty S-RAM cache chips, including root cause, affected customers, and resolution.",
+ "document_kind": "external_analysis",
+ "company": "Sun Microsystems",
+ "incident_date": null,
+ "title": "Sun Enterprise servers crash from faulty S-RAM cache chips lacking ECC protection",
+ "short_description": "Sun's high-end Enterprise servers (priced $50,000 to over $1 million) intermittently crashed and rebooted because their cache modules contained faulty S-RAM chips from an unnamed supplier that were easily disrupted by stray radiation. Sun lacked ECC protection and initially required affected customers to sign nondisclosure agreements.",
+ "symptoms": "Sun high-end servers suddenly crashed and rebooted themselves for no apparent reason, intermittently and only in some machines. At the bit level a 1 could turn into a 0 or vice versa; on detecting a memory error the machine shut down and rebooted. Affected sites included America Online, Ebay, Verisign (down two hours), BellSouth and dozens of other major accounts. One dot-com's $300,000 Sun 6500 server crashed and rebooted four times over a few months. One customer reportedly spent $3 million trying to diagnose and fix the problem. No consequential data loss was reported, but customers lived \"in fear.\"",
+ "root_cause": "Faulty S-RAM (static random access memory) chips in the cache modules of shipped servers came from a supplier Sun would not name. These chips are easily disrupted by stray radiation, alpha particles or cosmic rays, causing bit flips. High altitude, high temperatures and other environmental factors contributed. Sun servers lacked ECC (error-correcting code) protection that Hewlett-Packard and IBM use to detect cache errors and restore changed bits. Contributing factor: Sun initially blamed customer data centers, spent months diagnosing, and withheld information from customers under NDAs.",
+ "resolution": "In May, after months of struggling to identify the cause, Sun discovered it had shipped servers with faulty cache S-RAM chips. Sun is racing to deliver a new \"mirrored\" cache (two modules, one backing up the other) to replace defective modules in the field, but only where needed; the new modules began shipping and Sun installs them free for customers whose machines crashed. Some customers fixed the problem in the meantime by installing special software to find and correct memory errors. BellSouth had modules replaced; a San Francisco dot-com waited weeks. Customers will have to be patient—Sun said it was \"a few months away\" from working through the list.",
+ "lessons_learned": "Sun stopped asking aggrieved customers to sign nondisclosure agreements; Shoemaker said \"In retrospect, I would not do it again.\" Sun's next high-end servers, based on the UltraSparc III processor (debuting mid-2001), will include ECC protection. The article points to Intel's 1994 Pentium bug as a harsh lesson in the cost of playing down a defect, and concludes \"Some things are best not swept under rugs.\"",
+ "incident_categories": [
+  "Hardware",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "Sun Microsystems Enterprise servers",
+  "Sun 6500 server",
+  "S-RAM (static random access memory)",
+  "cache memory chips",
+  "ECC (error-correcting code)",
+  "mirrored cache",
+  "UltraSparc III processor",
+  "Unix servers",
+  "IBM Unix servers",
+  "Hewlett-Packard"
+ ],
+ "key_terms": [
+  "S-RAM",
+  "cache memory chips",
+  "ECC",
+  "stray radiation",
+  "cosmic rays",
+  "alpha particles",
+  "mirrored cache",
+  "UltraSparc III",
+  "Sun Enterprise server",
+  "Sun 6500",
+  "nondisclosure agreement",
+  "bit error"
+ ],
+ "usage": {
+  "input_tokens": 2680,
+  "output_tokens": 1921
+ }
+}

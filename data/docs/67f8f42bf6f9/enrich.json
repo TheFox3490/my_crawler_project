@@ -1,0 +1,57 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed first-party postmortem of a concrete production outage (API and Dashboard down for 1h50m) with timeline, root cause and remediation.",
+ "document_kind": "postmortem",
+ "company": "GoCardless",
+ "incident_date": "2017-10-10",
+ "title": "GoCardless API and Dashboard outage on 10 October 2017",
+ "short_description": "A disk array failure on GoCardless's primary Postgres node, combined with a rare Pacemaker configuration issue, prevented the cluster from promoting a replica to primary, taking the API and Dashboard offline for 1 hour 50 minutes.",
+ "symptoms": "Total outage of the API and Dashboard beginning at 15:09 BST; all requests failed and returned an error. Monitoring detected the outage. A RAID controller logged simultaneous loss of 3 disks, and the Linux kernel set the filesystem read-only. The cluster would not promote a new primary; the synchronous replica kept failing to restore a WAL file via restore_command. Service was restored at 16:59 after manual promotion.",
+ "root_cause": "Hardware failure (RAID controller lost 3 disks) on the primary Postgres node, combined with unusual cluster circumstances preventing failover. Three conditions were necessary to reproduce: (1) Pacemaker default-resource-stickiness set non-zero, and (2) a Backup VIP with a -INF colocation rule against the Postgres primary, which happened to be running on the synchronous replica — this -INF rule interfered with promotion even though the asynchronous replica was available; and (3) two processes crashing almost simultaneously — the Postgres process on the primary plus a Postgres subprocess crash on the synchronous replica. An invalid WAL file archived to the backup server and pulled in via restore_command was investigated but turned out to be a red herring with no effect on promotion.",
+ "resolution": "Engineers powered off the broken primary, cleared Pacemaker error counts (crm resource cleanup), and after an hour of failed promotion attempts put the cluster into maintenance mode (crm configure property maintenance-mode=true), manually configured the synchronous replica as primary, started Postgres, and reconfigured backend apps to connect to its actual IP address. API and Dashboard confirmed back up at 16:59. Redundancy was later restored by bootstrapping a third node as an asynchronous replica. The team provisioned a new Pacemaker-managed cluster, replicated data into it, and migrated traffic over during a maintenance window, then decommissioned the old cluster.",
+ "lessons_learned": "Simple Pacemaker configuration can produce extremely unusual behaviour (the -INF colocation rule between the Backup VIP and the primary was fixed by reversing it to an INF preference between the Backup VIP and a replica). The team plans to stop using VIPs to direct traffic to Postgres and instead run proxies on application servers that route based on cluster state, drastically reducing Pacemaker-managed resources. Some bugs only surface through fault injection, so harsher cluster tests and continuous failure injection (e.g. Chaos Monkey) are planned. Automation erodes operational knowledge after years of successful failovers, so game day exercises with arbitrary restrictions are being considered.",
+ "incident_categories": [
+  "Hardware",
+  "Configuration",
+  "Database",
+  "Deployment",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Bare-metal",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Postgres",
+  "Pacemaker",
+  "PgBouncer",
+  "Write-Ahead Log (WAL)",
+  "restore_command",
+  "archive_command",
+  "recovery.conf",
+  "Ruby on Rails",
+  "Docker",
+  "virtual IP (VIP)",
+  "RAID",
+  "crm"
+ ],
+ "key_terms": [
+  "Pacemaker",
+  "default-resource-stickiness",
+  "Backup VIP",
+  "-INF colocation rule",
+  "crm resource cleanup",
+  "maintenance-mode=true",
+  "recovery.conf",
+  "synchronous replica",
+  "Write-Ahead Log",
+  "restore_command",
+  "disk array failure",
+  "Postgres primary promotion"
+ ],
+ "usage": {
+  "input_tokens": 5481,
+  "output_tokens": 1048
+ }
+}

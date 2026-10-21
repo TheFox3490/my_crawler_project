@@ -1,0 +1,59 @@
+{
+ "doc_id": "b1111b9c2307",
+ "url": "https://meta.stackoverflow.com/q/340960/2422776",
+ "wayback_url": null,
+ "name": "Stack Exchange",
+ "title": null,
+ "description": "Porting old Careers 2.0 code to the new Developer Story caused a leak of users' information.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://meta.stackoverflow.com/q/340960/2422776",
+ "status": 307,
+ "method": "browser",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T21:10:45.697278+00:00",
+ "validation": {
+  "ok": false,
+  "reasons": [
+   "too_little_text_js"
+  ],
+  "text_chars": 345,
+  "title": "Один момент…"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://meta.stackoverflow.com/q/340960/2422776",
+   "final_url": "https://meta.stackoverflow.com/questions/340960/a-post-mortem-on-the-recent-developer-story-information-leak",
+   "status": 403,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "http_403",
+    "bot_challenge",
+    "too_little_text_js"
+   ],
+   "text_chars": 41,
+   "title": "Just a moment..."
+  },
+  {
+   "method": "browser",
+   "url": "https://meta.stackoverflow.com/q/340960/2422776",
+   "final_url": "https://meta.stackoverflow.com/q/340960/2422776",
+   "status": 307,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "too_little_text_js"
+   ],
+   "text_chars": 345,
+   "title": "Один момент…"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The blog is Cloudflare's detailed account of a concrete security incident in which a stolen Okta session token was used to access its Okta instance.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2023-10-18",
+ "title": "Cloudflare mitigates Okta compromise via hijacked session token",
+ "short_description": "Threat actors exploited an authentication/session token compromised at Okta's customer support system to pivot into Cloudflare's Okta instance with administrative privileges. Cloudflare's Zero Trust architecture and SIRT's early detection contained the incident before customer data, customer systems, or the production network were affected.",
+ "symptoms": "Threat actors accessed Cloudflare's Okta instance using an open session with Administrative privileges, and compromised two separate Cloudflare employee accounts within the Okta platform. Detection occurred internally more than 24 hours before Okta notified Cloudflare of the breach. No Cloudflare customer information or systems were impacted.",
+ "root_cause": "Threat actors accessed Okta's customer support system and viewed files uploaded by certain Okta customers in support cases. In Cloudflare's case, the attacker hijacked a session token from a support ticket created by a Cloudflare employee and used the token extracted from Okta to access Cloudflare systems. Okta was first notified of compromise on October 2, 2023 by BeyondTrust but the attacker still had access to support systems at least until October 18, 2023. Contributing factors include lack of hardware keys on Okta's support systems and delayed/responsible disclosure by Okta.",
+ "resolution": "Cloudflare's SIRT detected the activity internally and engaged quickly to identify the full scope of compromise and contain the incident before the attacker could establish persistence. Cloudflare used Cloudflare Zero Trust Access, Gateway, Data Loss Prevention, and Cloudforce One threat research to validate scope and contain it, and contacted Okta about the breach before Okta notified them. Cloudflare's Zero Trust architecture protected the production environment and prevented customer impact.",
+ "lessons_learned": "Cloudflare urged Okta to take compromise reports seriously and act immediately, provide timely responsible disclosures, and require hardware keys to protect all systems including third-party support providers. For Okta customers, Cloudflare recommended enabling hardware MFA for all accounts, investigating unexpected password/MFA changes and suspicious support-initiated events, monitoring new/reactivated users and permission changes, reviewing session expiration policies to limit session hijacking, using tools like Cloudflare Access Device Posture Check to validate devices, and practicing defense in depth.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Authentication/Authorization",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Okta",
+  "Cloudflare Zero Trust Access",
+  "Cloudflare Gateway",
+  "Cloudflare Data Loss Prevention",
+  "Cloudforce One",
+  "hardware keys / hardware MFA",
+  "BeyondTrust"
+ ],
+ "key_terms": [
+  "session token hijack",
+  "Okta support system",
+  "authentication token",
+  "administrative privileges",
+  "Zero Trust architecture",
+  "hardware MFA / hardware keys",
+  "support ticket",
+  "session expiration policy",
+  "Security Incident Response Team (SIRT)",
+  "two employee accounts compromised",
+  "Okta instance",
+  "persistence"
+ ],
+ "usage": {
+  "input_tokens": 2131,
+  "output_tokens": 1429
+ }
+}

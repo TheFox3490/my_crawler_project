@@ -1,0 +1,43 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a first-person GoCardless postmortem describing a concrete 15-second API outage caused by a PostgreSQL migration, including the root cause and remediation.",
+ "document_kind": "postmortem",
+ "company": "GoCardless",
+ "incident_date": null,
+ "title": "PostgreSQL foreign key migration blocked all queries on a critical table, causing ~15 seconds of API downtime",
+ "short_description": "During a planned schema migration, an ALTER TABLE adding a foreign key constraint needed an AccessExclusive lock on both the new table and the heavily-used table it referenced. A long-running read query on the referenced table made the migration queue for the lock, and because AccessExclusive conflicts with all lock types, every subsequent API read/write query piled up behind it. The API was unavailable for about 15 seconds.",
+ "symptoms": "Alerts fired about API requests timing out for around 15 seconds, starting just after the schema migration began. Read/write queries issued by API calls queued behind the migration's pending AccessExclusive lock and clients timed out. Normal once the migration completed and the API came back up.",
+ "root_cause": "Adding a foreign key constraint makes Postgres take AccessExclusive locks on both the table being altered and the table it references while it adds the enforcing triggers. The ALTER TABLE was fast to execute, but an unfortunately timed, long-running read query on the heavily-used parent (referenced) table held a conflicting AccessShare lock, so the AccessExclusive lock waited in a queue. Since AccessExclusive locks conflict with every other lock type, all other queries on that table queued behind it. The empty tables being altered meant the team expected no long lock, but the referenced table was one of the most heavily used.",
+ "resolution": "The migration eventually completed (around 15 seconds) and the API recovered on its own once the lock was acquired and the queued queries drained. Re-running the migrations against a backup went through in a few hundred milliseconds. The post gives general prevention advice rather than a specific code fix for this incident.",
+ "lessons_learned": "Eliminate long-running queries/transactions (run analytics against an asynchronously updated replica); set log_min_duration_statement and log_lock_waits to catch these issues before they cause downtime; set lock_timeout in migration scripts to a pause the app can tolerate so it's better to abort a deploy than take the app down; split schema changes up for easier diagnosis and shorter DDL transactions; keep Postgres up to date as locking code is improved each release; be cautious when developers can run queries against production; renaming constraints with ALTER TABLE avoids the AccessExclusive lock on the referenced table (but not the referencing one).",
+ "incident_categories": [
+  "Database",
+  "Deployment"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "PostgreSQL",
+  "Rails migrations",
+  "GoCardless API"
+ ],
+ "key_terms": [
+  "AccessExclusive lock",
+  "AccessShare lock",
+  "lock queue",
+  "foreign key constraint",
+  "ALTER TABLE",
+  "long-running read query",
+  "lock_timeout",
+  "log_lock_waits",
+  "NOT VALID",
+  "zero-downtime migration",
+  "ShareUpdateExclusive lock"
+ ],
+ "usage": {
+  "input_tokens": 2718,
+  "output_tokens": 1602
+ }
+}

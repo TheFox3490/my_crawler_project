@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Mandrill's own detailed postmortem of a real database outage caused by Postgres transaction ID wraparound.",
+ "document_kind": "postmortem",
+ "company": "Mandrill (Mailchimp)",
+ "incident_date": "2019-02-04",
+ "title": "Mandrill outage from Postgres transaction ID (XID) wraparound on shard4",
+ "short_description": "Mandrill's shard4 Postgres database hit the 32-bit transaction ID (XID) limit and went into safety shutdown mode at 05:35 UTC on February 4, causing a partial outage in which only 80% of queued emails were sent. The autovacuum process on the hot shard had fallen behind (or failed), and recovery required truncating the large Search and Url tables to allow the vacuum to complete, resolving the outage on February 5.",
+ "symptoms": "Emails could not be fully sent—only 80% of queued emails were being sent during the ~1.5 day outage (05:35 UTC Feb 4 to 22:09 UTC Feb 5). shard4 stopped accepting writes and went into Postgres safety shutdown mode. Retries of failed writes caused significantly elevated load on shard4, forcing responders to hunt for the source of spiking load. Jobs that needed to write to shard4 failed and queued on disk on Mandrill app servers, and the increased job/log volume caused disk space to run low on every app server. The first exception was logged overnight and drowned out by unrelated exceptions in centralized reporting, slowing detection.",
+ "root_cause": "Every Postgres write gets a monotonically incrementing 32-bit transaction ID (XID, stored as XMIN), compared using modulo 2^32 arithmetic; if too many new transactions occur, an old XID wraparounds and represents a future value. The autovacuum daemon that clears out old XIDs to protect against wraparound on shard4 likely fell behind due to higher load (or possibly failed outright—undetermined). The sharding hashing algorithm favored shard4, making it hotter than other shards with a higher write load. As XIDs approached half their total limit during peak load (identified as early as November 2018), the XID eventually hit the upper limit at 05:35 UTC on February 4, putting the database into safety shutdown mode. Contributing/response-slowing factors: detection was drowned out in centralized reporting, knowledge/access to Mandrill systems and monitoring was concentrated in few people, logging depended on locally writable disk (which was running low), malformed API request logs could not be easily separated from real errors, and there was limited visibility into job health.",
+ "resolution": "Postgres required standalone mode and VACUUM to clean up; the initial vacuum started at 14:16 UTC Feb 4 but estimates ran up to 40 days. They also ran a dump-and-restore (omitting the TB-scale Search and Url tables) but it was still too slow. At a 16:30 UTC Feb 5 meeting, they decided to drop/truncate the Search and Url tables on the locked database after verifying this would free the associated XIDs; they executed the truncation at 19:12 UTC and it worked. The vacuum completed about an hour later, sending from the backlog began at 21:36 UTC, they announced resolution at 22:09 UTC Feb 5, added new XID wraparound alerting by 22:40 UTC, and queues were down with normal operations restored by 01:00 UTC Feb 6. Jobs were also moved to other live shards and storage volumes replaced across app servers. Customers were refunded for Mandrill purchases Jan 1–Feb 13, 2019 and credited Mandrill blocks.",
+ "lessons_learned": "Slowed the response: knowledge of and access to Mandrill systems/monitoring is concentrated in a small number of individuals; logging depends on a locally writable disk; differentiating malformed API request logs from actual application errors was hard; limited visibility into job health; partial code deployments to aid triage were risky due to disk space issues. Worked well and will continue: incident command structure and close coordination; taking time to regroup/reassess (a video conference sync led to the truncation strategy); clearly designated roles (ICs, scribes, technical liaisons, points of contact); periodic cadence of summaries and decisions; volunteers ramping up quickly; defaults forcing creativity (Mandrill deletes queued mail older than 48 hours, and approaching this limit pushed more drastic solutions); responders felt well taken care of. Surprises: cloud flexibility allowed quick storage expansion for disk-queue-filling instances, and they were lucky to have deletable data including the largest table holding up the vacuum. Follow-ups included new XID wraparound alerting and building more resilient systems.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Configuration",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Postgres",
+  "auto_vacuum (autovacuum)",
+  "VACUUM command",
+  "shard4",
+  "Mandrill",
+  "Mailchimp",
+  "@Mandrillapp Twitter account"
+ ],
+ "key_terms": [
+  "XID wraparound",
+  "transaction ID",
+  "XMIN",
+  "modulo 2^32 arithmetic",
+  "autovacuum fell behind",
+  "safety shutdown mode",
+  "standalone mode",
+  "VACUUM",
+  "Search and Url tables truncation",
+  "shard4",
+  "dump and restore",
+  "XID wraparound alerting"
+ ],
+ "usage": {
+  "input_tokens": 3664,
+  "output_tokens": 2021
+ }
+}

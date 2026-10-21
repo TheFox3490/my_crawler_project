@@ -1,0 +1,55 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a Google Cloud incident report describing a concrete, dated outage with root cause, impact and remediation.",
+ "document_kind": "incident_report",
+ "company": "Google",
+ "incident_date": "2022-07-14",
+ "title": "Google Cloud Networking reduced low-priority capacity and elevated Cloud Storage/BigQuery latency from control plane configuration rollout",
+ "short_description": "A new control plane configuration rollout reduced low-priority traffic capacity in Google's internal backbone network connecting data centers, degrading Google Cloud Networking and causing elevated latency, import/export failures and HTTP 500 errors in Google Cloud Storage and BigQuery across multiple regions. High-priority user-facing traffic was not affected; full restoration took about 19.5 hours.",
+ "symptoms": "Reduced capacity in Cloud Networking regions us-east1, southamerica-west1, us-central1 and us-central2 (most severe 03:58–12:40 US/Pacific on 15 July); southamerica-west1 reduced capacity 14:40–15:02; southamerica-west1 and southamerica-east1 egress packet loss of 20–30%. GCS customers saw elevated latency, delays importing/exporting/querying data and metadata from buckets, and HTTP 500 errors in us-east1, southamerica-west1, us-central2 and for buckets in us-central1, us-east1 and nam4, affecting 0.007% of GCS requests. BigQuery Storage Read/Write API and cross-regional table copies experienced elevated latency/errors. Total impact window 14 July 19:30 to 15 July 15:02 US/Pacific (19 hours 32 minutes), Global scope.",
+ "root_cause": "Root cause was an issue with a new control plane configuration rollout that caused a reduction in low-priority classified traffic capacity in Google's internal backbone network connecting data centers. Mitigation was slowed by the capacity reduction, and engineers needed more than usual time to safely undo the configuration change; constrained traffic in certain cloud zones degraded some Cloud services.",
+ "resolution": "At ~02:00 US/Pacific on 15 July engineers observed the degradation; at 03:50 the first mitigation halted the ongoing rollout (but in-progress actions continued, further reducing capacity). A configuration push at 08:40 was not applied to all nodes due to reduced network performance; by 12:40 the configuration was updated correctly, mitigating the majority of impact. By 15:02 US/Pacific on 15 July all services were restored and the Google Cloud Service Health Dashboard was updated.",
+ "lessons_learned": "Detection: improve signals to detect significant traffic changes for upgraded domains in the backbone network, and improve dashboards for debugging global/domain-level control failures and configuration status. Prevention: improve automated handling of disconnected local SDN controllers, improve global safety systems to halt elective rollouts on Google's WAN networks when global capacity is reduced, and further isolate production network neighborhoods. Mitigation: improve the API to push changes to global and local network controllers during a disruption, improve failure domain configuration validation to reject unintended configuration, and improve emergency tools/testing across scenarios with dedicated test environments.",
+ "incident_categories": [
+  "Network",
+  "Configuration",
+  "Capacity",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "Google Cloud Networking",
+  "Google Cloud Storage (GCS)",
+  "Google BigQuery",
+  "BigQuery Storage Read API",
+  "BigQuery Storage Write API",
+  "control plane",
+  "Software Defined Networking (SDN) controllers",
+  "Google backbone network",
+  "WAN",
+  "Google Cloud Service Health Dashboard"
+ ],
+ "key_terms": [
+  "control plane configuration rollout",
+  "backbone network reduced capacity",
+  "low-priority traffic",
+  "SDN controllers",
+  "egress packet loss 20-30%",
+  "HTTP 500",
+  "GCS elevated latency",
+  "us-east1",
+  "southamerica-west1",
+  "us-central1",
+  "us-central2",
+  "nam4"
+ ],
+ "usage": {
+  "input_tokens": 3034,
+  "output_tokens": 1323
+ }
+}

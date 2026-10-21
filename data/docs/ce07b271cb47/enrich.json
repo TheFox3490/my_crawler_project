@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Twilio's official postmortem of a concrete billing-system incident with a detailed timeline, root cause, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Twilio",
+ "incident_date": "2013-07-18",
+ "title": "Twilio billing incident: Redis cluster network partition, master restart in read-only mode, and repeated auto-recharge charges",
+ "short_description": "A loss of network connectivity between all billing redis-slaves and the redis-master caused a simultaneous full-sync storm that overloaded the master. A misdiagnosed restart made redis-master recover from a non-existent AOF file and boot as a slave of itself in read-only mode, dropping all balance data; with balances at zero and unwritable, the auto-recharge system repeatedly charged affected customers' credit cards, impacting 1.4% of Twilio customers.",
+ "symptoms": "Loss of network connectivity between all billing redis-slaves and redis-master at 1:35 AM PDT; all slaves reconnected and requested full synchronization simultaneously, causing extreme load on the master; services relying on redis-master began to fail by 2:39 AM PDT; redis-slaves timed out to redis-master. Erroneous credit card charges and account suspensions detected at 3:28 AM PDT (1.1% of customers), with a recurrence at 12:36 PM affecting another 0.3%. Account balances were not updated after credit card payments, auto-recharge was attempted multiple times, some accounts were suspended when recharges hit a deactivated card, and usage reports were delayed in reflecting prices for all customers while billing was offline. Voice and SMS message services were not impacted, but prices were not calculated for calls and messages during the outage.",
+ "root_cause": "A loss of network connectivity caused all billing redis-slaves to simultaneously disconnect from and then reconnect to the master, each requesting full synchronization at once, which generated extreme load and timeouts on the master. On-call engineers misdiagnosed the extreme host load as needing a restart of the redis process; the restart caused redis-master to read an incorrect configuration file, which made Redis recover from a non-existent AOF file instead of the binary snapshot, dropping all balance data. The same incorrect configuration also caused redis-master to boot as a slave of itself, putting it in read-only mode and preventing the billing system from updating account balances. With all balances at zero and read-only, any billing transaction (e.g. 1 cent for an SMS or call) triggered the auto-recharge system to charge the customer's credit card without being able to update the balance, causing repeated charges. A critical flaw in the auto-recharge system lacked fail-safes against missing or unwritable balances.",
+ "resolution": "The billing system was taken offline at 4:10 AM PDT to stop additional credit card charges. Account balances were restored from independent double-bookkeeping maintained in a separate relational datastore; billing was brought back online at 11:58 AM PDT, but anomalies recurred at 12:36 PM and it was shut down again. Suspended accounts were reactivated (all by 6:24 AM, and again immediately after the recurrence). Refunds for erroneous charges were processed starting 2:57 PM PDT on July 18 and finished by 3:00 PM PDT on July 19. Impacted accounts received a credit equal to 10% of their last 30 days of Twilio spend at 3:30 PM PDT on July 19. The billing system was progressively reactivated by account groups from 7:10 PM PDT on July 19 and for all customers by 8:14 PM PDT; the all-clear was given at 9:15 PM PDT and all systems were restored.",
+ "lessons_learned": "The original redis cluster that triggered the incident was replaced and the incorrect redis-master configuration was identified and corrected. As a preventative measure, Redis restarts on redis-master are disabled and future redis-master recoveries will be done by pivoting a slave. Robust fail-safes are being introduced so that if billing balances don't exist or cannot be written, the system will not suspend accounts or charge credit cards. The billing system will be updated to validate against the double-bookkeeping databases in real-time.",
+ "incident_categories": [
+  "Database",
+  "Network",
+  "Configuration",
+  "Data Integrity/Corruption",
+  "Performance/Latency",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Virtualization/Hypervisor"
+ ],
+ "tech_stack": [
+  "Redis",
+  "redis-master",
+  "redis-slaves",
+  "AOF file",
+  "binary snapshot",
+  "relational datastore (double-bookkeeping)"
+ ],
+ "key_terms": [
+  "redis-master",
+  "redis-slaves",
+  "full synchronization",
+  "network partition",
+  "read-only mode",
+  "slave of itself",
+  "non-existent AOF file",
+  "balance data dropped",
+  "auto-recharge",
+  "credit card charges",
+  "account suspensions",
+  "double-bookkeeping"
+ ],
+ "usage": {
+  "input_tokens": 2890,
+  "output_tokens": 1463
+ }
+}

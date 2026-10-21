@@ -1,0 +1,53 @@
+{
+ "doc_id": "f508cb025822",
+ "url": "https://blog.rust-lang.org/inside-rust/2023/02/08/dns-outage-portmortem.html",
+ "wayback_url": null,
+ "name": "rust-lang",
+ "title": null,
+ "description": "On Wednesday, 2023-01-25 at 09:15 UTC, we deployed changes to the production infrastructure for crates.io. During the deployment, the DNS record for static.crates.io failed to resolve for an estimated time of 10-15 minutes. It was due to the fact that both certificates and DNS records were re-created during the downtime.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://blog.rust-lang.org/inside-rust/2023/02/08/dns-outage-portmortem/",
+ "status": 200,
+ "method": "browser",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:16.994104+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 3546,
+  "title": "DNS Outage on 2023-01-25 | Inside Rust Blog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://blog.rust-lang.org/inside-rust/2023/02/08/dns-outage-portmortem.html",
+   "final_url": "https://blog.rust-lang.org/inside-rust/2023/02/08/dns-outage-portmortem.html",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 28,
+   "title": "Redirect"
+  },
+  {
+   "method": "browser",
+   "url": "https://blog.rust-lang.org/inside-rust/2023/02/08/dns-outage-portmortem.html",
+   "final_url": "https://blog.rust-lang.org/inside-rust/2023/02/08/dns-outage-portmortem/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 3546,
+   "title": "DNS Outage on 2023-01-25 | Inside Rust Blog"
+  }
+ ]
+}

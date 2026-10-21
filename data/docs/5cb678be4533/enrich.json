@@ -1,0 +1,72 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Buildkite's own detailed postmortem of a concrete multi-hour production outage caused by a database capacity downgrade and cascading infrastructure failures.",
+ "document_kind": "postmortem",
+ "company": "Buildkite",
+ "incident_date": "2016-08-22",
+ "title": "Database capacity downgrade causes cascading collapse of Buildkite infrastructure",
+ "short_description": "To reduce an impending AWS bill after credits ran out, Buildkite downgraded its RDS PostgreSQL database from m4.10xlarge to r3.2xlarge without load testing. The smaller instance couldn't handle US peak load, its CPU maxed out, and failed health checks caused ELB/auto-scaling cascading failures that took buildkite.com offline for hours.",
+ "symptoms": "Users could not login, view build logs or read documentation (builds and GitHub/Bitbucket PR status updates still worked). New database CPU maxed out around 16:00 UTC. Health check endpoints returned HTTP 500 due to inability to connect to the database, so the dashboard ELB marked servers OutOfService. Replacement servers kept launching and terminating instantly due to failing health checks. Response times were very bad and some requests were dropped after partial recovery. Total downtime ~22 August 17:21 UTC until recovery at 23:10 UTC (about 4+ hours undetected).",
+ "root_cause": "Buildkite was under pressure to cut AWS costs after Activate credits were about to expire, so it downgraded its m4.10xlarge Multi-AZ RDS PostgreSQL database to a smaller r3.2xlarge instance without load testing it under heavy (US peak) load. The new instance lacked capacity, its CPU maxed out and it couldn't keep up, starting a cascade. Contributing factors: (1) health check endpoints tested connectivity to all dependent SQL, Redis and Memcache servers, so database problems made servers fail health checks and get pulled from the ELB; (2) newly launched replacement servers self-deployed by cURLing https://buildkite.com/_secret/version, which was offline, so they fell back to an AMI-baked code version referencing a decommissioned database Job::Log::Chunk::Shard::One, causing perpetual health check failures; (3) a misconfigured PagerDuty setting dropped the \"Immediately phone me\" rule and phones were on silent, so no one was alerted; (4) AWS IAM issues and EC2 request limits blocked remediation attempts, partly due to high server churn.",
+ "resolution": "At 22:28 UTC temporary fixes brought buildkite.com partially back online (servers were stolen from the Agent API and added to the dashboard ELB), and full recovery came at 23:10 UTC. Once AWS IAM issues subsided, they upgraded the database to an instance type that could handle the load and rolled out new servers with fixed self-deploy. The centralized pgbouncer was removed and reverted to per-host pgbouncer. Auto Scaling Groups were changed to EC2 health checks with locked-in desired counts, and final steps were done via aws-cli because the AWS Console still had issues.",
+ "lessons_learned": "Lesson #1: Keep an eye on AWS credits so you're not rushed into significant infrastructure changes (Billing Reports show $0 while spending credits). Lesson #2: Do load testing after significant infrastructure changes (the new database and centralized pgbouncer were not load tested). Lesson #3: Re-think what a health check should do — they switched it to return \"OK\" if it can hit the app and no longer check database connectivity, and considered a separate Pingdom-hit endpoint checking dependencies. Lesson #4: Switched from cURLing a version endpoint to storing the latest deployed revision as a file on S3 for new servers to reference when self-deploying. Lesson #5: Ensure all on-call team members have correct PagerDuty and iPhone settings, do manual call tests, and investigate company-wide tests / requiring an \"Immediately phone\" rule. Lesson #6: When you see high churn in AWS, suspend health check and autoscaling rules to avoid EC2 request limits (can use \"Suspend and Resume Auto Scaling Processes\").",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Performance/Latency",
+  "Configuration",
+  "Deployment",
+  "Application",
+  "Human Error/Operational",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "AWS",
+  "AWS Activate",
+  "Amazon RDS PostgreSQL",
+  "m4.10xlarge",
+  "r3.2xlarge",
+  "pgbouncer",
+  "Elastic Load Balancer (ELB)",
+  "Auto Scaling Group",
+  "EC2",
+  "Redis",
+  "Memcache",
+  "Rails",
+  "ActionController",
+  "New Relic",
+  "Pingdom",
+  "Datadog",
+  "Calibre",
+  "CloudWatch",
+  "PagerDuty",
+  "AWS IAM",
+  "AWS S3",
+  "aws-cli",
+  "AMI"
+ ],
+ "key_terms": [
+  "m4.10xlarge",
+  "r3.2xlarge",
+  "Multi-AZ RDS PostgreSQL",
+  "centralized pgbouncer",
+  "health check HTTP 500",
+  "OutOfService",
+  "Auto Scaling Group",
+  "_secret/version endpoint",
+  "Job::Log::Chunk::Shard::One",
+  "EC2 request limit",
+  "IAM issues",
+  "PagerDuty on-call failure"
+ ],
+ "usage": {
+  "input_tokens": 4148,
+  "output_tokens": 1642,
+  "billed_cost_rub": 0.119156482037736
+ }
+}

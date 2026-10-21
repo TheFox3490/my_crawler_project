@@ -1,0 +1,53 @@
+{
+ "doc_id": "5f71d037f130",
+ "url": "https://cercind.gov.in/2012/orders/Final_Report_Grid_Disturbance.pdf",
+ "wayback_url": "https://web.archive.org/web/20220124104632/https://cercind.gov.in/2012/orders/Final_Report_Grid_Disturbance.pdf",
+ "name": "Indian Electricity Grid",
+ "title": null,
+ "description": "One night in July 2012, a skewed electricity supply-demand profile developed when the northern grid drew a tremendous amount of power from the western and eastern grids. Following a series of circuit breakers tripping by virtue of under-frequency protection, the entire NEW (northern-eastern-western) grid collapsed due to the absence of islanding mechanisms. While the grid was reactivated after over 8 hours, similar conditions in the following day caused the grid to fail again. However, the restoration effort concluded almost 24 hours after the occurrence of the latter incident.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20260708164326id_/https://cercind.gov.in/2012/orders/Final_Report_Grid_Disturbance.pdf",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20260708164326",
+ "fetched_at": "2026-10-21T19:52:38.815217+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 185894,
+  "title": "Microsoft Word - Final_Report_Grid_Disturbance_Version_2300Hrs_09Aug2012"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220124104632id_/https://cercind.gov.in/2012/orders/Final_Report_Grid_Disturbance.pdf",
+   "final_url": "https://web.archive.org/web/20220124104632id_/https://cercind.gov.in/2012/orders/Final_Report_Grid_Disturbance.pdf",
+   "status": 429,
+   "error": null,
+   "snapshot": "20220124104632",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260708164326id_/https://cercind.gov.in/2012/orders/Final_Report_Grid_Disturbance.pdf",
+   "final_url": "https://web.archive.org/web/20260708164326id_/https://cercind.gov.in/2012/orders/Final_Report_Grid_Disturbance.pdf",
+   "status": 200,
+   "error": null,
+   "snapshot": "20260708164326",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 185894,
+   "title": "Microsoft Word - Final_Report_Grid_Disturbance_Version_2300Hrs_09Aug2012"
+  }
+ ]
+}

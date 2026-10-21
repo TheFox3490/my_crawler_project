@@ -1,0 +1,39 @@
+{
+ "doc_id": "3eaddf1e269c",
+ "url": "https://news.ycombinator.com/item?id=1769761",
+ "wayback_url": "https://web.archive.org/web/20230602082218/https://news.ycombinator.com/item?id=1769761",
+ "name": "Foursquare",
+ "title": null,
+ "description": "MongoDB fell over under load when it ran out of memory. The failure was catastrophic and not graceful due to a a query pattern that involved a read-load with low levels of locality (each user check-in caused a read of all check-ins for the user's history, and records were 300 bytes with no spatial locality, meaning that most of the data pulled in from each page was unnecessary). A lack of monitoring on the MongoDB instances caused the high load to go undetected until the load became catastrophic, causing 17 hours of downtime spanning two incidents in two days.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20230602082218id_/https://news.ycombinator.com/item?id=1769761",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20230602082218",
+ "fetched_at": "2026-10-21T19:07:30.525021+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 56359,
+  "title": "MongoDB&#x27;s lead developer: Foursquare outage post mortem | Hacker News"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20230602082218id_/https://news.ycombinator.com/item?id=1769761",
+   "final_url": "https://web.archive.org/web/20230602082218id_/https://news.ycombinator.com/item?id=1769761",
+   "status": 200,
+   "error": null,
+   "snapshot": "20230602082218",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 56359,
+   "title": "MongoDB&#x27;s lead developer: Foursquare outage post mortem | Hacker News"
+  }
+ ]
+}

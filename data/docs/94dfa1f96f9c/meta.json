@@ -1,0 +1,39 @@
+{
+ "doc_id": "94dfa1f96f9c",
+ "url": "https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/",
+ "wayback_url": null,
+ "name": "Datadog",
+ "title": null,
+ "description": "A bad service discovery config in one of the clients brought down service discovery globally when a dependent client went down.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:43:45.740915+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 12936,
+  "title": "2020-09-25 Incident: Infrastructure connectivity issue impacting multiple systems | Datadog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/",
+   "final_url": "https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 12936,
+   "title": "2020-09-25 Incident: Infrastructure connectivity issue impacting multiple systems | Datadog"
+  }
+ ]
+}

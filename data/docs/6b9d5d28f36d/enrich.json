@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is GitHub's official write-up of a concrete production outage, describing its cause (MLAG failover behavior during an ISSU upgrade), impact, and recovery.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2012-12-22",
+ "title": "GitHub outage from MLAG aggregation-switch ISSU upgrade causing network freeze and fileserver STONITH storm",
+ "short_description": "During an in-service software upgrade (ISSU) of GitHub's MLAG aggregation switches, terminating an agent on one switch left the peer inter-switch links up long enough for the peer to detect a missing heartbeat while still seeing active links, forcing a disruptive (non-stateful) MLAG failover. The resulting layer-2 churn froze all inter-access-switch traffic for ~90 seconds, which caused Heartbeat/Pacemaker/DRBD fileserver pairs in different racks to time out and STONITH each other, leaving many pairs with both nodes powered off.",
+ "symptoms": "Roughly 20-30 minutes of network instability during the maintenance window; a network freeze of about a minute and a half (90 seconds) in which all traffic between access switches was blocked due to aggregated-link re-establishment and spanning-tree reconvergence. Many active/passive fileserver pairs, intentionally located in different racks, exceeded heartbeat timeouts; STONITH commands were issued but some were not delivered over the compromised network, leading to a race in which both nodes terminated one another and a number of pairs ended up with both nodes stopped/powered off.",
+ "root_cause": "While gathering forensic state during a scheduled ISSU upgrade of the aggregation switches, an agent process was terminated on a switch. The agent could not instruct the underlying hardware to reset the inter-peer links, so the links stayed active while the peer's heartbeat stopped. After the 5-second peer timeout, the peer saw no heartbeat but still saw active links, so it assumed its partner was running with an inconsistent state and could not safely perform a stateful takeover; instead it fell back to behaving as a standalone switch for link aggregation, spanning-tree, and other layer-2 protocols, causing disruptive L2 churn and full spanning-tree reconvergence. Contributing factors: the MLAG/vendor timeout design, unlucky timing plus the extra time needed for the agent to record its running state, and the fact that fileserver cluster communication depends on the same network infrastructure.",
+ "resolution": "GitHub put GitHub.com into maintenance mode, paged the entire operations team, downgraded both aggregation switches to the previous software version, and monitored the network for ~30 minutes before starting recovery. For each affected fileserver pair they identified the previously-active node (usually via centralized logs; when inconclusive, booting one node without starting fileserver resources and inspecting local logs) and brought it back online first to avoid data corruption. Leaving the site in maintenance mode, recovery took over five hours, after which all pairs were validated and replicating again. The site returned to service at 20:23 PST.",
+ "lessons_learned": "Work with the network vendor to revisit the MLAG timeouts so more time is given to detect link failure; postpone aggregation-network software upgrades until a functional staging duplicate of production exists to test against (meanwhile monitor MAC address learning problems and apply workarounds); place fileserver high-availability software into maintenance mode before any network change at the switching level, no matter how minor; address the known dependency of fileserver cluster communication on network infrastructure with the hosting provider; and review all high-availability configurations to ensure failover behavior is appropriate.",
+ "incident_categories": [
+  "Network",
+  "Configuration",
+  "Deployment",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Bare-metal",
+  "Network Provider",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "aggregation switches",
+  "access switches",
+  "MLAG (multi-chassis link aggregation)",
+  "in-service software upgrade (ISSU)",
+  "link aggregation",
+  "spanning-tree (STP)",
+  "layer 2 protocols",
+  "Pacemaker",
+  "Heartbeat",
+  "DRBD",
+  "STONITH (Shoot The Other Node In The Head)"
+ ],
+ "key_terms": [
+  "MLAG",
+  "ISSU (in-service software upgrade)",
+  "aggregation switch",
+  "stateful vs disruptive failover",
+  "heartbeat timeout (5 second)",
+  "spanning-tree reconvergence",
+  "STONITH",
+  "Pacemaker",
+  "Heartbeat",
+  "DRBD",
+  "split-brain",
+  "maintenance mode"
+ ],
+ "usage": {
+  "input_tokens": 3556,
+  "output_tokens": 2330
+ }
+}

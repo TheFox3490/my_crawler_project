@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is CircleCI's official post-incident report describing a concrete WAF-caused outage affecting the UI and build triggering.",
+ "document_kind": "postmortem",
+ "company": "CircleCI",
+ "incident_date": "2025-04-04",
+ "title": "WAF rule changed outside Terraform blocks legitimate traffic to CircleCI UI and builds",
+ "short_description": "An operator, believing they were performing read-only security investigation actions, inadvertently modified AWS WAF configuration outside CircleCI's Terraform pipeline. The new WAF rule blocked legitimate traffic to the api.circleci.com and circleci.com CloudFront distributions, disabling the CircleCI UI and new build triggering for about 1h33m.",
+ "symptoms": "From 00:16 to 01:49 UTC customers could not access the CircleCI UI or initiate new builds. Monitoring showed degraded performance across multiple services, a drop in GitHub webhooks, and widespread connectivity issues between frontend and backing APIs including CORS errors. Error rates dropped as traffic was properly routed again after the rule was reverted; full restoration confirmed at 01:55 and incident closed at 02:59.",
+ "root_cause": "A misconfiguration in IAM controls allowed a specific role to modify infrastructure without using CircleCI's infrastructure-as-code tooling. While investigating routine security monitoring, an operator manually modified WAF configuration, believing the actions were read-only, and the change began blocking legitimate traffic. Contributing factors: responders deprioritized WAF because they assumed any change would have gone through the Terraform pipeline and there was no record of such a change; the diverse symptoms and proximity to a separate unrelated incident sent the team down fruitless inquiry paths (recent deployments, infrastructure changes, CORS); and there was roughly an 80-minute gap before automated Terraform drift detection ran and identified the discrepancy.",
+ "resolution": "Terraform drift detection at 01:35 identified the configuration difference and the rule changed outside the standard Terraform deployment process. The problematic WAF rule was reverted from both affected CloudFront distributions at 01:41; error rates decreased by 01:49 and full service restoration was confirmed at 01:55, with the incident closed at 02:59 after monitoring.",
+ "lessons_learned": "Implemented stricter IAM policies preventing direct modification of infrastructure managed by the IaC pipeline. Enhancing Terraform drift detection to alert faster when critical infra deviates, plus technical guardrails ensuring all configuration management follows that approach. Establishing better protocols for implementing and testing WAF rules before production and adding WAF-specific monitoring for behavior and traffic patterns. Investigating Security Control Policies (SCPs) for organization-wide IAM role restrictions that create hard boundaries on actions against critical systems like WAFs.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Configuration",
+  "Human Error/Operational",
+  "Authentication/Authorization",
+  "Network"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "CDN",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "AWS WAF",
+  "CloudFront",
+  "Terraform",
+  "IAM",
+  "AWS Security Control Policies (SCPs)",
+  "GitHub webhooks",
+  "api.circleci.com",
+  "circleci.com"
+ ],
+ "key_terms": [
+  "WAF rule",
+  "Terraform drift detection",
+  "IAM role misconfiguration",
+  "CloudFront distribution",
+  "CORS errors",
+  "GitHub webhook drop",
+  "out-of-band change",
+  "api.circleci.com",
+  "read-only actions",
+  "SCPs"
+ ],
+ "usage": {
+  "input_tokens": 2250,
+  "output_tokens": 923
+ }
+}

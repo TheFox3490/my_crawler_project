@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Parity Technologies' own postmortem of the July 2017 multi-sig wallet exploit, describing the cause, impact and remediation, so it is a concrete incident document.",
+ "document_kind": "postmortem",
+ "company": "Parity Technologies (Parity)",
+ "incident_date": "2017-07-19",
+ "title": "Parity Multi-sig Wallet Hack (The Multi-sig Hack: A Postmortem)",
+ "short_description": "On 19 July 2017 an attacker exploited an unguarded pair of functions in the multi-signature wallet contract of Parity Wallet to reset ownership and usage parameters of existing wallets and drain funds. Three wallet accounts holding large ETH balances were compromised and the attacker began laundering funds, while the \"White Hat Group\" used the same exploit to rescue other vulnerable wallets.",
+ "symptoms": "Three wallet accounts holding large balances of ETH were compromised with their balances moved to attacker-controlled accounts (reportedly ~$30M stolen, ~$150M rescued by the White Hat Group). The attacker reset empty-wallet ownership and usage parameters and attempted to launder stolen funds through exchanges. 3 of a total of 596 vulnerable multi-sig wallets were exploited; all other Parity functionality and normal non-multi-sig accounts had no known vulnerabilities. Phishing attempts also appeared.",
+ "root_cause": "A pair of extremely sensitive functions in the Parity multi-sig wallet that set up wallets should have been protected so they were usable only while the contract was being created, but they were entirely unguarded, letting the attacker arbitrarily reset the ownership and usage parameters of existing wallets. The bug was introduced when the audited \"Foundation\" multi-sig wallet code was restructured into a lightweight \"stub\" contract plus a heavier one-time-deployed \"library\" contract to cut gas costs. The change was part of a ~4000-line, almost entirely JavaScript/CSS/HTML alteration introducing the Wallet user-interface, was erroneously tagged as a purely UI change (which requires only UI-team sign-off), and so received only one review before merge; a later Solidity audit also missed it. Contributing factors include the complexity of the well-audited wallet, Solidity's insecure default public function access mode, and no incentivisation for community review.",
+ "resolution": "Parity disabled use of the broken code by unregistering the on-chain registered resource it required, so future multi-sig wallets created in all versions of Parity Wallet have no known exploits. The White Hat Group commandeered most of the vulnerable wallets (593 of 596) using the same exploit with the stated intention of returning control to the original owners; the remaining 3 were moved to the attacker's accounts, who attempted to launder funds through exchanges. Users were warned to download Parity only from the official GitHub repository due to phishing attempts.",
+ "lessons_learned": "Refine development processes and the CI system: any codebase alterations involving live contract code (identifiable via .sol files) must be reviewed by Solidity experts. Revisit the design of the multi-sig wallet, considering an additional extremely simple contract between the complex multi-sig and its assets (draft named CoreVeto, a simple veto-able time-lock, a last defence against black-swan events). Rearchitect the UI into a more general, lightweight platform with well-isolated modules to invite casual developer review. Submit suggestions to the Solidity team (default function access to \"private\" instead of \"public\", or making unguarded/missing-modifier functions illegal so the buggy code would not compile). Arrange a bug-bounty programme with community funding.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Application",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Parity Wallet",
+  "Parity multi-sig wallet",
+  "Solidity",
+  "Ethereum",
+  "ETH",
+  "Etherscan",
+  "GitHub",
+  "JavaScript",
+  "CSS",
+  "HTML",
+  "CoreVeto contract"
+ ],
+ "key_terms": [
+  "multi-sig wallet",
+  "unguarded functions",
+  "ownership parameter reset",
+  "stub and library contract restructuring",
+  "4000-line UI change",
+  "erroneously tagged UI change",
+  "White Hat Group",
+  "Solidity access modifier",
+  "on-chain registered resource",
+  "596 vulnerable wallets",
+  "Wallet user-interface",
+  "bug bounty"
+ ],
+ "usage": {
+  "input_tokens": 2629,
+  "output_tokens": 1849,
+  "billed_cost_rub": 0.17627360053875
+ }
+}

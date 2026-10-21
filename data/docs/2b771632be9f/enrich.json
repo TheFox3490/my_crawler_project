@@ -1,0 +1,47 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a Google Cloud status page incident report with a confirmed root cause, timeline, and remediation for a 5-hour BigQuery Storage Write API outage.",
+ "document_kind": "incident_report",
+ "company": "Google",
+ "incident_date": "2022-10-13",
+ "title": "BigQuery Storage Write API outage in US Multi-Region due to streaming RPC library deadlock",
+ "short_description": "On 13 October 2022, BigQuery Storage Write API observed elevated error rates in the US Multi-Region for 5 hours after an unexpected increase of incoming and logging traffic combined with a bug in Google's internal streaming RPC library triggered a deadlock that overloaded the Write API Streaming frontend.",
+ "symptoms": "Customers calling Write API in the US Multi-Region observed increased connection failures; customers using InsertAll API in the US also saw a slight increase in failures due to subsequent traffic increase. Elevated error rates lasted ~5 hours (13 Oct 2022 23:30 to 14 Oct 2022 04:30 US/Pacific). Anti-pattern description: stuck instances remained overloaded with pending connections despite automation increasing memory and scaling up.",
+ "root_cause": "On 13 October 2022 23:30 US/Pacific, an unexpected increase of incoming and logging traffic combined with a bug in Google's internal streaming RPC library triggered a deadlock, causing the Write API Streaming frontend to be overloaded. Google's automation increased memory and scaled up instances, but because of the bug the existing instances remained stuck, and load balancing effects kept elevated error rates affecting customers.",
+ "resolution": "Google's automated systems increased memory on stuck instances at 13 Oct 23:40 and engineers manually increased the maximum Write API instances from 200 to 1000, but neither resolved the issue. Between 14 Oct 02:30 and 02:50 engineers continued adding resources until they discovered the stuck instances needed restarting. Restarts ran from 14 Oct 03:20 to 04:30, and the issue was fully mitigated on 14 October 2022 04:30 US/Pacific. The issue was brought to attention via internal alert at 13 Oct 23:47.",
+ "lessons_learned": "Prevention actions: Fix the bug in Google's internal RPC library (COMPLETED); Fix the bug in the Write API which caused the cascading deadlock (COMPLETED); Deploy additional automation in the Write API back end to automatically load balance based on concurrent connections, with improved error handling to reduce unavailability errors.",
+ "incident_categories": [
+  "Application",
+  "Performance/Latency",
+  "Capacity",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Google Cloud",
+  "BigQuery",
+  "BigQuery Storage Write API",
+  "InsertAll API",
+  "internal streaming RPC library"
+ ],
+ "key_terms": [
+  "Storage Write API",
+  "InsertAll API",
+  "streaming RPC library deadlock",
+  "streaming frontend overload",
+  "US Multi-Region",
+  "connection failures",
+  "stuck instances",
+  "load balancing",
+  "instance scale up 200 to 1000",
+  "cascading deadlock",
+  "elevated error rates"
+ ],
+ "usage": {
+  "input_tokens": 2463,
+  "output_tokens": 882
+ }
+}

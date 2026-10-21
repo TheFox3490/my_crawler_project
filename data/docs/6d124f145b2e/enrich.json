@@ -1,0 +1,48 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The email is a concrete Linux kernel incident report reproducing and diagnosing a leap-second deadlock with a full stack trace.",
+ "document_kind": "incident_report",
+ "company": null,
+ "incident_date": "2008-12-31",
+ "title": "Linux kernel leap-second deadlock on xtime_lock via printk/klogd",
+ "short_description": "On the 2008-2009 New Year leap second, the Linux NTP leap-second code ran from the timer interrupt handler while holding xtime_lock and called printk to log the event. printk woke klogd, whose wakeup path made the scheduler read the current time, hitting xtime_lock again and deadlocking the system.",
+ "symptoms": "System crashes/deadlocks around the New Year 2008-2009 leap second. Reproducible only when the system is busy (e.g. running \"find / | xargs cat > /dev/null\" while triggering the leap second); idle systems do not hang because the scheduler presumably does not fetch the time. Stack trace: ktime_get_ts -> ktime_get -> hrtick_start_fair -> enqueue_task_fair -> try_to_wake_up -> __wake_up_common -> wake_up_klogd -> release_console_sem -> vprintk -> printk -> ntp_leap_second -> run_hrtimer_pending -> run_hrtimer_softirq -> __do_softirq -> irq_exit -> smp_apic_timer_interrupt -> apic_timer_interrupt.",
+ "root_cause": "The leap-second code (ntp_leap_second, kernel/time/ntp.c) is called from the timer interrupt handler, which holds xtime_lock. That code does a printk to notify about the leap second; printk wakes up klogd (to prioritize kernel messages), and under some conditions the scheduler attempts to get the current time, which tries to acquire xtime_lock, causing a deadlock. Triggered by the timer interrupt only when the system is busy.",
+ "resolution": "Not fixed in this thread. Author proposes a quick-and-dirty fix: do not call printk while holding xtime_lock (the NTP code being thought to be the only path that does). He notes a better fix would be preferable so the leap-second notification can still be delivered.",
+ "lessons_learned": "Avoid doing printk (or other code that can wake klogd/the scheduler and re-acquire xtime_lock) while holding xtime_lock; a better solution would preserve the leap-second notification without deadlocking.",
+ "incident_categories": [
+  "Application"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Linux kernel 2.6.26.6-49.fc8.x86_64",
+  "Fedora 8",
+  "RHEL 4 kernel 2.6.9-67.0.7.EL",
+  "NTP",
+  "printk",
+  "klogd",
+  "xtime_lock",
+  "hrtimer"
+ ],
+ "key_terms": [
+  "xtime_lock",
+  "ntp_leap_second",
+  "printk",
+  "klogd",
+  "leap second deadlock",
+  "ktime_get",
+  "hrtick_start_fair",
+  "run_hrtimer_pending",
+  "apic_timer_interrupt",
+  "enqueue_task_fair",
+  "kernel/time/ntp.c",
+  "kernel-2.6.26.6-49.fc8.x86_64"
+ ],
+ "usage": {
+  "input_tokens": 2642,
+  "output_tokens": 2224
+ }
+}

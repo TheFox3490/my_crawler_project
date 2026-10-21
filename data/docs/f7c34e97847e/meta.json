@@ -1,0 +1,39 @@
+{
+ "doc_id": "f7c34e97847e",
+ "url": "https://blog.heroku.com/april-2022-incident-review",
+ "wayback_url": null,
+ "name": "Heroku",
+ "title": null,
+ "description": "Private tokens were leaked, and allowed attackers to retrieve data, both in internal databases, in private repositories and from customers accounts.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://www.heroku.com/blog/april-2022-incident-review/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:45:09.873634+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 8302,
+  "title": "April 2022 Incident Review | Heroku"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://blog.heroku.com/april-2022-incident-review",
+   "final_url": "https://www.heroku.com/blog/april-2022-incident-review/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 8302,
+   "title": "April 2022 Incident Review | Heroku"
+  }
+ ]
+}

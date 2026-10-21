@@ -1,0 +1,39 @@
+{
+ "doc_id": "a8bb8404bd42",
+ "url": "https://blog.cloudflare.com/5-december-2025-outage/",
+ "wayback_url": null,
+ "name": "Cloudflare",
+ "title": null,
+ "description": "A configuration change to disable an internal WAF testing tool propagated globally without a gradual rollout, triggering a Lua exception in the proxy's rulesets module that caused HTTP 500 errors for customers using the Cloudflare Managed Ruleset.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://blog.cloudflare.com/5-december-2025-outage/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:43:42.644206+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 9020,
+  "title": "Cloudflare outage on December 5, 2025 | Cloudflare Blog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://blog.cloudflare.com/5-december-2025-outage/",
+   "final_url": "https://blog.cloudflare.com/5-december-2025-outage/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 9020,
+   "title": "Cloudflare outage on December 5, 2025 | Cloudflare Blog"
+  }
+ ]
+}

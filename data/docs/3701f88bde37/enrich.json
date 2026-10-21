@@ -1,0 +1,58 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed public postmortem describing a concrete production outage in which a new telemetry service overloaded the Kubernetes control plane and brought down all OpenAI services.",
+ "document_kind": "postmortem",
+ "company": "OpenAI",
+ "incident_date": "2024-12-11",
+ "title": "New telemetry service overloads Kubernetes control plane, causing fleet-wide outage of ChatGPT, API and Sora",
+ "short_description": "A newly deployed telemetry service for Kubernetes control plane metrics unintentionally caused every node in each cluster to execute resource-intensive Kubernetes API operations whose cost scaled with cluster size. With thousands of nodes in large clusters, the Kubernetes API servers were overwhelmed and the control plane went down, breaking DNS-based service discovery and taking all OpenAI services offline.",
+ "symptoms": "Between 3:16 PM and 7:38 PM PST all OpenAI services experienced significant degradation or complete unavailability. ChatGPT, API, and Sora went down; users saw API calls returning errors and difficulties logging in to platform.openai.com and ChatGPT. Kubernetes API servers were overwhelmed, operators could not administer clusters, and as DNS caches expired (~20 minutes later) service discovery failed, multiplying load on DNS servers. Maximum customer impact at 3:40 PM; first cluster recovered at 4:36 PM, all clusters at 7:38 PM.",
+ "root_cause": "A new telemetry service configuration deployed at 3:12 PM PST to collect detailed Kubernetes control plane metrics generated massive Kubernetes API load across large clusters, overwhelming the API servers and taking down the Kubernetes control plane. Because DNS resolution depends on the control plane, DNS-based service discovery failed once node DNS caches expired. Contributing factors: testing in a staging cluster did not catch size-dependent impact, DNS caching delayed visible failures, and engineers were locked out of the control plane needed to remove the offending service.",
+ "resolution": "Engineers identified the issue within minutes (root cause identified at 3:16 PM) and ran three workstreams in parallel: scaling down cluster size to reduce aggregate API load, blocking network access to Kubernetes admin APIs to stop new expensive requests and let API servers recover, and scaling up Kubernetes API servers to handle pending requests. Once control was restored they removed the offending service, shifted traffic to healthy clusters, and allowed clusters to recover; some clusters required additional manual intervention to handle services downloading resources simultaneously. Full recovery at 7:38 PM PST.",
+ "lessons_learned": "Prevention measures: (1) robust phased rollouts with improved monitoring of both service workloads and clusters including the Kubernetes control plane; (2) fault injection testing, including exercising data plane survival without the control plane and intentionally rolling out bad changes to verify detection and rollback; (3) emergency break-glass access to Kubernetes API servers when the data plane pressures the control plane; (4) decoupling the Kubernetes data plane from the control plane so the control plane is not load bearing for mission-critical services; (5) faster recovery via improved caching and dynamic rate limiters for cluster startup resources plus regular rapid cluster-replacement exercises.",
+ "incident_categories": [
+  "Capacity",
+  "Performance/Latency",
+  "Configuration",
+  "Deployment",
+  "Network",
+  "Database",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Kubernetes",
+  "Cloud",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Kubernetes",
+  "Kubernetes control plane",
+  "Kubernetes API server",
+  "Kubernetes data plane",
+  "Kubernetes DNS",
+  "telemetry service",
+  "ChatGPT",
+  "OpenAI API",
+  "Sora",
+  "platform.openai.com"
+ ],
+ "key_terms": [
+  "telemetry service",
+  "Kubernetes control plane",
+  "Kubernetes API server overload",
+  "DNS cache expiration",
+  "service discovery failure",
+  "hundreds of Kubernetes clusters",
+  "thousands of nodes",
+  "cluster size scaling",
+  "phased rollout",
+  "break-glass access",
+  "data plane / control plane decoupling",
+  "staging cluster testing"
+ ],
+ "usage": {
+  "input_tokens": 3191,
+  "output_tokens": 1155
+ }
+}

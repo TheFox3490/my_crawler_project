@@ -1,0 +1,39 @@
+{
+ "doc_id": "d23853740253",
+ "url": "https://spectrum.ieee.org/aerospace/robotic-exploration/why-the-mars-probe-went-off-course",
+ "wayback_url": null,
+ "name": "NASA",
+ "title": null,
+ "description": "Use of different units of measurement (metric vs. English) caused Mars Climate Orbiter to fail. There were also organizational and procedural failures[ref] and defects in the navigation software[ref].",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": true,
+ "final_url": "https://spectrum.ieee.org/why-the-mars-probe-went-off-course",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:45:33.292339+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 33350,
+  "title": "Why the Mars Probe went off course - IEEE Spectrum"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://spectrum.ieee.org/aerospace/robotic-exploration/why-the-mars-probe-went-off-course",
+   "final_url": "https://spectrum.ieee.org/why-the-mars-probe-went-off-course",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 33350,
+   "title": "Why the Mars Probe went off course - IEEE Spectrum"
+  }
+ ]
+}

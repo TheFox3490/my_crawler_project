@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed Google Cloud status dashboard incident report describing a concrete outage with root cause, impact, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Google",
+ "incident_date": "2017-04-05",
+ "title": "Google Compute Engine Incident #17007: 502 errors for HTTP(S) Load Balancers",
+ "short_description": "A bug in the HTTP(S) Load Balancer configuration update process caused it to revert to a substantially out-of-date configuration, producing a 25% error rate for 22 minutes. The stale config triggered heavy garbage collection on Google Frontend servers, leading to failed health checks and restarts that served 502 errors.",
+ "symptoms": "From 01:13 to 01:35 PDT on 5 April 2017, requests to the Google Cloud HTTP(S) Load Balancer experienced a 25% error rate for 22 minutes; clients received 502 errors. Some recently modified HTTP(S) Load Balancers saw 100% error rates. Configuration changes were paused for 3 hours 41 minutes, causing App Engine Flexible app deployments to fail during that period.",
+ "root_cause": "A bug in the HTTP(S) Load Balancer configuration update process caused it to revert to a configuration that was substantially out of date. One replica of the master servers lost access to Google's distributed file system and could not read recent configuration files; mastership then passed to that server. On mastership change the next configuration push is tested on a subset of load balancers; when the test failed, the new master reverted all load balancers to the last \"known good\" configuration. The combination of mastership change, no access to recent updates, and initial test failure caused a revert to a substantially out-of-date configuration. The stale config triggered a garbage collection process on Google Frontend servers; the high number of deleted configurations consumed large CPU cycles, causing failed health checks and restarts, so requests served by restarting servers received 502 errors.",
+ "resolution": "Engineers were paged at 01:22 PDT and switched the configuration update process to use a different master server at 01:34, mitigating the issue for most services within one minute. Configuration updates to the HTTP(S) Load Balancer were then paused until 05:16 while the root cause was confirmed.",
+ "lessons_learned": "Preventive actions: master servers will never push HTTP(S) Load Balancer configurations more than a few hours old; Google Frontend servers will reject loading configuration files more than a few hours old; improve testing so out-of-date configurations are flagged before production push; fix the issue causing the master server to fail reading files from Google's distributed file system; fix the issue causing health check failures on Google Frontends during heavy garbage collection.",
+ "incident_categories": [
+  "Configuration",
+  "Deployment",
+  "Data Integrity/Corruption",
+  "Performance/Latency",
+  "Human Error/Operational",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "CDN",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Google Cloud HTTP(S) Load Balancer",
+  "Google Compute Engine",
+  "Google Frontend servers",
+  "master server (config update process)",
+  "Google distributed file system",
+  "App Engine Flexible"
+ ],
+ "key_terms": [
+  "502 errors",
+  "HTTP(S) Load Balancer",
+  "configuration update process",
+  "master server",
+  "mastership change",
+  "out-of-date configuration",
+  "known good configuration",
+  "garbage collection",
+  "Google Frontend restart",
+  "health check failure",
+  "Incident #17007"
+ ],
+ "usage": {
+  "input_tokens": 2742,
+  "output_tokens": 978
+ }
+}

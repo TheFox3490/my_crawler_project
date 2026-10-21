@@ -1,0 +1,50 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Google's official incident report (#17003) describing a concrete GCE networking outage with impact, root cause, remediation and prevention.",
+ "document_kind": "incident_report",
+ "company": "Google",
+ "incident_date": "2017-01-30",
+ "title": "GCE incident #17003: New VMs, Cloud VPNs and network load balancers lose connectivity due to slow load balancer configuration code path",
+ "short_description": "A large batch of updates to a rarely used load balancing configuration exposed an inefficient code path that made the canary deployment time out, queuing all public addressing changes behind it. As a result, newly created or live-migrated GCE instances, Cloud VPN tunnels and GCE network load balancers had no public IP connectivity for 2 hours 8 minutes.",
+ "symptoms": "Any GCE instances, Cloud VPN tunnels or GCE network load balancers created or live migrated on 30 January 2017 between 10:36 and 12:42 PDT were unreachable via their public IP addresses until the end of that period. Outbound traffic from affected instances and load balancing health checks also failed. Pre-existing VPN tunnels, load balancers and instances that did not undergo live migration were unaffected. All GCE regions were impacted, with europe-west1 clearing last.",
+ "root_cause": "All inbound networking for GCE instances, load balancers and VPN tunnels enters via shared layer 2 load balancers that are configured with IP address changes, tested in a canary deployment, then globally propagated. A large set of updates applied to a rarely used load balancing configuration exposed an inefficient code path that caused the canary to time out. All public addressing changes were then queued behind these changes that could not pass the testing phase.",
+ "resolution": "Google engineers restarted the jobs responsible for programming changes to the network load balancers. After the restart the problematic changes were processed in a batch that no longer reached the inefficient code path, so updates could proceed and normal traffic resumed. The fix was applied zone by zone between 11:36 and 12:42; GCE connectivity was fully mitigated at 12:45 and VPN connectivity at 12:50 US/Pacific.",
+ "lessons_learned": "Short term: increase the canary timeout so updates exercising the inefficient code path only slow network changes instead of stopping them. Long term: improve the inefficient code path and write new tests covering a wider range of configurations. Accelerate existing work to replace global propagation of address configuration with decentralized routing to remove global impact from this layer. Add additional metrics and alerting to identify this class of issue sooner for faster resolution.",
+ "incident_categories": [
+  "Network",
+  "Configuration",
+  "Deployment",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Google Compute Engine (GCE)",
+  "Cloud VPN",
+  "GCE network load balancers",
+  "shared layer 2 load balancers",
+  "canary deployment",
+  "public IP addressing",
+  "live migration"
+ ],
+ "key_terms": [
+  "incident 17003",
+  "canary timeout",
+  "layer 2 load balancer",
+  "inefficient code path",
+  "public addressing changes",
+  "live migration",
+  "Cloud VPN",
+  "network load balancer",
+  "europe-west1",
+  "decentralized routing",
+  "health checks",
+  "global propagation"
+ ],
+ "usage": {
+  "input_tokens": 3103,
+  "output_tokens": 1459
+ }
+}

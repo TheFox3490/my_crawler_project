@@ -1,0 +1,67 @@
+{
+ "doc_id": "c1143e5d67fa",
+ "url": "https://www.henricodolfing.com/2019/06/project-failure-case-study-knight-capital.html",
+ "wayback_url": "https://web.archive.org/web/20260315142701/https://www.henricodolfing.com/2019/06/project-failure-case-study-knight-capital.html",
+ "name": "Knight Capital",
+ "title": null,
+ "description": "A combination of conflicting deployed versions and re-using a previously used bit caused a $460M loss. See also a longer write-up.",
+ "category": "Conflicts",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": true,
+ "final_url": "https://web.archive.org/web/20190706160710id_/https://www.henricodolfing.com/2019/06/project-failure-case-study-knight-capital.html",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20190706160710",
+ "fetched_at": "2026-10-21T17:49:30.920324+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 21590,
+  "title": "<data:blog.pageName/> - <data:blog.title/>"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260315142701id_/https://www.henricodolfing.com/2019/06/project-failure-case-study-knight-capital.html",
+   "final_url": "https://web.archive.org/web/20260315142701id_/https://www.henricodolfing.com/2019/06/project-failure-case-study-knight-capital.html",
+   "status": 429,
+   "error": null,
+   "snapshot": "20260315142701",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260315142701id_/https://www.henricodolfing.com/2019/06/project-failure-case-study-knight-capital.html",
+   "final_url": "https://web.archive.org/web/20260315142701id_/https://www.henricodolfing.com/2019/06/project-failure-case-study-knight-capital.html",
+   "status": 429,
+   "error": null,
+   "snapshot": "20260315142701",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20190706160710id_/https://www.henricodolfing.com/2019/06/project-failure-case-study-knight-capital.html",
+   "final_url": "https://web.archive.org/web/20190706160710id_/https://www.henricodolfing.com/2019/06/project-failure-case-study-knight-capital.html",
+   "status": 200,
+   "error": null,
+   "snapshot": "20190706160710",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 21590,
+   "title": "<data:blog.pageName/> - <data:blog.title/>"
+  }
+ ]
+}

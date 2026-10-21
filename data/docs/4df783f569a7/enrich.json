@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is ESLint's official postmortem of the July 12, 2018 attack in which malicious package versions were published to npm after an account compromise, including a detailed timeline and recommendations.",
+ "document_kind": "postmortem",
+ "company": "ESLint",
+ "incident_date": "2018-07-12",
+ "title": "Malicious eslint-scope and eslint-config-eslint versions published after npm maintainer account compromise",
+ "short_description": "An attacker compromised the npm account of an ESLint maintainer and published malicious versions of eslint-scope@3.7.2 and eslint-config-eslint@5.0.2 containing a postinstall script that exfiltrated the local .npmrc contents (npm access tokens) to pastebin.com. The packages were consumed by dependencies such as older eslint, babel-eslint and webpack before being unpublished.",
+ "symptoms": "Malicious package versions eslint-scope@3.7.2 and eslint-config-eslint@5.0.2 were live on the npm registry; on installation their postinstall script downloaded and executed code from pastebin.com and sent the user's .npmrc file contents to the attacker, exposing npm access tokens for publishing. A user reported the issue via eslint/eslint-scope#39 at 2018-07-12 11:17 UTC. eslint-scope@3.7 is a dependency of older eslint, babel-eslint and webpack.",
+ "root_cause": "The maintainer's npm account was compromised: the attacker presumably found the maintainer's reused email and password in a third-party breach and used them to log in. The maintainer had reused their npm password on several other sites and did not have two-factor authentication enabled on npm. The attacker generated an authentication token in the account and used it to publish malicious versions containing a postinstall script that exfiltrated the local machine's .npmrc authentication token.",
+ "resolution": "eslint-config-eslint@5.0.2 was unpublished by the attacker (10:25 UTC) and eslint-scope@3.7.2 was unpublished by the npm team (12:37 UTC) after being contacted by an ESLint maintainer; the pastebin.com link was taken down at 12:27 UTC. At 17:41 UTC the ESLint team published eslint-scope@3.7.3 with the code from eslint-scope@3.7.1 so caches could pick up the new version. npm revoked all access tokens issued before 2018-07-12 12:30 UTC, so compromised tokens should no longer be usable. Users running their own npm registry are advised to unpublish the malicious versions.",
+ "lessons_learned": "Recommendations for npm package maintainers and users: avoid reusing the same password across sites (use a password manager like 1Password or LastPass); enable npm two-factor authentication; audit and limit the number of people with publish access; be careful with services that auto-merge dependency upgrades; use a lockfile (package-lock.json or yarn.lock) to prevent auto-install of new packages; Lerna users can follow the referenced issue.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Third-party dependency",
+  "Authentication/Authorization",
+  "Human Error/Operational",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "ESLint",
+  "npm",
+  "eslint-scope",
+  "eslint-config-eslint",
+  "pastebin.com",
+  "babel-eslint",
+  "webpack",
+  "Lerna",
+  "1Password",
+  "LastPass",
+  "package-lock.json",
+  "yarn.lock"
+ ],
+ "key_terms": [
+  "eslint-scope@3.7.2",
+  "eslint-config-eslint@5.0.2",
+  "postinstall script",
+  ".npmrc exfiltration",
+  "npm access token",
+  "two-factor authentication",
+  "pastebin.com",
+  "eslint/eslint-scope#39",
+  "npm registry",
+  "eslint-scope@3.7.3",
+  "compromised npm account",
+  "credential reuse"
+ ],
+ "usage": {
+  "input_tokens": 2350,
+  "output_tokens": 1445
+ }
+}

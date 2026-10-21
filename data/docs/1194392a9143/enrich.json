@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "First-party engineering blog post that describes a concrete outage: a multicast rsync test in production saturated core switch CPUs and took the entire Etsy site down.",
+ "document_kind": "incident_report",
+ "company": "Etsy",
+ "incident_date": null,
+ "title": "Multicast rsync production test saturated core switch CPUs, causing global Etsy outage",
+ "short_description": "While testing multicast rsync (mrsync) to replicate Solr search indexes to multiple replicas in production, the multicast traffic saturated the CPU on Etsy's core switches, making the entire Etsy site unreachable for several minutes. The approach was abandoned in favor of BitTorrent-based replication integrated into Solr.",
+ "symptoms": "The entire Etsy site became unreachable for several minutes; multicast traffic saturated the CPU on the core switches; engineers observed the site being down during the test (\"is the site down?\").",
+ "root_cause": "An experimental multicast rsync (mrsync) transfer of Solr indexes, run in production before the switches were properly configured, sent multicast UDP traffic that saturated the CPU on Etsy's core switches and took down all of Etsy.",
+ "resolution": "Multicast rsync was abandoned after the failure. Etsy instead integrated the BitTorrent protocol into Solr to replace HTTP replication, using the ttorrent Java library forked for multi-file torrents and large-file (>2 GB) support, with herd (on BitTornado) and pigz compression. The entire index transfer dropped from ~60 minutes to ~6 minutes.",
+ "lessons_learned": "Multicast rsync caused an \"epic failure\" for the network and was dropped. Follow-ups: create a Torrent file per Lucene index segment to reduce transfer lag to near zero; add support for replicating arbitrary files (dataFiles/indexFiles); and add a thread-safe SHA1 implementation plus a DigestPool interface to enable parallel hashing and reduce the pre-transfer hashing lag.",
+ "incident_categories": [
+  "Network",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Solr",
+  "Lucene",
+  "BitTorrent",
+  "mrsync (multicast rsync)",
+  "herd",
+  "BitTornado",
+  "ttorrent",
+  "pigz",
+  "Java",
+  "HTTP replication",
+  "SHA1"
+ ],
+ "key_terms": [
+  "multicast rsync",
+  "mrsync",
+  "multicast UDP",
+  "core switch CPU saturation",
+  "Solr index replication",
+  "HTTP replication",
+  "BitTorrent replication",
+  "ttorrent",
+  "herd/BitTornado",
+  "hash verification",
+  "SHA1",
+  "replica seeding"
+ ],
+ "usage": {
+  "input_tokens": 3525,
+  "output_tokens": 2972
+ }
+}

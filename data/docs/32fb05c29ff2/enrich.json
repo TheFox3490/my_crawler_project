@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a company engineering blog post describing a concrete two-week intermittent database timeout incident, its investigation, root cause, and resolution.",
+ "document_kind": "postmortem",
+ "company": "incident.io",
+ "incident_date": null,
+ "title": "Two weeks of intermittent database connection pool timeouts caused by an unnecessary Slack modal transaction",
+ "short_description": "Over a two-week period, the incident.io app intermittently timed out while interacting with its database because requests waited up to ~20 seconds for a connection from Go's database/sql connection pool. The root cause was an unnecessary transaction opened on every Slack modal submission; many short transactions together exhausted pool connections, and it was fixed by removing that transaction.",
+ "symptoms": "Intermittent application timeouts during database interactions, a flurry of `context canceled` errors in Sentry, and HTTP requests waiting almost 20 seconds to obtain a connection from the pool. Traces showed the connection-pool wait was spread across many endpoints/pools rather than a single slow query or single pool. Heroku Postgres stats looked fairly normal but showed some neglected queries slowing as the database grew. Events recurred despite fixes and only fully stopped after the real fix.",
+ "root_cause": "An unnecessary database transaction was being opened whenever the app handled the submission of a Slack modal (the HTTP endpoint Slack calls when a user presses the confirmation button in a slash-command view like /inc). Many short transactions, when added together, held connection pool connections long enough to cause contention. There was no single noticeably slow query; the impact was cumulative across many concurrent short transactions sharing connection pool capacity.",
+ "resolution": "The transaction was removed for most Slack modal submissions, and where transactional guarantees were actually needed the transaction was added explicitly for those specific code paths. Earlier interim mitigations included a materialized view for policy violations, new database indices, query rewrites, a one-second lock timeout on all transactions, and asynchronous processing of Slack webhook events via PubSub. After the fix, the service went roughly 4 months without database timeouts.",
+ "lessons_learned": "Improving observability to group operations over a time period and sum the total time each operation spends holding a connection pool was valuable for diagnosis (implemented via a ngrok/sqlmw middleware and a trackUsage counter). Using different databases for different parts of the application might have let them track the issue down sooner, but would introduce distributed transactions and less slick development environments. The team recognized there was no single aha moment because there was no one slow query.",
+ "incident_categories": [
+  "Database",
+  "Performance/Latency",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Message Broker/Queue",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Go",
+  "database/sql",
+  "gorm",
+  "ngrok/sqlmw",
+  "go.opencensus.io/trace",
+  "Grafana",
+  "Kibana",
+  "Sentry",
+  "Google Cloud Trace",
+  "Google PubSub",
+  "Heroku Postgres",
+  "Slack"
+ ],
+ "key_terms": [
+  "connection pool",
+  "ConnectionPoolWait",
+  "database/sql",
+  "context canceled",
+  "20s connection wait",
+  "ngrok/sqlmw middleware",
+  "trackUsage",
+  "Slack modal transaction",
+  "lock timeout",
+  "materialized view",
+  "PubSub async processing",
+  "monkey patch go.patch"
+ ],
+ "usage": {
+  "input_tokens": 3993,
+  "output_tokens": 1486
+ }
+}

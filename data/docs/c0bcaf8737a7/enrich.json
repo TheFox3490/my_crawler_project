@@ -1,0 +1,57 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Allegro's official postmortem describing a concrete 20-minute outage on July 18, 2018, including architecture, timeline, root cause and remediation actions.",
+ "document_kind": "postmortem",
+ "company": "Allegro",
+ "incident_date": "2018-07-18",
+ "title": "Allegro e-commerce site down for 20 minutes after PLN 1 special offer traffic spike",
+ "short_description": "A PLN 1 special offer for 100 Honor 7C phones drew far more traffic than expected (largely bots) and triggered a resource-reservation misconfiguration that prevented new service instances from starting despite plenty of free CPU/RAM. The site became unavailable for about twenty minutes at noon on July 18, 2018.",
+ "symptoms": "Allegro was unavailable for twenty minutes starting at noon. Response times of major services (Search, Listing) rose and further scaling was forced. Opbox (frontend) instances began to fail; some instances could not report health status and were killed by the cluster as unresponsive starting at 12:05. Many users saw \"blank pages\" caused by rate limiters. New Opbox instances quickly reached \"unresponsive\" status and were auto-killed. Minutes before noon traffic peaked at 200%-300% of the previous day depending on service.",
+ "root_cause": "The direct cause was a special offer (100 Honor 7C phones at PLN 1) that attracted more traffic than anticipated and triggered a configuration error in how services are scaled out. Due to a misconfiguration, some services reserved much more cluster resources than they needed; because reserved resources cannot be used by others, available CPUs and RAM were locked out of the pool, preventing new service instances from starting even though hardware resources were available. Contributing factors: the autoscaler did not react quickly enough to rising traffic (manual scaling was required); bad interactions between the autoscaler scaling up and the cluster watchdog killing off unresponsive instances; exhaustion of connection pools and file descriptors even when CPU/RAM were available; a circuit breaker between services configured with a failure threshold too high to trigger even during the surge; incomplete rate limiter coverage; and slow startup of new Opbox instances under high load.",
+ "resolution": "Emergency scaling efforts continued both automatically and manually. Before 12:15 more resources were added to the cluster and non-critical services were shut down to free CPU and memory. Around 12:20 the situation was fully under control and Allegro became responsive again. As an apology, buyers who managed to buy the phone at the low price but whose transactions were aborted when the system went down were allowed to complete the transaction afterwards.",
+ "lessons_learned": "Change the cluster's approach to reserving resources so resources are not locked out of the pool when not really used. Better tune thread and connection pool configuration and retry policies. Fix the misconfigured circuit breaker failure threshold and add an extra layer of circuit breakers directly after the frontend service. Extend rate limiter coverage across the site. Make services (e.g., Opbox) start up faster even when hit with lots of requests right away. Introduce smart caches that let backend services generate simplified, cacheable responses under special conditions to reduce load. Business lessons: an attractive offer can outgrow expectations, and publishing a direct link to the special offer ahead of time was a bad idea. Make it harder for bots to participate in such offers.",
+ "incident_categories": [
+  "Configuration",
+  "Capacity",
+  "Performance/Latency",
+  "Application",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "microservices",
+  "private cloud",
+  "Listing service",
+  "Search service",
+  "Transaction service",
+  "Opbox service",
+  "Item service",
+  "autoscaler",
+  "cluster watchdog",
+  "circuit breaker",
+  "rate limiter",
+  "connection pools"
+ ],
+ "key_terms": [
+  "resource reservation misconfiguration",
+  "autoscaler",
+  "cluster watchdog",
+  "unresponsive instances killed",
+  "circuit breaker failure threshold",
+  "rate limiter blank pages",
+  "connection pool exhaustion",
+  "file descriptors",
+  "traffic spike",
+  "PLN 1 special offer",
+  "bots",
+  "microservices scaling"
+ ],
+ "usage": {
+  "input_tokens": 3503,
+  "output_tokens": 1829
+ }
+}

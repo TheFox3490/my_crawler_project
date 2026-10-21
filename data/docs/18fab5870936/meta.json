@@ -1,0 +1,53 @@
+{
+ "doc_id": "18fab5870936",
+ "url": "https://www.businessinsider.com.au/a-fire-in-a-telstra-exchange-is-causing-flight-delays-and-network-outages-2017-2",
+ "wayback_url": "https://web.archive.org/web/20170202055452/https://www.businessinsider.com.au/a-fire-in-a-telstra-exchange-is-causing-flight-delays-and-network-outages-2017-2",
+ "name": "Telstra",
+ "title": null,
+ "description": "A fire in a datacenter caused SMS text messages to be sent to random destinations. Corrupt messages were also experienced by customers.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://www.businessinsider.com.au/a-fire-in-a-telstra-exchange-is-causing-flight-delays-and-network-outages-2017-2",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:50:39.919955+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 1815,
+  "title": "A fire in a Telstra exchange is causing flight delays and network outages | Business Insider"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20170202055452id_/https://www.businessinsider.com.au/a-fire-in-a-telstra-exchange-is-causing-flight-delays-and-network-outages-2017-2",
+   "final_url": "https://web.archive.org/web/20170202055452id_/https://www.businessinsider.com.au/a-fire-in-a-telstra-exchange-is-causing-flight-delays-and-network-outages-2017-2",
+   "status": 429,
+   "error": null,
+   "snapshot": "20170202055452",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://www.businessinsider.com.au/a-fire-in-a-telstra-exchange-is-causing-flight-delays-and-network-outages-2017-2",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 1815,
+   "title": "A fire in a Telstra exchange is causing flight delays and network outages | Business Insider"
+  }
+ ]
+}

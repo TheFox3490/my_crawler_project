@@ -1,0 +1,81 @@
+{
+ "doc_id": "a05161b4c70d",
+ "url": "https://status.aws.amazon.com/s3-20080720.html",
+ "wayback_url": "https://web.archive.org/web/20220403060108/https://status.aws.amazon.com/s3-20080720.html",
+ "name": "Amazon",
+ "title": null,
+ "description": "Message corruption caused the distributed server state function to overwhelm resources on the S3 request processing fleet.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://status.aws.amazon.com/s3-20080720.html",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:49:36.239909+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 5237,
+  "title": "AWS Service Health Dashboard - Amazon S3 Availability Event: July 20, 2008"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220403060108id_/https://status.aws.amazon.com/s3-20080720.html",
+   "final_url": "https://web.archive.org/web/20220403060108id_/https://status.aws.amazon.com/s3-20080720.html",
+   "status": 429,
+   "error": null,
+   "snapshot": "20220403060108",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220403060108id_/https://status.aws.amazon.com/s3-20080720.html",
+   "final_url": "https://web.archive.org/web/20220403060108id_/https://status.aws.amazon.com/s3-20080720.html",
+   "status": 429,
+   "error": null,
+   "snapshot": "20220403060108",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20080827162928id_/https://status.aws.amazon.com/s3-20080720.html",
+   "final_url": "https://web.archive.org/web/20080827162928id_/https://status.aws.amazon.com/s3-20080720.html",
+   "status": null,
+   "error": "DecodingError: Error -3 while decompressing data: incorrect header check",
+   "snapshot": "20080827162928",
+   "ok": false,
+   "reasons": [
+    "fetch_error: DecodingError: Error -3 while decompressing data: incorrect header check"
+   ],
+   "text_chars": 0,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://status.aws.amazon.com/s3-20080720.html",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 5237,
+   "title": "AWS Service Health Dashboard - Amazon S3 Availability Event: July 20, 2008"
+  }
+ ]
+}

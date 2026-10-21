@@ -1,0 +1,62 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "A detailed AWS postmortem describing a concrete multi-service outage in the EU West (Dublin) region caused by a transformer failure and PLC fault, with timeline, root causes and remediations.",
+ "document_kind": "postmortem",
+ "company": "Amazon (AWS)",
+ "incident_date": "2011-08-07",
+ "title": "AWS EU West region power loss: transformer failure and PLC fault affecting EC2, EBS and RDS",
+ "short_description": "A 110kV 10 MW transformer failure at AWS's utility provider cut power to a large portion of an EU West (Dublin) Availability Zone. A Programmable Logic Controller (PLC) failed to phase-synchronize and bring backup generators online, so UPSs drained and power was lost to almost all EC2 instances, 58% of EBS volumes and the EC2 networking gear. This caused a multi-hour outage and degraded APIs across the region for EC2, EBS and RDS, plus a separate EBS snapshot-cleanup software bug that deleted referenced blocks.",
+ "symptoms": "Total loss of electricity to a significant portion of one Availability Zone starting 10:41 AM PDT; loss of power to almost all EC2 instances, 58% of EBS volumes and EC2 networking gear connecting the AZ to the Internet and other AZs. Connectivity issues to the affected AZ and API errors (RunInstance, CreateVolume) targeting it. By 11:05 AM launch delays and API errors across all EU West AZs due to management servers routing to inaccessible servers and RunInstances requests queuing and overloading management servers. EBS volumes became 'stuck' (blocking writes) while unable to re-mirror due to lack of spare capacity; some volumes assumed inconsistent. RDS Single-AZ instances largely unavailable; a portion of Multi-AZ instances had prolonged failover times. Separately, an EBS snapshot cleanup bug deleted blocks still referenced by customer snapshots.",
+ "root_cause": "Utility provider suffered a failure of a 110kV 10 megawatt transformer, causing total loss of electricity supply (initially attributed to a lightning strike, though the utility later disbelieved this and continued investigating). Backup generators are phase-synchronized by Programmable Logic Controllers (PLCs) before being brought online; one PLC failed to complete connecting a portion of the generators, believed to be caused by a large ground fault it detected. With no utility power and generators disabled, UPSs quickly drained, causing power loss to EC2, 58% of EBS volumes and networking gear. Contributing factors: EC2 management servers in each AZ continued routing requests to inaccessible servers in the affected AZ and queued RunInstances rather than failing them immediately, overloading the receiving management servers. EBS re-mirroring ran out of spare capacity, leaving volumes stuck. A separate EBS snapshot-cleanup software bug: a hardware failure was not correctly detected/handled during a run of the snapshot cleanup identification process, producing an incomplete list of snapshot references so referenced blocks were flagged for deletion, and the human verification check on August 5th failed to detect the error. RDS Multi-AZ prolonged failovers were caused by a DNS connectivity issue after power loss that prevented health checks from finding needed IPs and triggered a software bug; a rare case where secondary status cannot be determined involved an engineer, extending unavailability to avoid split brain.",
+ "resolution": "At 11:54 AM PDT some backup generators were brought online by manually phase-synchronizing power sources; by 1:49 PM PDT power was restored to enough network devices to re-establish connectivity to the AZ. At 12:00 PM PDT, disabling EC2 launches in the affected AZ and removing failed management servers recovered EC2 API launch times for other AZs. Stuck EBS volumes were recovered after adding capacity (extra labor and trucking in servers from another AZ). Recovery snapshots for potentially inconsistent volumes were produced via S3 and delivered (38% by Aug 9 6:04 AM, 85% by Aug 10 2:37 AM, 98% by Aug 10 8:25 PM PDT). RDS Single-AZ instances recovered with restored EBS volumes or via Point-in-Time-Restore from automated backups. Recovery snapshots for the snapshot-bug-affected snapshots were completed and communicated by 4:19 PM PDT on August 8th. Affected customers received service credits (10-day or 30-day 100% credits).",
+ "lessons_learned": "Add redundancy and more isolation for PLCs, including a cold, environmentally isolated backup PLC deployed with vendors. For EC2: better load balancing to quickly remove failed API management hosts from production and further isolate EC2 control plane components across AZs. For EBS: create the capability to recover volumes directly on EBS servers after power restoration without moving data off, avoiding snapshot-based recovery and eliminating capacity risk. For the snapshot bug: instrument an alarm for unusual situations in the snapshot cleanup identification process (including falsely flagged unreferenced blocks) and add another holding state for blocks flagged for deletion (logically unavailable but retrievable longer). For RDS Multi-AZ: improve health checks to avoid impact from DNS connectivity issues, fix the software bug extending failover times, and improve handling of the edge case where primary or secondary is down and the health check cannot complete via connection retries to avoid needing an engineer. Improve communication: staff up Support faster, provide better telemetry so customers can tell if resources are impaired, and give clearer recovery instructions.",
+ "incident_categories": [
+  "Hardware",
+  "Network",
+  "Configuration",
+  "Application",
+  "Capacity",
+  "Data Integrity/Corruption",
+  "Third-party dependency",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Third-party service",
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Amazon EC2",
+  "Amazon EBS",
+  "Amazon RDS",
+  "Amazon S3",
+  "Programmable Logic Controllers (PLCs)",
+  "Uninterruptable Power Supplies (UPSs)",
+  "backup generators",
+  "110kV 10MW transformer",
+  "EBS re-mirroring",
+  "EBS recovery snapshots",
+  "DNS",
+  "Multi-AZ",
+  "Service Health Dashboard"
+ ],
+ "key_terms": [
+  "110kV 10 megawatt transformer",
+  "PLC phase synchronization",
+  "ground fault",
+  "re-mirroring",
+  "stuck EBS volume",
+  "58% of EBS volumes",
+  "RunInstance API errors",
+  "management server overload",
+  "split brain",
+  "DNS connectivity health check",
+  "snapshot cleanup blocks",
+  "Single-AZ/Multi-AZ failover"
+ ],
+ "usage": {
+  "input_tokens": 8928,
+  "output_tokens": 1715
+ }
+}

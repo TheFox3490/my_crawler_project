@@ -1,0 +1,53 @@
+{
+ "doc_id": "9dbc14f0fc78",
+ "url": "https://www.joyent.com/blog/manta-postmortem-7-27-2015",
+ "wayback_url": "https://web.archive.org/web/20220528044329/https://www.joyent.com/blog/manta-postmortem-7-27-2015",
+ "name": "Joyent",
+ "title": null,
+ "description": "Operations on Manta were blocked because a lock couldn't be obtained on their PostgreSQL metadata servers. This was due to a combination of PostgreSQL's transaction wraparound maintenance taking a lock on something, and a Joyent query that unnecessarily tried to take a global lock.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://www.joyent.com/blog/manta-postmortem-7-27-2015",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:50:11.795557+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 18202,
+  "title": "Postmortem for July 27 outage of the Manta service | Joyent"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220528044329id_/https://www.joyent.com/blog/manta-postmortem-7-27-2015",
+   "final_url": "https://web.archive.org/web/20220528044329id_/https://www.joyent.com/blog/manta-postmortem-7-27-2015",
+   "status": 429,
+   "error": null,
+   "snapshot": "20220528044329",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://www.joyent.com/blog/manta-postmortem-7-27-2015",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 18202,
+   "title": "Postmortem for July 27 outage of the Manta service | Joyent"
+  }
+ ]
+}

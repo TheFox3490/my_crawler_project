@@ -1,0 +1,81 @@
+{
+ "doc_id": "8fdbe8bb0337",
+ "url": "https://keepthescore.co/blog/posts/deleting_the_production_database/",
+ "wayback_url": "https://web.archive.org/web/20201101133510/https://keepthescore.co/blog/posts/deleting_the_production_database/",
+ "name": "Keepthescore",
+ "title": null,
+ "description": "Engineers deleted the production database by accident. Database is a managed database from DigitalOcean with backups once a day. 30 minutes after the disaster, it went back online, however 7 hours of scoreboard data was gone forever.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://keepthescore.co/blog/posts/deleting_the_production_database/",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:49:10.783250+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 3649,
+  "title": "We deleted the production database by accident 💥 | Keep the Score blog"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20201101133510id_/https://keepthescore.co/blog/posts/deleting_the_production_database/",
+   "final_url": "https://web.archive.org/web/20201101133510id_/https://keepthescore.co/blog/posts/deleting_the_production_database/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20201101133510",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220826224119id_/https://keepthescore.co/blog/posts/deleting_the_production_database/",
+   "final_url": "https://web.archive.org/web/20220826224119id_/https://keepthescore.co/blog/posts/deleting_the_production_database/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20220826224119",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20201017221128id_/https://keepthescore.co/blog/posts/deleting_the_production_database/",
+   "final_url": "https://web.archive.org/web/20201017221128id_/https://keepthescore.co/blog/posts/deleting_the_production_database/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20201017221128",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://keepthescore.co/blog/posts/deleting_the_production_database/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 3649,
+   "title": "We deleted the production database by accident 💥 | Keep the Score blog"
+  }
+ ]
+}

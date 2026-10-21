@@ -1,0 +1,39 @@
+{
+ "doc_id": "27c98213a7de",
+ "url": "https://status.cloud.google.com/incident/cloud-networking/19009",
+ "wayback_url": null,
+ "name": "Google",
+ "title": null,
+ "description": "Two misconfigurations, plus a software bug, caused a massive Google Cloud Network failure on the US East Coast.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://status.cloud.google.com/incident/cloud-networking/19009",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:43:55.981704+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 43096,
+  "title": "Google Cloud Status Dashboard"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.cloud.google.com/incident/cloud-networking/19009",
+   "final_url": "https://status.cloud.google.com/incident/cloud-networking/19009",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 43096,
+   "title": "Google Cloud Status Dashboard"
+  }
+ ]
+}

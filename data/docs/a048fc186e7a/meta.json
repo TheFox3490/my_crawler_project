@@ -1,0 +1,53 @@
+{
+ "doc_id": "a048fc186e7a",
+ "url": "https://stackstatus.net/post/156407746074/outage-postmortem-january-24-2017",
+ "wayback_url": "http://web.archive.org/web/20170130231315/https://stackstatus.net/post/156407746074/outage-postmortem-january-24-2017",
+ "name": "Stack Exchange",
+ "title": null,
+ "description": "The primary SQL-Server triggered a bugcheck on the SQL Server process, causing the Stack Exchange sites to go into read only mode, and eventually a complete outage.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://stackstatus.net/post/156407746074/outage-postmortem-january-24-2017",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:50:31.574198+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 1962,
+  "title": "Stack Exchange Network Status — Outage Postmortem - January 24 2017"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20170130231315id_/https://stackstatus.net/post/156407746074/outage-postmortem-january-24-2017",
+   "final_url": "https://web.archive.org/web/20170130231315id_/https://stackstatus.net/post/156407746074/outage-postmortem-january-24-2017",
+   "status": 429,
+   "error": null,
+   "snapshot": "20170130231315",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://stackstatus.net/post/156407746074/outage-postmortem-january-24-2017",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 1962,
+   "title": "Stack Exchange Network Status — Outage Postmortem - January 24 2017"
+  }
+ ]
+}

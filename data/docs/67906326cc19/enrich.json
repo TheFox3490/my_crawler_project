@@ -1,0 +1,49 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is Homebrew's official security incident disclosure describing a leaked GitHub personal access token from Jenkins that could push to Homebrew repositories.",
+ "document_kind": "incident_report",
+ "company": "Homebrew",
+ "incident_date": "2018-07-31",
+ "title": "Leaked GitHub personal access token from Homebrew's Jenkins",
+ "short_description": "A GitHub personal access token with recently elevated scopes was leaked from Homebrew's Jenkins, giving access to git push on Homebrew/brew and Homebrew/homebrew-core. The credentials were revoked and repository protections hardened; GitHub verified no unauthorized pushes occurred and no packages were compromised.",
+ "symptoms": "A security researcher discovered a GitHub personal access token with recently elevated scopes leaked from Homebrew's Jenkins, granting git push access to Homebrew/brew and Homebrew/homebrew-core. It was reported via Hacker One. No pushes were found to have been performed with the token, no packages were compromised, and no user action was required.",
+ "root_cause": "A GitHub personal access token with recently elevated scopes was leaked from Homebrew's Jenkins, exposing the credential that allowed git push to several Homebrew repositories.",
+ "resolution": "Within a few hours the credentials were revoked, replaced and sanitised within Jenkins so they would not be revealed in future. Homebrew/brew and Homebrew/homebrew-core were updated so non-administrators cannot push directly to master, and most repositories in the Homebrew GitHub organisation were updated to require CI checks from a pull request before changes can reach master. GitHub Support was contacted and verified the token had not been used to perform any pushes during the period of elevated scopes.",
+ "lessons_learned": "Homebrew had already enabled 2FA and third-party application restrictions for the whole GitHub organisation (also recommended by the researcher). They enabled branch protection and required reviews on additional repositories, asked all maintainers to review/prune their personal access tokens and disable SMS fallback for 2FA. GPG signing for Homebrew/homebrew-core was considered but rejected non-unanimously by the leadership committee due to workflow concerns. They note that response was limited by lack of resources and call for more contributors, on-call volunteers and donations.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Authentication/Authorization",
+  "Configuration",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "GitHub",
+  "Jenkins",
+  "personal access token",
+  "HackerOne",
+  "2FA",
+  "GPG"
+ ],
+ "key_terms": [
+  "personal access token",
+  "elevated scopes",
+  "git push",
+  "Jenkins",
+  "Homebrew/brew",
+  "Homebrew/homebrew-core",
+  "Hacker One",
+  "HackerOne",
+  "2FA",
+  "branch protection",
+  "GitHub Support",
+  "master"
+ ],
+ "usage": {
+  "input_tokens": 1646,
+  "output_tokens": 1258
+ }
+}

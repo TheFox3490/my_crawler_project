@@ -1,0 +1,55 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is AWS's official post-event summary describing a concrete production outage in the AWS Lambda service on June 13, 2023, including root cause, timeline, impact, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Amazon (AWS)",
+ "incident_date": "2023-06-13",
+ "title": "AWS Lambda service event in Northern Virginia (US-EAST-1) — latent defect triggered by Lambda Frontend fleet scaling",
+ "short_description": "As the AWS Lambda Frontend fleet scaled in response to normal daily traffic growth in US-EAST-1, it crossed a capacity threshold never before reached within a single cell, triggering a latent software defect that caused Lambda Execution Environments to be allocated but never fully utilized. Lambda function invocations in the affected cell failed, cascading increased error rates and latencies into STS, AWS Sign-in, EKS, EventBridge, Connect, the AWS Management Console, and Support Center for several hours.",
+ "symptoms": "Starting 11:49 AM PDT, increased error rates and latencies for Lambda function invocations in US-EAST-1; async/streaming event sources saw growing event backlog. Cascading impact: Amazon STS elevated error rates with three distinct periods of impact; AWS Sign-in elevated errors for SAML federation due to throttles in STS (existing IAM sessions unaffected); EventBridge delivery latencies up to 801 seconds; EKS errors/latencies when provisioning new clusters (existing clusters unaffected); AWS Management Console showing 'AWS Management Console is currently unavailable' or '504 Time-out' error pages; Amazon Connect degraded contact handling (calls failed to connect, chats/tasks failed to initiate, agents had login issues); AWS Support Center degraded with call and chat functionality unavailable. Only the affected Lambda cell was impacted; other cells were not.",
+ "root_cause": "A latent software defect in the Lambda Frontend that was triggered when the Frontend fleet, while adding compute capacity to handle an increase in normal daily service traffic, crossed a capacity threshold that had previously never been reached within a single cell. The defect caused Lambda Execution Environments to be successfully allocated for incoming requests but never fully utilized by the Lambda Frontend, so Lambda could not provision new Execution Environments for incoming requests. A contributing factor was a gap in the Lambda cellular architecture for scaling of the Lambda Frontend, which allowed a latent bug to cause impact as the affected cell scaled.",
+ "resolution": "Engineers identified the latent software defect and its impact on compute provisioning by 12:26 PM PDT. As an immediate mitigation, after confirming traffic levels had subsided, they initiated a scale down of the Lambda Frontend fleet to a level that no longer triggered the defect, and also disabled the scaling activities that triggered the event. New Lambda invocations began recovering by 1:30 PM PDT and synchronous invocations were fully recovered by 1:45 PM PDT; most dependent AWS services then recovered. Between 1:45 PM and 3:37 PM PDT Lambda processed the backlog of asynchronous events per customer-specified retry policies, and by 3:37 PM PDT all services dependent on Lambda were operating normally.",
+ "lessons_learned": "The latent bug was resolved and deployed to all Regions. AWS disabled the Lambda Frontend fleet scaling activities that triggered the event. The event uncovered a gap in Lambda's cellular architecture for scaling the Lambda Frontend, which allowed the latent bug to cause impact as a cell scaled; Lambda completed several action items to address the immediate cellular scaling concern and planned a larger effort later in 2023 to bound all cells to a well-tested size to avoid future unexpected scaling issues.",
+ "incident_categories": [
+  "Application",
+  "Capacity",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Serverless"
+ ],
+ "tech_stack": [
+  "AWS Lambda",
+  "Lambda Frontend",
+  "Lambda Invocation Manager",
+  "Lambda Execution Environments",
+  "Amazon STS",
+  "AWS Sign-in (SAML federation)",
+  "Amazon EKS",
+  "Amazon EventBridge",
+  "Amazon Connect",
+  "AWS Management Console",
+  "AWS Support Center",
+  "AWS IAM"
+ ],
+ "key_terms": [
+  "latent software defect",
+  "cellular architecture",
+  "Lambda Frontend fleet scaling",
+  "capacity threshold",
+  "Execution Environments allocated but not utilized",
+  "US-EAST-1",
+  "scale down mitigation",
+  "SAML federation throttles",
+  "801 seconds delivery latency",
+  "asynchronous event backlog",
+  "504 Time-out",
+  "cell"
+ ],
+ "usage": {
+  "input_tokens": 3748,
+  "output_tokens": 1771
+ }
+}

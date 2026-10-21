@@ -1,0 +1,57 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Microsoft's official incident report/update describing a concrete outage of Azure Storage Service caused by a bad configuration change, with root cause, impact, and timeline.",
+ "document_kind": "incident_report",
+ "company": "Microsoft",
+ "incident_date": "2014-11-19",
+ "title": "Azure Storage service interruption caused by a configuration change to Blob Front-Ends",
+ "short_description": "A performance configuration change deployed to Azure Storage Blob Front-Ends exposed a bug that sent the front ends into an infinite loop, leaving them unable to take traffic. Azure Storage and dependent services (VMs, Visual Studio Online, Websites, Search) were intermittently unavailable across multiple regions until the change was reverted and the front ends restarted.",
+ "symptoms": "Azure Storage blob, table and queue timeouts or connectivity issues; reduced capacity across services depending on Azure Storage (Virtual Machines, Visual Studio Online, Websites, Search and other Microsoft services); IaaS VM customers unable to connect to their VMs via RDP or SSH; Service Health Dashboard and Management Portal impacted and unable to provide timely updates for ~first three hours; downstream support tools limited customers' ability to create new support cases. Outage window 11/19/2014 00:51 UTC to 11:45 UTC, with intermittent issues continuing for a subset of customers after.",
+ "root_cause": "A bug in the Blob Front-Ends exposed by a configuration change introduced as part of an Azure Storage performance update (aimed at improving performance and reducing CPU footprint of Azure Table Front-Ends). The change had been flighted on Table Front-Ends for weeks but caused Blob Front-Ends to enter an infinite loop so they could not take traffic. Contributing factor: the update was pushed across most regions in a short period of time due to an operational error, instead of following the standard protocol of applying production changes in incremental batches.",
+ "resolution": "The configuration change was rolled back promptly, but the Blob Front-Ends had entered an infinite loop triggered by the update and could not refresh configuration without a restart, so storage front ends had to be restarted to fully undo the update. Once mitigation steps were validated and deployed, most customers saw availability improvement across regions by 11/19/2014 11:45 AM UTC; final recovery for a subset of customers completed and the incident resolved by 11/22/2014.",
+ "lessons_learned": "Microsoft committed to improving the Azure platform and processes to prevent such incidents, would produce an RCA, and would incorporate customer feedback about incident communications into future planning.",
+ "incident_categories": [
+  "Configuration",
+  "Application",
+  "Deployment",
+  "Capacity",
+  "Human Error/Operational",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Azure Storage",
+  "Azure Blob Front-Ends",
+  "Azure Table Front-Ends",
+  "Azure Virtual Machines (IaaS)",
+  "Visual Studio Online",
+  "Azure Websites",
+  "Azure Search",
+  "Service Health Dashboard",
+  "Management Portal",
+  "Remote Desktop Protocol (RDP)",
+  "SSH"
+ ],
+ "key_terms": [
+  "infinite loop",
+  "Blob Front-Ends",
+  "configuration change",
+  "flighting",
+  "incremental batches",
+  "storage blob",
+  "table",
+  "queue",
+  "performance update",
+  "front end restart",
+  "affected regions",
+  "RCA"
+ ],
+ "usage": {
+  "input_tokens": 2392,
+  "output_tokens": 944
+ }
+}

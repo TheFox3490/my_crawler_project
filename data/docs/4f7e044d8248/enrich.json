@@ -1,0 +1,57 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is an AWS official postmortem describing a concrete service disruption with a stated root cause, timeline, and resolution.",
+ "document_kind": "postmortem",
+ "company": "Amazon (AWS)",
+ "incident_date": "2024-07-30",
+ "title": "Amazon Kinesis Data Streams cell management system failure in US-EAST-1",
+ "short_description": "An internal Kinesis Data Streams cell in US-EAST-1 that had been migrated to a new architecture had an unusually high number of very low-throughput shards. The cell management system distributed these shards unevenly, producing abnormally large host status messages that it misread as host failures, triggering a shard redistribution storm that overloaded the secure-connection provisioning subsystem and degraded Kinesis traffic processing.",
+ "symptoms": "From 2:45 PM PDT to 9:37 PM PDT on July 30, 2024, requests to the impacted Kinesis cell experienced elevated latency and error rates. Downstream services were impacted: CloudWatch Logs (delayed log processing backlog that completed by 5:50 AM July 31), Amazon Data Firehose (PutRecord/PutRecordBatch failures, delivery and stream creation/deletion latency, no data loss), S3 event delivery delays (backlog completed 2:38 AM August 1), ECS tasks using awslogs driver in blocking mode being blocked and failing health checks, Lambda missing CloudWatch Logs and elevated function errors/invocation logging gaps, API Gateway logging failures and elevated errors, Redshift JDBC/ODBC/Python and Query Editor v2 connection issues, and MWAA/Glue elevated latencies and API failures. Other Kinesis cells in US-EAST-1 and other regions were unaffected.",
+ "root_cause": "One internal Kinesis Data Streams cell in US-EAST-1, recently upgraded to a new cellularized architecture with a cell management system, had a novel workload profile with a very large number of very low-throughput shards. A routine deployment in a single AZ (started 9:09 AM PDT) took hosts in and out of service; the cell management system, which balances work by throughput/I-O dimensions, failed to distribute the many low-throughput shards evenly, concentrating a huge number on a small number of hosts. Those hosts' periodic status messages became very large and were not transmitted/processed in time, delaying status processing for other hosts. The cell management system then incorrectly marked healthy hosts as unhealthy and began redistributing their shards, causing a shard redistribution spike that overloaded the component provisioning secure connections for Kinesis data plane subsystems, impairing Kinesis traffic processing.",
+ "resolution": "Engineers shed load by reducing incoming stream volume from less time-sensitive internal workloads at 4:25 PM PDT (error rates/latencies improved from 5:39 PM PDT), added capacity to the secure-connection provisioning subsystem (functional by 5:55 PM PDT), and at 6:04 PM PDT most requests were processing successfully. More capacity was added at 6:32 PM PDT, and by 7:21 PM PDT the vast majority of requests were normal, with full recovery by 9:37 PM PDT. Changes included increasing capacity to provision data plane connections, operationalizing load-shedding tooling, and changing connection limits.",
+ "lessons_learned": "Mitigation changes (increased connection provisioning capacity, load-shedding tooling, changed connection limits) were made permanent in US-EAST-1 and rolled out to all other AWS Regions with cells on the new Kinesis architecture to protect against a similar event, while further updates are made to the cell management system to better manage the workload that triggered the issue.",
+ "incident_categories": [
+  "Application",
+  "Configuration",
+  "Deployment",
+  "Capacity",
+  "Performance/Latency",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Message Broker/Queue"
+ ],
+ "tech_stack": [
+  "Amazon Kinesis Data Streams",
+  "CloudWatch Logs",
+  "Amazon Data Firehose",
+  "Amazon S3 event notifications",
+  "Amazon Elastic Container Service (ECS)",
+  "AWS Fargate",
+  "AWS Lambda",
+  "Amazon Redshift",
+  "AWS Glue",
+  "API Gateway",
+  "Amazon Managed Workflows for Apache Airflow (MWAA)"
+ ],
+ "key_terms": [
+  "cell management system",
+  "low-throughput shards",
+  "shard redistribution storm",
+  "status message",
+  "secure connection provisioning",
+  "cellularized architecture",
+  "US-EAST-1",
+  "awslogs blocking mode",
+  "PutRecord/PutRecordBatch",
+  "Availability Zones",
+  "host health check",
+  "load shedding"
+ ],
+ "usage": {
+  "input_tokens": 3722,
+  "output_tokens": 1913
+ }
+}

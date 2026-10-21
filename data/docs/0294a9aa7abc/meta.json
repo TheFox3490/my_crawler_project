@@ -1,0 +1,39 @@
+{
+ "doc_id": "0294a9aa7abc",
+ "url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
+ "wayback_url": null,
+ "name": "Facebook",
+ "title": null,
+ "description": "Configuration changes to Facebook's backbone routers caused a global outage of all Facebook properties and internal tools.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:43:46.310175+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 6288,
+  "title": "More details about the October 4 outage - Engineering at Meta"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
+   "final_url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 6288,
+   "title": "More details about the October 4 outage - Engineering at Meta"
+  }
+ ]
+}

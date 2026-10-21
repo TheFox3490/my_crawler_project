@@ -1,0 +1,39 @@
+{
+ "doc_id": "88acb7765479",
+ "url": "https://status.discordapp.com/incidents/qk9cdgnqnhcn",
+ "wayback_url": null,
+ "name": "Discord",
+ "title": null,
+ "description": "\"At approximately 14:01, a Redis instance acting as the primary for a highly-available cluster used by Discord's API services was migrated automatically by Google’s Cloud Platform. This migration caused the node to incorrectly drop offline, forcing the cluster to rebalance and trigger known issues with the way Discord API instances handle Redis failover. After resolving this partial outage, unnoticed issues on other services caused a cascading failure through Discord’s real time system. These issues caused enough critical impact that Discord’s engineering team was forced to fully restart the service, reconnecting millions of clients over a period of 20 minutes.\"",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://discordstatus.com/incidents/qk9cdgnqnhcn",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:57.639378+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 8093,
+  "title": "Discord Status - Unavailable Guilds &amp; Connection Issues"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.discordapp.com/incidents/qk9cdgnqnhcn",
+   "final_url": "https://discordstatus.com/incidents/qk9cdgnqnhcn",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 8093,
+   "title": "Discord Status - Unavailable Guilds &amp; Connection Issues"
+  }
+ ]
+}

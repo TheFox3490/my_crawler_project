@@ -1,0 +1,39 @@
+{
+ "doc_id": "2b771632be9f",
+ "url": "https://status.cloud.google.com/incidents/mREMLwZFe3FuLLn3zfTw",
+ "wayback_url": null,
+ "name": "Google",
+ "title": null,
+ "description": "On 13 October 2022 23:30 US/Pacific, there was an unexpected increase of incoming and logging traffic combined with a bug in Google’s internal streaming RPC library that triggered a deadlock and caused the Write API Streaming frontend to be overloaded. And BigQuery Storage WriteAPI observed elevated error rates in the US Multi-Region for a period of 5 hours.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://status.cloud.google.com/incidents/mREMLwZFe3FuLLn3zfTw",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:45:04.945839+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 5844,
+  "title": "Incident details | Google Cloud Service Health"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.cloud.google.com/incidents/mREMLwZFe3FuLLn3zfTw",
+   "final_url": "https://status.cloud.google.com/incidents/mREMLwZFe3FuLLn3zfTw",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 5844,
+   "title": "Incident details | Google Cloud Service Health"
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is GitHub's official post-incident analysis describing a concrete 24h11m outage caused by an automated MySQL failover triggered by a 43-second network partition.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2018-10-21",
+ "title": "GitHub October 21 2018 MySQL cross-region failover outage",
+ "short_description": "A 43-second network partition during routine maintenance to replace failing 100G optical equipment split GitHub's US East Coast network hub from its primary US East Coast data center, causing Orchestrator (Raft-based) to fail MySQL clusters over to the US West Coast. Because the East Coast cluster held unpublished writes and the new West Coast primary was serving writes with added cross-country latency, GitHub ran in a degraded state for 24 hours and 11 minutes and performed hours of restoration work to preserve data integrity.",
+ "symptoms": "24 hours and 11 minutes of degraded service; information shown to users was out of date and inconsistent; GitHub was unable to serve webhook events or build and publish GitHub Pages sites for most of the incident; slow site load times for pages performing writes over a cross-country link; users seeing inconsistent data because read replicas were multiple hours delayed behind the primary; monitoring systems generated numerous fault alerts and many database cluster topologies appeared to contain only US West Coast servers.",
+ "root_cause": "Routine maintenance to replace failing 100G optical equipment at 22:52 UTC on October 21 caused a loss of connectivity between the US East Coast network hub and the primary US East Coast data center (restored in 43 seconds). During the partition, Orchestrator (which had been active in the primary data center) began leadership deselection per Raft consensus; the US West Coast and US East Coast public cloud Orchestrator nodes formed a quorum and failed clusters over to the US West Coast data center, directing write traffic there once connectivity returned. The East Coast database servers contained several seconds of writes not replicated to the West Coast due to cross-continent latency, and the West Coast cluster subsequently took ~40 minutes of new writes, making a safe fail-back impossible. Contributing factors: Orchestrator was configured to allow promotion of database primaries across regional boundaries, and applications in the East Coast could not cope with the additional cross-country round-trip latency, an emergent behavior not previously seen at this partition magnitude.",
+ "resolution": "GitHub chose to preserve data integrity over availability (fail-forward). Backups of all affected MySQL clusters were initiated from remote public cloud blob storage and restored; binary logs containing unreplicated East Coast writes were captured for later reconciliation. Replicas in both sites were synchronized, additional MySQL read replicas were provisioned in the US East Coast public cloud to spread read load, and at 11:12 UTC all database primaries were re-established in the US East Coast. Once replicas were in sync, GitHub failed over to the original topology at 16:24 UTC, then processed the backlog (~5 million hook events and 80,000 Pages builds; ~200,000 expired webhook payloads were dropped and TTLs were increased). At 23:03 UTC all pending webhooks and Pages builds were processed, system integrity confirmed, and status set to green.",
+ "lessons_learned": "Adjust Orchestrator configuration to prevent promotion of database primaries across regional boundaries, while keeping intra-region leader election. Accelerate migration to a new status reporting mechanism that reports per-component status rather than only green/yellow/red. Expanded a company-wide initiative to serve traffic active/active/active across multiple data centers with N+1 facility redundancy. Take a more proactive stance in testing assumptions to preserve historical context of trade-offs as the company grows. Institute a systemic practice of validating failure scenarios, including investment in fault injection and chaos engineering tooling. Improvement of public communication and time-to-repair estimates.",
+ "incident_categories": [
+  "Database",
+  "Network",
+  "Configuration",
+  "Performance/Latency",
+  "Data Integrity/Corruption",
+  "Capacity",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Bare-metal",
+  "Datacenter",
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "MySQL",
+  "Orchestrator",
+  "Raft",
+  "GitHub Pages",
+  "webhooks",
+  "100G optical equipment",
+  "public cloud blob storage",
+  "binary logs",
+  "read replicas"
+ ],
+ "key_terms": [
+  "network partition",
+  "Orchestrator",
+  "Raft consensus",
+  "4second connectivity loss",
+  "cross-region primary promotion",
+  "MySQL master failover",
+  "binary logs",
+  "replication lag",
+  "delayed replicas",
+  "webhook TTL",
+  "US East Coast data center",
+  "US West Coast"
+ ],
+ "usage": {
+  "input_tokens": 4568,
+  "output_tokens": 1834
+ }
+}

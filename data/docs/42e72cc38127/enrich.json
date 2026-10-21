@@ -1,0 +1,44 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is Google's own account of a concrete incident in which every search result was flagged with a malware warning due to a bad blacklist update.",
+ "document_kind": "postmortem",
+ "company": "Google",
+ "incident_date": "2009-01-31",
+ "title": "Google search flagged every result with \"This site may harm your computer\"",
+ "short_description": "During a periodic update of Google's malware/URL blacklist file, the URL '/' was mistakenly checked in as a value; because '/' expands to all URLs, every Google search result was labelled with the \"This site may harm your computer\" warning for roughly 40 minutes per user.",
+ "symptoms": "Between 6:30 a.m. and 7:25 a.m. PST on January 31, 2009, every Google search result was accompanied by the message \"This site may harm your computer\". Errors began appearing between 6:27 a.m. and 6:40 a.m. and disappeared between 7:10 and 7:25 a.m. due to staggered/rolling pushes, so the problem lasted approximately 40 minutes for any particular user. Site owners' pages were incorrectly labelled.",
+ "root_cause": "Human error. The URL of '/' was mistakenly checked in as a value in the URL blacklist file; since '/' expands to all URLs, the entire web was treated as malicious. The blacklist is maintained via manual and automated methods in coordination with the non-profit StopBadware.org, and the faulty update was pushed out in a staggered and rolling fashion.",
+ "resolution": "Google's on-call site reliability team found the problem quickly and reverted the blacklist file.",
+ "lessons_learned": "Google stated it would carefully investigate the incident and put more robust file checks in place to prevent it from happening again.",
+ "incident_categories": [
+  "Human Error/Operational",
+  "Configuration",
+  "Application",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Google Search",
+  "URL blacklist file",
+  "StopBadware.org"
+ ],
+ "key_terms": [
+  "This site may harm your computer",
+  "URL blacklist",
+  "'/' expands to all URLs",
+  "human error",
+  "badware/malware warning",
+  "file reverted",
+  "staggered rolling update",
+  "StopBadware.org",
+  "site reliability team"
+ ],
+ "usage": {
+  "input_tokens": 1910,
+  "output_tokens": 1027
+ }
+}

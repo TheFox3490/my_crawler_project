@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is OpenAI's own incident write-up describing a concrete outage with root cause, impact, mitigation and follow-ups.",
+ "document_kind": "postmortem",
+ "company": "OpenAI",
+ "incident_date": "2023-11-08",
+ "title": "OpenAI API and ChatGPT outage from routing node memory exhaustion (502/503 errors)",
+ "short_description": "Roughly 5:42AM–7:16AM PT on November 8th, most requests to OpenAI's API endpoints and ChatGPT failed with 502/503 errors. Routing layer nodes hit memory limits and failed readiness checks, and enough nodes became unavailable that remaining capacity could not serve incoming traffic and the service could not self-recover.",
+ "symptoms": "High error rates across the API and ChatGPT; a large portion of requests failed with 502 or 503 error codes across all models and API endpoints. Routing layer nodes hit memory limits and failed readiness checks, and eventually too many nodes were unavailable to serve the traffic.",
+ "root_cause": "The underlying issue causing chronic memory problems was that a new responseBuffer was continually allocated in a loop rather than being reused, causing garbage collection (GC) to fall behind, particularly under high request volume. This created memory pressure on the routing layer nodes, which hit memory limits and failed readiness checks. That morning there were dramatically more completions than any prior day, which was the tipping point. Contributing factors included configured memory limits that were not at an appropriate level, lack of rate limiting/load shedding controls, and the inability to enable auto scaling because adding capacity could negatively impact an upstream service.",
+ "resolution": "Mitigated by limiting incoming traffic, redeploying the service en masse, and then slowly ramping traffic back up. The responseBuffer fix (pre-allocating and reusing the buffer instead of allocating in a loop) was implemented, resulting in a 3X improvement in memory and CPU usage. Memory limits were adjusted to an appropriate level with significant headroom, a series of rate limit controls were implemented for more graceful load shedding, and the service's capacity was increased.",
+ "lessons_learned": "Planned follow-ups: implement alerting changes to catch the underlying memory behavior before it escalates into service issues, and configure auto scaling for this service now that the upstream constraint has been rectified (auto scaling had previously been impossible because adding capacity could negatively impact an upstream service).",
+ "incident_categories": [
+  "Application",
+  "Capacity",
+  "Configuration",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "routing layer nodes",
+  "responseBuffer",
+  "garbage collection (GC)",
+  "API endpoints",
+  "ChatGPT",
+  "completions",
+  "auto scaling",
+  "rate limiting / load shedding"
+ ],
+ "key_terms": [
+  "502",
+  "503",
+  "responseBuffer",
+  "GC pressure",
+  "memory limits",
+  "readiness checks",
+  "load shedding",
+  "rate limit controls",
+  "auto scaling",
+  "routing layer nodes",
+  "high error rates",
+  "completions traffic spike"
+ ],
+ "usage": {
+  "input_tokens": 1694,
+  "output_tokens": 1565
+ }
+}

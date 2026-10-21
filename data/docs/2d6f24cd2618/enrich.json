@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This RFC is a retrospective case study by BBN of a concrete, dated ARPANET outage (Oct 27, 1980), with symptoms, root cause, resolution and lessons learned.",
+ "document_kind": "postmortem",
+ "company": "Bolt Beranek and Newman Inc. (BBN), operator of the ARPANET",
+ "incident_date": "1980-10-27",
+ "title": "ARPANET network-wide outage caused by corrupted routing update sequence numbers from IMP 50",
+ "short_description": "A hardware malfunction (dropped bits) in IMP 50 corrupted the sequence numbers of routing updates, producing three updates with sequence numbers 8, 40 and 44 that each appeared \"later\" than another and cycled indefinitely through the network, exhausting IMP CPU and buffer resources. Buffer starvation blocked reception of HELLO/I-HEARD-YOU packets, IMPs declared their lines down, and the network was effectively unusable for several hours.",
+ "symptoms": "Virtually no IMP could communicate reliably with any other IMP; TIP-to-host connections returned \"net trouble\" and existing connections were broken. TIPs were up but their lines were down. Manually restarted IMPs worked briefly until reconnected to the net, then showed the same symptoms. Core dumps showed most/all IMP buffers holding routing updates, all from IMP 50, with sequence numbers 8, 40, 44 repeating in that order. A flood of phone calls reached the Network Control Center from around the country, and the outage lasted several hours (network appeared unusable).",
+ "root_cause": "A freakish hardware malfunction in IMP 50 (and bit-dropping in its neighbor IMP 29) corrupted bits, most likely turning update sequence number 44 into 40 and 8 on retransmissions that were recreated from tabled information. Packets are checksummed, but retransmitted updates are rebuilt from tables whose checksums are recomputed only at a slower frequency, so dropped bits \"fell between the cracks.\" By the definition of LATER, 44 is later than 40 (within 32), 40 is later than 8 (within 32), and 8 is later than 44 (difference greater than 32), forming a cycle so the three updates floated around the network indefinitely, consuming nearly all IMP CPU time and buffer space. Full buffers prevented acquisition of buffers for HELLO/I-HEARD-YOU messages, so the line up/down protocol failed and lines were declared down. The routing code itself ran correctly; the underlying problem was that a freakish hardware malfunction let a high-priority process run wild and devour resources.",
+ "resolution": "All IMPs were patched to disregard any updates from IMP 50 (which was already down). Broadcasting the patch normally takes minutes but took as much as 3-4 hours during the outage because the IMPs are unmanned and can only be controlled from the NCC via the network itself. This procedure was fully successful in bringing the network back up, with no damage other than the outage and no residual problems.",
+ "lessons_learned": "A simple conservative fix will be implemented: modify clause (a) of the definition of LATER so that \"<=\" becomes \"<\" (strictly less than). More generally, what is needed is a better means of detecting that a high-priority IMP process is consuming excessive resources despite safeguards, and automatically placing the IMP into its loader/dumper. A built-in software alarm system (if free of false alarms) could have enabled faster recovery and significantly reduced outage duration; restarting all IMPs simultaneously would have cleared the problem instantly. Next-generation \"C30 IMP\" hardware will detect and correct all single-bit errors and detect other bit errors, sending the IMP to its loader/dumper on uncorrectable errors. Current hardware parity checking had to be disabled (too many spurious errors, and parity errors halt machines rather than going to loader/dumper). An alarm/control system is a necessary adjunct to, not a replacement for, careful resource-distribution design.",
+ "incident_categories": [
+  "Network",
+  "Hardware",
+  "Data Integrity/Corruption",
+  "Capacity",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Bare-metal",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "ARPANET",
+  "IMP (Interface Message Processor)",
+  "TIP (Terminal Interface Processor)",
+  "New Routing Algorithm (flooding/updating protocol)",
+  "HELLO and I-HEARD-YOU messages",
+  "Network Control Center (NCC)",
+  "loader/dumper",
+  "C30 IMP"
+ ],
+ "key_terms": [
+  "routing update",
+  "sequence number",
+  "LATER definition",
+  "flooding/broadcast",
+  "checksum",
+  "IMP 50",
+  "HELLO/I-HEARD-YOU",
+  "loader/dumper",
+  "dropped bits",
+  "buffer exhaustion",
+  "6-bit sequence number",
+  "C30 IMP"
+ ],
+ "usage": {
+  "input_tokens": 5903,
+  "output_tokens": 3668
+ }
+}

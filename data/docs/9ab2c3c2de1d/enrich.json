@@ -1,0 +1,49 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a first-person postmortem of a concrete 85-minute Tarsnap service outage, with a detailed timeline, root cause, and lessons learned.",
+ "document_kind": "postmortem",
+ "company": "Tarsnap",
+ "incident_date": "2016-07-24",
+ "title": "Tarsnap service outage caused by runaway free-block log filling the filesystem",
+ "short_description": "A Tarsnap background job that records freed S3 blocks to a local log aborted and restarted repeatedly because of persistent Amazon S3 write failures, causing the log to grow unbounded. When the filesystem filled, other filesystem writes failed and the entire Tarsnap service shut down for 85 minutes until the log file was manually deleted.",
+ "symptoms": "Tarsnap service offline from approximately 2016-07-24 10:15:19 UTC to 2016-07-24 11:40:40 UTC (85 minutes). Archives in progress failed with \"too many network failures\"; no archives could be created or retrieved. Since mid-June, correlated timeout failures and retried S3 requests failing at roughly a 100x higher rate; after ~4.88 seconds S3 returned InternalError, and three consecutive such failures guaranteed all subsequent retries would fail. The free-block log grew unbounded, listing many blocks over a hundred times each, and filled the filesystem.",
+ "root_cause": "Undiagnosed change in Amazon S3 behaviour caused a roughly 100x increase in requests exhausting all permitted retries (internal InternalError after ~4.88 seconds, with consecutive failures guaranteeing further retries would fail). The background block-freeing job, which logs each freed block to disk, aborted and auto-restarted 142 times over a week, appending duplicate entries and growing its log without bound until the filesystem filled. Contributing factors: inappropriate handling of repeated S3 failures leading to runaway disk consumption, lack of internal monitoring (e.g. free disk space), and the operator sleeping through the first text and phone alerts.",
+ "resolution": "The operator SSH'd into the server, found the server code not running, consulted the error log, identified the runaway log file, deleted it (knowing it would be safely regenerated on the next block-freeing run), and restarted the server code. Monitoring showed normal operation at 2016-07-24 11:40:59 UTC. Affected users were credited with 2 days of storage costs.",
+ "lessons_learned": "1. The operator can apparently sleep through the phone ringing, so monitoring escalation assumed wrongly that the first alert would wake him. 2. External \"behave like a real user\" monitoring remains the gold standard, but better internal metrics (e.g. free filesystem space, which diminished over a week) could have alerted before the outage, though internal monitoring carries security tradeoffs in conveying data out of a high-security system. 3. Anomalous behaviour should be investigated even if believed harmless (the increased S3 PUT failures were noticed but not investigated). 4. Post-mortems can take much longer to write than anticipated. The \"something weird happened; shut down all the things\" failure mode worked as hoped, prioritising no data loss over availability.",
+ "incident_categories": [
+  "Application",
+  "Capacity",
+  "Third-party dependency",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Tarsnap",
+  "Amazon S3",
+  "local filesystem",
+  "SSH",
+  "Tarsnap monitoring system"
+ ],
+ "key_terms": [
+  "free-block log",
+  "runaway log file",
+  "filesystem full",
+  "S3 InternalError",
+  "retry exhaustion",
+  "too many network failures",
+  "background block-freeing job",
+  "85 minute outage",
+  "4.88 seconds",
+  "~100x increase in retried-request failures",
+  "correlated timeout failures",
+  "142 auto-restarts"
+ ],
+ "usage": {
+  "input_tokens": 2795,
+  "output_tokens": 1185
+ }
+}

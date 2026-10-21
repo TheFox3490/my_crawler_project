@@ -1,0 +1,42 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "Same-day status update describing a concrete DDoS attack on Basecamp's network and its impact.",
+ "document_kind": "status_update",
+ "company": "Basecamp (37signals)",
+ "incident_date": "2014-03-24",
+ "title": "Basecamp network hit by extortion DDoS attack",
+ "short_description": "Criminals attacked the Basecamp network with a distributed denial-of-service (DDoS) attack on the morning of March 24, 2014 and attempted to extort money to stop it. Basecamp refused and worked with its network providers to mitigate; the attack stopped about two hours after it began.",
+ "symptoms": "Basecamp and its other services were unreachable during the attack; a few lingering network quarantine issues remained after the attack stopped. No data was compromised. Duration was a ~100-minute/two-hour window.",
+ "root_cause": "Deliberate distributed denial-of-service (DDoS) attack carried out by a sophisticated criminal group attempting extortion. The same group had attacked other victims.",
+ "resolution": "Basecamp refused to pay and worked with its network providers to mitigate the attack the best they could; the attack suddenly stopped about two hours after it started. Basecamp remained on high alert, collaborating with other victims and law enforcement.",
+ "lessons_learned": "Kept customers informed via status.basecamp.com, Twitter, and an off-site Gist, and planned to use the same channels if attacked again. Basecamp said it would post a complete technical postmortem within 48 hours if the attack did not resume.",
+ "incident_categories": [
+  "Security/DDoS"
+ ],
+ "infrastructure": [
+  "Network Provider",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Basecamp",
+  "status.basecamp.com",
+  "Twitter",
+  "GitHub Gist",
+  "Cloudflare"
+ ],
+ "key_terms": [
+  "DDoS",
+  "distributed denial-of-service",
+  "extortion",
+  "network quarantine",
+  "100-minute window",
+  "network providers",
+  "high alert",
+  "law enforcement"
+ ],
+ "usage": {
+  "input_tokens": 2410,
+  "output_tokens": 1052
+ }
+}

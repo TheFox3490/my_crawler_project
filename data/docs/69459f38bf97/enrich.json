@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed first-party postmortem of a concrete outage at PythonAnywhere caused by an EBS storage volume failure, including timeline, root cause, resolution and follow-ups.",
+ "document_kind": "postmortem",
+ "company": "PythonAnywhere",
+ "incident_date": "2020-07-07",
+ "title": "EBS storage volume failure on file server livefile1 causing platform-wide outage",
+ "short_description": "At 16:06 UTC on 7 July 2020, an EBS storage volume with multiple component failures on the file server livefile1 became inaccessible, blocking file I/O. This took down PythonAnywhere's own site, all websites and tasks hosted on that volume, and later spread to other sites during a cluster-wide rolling reboot. No user data was lost, but the outage lasted hours.",
+ "symptoms": "Attempts to access files on livefile1 blocked and then timed out. PythonAnywhere's own site was unavailable or generating excessive errors from 16:06 to 18:53 UTC. Websites hosted on the affected volume were down from 16:06 to 19:46 UTC (some until 21:24 UTC); scheduled and always-on tasks did not run. Without the affected volume, sites could not be started or reloaded between 16:06 and 18:53, and users on unaffected volumes saw a brief ~5-minute outage (18:53-19:46) during the rolling reboot. After recovery, file access was slow because new snapshot-based volumes needed to 'warm up'; starting sites showed error pages until startup completed. Kernel-level errors in syslog and AWS storage IO blocking on livefile1.",
+ "root_cause": "An EBS storage volume suffered multiple component failures, meaning a complete redundant array of disks stopped working - an event AWS rates at 0.1%-0.2% annual failure rate (estimated ~once in 20 years per file server). This was the first level of PythonAnywhere's three-level redundancy (EBS > real-time DRBD backup servers > daily S3 snapshots) to fail and had never been seen in live, staging or development. Contributing factors: the existing recovery plan (promoting the backup server to primary) was outdated because file-to-backup syncs are now much slower (up to weeks), and the storage failure was misdiagnosed as a machine hardware problem for over an hour.",
+ "resolution": "After AWS confirmed the volume was unrecoverable at 19:19, PythonAnywhere rebuilt livefile1's storage from backup server snapshots: they took snapshots of the backup volumes, created new EBS volumes from them, attached them to livefile1, ran a full filesystem check, and resynced with the backup server (completed ~18:23). NFS mounts on client servers had timed out, so servers (starting with the one running PythonAnywhere's own site, rebooted 18:45) were rebooted, followed by a rolling reboot of the whole cluster completed at 19:46. New volumes were warmed up (fully by 23:50) and all sites were back up at 21:24.",
+ "lessons_learned": "Accept that storage will fail despite redundancy and focus on handling it more gracefully and faster. Two goals: (1) limit outage scope so a single file server failure only affects users stored on it (80% of users were on other servers yet the whole platform was affected) - e.g. by using fewer volumes per storage server, and avoiding RAID-on-RAID. (2) Speed up recovery, addressing four slow points: identifying the underlying cause (took until 17:18, over an hour; AWS took ~45 min with admin tools, so find a way using root access), rebuilding file-server volumes from backups (took ~1 hour of ad-hoc scripting; should be a fully tested script like 'python3 replace_file_server_storage_with_backups.py livefile1'), the rolling reboot (may be unnecessary if scope is limited), and warming up new volumes (dd pre-warm would take ~8 hours; consider starting the backup server with unwarmed snapshot volumes so storage warms on use).",
+ "incident_categories": [
+  "Hardware",
+  "Network",
+  "Performance/Latency",
+  "Human Error/Operational",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "AWS",
+  "EBS volumes",
+  "LVM",
+  "DRBD",
+  "NFS",
+  "S3",
+  "EBS snapshots"
+ ],
+ "key_terms": [
+  "livefile1",
+  "EBS volume failure",
+  "DRBD",
+  "LVM",
+  "NFS mounts timed out",
+  "EBS snapshot",
+  "volume warm-up",
+  "backup server promotion",
+  "rolling reboot",
+  "storage volume",
+  "filesystem check",
+  "S3 snapshots"
+ ],
+ "usage": {
+  "input_tokens": 5028,
+  "output_tokens": 2007
+ }
+}

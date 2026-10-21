@@ -1,0 +1,60 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's official postmortem describing a concrete 59-minute outage of R2 and dependent services caused by human error during abuse remediation.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2025-02-06",
+ "title": "Cloudflare R2 Gateway service disabled by human error during abuse remediation",
+ "short_description": "During a routine abuse remediation for a phishing site hosted on R2, an operator action inadvertently disabled the production R2 Gateway service (the HTTP frontend for the R2 S3 & REST APIs) instead of the specific endpoint/bucket, due to insufficient validation safeguards in admin tooling. This caused a 100% failure rate for all R2 operations and significant failures in dependent services (Stream, Images, Cache Reserve, Vectorize, Log Delivery, etc.) for 59 minutes, with no data loss on R2.",
+ "symptoms": "R2 observed a 100% failure rate for all operations against buckets and objects (uploads, downloads, metadata) from 08:14 to 09:13 UTC; R2 SLO dropped to near 0% and in-flight requests were terminated. Dependent services: Stream 100% operational failures; Images 100% upload/download failures (Image Delivery success dropped to 97%); Vectorize 75% of queries failed and 100% of insert/upsert/delete failed; Cache Reserve 100% operations failed causing increased origin requests (<0.049% of cacheable requests); Log Delivery delayed up to an hour with up to 4.5% data loss for non-R2 jobs and up to 13.6% for R2 jobs; Key Transparency Auditor 100% signature publish/read failures; Cache Purge API 1.8% 5xx increase and 10x increase in p90 latency; 0.002% of Workers & Pages deployments failed. Secondary window 09:13-09:36: 0.09% error rate increase for Durable Objects in North America as reconnecting clients spiked load on R2's metadata layer. Client reports of rapidly increasing HTTP 500s from all R2 APIs.",
+ "root_cause": "Human error plus a failure of multiple system-level controls (first and foremost) and operator training. During an abuse remediation for a phishing URL, the system allowed the operator to disable the R2 Gateway service instead of the specific endpoint/bucket associated with the report. A key control gap: abuse processing systems were not explicitly configured to identify and block disablement actions against internal accounts (dev/staging/prod), so the disablement was applied to a production service. The R2 production account was part of the new Organizations model but the abuse remediation engine lacked protections against acting on accounts within that organization. Recovery was further inhibited by the lack of direct controls to revert the product disablement action and the need to engage an operations team with lower-level access; the R2 Gateway then required a redeployment to rebuild its routing pipeline across the edge network.",
+ "resolution": "R2 on-call identified the cause at 08:42 UTC but could not use internal admin tooling to re-enable the service because the tooling itself depends on R2. An operations team with lower-level system access was engaged at 08:57 UTC to re-enable the R2 Gateway service, and the R2 team triggered a forced redeployment at 09:09 UTC. R2 recovered as the deployment rolled out at 09:10 UTC and availability returned to within SLO by 09:13 UTC (end of primary impact). The Durable Objects error rate recovered by 09:36 UTC, and the incident was closed at 10:29 UTC. Underlying storage was unaffected and no data was lost or corrupted.",
+ "lessons_learned": "Immediate steps to fix validation gaps in tooling. Actioned: deployed additional guardrails in the Admin API to prevent product disablement of services running in internal accounts; disabled product disablement actions in the abuse review UI. In-flight: changing how all internal accounts (staging, dev, production) are created so they are correctly provisioned into the correct organization with protection against standalone accounts; further restricting access to product disablement actions to a smaller group of senior operators; requiring two-party approval for ad-hoc product disablement actions; expanding abuse checks that prevent accidental blocking of internal hostnames to also prevent product disablement of products associated with an internal Cloudflare account; moving internal accounts to the new Organizations model. The key theme is defense-in-depth: removing reliance on training or process and building system-level guardrails to prevent operator errors and reduce the blast radius of any system- or human action that could disable a production service.",
+ "incident_categories": [
+  "Human Error/Operational",
+  "Configuration",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "CDN"
+ ],
+ "tech_stack": [
+  "Cloudflare R2",
+  "R2 Gateway service",
+  "Durable Objects",
+  "Cloudflare Stream",
+  "Cloudflare Images",
+  "Cache Reserve",
+  "Vectorize",
+  "Log Delivery",
+  "Cloudflare Workers",
+  "Pages",
+  "Cache Purge API",
+  "Key Transparency Auditor",
+  "Prometheus",
+  "S3 API",
+  "REST API",
+  "Admin API",
+  "Organizations model"
+ ],
+ "key_terms": [
+  "R2 Gateway service",
+  "abuse remediation",
+  "product disablement action",
+  "insufficient validation safeguards",
+  "phishing URL",
+  "HTTP 500",
+  "internal accounts",
+  "admin tooling",
+  "forced redeployment",
+  "Durable Objects metadata layer",
+  "blast radius",
+  "HTTP frontend"
+ ],
+ "usage": {
+  "input_tokens": 4210,
+  "output_tokens": 1613
+ }
+}

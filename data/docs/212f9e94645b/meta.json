@@ -1,0 +1,39 @@
+{
+ "doc_id": "212f9e94645b",
+ "url": "https://blog.cloudflare.com/cloudflare-incident-march-21-2025/",
+ "wayback_url": null,
+ "name": "Cloudflare",
+ "title": null,
+ "description": "During credential rotation, the R2 engineering team accidentally deployed new storage credentials to the default environment instead of production by omitting the --env production flag, causing the R2 Gateway to fail authentication once old credentials were removed.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://blog.cloudflare.com/cloudflare-incident-march-21-2025/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:43:44.930277+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 13774,
+  "title": "Cloudflare incident on March 21, 2025 | Cloudflare Blog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://blog.cloudflare.com/cloudflare-incident-march-21-2025/",
+   "final_url": "https://blog.cloudflare.com/cloudflare-incident-march-21-2025/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 13774,
+   "title": "Cloudflare incident on March 21, 2025 | Cloudflare Blog"
+  }
+ ]
+}

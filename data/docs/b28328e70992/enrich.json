@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Discord's own postmortem blog post describing a concrete ~50-minute authentication outage caused by a ScyllaDB cluster OS upgrade combined with hardware failure.",
+ "document_kind": "postmortem",
+ "company": "Discord",
+ "incident_date": "2022-11-06",
+ "title": "Discord authentication outage during ScyllaDB OS upgrade (scylla-authentication cluster)",
+ "short_description": "During a planned OS upgrade that took one zone of Discord's [scylla-authentication] ScyllaDB cluster offline, a degraded NVMe Local SSD on node scylla-authentication-b-2 (slow RAID rebuild, poor disk I/O) combined with low row cache hit rates and an application retry storm overloaded the cluster. The cluster lost quorum and could not serve authentication lookups, preventing users from logging in, connecting, reading or sending messages for roughly 50 minutes.",
+ "symptoms": "Discord availability (percentage of HTTP requests returning 200-level responses) immediately dropped to ~25% at 10:52 AM PST when connections drained from zone [c]; only ~50% of users could successfully use Discord as of 11:10 AM; authentication service timed out requests; the cluster was saturated with queries and exhibited high latency with load at 100% on some shards of all four nodes; Scylla reported errors connecting to nodes scylla-authentication-b-1 and scylla-authentication-b-2; a misleading error message in the auth service briefly misdirected the investigation; first alerts fired at 10:56 AM.",
+ "root_cause": "The OS upgrade procedure intentionally took zone [c] of [scylla-authentication] offline (detaching persistent disks and terminating instances), removing a third of the cluster's compute capacity and leaving no room for a second failure. Concurrently, one of the NVMe Local SSDs attached to [scylla-authentication-b-2] was degraded, shown by a much slower RAID rebuild, harming disk I/O on that instance. Contributing factors: the cluster was underprovisioned; the restart procedure did not verify that the recently restarted [b] nodes' row cache hit rate had reached a safe level before advancing zones (false confidence from the earlier 10-minute zonal downtime test); and the application's automatic retries on authentication server errors created a retry storm that further overloaded the Scylla cluster. This left the cluster overloaded and unable to complete quorum queries, causing an immediate SEV.",
+ "resolution": "The team shed load by disabling typing events and marking messages as read at 11:05 AM, restoring authentication for ~50% of users. They then raced the zone [c] RAID rebuild, which completed and brought the two [c] nodes back online at 11:41 AM; they immediately rolling-restarted the [b] nodes one at a time, and the system recovered at 11:43 AM with user activity returning to normal. Root fixes: expanding [scylla-authentication] by doubling it, rebuilding scylla-authentication-b-2 with new non-degraded disks, adding disk-degradation detection, and building an automated control plane for Scylla upgrades with cluster analysis. Longer term: exploring increased replication factor or a hot-standby cluster in another region, targeted for deployment within weeks.",
+ "lessons_learned": "Immediately doubled the [scylla-authentication] cluster size to add capacity and room for error (each node now takes half the requests); rebuilt scylla-authentication-b-2 with new, non-degraded disks; working on detecting subtle disk degradation that doesn't affect latency but threatens reliability; building a more automatic control plane for Scylla clusters with robust cluster analysis including cache hit rate; and exploring increased replication factor or a cross-region hot-standby cluster, since this small but critical cluster must be operated differently from much larger clusters. Goal is more redundancy in the auth cluster, with a solution deployed within weeks.",
+ "incident_categories": [
+  "Database",
+  "Hardware",
+  "Capacity",
+  "Performance/Latency",
+  "Human Error/Operational",
+  "Deployment"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "ScyllaDB",
+  "scylla-authentication cluster",
+  "Rust authentication service",
+  "NVMe Local SSD",
+  "RAID super-disk",
+  "persistent disks",
+  "Scylla row cache",
+  "hash ring",
+  "shard-per-core architecture"
+ ],
+ "key_terms": [
+  "scylla-authentication",
+  "scylla-authentication-b-2",
+  "RAID rebuild",
+  "degraded NVMe Local SSD",
+  "row cache hit rate",
+  "retry storm",
+  "quorum loss",
+  "zonal OS upgrade",
+  "zone [c] offline",
+  "45-minute recovery",
+  "shard-per-core",
+  "SEV"
+ ],
+ "usage": {
+  "input_tokens": 4030,
+  "output_tokens": 2282
+ }
+}

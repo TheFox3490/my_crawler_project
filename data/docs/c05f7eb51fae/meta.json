@@ -1,0 +1,39 @@
+{
+ "doc_id": "c05f7eb51fae",
+ "url": "https://www.epicgames.com/fortnite/en-US/news/postmortem-of-service-outage-at-3-4m-ccu",
+ "wayback_url": "https://web.archive.org/web/20220430011642/https://www.epicgames.com/fortnite/en-US/news/postmortem-of-service-outage-at-3-4m-ccu",
+ "name": "Epic Games",
+ "title": null,
+ "description": "Extreme load (a new peak of 3.4 million concurrent users) resulted in a mix of partial and total service disruptions.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20220430011642id_/https://www.epicgames.com/fortnite/en-US/news/postmortem-of-service-outage-at-3-4m-ccu",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20220430011642",
+ "fetched_at": "2026-10-21T17:49:57.604268+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 23859,
+  "title": "Postmortem of Service Outage at 3.4M CCU"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20220430011642id_/https://www.epicgames.com/fortnite/en-US/news/postmortem-of-service-outage-at-3-4m-ccu",
+   "final_url": "https://web.archive.org/web/20220430011642id_/https://www.epicgames.com/fortnite/en-US/news/postmortem-of-service-outage-at-3-4m-ccu",
+   "status": 200,
+   "error": null,
+   "snapshot": "20220430011642",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 23859,
+   "title": "Postmortem of Service Outage at 3.4M CCU"
+  }
+ ]
+}

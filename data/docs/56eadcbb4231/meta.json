@@ -1,0 +1,39 @@
+{
+ "doc_id": "56eadcbb4231",
+ "url": "https://aws.amazon.com/message/5467D2/",
+ "wayback_url": null,
+ "name": "Amazon",
+ "title": null,
+ "description": "A \"network disruption\" caused metadata services to experience load that caused response times to exceed timeout values, causing storage nodes to take themselves down. Nodes that took themselves down continued to retry, ensuring that load on metadata services couldn't decrease.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://aws.amazon.com/message/5467D2/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:41.073956+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 27974,
+  "title": "Summary of the Amazon DynamoDB Service Disruption and Related Impacts in the US-East Region"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://aws.amazon.com/message/5467D2/",
+   "final_url": "https://aws.amazon.com/message/5467D2/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 27974,
+   "title": "Summary of the Amazon DynamoDB Service Disruption and Related Impacts in the US-East Region"
+  }
+ ]
+}

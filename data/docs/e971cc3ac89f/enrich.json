@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed incident report of a concrete security breach where an attacker gained admin access to the Gentoo GitHub organization and pushed malicious commits.",
+ "document_kind": "incident_report",
+ "company": "Gentoo",
+ "incident_date": "2018-06-28",
+ "title": "Gentoo GitHub Organization compromise and malicious commits",
+ "short_description": "An unknown entity gained control of an admin account for the Gentoo GitHub Organization, removed all developer access, and pushed defaced and malicious commits (including \"rm -rf /\" payloads) into gentoo/gentoo, gentoo/musl and gentoo/systemd. Gentoo regained control via GitHub, reverted the bad commits, and restored the organization.",
+ "symptoms": "~5 days of GitHub being unavailable for Gentoo use; all developers removed from the organization (earliest removal email at 20:26); pull request CI down with only master tested; proxy-maint contributors impacted; all past pull requests disconnected and closed; malicious commits adding racist readme.md and \"rm -rf /\" to skel.ebuild and every ebuild; billing email changed twice; attacker attempted to wipe user content; over 700 legitimate commits still made during the incident.",
+ "root_cause": "The attacker gained access to the password of an organization administrator. Evidence collected suggests a password scheme where disclosure on one site made it easy to guess passwords for unrelated webpages. Logs indicated GitHub accounts were probed for vulnerable accounts from 2018-04-08 to 2018-06-27.",
+ "resolution": "Gentoo escalated to GitHub support (first abuse report 20:49, formal ticket 21:05); GitHub froze/hid the organization, provided audit logs and security recommendations, locked the suspected entry point, and reset the compromised account password. Gentoo identified the entry point account, removed its access from all Gentoo properties, restored the billing email, and force-pushed over the malicious commits to restore gentoo/gentoo (e6db0eb4->73b72409), gentoo/musl (e6db0eb4->60461ca1) and gentoo/systemd (c46d8bbf->bf0e0a4d). GitHub unlocked the organization on 2018-07-03.",
+ "lessons_learned": "Went well: quick response by Gentoo and GitHub; GitHub had an org-hiding function and provided audit logs; account access removed quickly once entry point was located. Went badly: unclear/undetailed initial communications; no guidance on verifying a clean tree or that malicious commits wouldn't execute; inconsistent update channels; GitHub failed to block git access so malicious commits were externally reachable; incomplete credential revocation procedures (some hosts missed); no backup of the Gentoo GitHub Organization details; systemd repo not mirrored from Gentoo. Action items: frequent offline GH settings backups; stream GH audit log into Gentoo infra; review/require 2FA for GitHub org (done); reduce number of GitHub owners; automate org via Terraform; retire inactive infra people; email notifications on org additions; validate infra retirement procedures; use local password managers; apply 2FA to Gentoo services; document incident communications plan (done); hardware-based 2FA sponsorship (done, NitroKey); publish password policy; mirror systemd and musl repos on git.gentoo.org; audit logins and logs for 90d; rotate credentials for compromised account (compromised account items complete).",
+ "incident_categories": [
+  "Security/DDoS",
+  "Authentication/Authorization",
+  "Third-party dependency",
+  "Configuration",
+  "Data Integrity/Corruption",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Third-party service",
+  "Cloud"
+ ],
+ "tech_stack": [
+  "GitHub",
+  "GitHub Organizations",
+  "gentoo/gentoo",
+  "gentoo/musl",
+  "gentoo/systemd",
+  "git.gentoo.org",
+  "git",
+  "2FA",
+  "NitroKey",
+  "Terraform"
+ ],
+ "key_terms": [
+  "GitHub organization compromise",
+  "admin account takeover",
+  "force-push",
+  "rm -rf / payload",
+  "skel.ebuild",
+  "configure script",
+  "commit e6db0eb4",
+  "commit 73b72409",
+  "credential revocation",
+  "audit logs",
+  "2FA",
+  "proxy-maint pull requests"
+ ],
+ "usage": {
+  "input_tokens": 4413,
+  "output_tokens": 1138
+ }
+}

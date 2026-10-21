@@ -1,0 +1,40 @@
+{
+ "doc_id": "467f1b6ca4da",
+ "url": "https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/",
+ "wayback_url": null,
+ "name": "Cloudflare",
+ "title": null,
+ "description": "Flexential Data Center Power Failure. This post outlines the events that caused this incident.",
+ "category": "Hardware/Power Failures",
+ "date_hint": null,
+ "sources": [
+  "danluu",
+  "jimmyl02"
+ ],
+ "secondary": false,
+ "final_url": "https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:21.542864+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 19850,
+  "title": "Post mortem on the Cloudflare Control Plane and Analytics Outage | Cloudflare Blog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/",
+   "final_url": "https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 19850,
+   "title": "Post mortem on the Cloudflare Control Plane and Analytics Outage | Cloudflare Blog"
+  }
+ ]
+}

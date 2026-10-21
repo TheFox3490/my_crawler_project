@@ -1,0 +1,46 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The post is a first-person incident report describing an accidental deletion of the production database and the recovery from a DigitalOcean backup.",
+ "document_kind": "incident_report",
+ "company": "Keepthescore.co",
+ "incident_date": "2020-10-17",
+ "title": "Engineers accidentally deleted the production database at Keepthescore.co",
+ "short_description": "During late-night coding, a database initialization function (database_model_create) intended for localhost was connected to the production PostgreSQL database and dropped all tables, wiping over 300,000 scoreboards. The site was restored from a DigitalOcean daily backup 30 minutes later, but 7 hours of data were permanently lost.",
+ "symptoms": "Over 300,000 scoreboards and associated data were instantly deleted; the production database tables (Game, Player, Round, Score, Order) were dropped. The website was taken into maintenance mode. All scoreboards created or scores added on 17th October 2020 between 15:47 CET and 23:21 CET (7 hours) were lost after recovery.",
+ "root_cause": "A function written to delete the local development database and recreate all tables from scratch (drop_tables/create_tables) was run against the production database. The function's host is hardcoded to localhost and development/production use different credentials, so how it connected to production is still being investigated. Contributing factor: a dangerous database-wiping function existed in the codebase.",
+ "resolution": "The website was put into maintenance mode and a DigitalOcean automatic daily backup was restored. Service went back online at around 11:15pm CET, 30 minutes after the disaster, with 7 hours of data unrecoverable. Root cause investigation was still ongoing at publication.",
+ "lessons_learned": "Keeping a function that deletes your database is too dangerous, and safety mechanisms cannot really be tested because testing means pointing a gun at production. Fast-restore backups are essential. They committed to figuring out what went wrong and ensuring this particular error does not happen again, while acknowledging 100% prevention is never guaranteed.",
+ "incident_categories": [
+  "Database",
+  "Human Error/Operational",
+  "Data Integrity/Corruption",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "DigitalOcean managed database",
+  "PostgreSQL",
+  "DigitalOcean backups",
+  "peewee (PostgresqlDatabase, drop_tables, create_tables)"
+ ],
+ "key_terms": [
+  "drop_tables",
+  "create_tables",
+  "PostgresqlDatabase",
+  "database_model_create",
+  "localhost hardcoded",
+  "production database deletion",
+  "DigitalOcean backup restore",
+  "maintenance mode",
+  "DevelopmentConfig.DB_DATABASE",
+  "Game/Player/Round/Score/Order tables"
+ ],
+ "usage": {
+  "input_tokens": 1973,
+  "output_tokens": 782
+ }
+}

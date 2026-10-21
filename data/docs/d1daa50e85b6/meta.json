@@ -1,0 +1,39 @@
+{
+ "doc_id": "d1daa50e85b6",
+ "url": "https://status.launchdarkly.com/incidents/yltrp45vtxm2",
+ "wayback_url": null,
+ "name": "Launchdarkly",
+ "title": null,
+ "description": "Rule attribute selector causing flag targeting web interface to crash.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://status.launchdarkly.com/incidents/yltrp45vtxm2",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:45:26.613209+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 1140,
+  "title": "LaunchDarkly Status - Rule attribute selector causing flag targeting web interface to crash"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.launchdarkly.com/incidents/yltrp45vtxm2",
+   "final_url": "https://status.launchdarkly.com/incidents/yltrp45vtxm2",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 1140,
+   "title": "LaunchDarkly Status - Rule attribute selector causing flag targeting web interface to crash"
+  }
+ ]
+}

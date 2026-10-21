@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is GitHub's official post-incident analysis of four concrete outages affecting its mysql1 database cluster in February 2020, detailing causes, timeline, and remediation.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2020-02-19",
+ "title": "GitHub mysql1 cluster: four ProxySQL failures over nine days (February 2020)",
+ "short_description": "GitHub's mysql1 database cluster suffered four distinct ProxySQL-related degradations across nine days (Feb 19-27, 2020), totaling 8h14m of degraded service, driven by unexpected database load variations and an unintended file-descriptor limit reduction (LimitNOFILE capped from 1073741824 to 65536) on ProxySQL nodes.",
+ "symptoms": "Total degraded service of 8 hours 14 minutes across four events. ProxySQL overloaded and could not consistently perform queries; stalled writes on the mysql1 cluster affecting GitHub.com services; cluster unavailability affecting all dependent services; active database connections crossing a critical threshold that kept the system in a degraded state even after remediation.",
+ "root_cause": "Unexpected variations in database load coupled with an unintended configuration issue introduced during scaling improvements, causing resource contention on the mysql1 cluster master. Contributing factors: a resource-intensive analytics query was inadvertently sent to the master instead of the read replica pool; a planned master promotion raised load and triggered a similar ProxySQL failure; and file descriptor limits on ProxySQL nodes were capped far below intended levels because a system-level limit of 1048576 caused the process manager to silently reduce LimitNOFILE from 1073741824 to 65536. A race condition between the process manager and service configurations slowed remediation.",
+ "resolution": "Remediation steps restored the system after the first two incidents; later incidents required crossing back below the connection threshold and raising the file limit to 1048576, hindered by a race condition between the process manager and service configurations. Longer-term: shipped data partitioning for the \"abilities\" table domain (moved data to a new cluster using Vitess vertical replication, moved reads then writes via vtgate), reducing master load by 20 percent and QPS by 15 percent; froze production deployments for three days to stabilize GitHub.com.",
+ "lessons_learned": "Need better system integration and performance testing at realistic load levels before production deployment; need improved observability and operational readiness around ProxySQL; require feature flags for code updates to disable problematic code dynamically; audit and lower reads from leader/master databases; complete in-flight functional partitioning of mysql1 (expected to cut writes by 60 percent and storage by 70 percent); refine noisy deployment dashboards; invest in additional data partitioning (12 schema domains identified); and adopt sharding (tenant partitioning) to scale horizontally.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Configuration",
+  "Performance/Latency",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "MySQL",
+  "ProxySQL",
+  "mysql1 database cluster",
+  "Vitess",
+  "vtgate",
+  "systemd (process manager)",
+  "abilities table",
+  "read replica pool"
+ ],
+ "key_terms": [
+  "ProxySQL",
+  "mysql1",
+  "LimitNOFILE",
+  "1073741824",
+  "65536",
+  "1048576",
+  "file descriptor limit",
+  "connection pooling",
+  "master promotion",
+  "stalled writes",
+  "Vitess vertical replication",
+  "vtgate"
+ ],
+ "usage": {
+  "input_tokens": 3014,
+  "output_tokens": 1468
+ }
+}

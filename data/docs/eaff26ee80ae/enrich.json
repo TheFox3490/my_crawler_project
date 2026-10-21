@@ -1,0 +1,47 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a first-person postmortem from Yeller's founder describing a concrete network-partition outage with timeline, impact, resolution and lessons learned.",
+ "document_kind": "postmortem",
+ "company": "Yeller",
+ "incident_date": "2014-07-29",
+ "title": "Yeller cluster network partition causes up to 6-7 hour exception processing delays, healed by rolling restart",
+ "short_description": "A planned datacenter network migration by Yeller's hosting provider caused three network partitions inside Yeller's cluster, delaying exception processing by up to 6-7 hours and disabling writes to the user/billing data store. The partition was only resolved by a careful rolling restart of the cluster for reasons that were never definitively determined.",
+ "symptoms": "After the hosting provider's planned maintenance (1100-1200 UTC), three separate partitions appeared in Yeller's internal networking. Processing delays affected exactly 42 exceptions, some taking up to 7 hours to appear for users, and some exceptions hit riak write timeouts requiring manual reprocessing by the founder. Customers could not sign up for new accounts, change/reset passwords, change billing data, or invite users because those actions require writes to the user/billing data store, whose write capacity was disabled by the partition. Yeller remained available for reads and (as far as could be determined) no exceptions were dropped. Total ~18-19 hours of delayed processing.",
+ "root_cause": "Planned maintenance by Yeller's hosting provider to move Yeller's servers onto newer network infrastructure led to three network partitions in Yeller's internal networking. The exact root cause was never determined: the founder suspected cached routes at some level (the IP addresses involved did not change), but the rolling restart that fixed the issue also wiped the corrupt machine state, making root cause analysis impossible.",
+ "resolution": "The founder restarted firewall software and took other mitigation steps, and the hosting provider investigated for about 17 hours (until 0804 UTC), then suggested restarting the cluster. A careful rolling restart of the cluster (to minimize customer impact) resolved the network partition at 0930 UTC. The 42 delayed exceptions that hit riak timeouts were manually reprocessed.",
+ "lessons_learned": "Improve outage communication: the founder posted only a few status updates during nearly 19 hours; plans to set recurring alarms to post scheduled updates even if there is no change, moved the status page to statuspage.io, connected it to an internal chat bot, and now displays system status at the bottom of every logged-in web UI page. Improve retry logic so a future partition doesn't require manual reprocessing of timing-out exception writes. In future outages, leave at least one bad-state machine running (removed from load balancers) so root cause can be determined. Positives: paging/monitoring detected the partition within seconds; confidence retained in the queueing/data storage software (no exceptions lost over 18 hours of a 4-way partition) and in Datomic (reads stayed available despite the partition).",
+ "incident_categories": [
+  "Network",
+  "Third-party dependency",
+  "Database",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Third-party service",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "Riak",
+  "Datomic",
+  "statuspage.io",
+  "Yeller"
+ ],
+ "key_terms": [
+  "network partition",
+  "rolling restart",
+  "cached routes",
+  "riak write timeouts",
+  "exception processing delays",
+  "4 way network partition",
+  "user/billing data store writes disabled",
+  "statuspage.io",
+  "firewall software restart",
+  "load balancers"
+ ],
+ "usage": {
+  "input_tokens": 2437,
+  "output_tokens": 1540
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "A detailed CircleCI incident report describing a two-week series of workflow-delay outages caused by MongoDB replica set degradation and a JVM upgrade.",
+ "document_kind": "incident_report",
+ "company": "CircleCI",
+ "incident_date": "2019-03-26",
+ "title": "CircleCI workflow delay incidents (March 26 - April 10, 2019) caused by MongoDB replica set degradation",
+ "short_description": "Between March 26 and April 10, 2019, CircleCI suffered repeated instability as slow queries and stalls on the MongoDB replica sets backing the build/jobs queue caused workflows and jobs to back up and public/private APIs to degrade. Concurrently, a JVM minor-version upgrade enabled Docker-awareness by default, silently shrinking thread and connection pools and masking the underlying MongoDB capacity problem.",
+ "symptoms": "Delays in workflow processing and job starts; jobs and workflows unable to move through the system; degradation and unavailability of public and private APIs; deployed API service containers crashing with Out of Memory errors; two read-only MongoDB replicas unresponsive (one ~10 minutes, the other ~42 minutes) while accepting requests but not responding; primary MongoDB experiencing total saturation and complete stalls; queues backing up (backlog taking nearly an hour to drain); later appearance of \"application evicted pages\" and decreased free memory on the primary.",
+ "root_cause": "Slow queries and stalls across the MongoDB replica sets storing centralized data. Services re-declared every MongoDB index on startup (idempotent but done ~100 times per deploy across a large fleet); checking an existing index requires a database-level lock that, even if briefly held, caused significant contention. These index-creation instructions starved the WiredTiger storage backend \"tickets\" (default 128 read and 128 write), so primaries and replicas frequently exhausted usable tickets, blocking new commands and queries. Contributing factor: a concurrent JVM minor-version upgrade that enabled Docker-awareness by default and inadvertently reduced thread and connection pools for most services, constraining throughput and masking the MongoDB capacity problem. Later, TCMalloc-related memory management issues (failed cache evictions, evicted pages) also correlated with primary degradation.",
+ "resolution": "Scaled up production services and number of service instances; disabled Docker detection and tuned thread/connection pools (achieving a 40% increase in threads per service instance); restarted non-responsive services and drained queues; restarted unresponsive read-only replicas; increased MongoDB hardware capacity (memory, disk, local SSD-backed volume attempt); removed the unnecessary index creation; applied MongoDB-recommended TCMalloc tunings (tcmallocEnableMarkThreadIdle=false, TCMALLOC_AGGRESSIVE_DECOMMIT=y); failed over to a secondary instance on April 10, which immediately processed twice as many operations. Platform was reported stable for two weeks following.",
+ "lessons_learned": "Tickets alone could not explain the performance challenges, though ticket degradation correlated with incidents. Learned that ensuring an existing index is not a cheap noop, and removed unnecessary index creation. Added support into the Datadog Agent to monitor the tcmalloc.spinlock_total_delay_ns MongoDB stat (correlates with time blocked on memory requests). Increasing metrics and observability (Honeycomb.io, Datadog) to detect failure before it is customer-visible. Performing failover to a healthy host and restarting slow MongoDB processes (ideally during low-traffic hours). Added a team focused on MongoDB cluster reliability and usage patterns; planning a minor version upgrade of MongoDB replica sets; continuing application-level data access/storage refactoring and optimizations (e.g., eliminating unnecessary operations, pulling subsets of fields).",
+ "incident_categories": [
+  "Database",
+  "Performance/Latency",
+  "Configuration",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "MongoDB",
+  "WiredTiger",
+  "JVM",
+  "Docker",
+  "TCMalloc",
+  "Datadog",
+  "Honeycomb.io",
+  "SSD-backed volume"
+ ],
+ "key_terms": [
+  "MongoDB replica sets",
+  "WiredTiger tickets",
+  "index declaration",
+  "database level lock",
+  "tcmalloc.spinlock_total_delay_ns",
+  "tcmallocEnableMarkThreadIdle",
+  "TCMALLOC_AGGRESSIVE_DECOMMIT",
+  "application evicted pages",
+  "Out of Memory errors",
+  "JVM thread pools",
+  "Docker-awareness",
+  "MongoDB failover"
+ ],
+ "usage": {
+  "input_tokens": 3519,
+  "output_tokens": 2261
+ }
+}

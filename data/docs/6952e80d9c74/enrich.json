@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Datadog's official postmortem of the March 8, 2023 multi-region outage caused by a systemd auto-update breaking Cilium routing.",
+ "document_kind": "postmortem",
+ "company": "Datadog",
+ "incident_date": "2023-03-08",
+ "title": "Datadog multi-region outage from systemd security update deleting Cilium network routes",
+ "short_description": "An automatic systemd security update applied to a number of VMs triggered a latent network-stack bug on Ubuntu 22.04 (systemd v249) causing systemd-networkd to forcibly delete the routes managed by the Cilium CNI plugin. This took tens of thousands of nodes offline across the US1, EU1, US3, US4 and US5 regions, disrupting all Datadog services, monitors and data ingestion.",
+ "symptoms": "Starting March 8, 2023, 06:03 UTC, users could not access the platform or services via browser or APIs; monitors were unavailable and not alerting; data ingestion for various services was impacted. Tens of thousands of nodes went offline between 06:00 and 07:00 UTC across five regions spanning dozens of availability zones and three cloud providers. Recovery was complicated by a thundering herd hitting cloud provider regional rate limits.",
+ "root_cause": "On March 8, 2023, 06:00 UTC a security update to systemd was automatically applied to a number of VMs, causing a latent adverse interaction in the network stack (on Ubuntu 22.04 via systemd v249) to manifest when systemd-networkd restarted. systemd-networkd forcibly deleted the routes managed by the Cilium CNI plugin used for inter-container communication, taking the affected nodes offline. Aggravating factors: the base OS image had a legacy security update channel enabled causing the update to apply automatically; the default auto-update window of 06:00–07:00 UTC caused it to hit multiple uncoupled regions simultaneously; no fresh or rebooted node reproduces it because systemd-networkd normally starts before CNI routing rules are installed.",
+ "resolution": "Disabled the legacy security update channel across all affected regions and changed systemd-networkd configuration so it leaves the routing table unchanged upon restart; audited infrastructure for similar legacy update channels. Recovery was sequenced by magnitude of compute loss: first recover enough compute capacity per region (working with cloud providers to scale higher than normal), then recover each service in parallel, prioritizing live data processing before historical data. Rebooted affected nodes where cloud auto-scaling left them unhealthy, recovered regional control planes before individual Kubernetes clusters, brought all services operational across all regions on March 9, 2023 08:58 UTC, and fully resolved March 10, 2023 06:25 UTC after backfilling historical data.",
+ "lessons_learned": "First global incident despite region-autonomous design; failed to imagine how autonomous regions could remain indirectly related. Will re-examine the tradeoff between statically sharded versus quorum-based data stores given that share-nothing stores handle massive failures better. Will use the observed level of infrastructure disruption in chaos tests to prove the platform can operate in degraded conditions without being completely down. Will prioritize giving customers guidance on which services/data are available in degraded mode and how to access them. Recognizes inadequacy of the status page to communicate nuanced per-product status and will devise real-time detailed product status communication.",
+ "incident_categories": [
+  "Configuration",
+  "Network",
+  "Deployment",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Kubernetes",
+  "Cloud",
+  "Network Provider",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "systemd",
+  "systemd-networkd",
+  "systemd v249",
+  "Ubuntu 22.04",
+  "Cilium",
+  "Kubernetes",
+  "Container Network Interface (CNI)"
+ ],
+ "key_terms": [
+  "systemd security update",
+  "automatic upgrade",
+  "systemd-networkd route deletion",
+  "Cilium CNI routes",
+  "Ubuntu 22.04 systemd v249",
+  "legacy security update channel",
+  "blue/green node replacement",
+  "tens of thousands of nodes",
+  "thundering herd regional rate limits",
+  "quorum vs statically sharded datastores"
+ ],
+ "usage": {
+  "input_tokens": 3554,
+  "output_tokens": 1207
+ }
+}

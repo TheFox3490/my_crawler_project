@@ -1,0 +1,57 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "A first-person CEO account of three concrete cryptocurrency thefts at ShapeShift caused by a rogue insider who also sold server access to an external hacker.",
+ "document_kind": "postmortem",
+ "company": "ShapeShift",
+ "incident_date": "2016-03-14",
+ "title": "Insider theft of 315 BTC and two follow-on hacks at ShapeShift (Sabotage at ShapeShift)",
+ "short_description": "ShapeShift's head of IT/devops (\"Bob\") stole 315 BTC (~$130,000) from the hot wallet on March 14, then deleted his SSH keys and fled. He later sold ShapeShift source code, core server IP, an SSH key and RDP access to an outside hacker (\"Rovion\"), enabling two further hacks on April 7 and April 9 that drained Bitcoin, Ethereum and Litecoin from brand-new CloudCo and HostCo infrastructure, totaling nearly $200,000.",
+ "symptoms": "On March 14, 315 BTC missing from the hot wallet, sent to address 1LchKFYxkugq3EPMoJJp5cvUyTyPMu1qBR; two SSH keys belonging to Bob had logged into the breached server over the VPN an hour before the theft and logged off two minutes after; Bob's submitted key fingerprint appeared brand new in no logs and he deleted two SSH keys in front of engineers. On April 7, Ethereum, Bitcoin and Litecoin left hot wallets on new, not-yet-public CloudCo infrastructure; logs wiped. On April 9 (Saturday) Bitcoin and Ethereum taken from HostCo hot wallets within ~24 hours of going live. Nearly $200,000 total stolen; no customer funds or data ever at risk.",
+ "root_cause": "A trusted insider (head of security/infrastructure, \"Bob\") with legitimate server and VPN access stole 315 BTC from the hot wallet, deleted the two SSH keys used, and left. He then sold access to an outside hacker (\"Rovion\") for 50 BTC: ShapeShift core source code, core server IP address, a working SSH private key, internal router/forwarding info and an RDP client he had installed on a coworker's (Greg's) machine. That RDP access let the hacker witness and use newly created SSH keys on the rebuilt CloudCo and HostCo environments. Contributing factors: excessive hot-wallet balances from manual rebalancing during a volume surge, weak/incomplete logging (logs were wiped and had to be recovered from 'empty' disk space), unrotated keys, and personal workstations not being scrapped after the rogue employee's departure. The theft tool was a program written in Go, filename 'udevd-bridge', with dates altered and an innocuous name, installed on a coin-handling server.",
+ "resolution": "Keys were changed, vulnerable keys and infrastructure locked down, and the platform rebuilt on wholly new environments (CloudCo, then HostCo). Forensic investigator Michael Perklin (Ledger Labs) was brought in; the malware 'udevd-bridge' was found on both CloudCo and HostCo servers and deleted logs recovered from 'empty' block disk space. Erik Voorhees paid the hacker 2 BTC plus exchanges to obtain information, recovering 1500 ETH via cooperating exchanges. Civil and criminal proceedings (a Class 3 Felony, 4-12 years) were filed against Bob, who fled to Florida.",
+ "lessons_learned": "Bring in 3rd-party professional security/forensic help very early; don't secure significant assets with sub-standard methods as you grow. Improve logging (logs were wiped and nearly proved fruitless). Reduce hot-wallet exposure and automate rebalancing. Scrap personal computers that were used while a departed employee had access. Build redundancy even in the face of disaster. Consumer protection by design (no accounts, no customer funds at risk) limited the impact.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Human Error/Operational",
+  "Authentication/Authorization"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Bitcoin",
+  "Ethereum",
+  "Litecoin",
+  "SSH",
+  "VPN",
+  "RDP",
+  "Go",
+  "Slack",
+  "blockchain.info",
+  "CloudCo",
+  "HostCo",
+  "Ledger Labs",
+  "coin daemons"
+ ],
+ "key_terms": [
+  "udevd-bridge",
+  "hot wallet",
+  "315 BTC",
+  "SSH key deletion",
+  "RDP backdoor",
+  "VPN breach",
+  "m0money@gmail.com",
+  "Rovion Vavilov",
+  "50 Bitcoin",
+  "1LchKFYxkugq3EPMoJJp5cvUyTyPMu1qBR",
+  "9c:3f:4b:ad:d6:43:ec:9a:55:de:b9:0b:d8:f5:0a:cb",
+  "insider theft"
+ ],
+ "usage": {
+  "input_tokens": 8792,
+  "output_tokens": 2659,
+  "billed_cost_rub": 0.3416103253134
+ }
+}

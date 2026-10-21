@@ -1,0 +1,57 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Honeycomb's detailed public postmortem of a concrete full-service outage with a diagnosed cause, timeline, and recovery actions.",
+ "document_kind": "postmortem",
+ "company": "Honeycomb",
+ "incident_date": "2023-07-25",
+ "title": "Honeycomb total outage caused by MySQL internal deadlock after Retriever cluster switch",
+ "short_description": "On July 25, 2023, Honeycomb suffered a total outage of all user-facing components from 1:40 p.m. to 2:48 p.m. UTC. After switching Retriever clusters, writes that keep the ingest schema cache warm silently stopped, driving a read storm that overloaded the main RDS MySQL database and triggered a rare internal deadlock, exhausting connections and crashing the system.",
+ "symptoms": "Total outage impacting all user-facing components from 1:40 p.m. to 2:48 p.m. UTC; no data could be processed or accessed and no new data could be ingested. Shepherd (ingest) internal SLO began slowly burning; the query engine cluster failed to write schema 'last received data' timestamps, undermining the ingest cache. Reads shot up (in purple) and overloaded the database; the database ran out of connections and services died. After recovery, incorrect data appeared in parts of the UI showing data freshness.",
+ "root_cause": "A deadlock in MySQL's internals, believed non-deterministic and more likely under high database load. After a routine switch between two Retriever clusters to avoid a subtle bug, the query engine cluster stopped writing schema timestamps, undermining the ingest cache and causing a surge of reads that overloaded the main MySQL database; a few normal writes seemingly triggered a rare race condition that locked thread after thread until operations piled up and connections ran out. A contributing implementation bug in the feature-flag logic meant hosts told to stop never retried even when the flag was switched back, requiring a full reboot, and this flaw was hidden because frequent deploys often ran in parallel with migrations and restarted hosts. Pausing deployments during the investigation further prevented accidental restarts that would have masked it.",
+ "resolution": "Set up circuit-breakers and denied all Shepherd traffic with a 5xx error to protect the database; failed over to a replica after the database host was hard-locked and could not be saved, bringing the database and dependent services back up; manually updated the 'last written' timestamp of all schemas seen in the last day to 'now' so the schema store reloaded and repopulated the cache; then removed the circuit-breaker to bring ingest back fully and restored full querying capacity after extra restarts for hosts that failed internal checks. The cluster migration was completed and all code able to disable writes behind the cache was removed.",
+ "lessons_learned": "Feature flags, frequent deploys, suspending deploys during incidents, and learnings from prior near-misses all technically contributed while being trusted safety practices. Honeycomb is exploring architectures to strengthen the cache, lower database contention during new-schema 'update' storms, and stabilize performance costs, plus instrumentation/experimentation to detect edge cases. They learned a database failover is fastest for unlikely lockups of this kind, and the specific failure mode is now drastically less likely since the migration finished and the write-disabling code was removed.",
+ "incident_categories": [
+  "Database",
+  "Application",
+  "Configuration",
+  "Deployment",
+  "Capacity",
+  "Performance/Latency",
+  "Human Error/Operational",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Honeycomb Retriever (storage and query engine)",
+  "Honeycomb Shepherd (ingest service)",
+  "MySQL",
+  "Amazon RDS",
+  "feature flags",
+  "schema cache",
+  "circuit-breakers",
+  "read replicas",
+  "SLO"
+ ],
+ "key_terms": [
+  "MySQL internal deadlock",
+  "rare race condition",
+  "Retriever cluster switch",
+  "Shepherd ingest SLO burn",
+  "schema cache",
+  "feature flag bug",
+  "host reboot required",
+  "connection saturation",
+  "database failover to replica",
+  "circuit-breaker 5xx",
+  "last written timestamp",
+  "RDS"
+ ],
+ "usage": {
+  "input_tokens": 3181,
+  "output_tokens": 1834
+ }
+}

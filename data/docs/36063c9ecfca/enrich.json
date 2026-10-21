@@ -1,0 +1,57 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed forensic postmortem by Ledger Labs describing three concrete cyber-attacks on ShapeShift's servers, their cause, and remediation.",
+ "document_kind": "postmortem",
+ "company": "ShapeShift (ShapeShift AG)",
+ "incident_date": "2016-04-09",
+ "title": "ShapeShift cyber-attacks: three server breaches driven by an insider selling credentials and a rootkit",
+ "short_description": "A former ShapeShift employee sold sensitive access information that let the attacker \"Rovion Vavilov\" breach ShapeShift's servers three times within about a month (2016-03-14, 2016-04-07, 2016-04-09), installing the /bin/udevd-bridge rootkit and wiping/overwriting auth.log. The lack of any logging beyond Ubuntu defaults and reused SSH keys left the attack vector largely unprovable.",
+ "symptoms": "Three separate breaches of infrastructure servers (Breach1 on 2016-03-14, Breach2 on 2016-04-07, Breach3 on 2016-04-09). The attacker installed a rootkit at /bin/udevd-bridge with a persistence config at /etc/init/udevd-bridge.conf, tampered with timestamps to look like system files, and used /sbin/start to launch it. The attacker learned the supposedly secret IP addresses of new infrastructures within hours of their creation (including despite firewall rules restricting access to ShapeShift HQ's static IP), reused a known employee's SSH session/VPN login (public key RSA fingerprint 9d:35:fd:6d:60:a8:6e:2e:56:f3:d0:ac:07:79:7f:cb) to reach Simpson, and sent coins from Breaches 1 and 2 to the same addresses. On Simpson, /var/log/auth.log was deleted (later recovered from unallocated space); on Lenny it was overwritten with NULL bytes, preventing recovery. An independent report showed ShapeShift's internal communications had been compromised. The attacker emailed Erik Voorhees a single \":)\" minutes after Breach3.",
+ "root_cause": "No single attack vector could be proven because the attacker destroyed evidence and the servers had no logging or auditing configured beyond Ubuntu's defaults. Investigation and the attacker's own account indicated the entry point was information purchased from a former employee, which included: the public/external IP address of ShapeShift HQ, the username/password and port of the HQ office router admin interface (allowing port remapping to internal machines), the internal IP of a ShapeShift employee's machine, details (username/password/port) of an AquaConnect installation on an employee's laptop set up by the prior employee before leaving on March 14, and an SSH key belonging to an employee that granted access to the Simpson server. Contributing factors: reused/departed-employee credentials and keys, poor secrecy handling of IPs and secrets, and missing logging and auditing.",
+ "resolution": "ShapeShift rebuilt its security under Ledger Labs guidance: replaced all computing hardware for staff with access to both infrastructures; replaced all communication channels (email, Slack, GitHub); generated new GPG and SSH keys protected by strong passwords; fully rebuilt the production environment on brand-new cloud computing accounts with different operating systems; created Ansible-based deployment scripts enforcing firewall rules before Internet connectivity; removed tools such as compilers from production; enabled enhanced logging with off-site log shipping; added additional firewall rules and a bastion server plus outbound firewall rules to block reverse shells and malware downloads; and created Employee and Infrastructure Security Policies requiring signature. ShapeShift's CCSS assessment initially resulted in Level 0 (Uncertified), with controls implemented toward Level 1 and beyond.",
+ "lessons_learned": "Recommended future enhancements: a multi-signature architecture (3-signature P2SH script with 2 online signing agents plus an offline recovery key) so no single compromised employee can move funds; deterministic keys to avoid key backups and reduce server communication; CCSS-compliant key backups stored in fire-/water-proof containers with tamper-evident seals and strong access controls; and a Data Sanitization Policy for end-of-life media. Also emphasized that logging/auditing must be enabled beyond defaults and that secrets, IPs and keys must be handled securely.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Human Error/Operational",
+  "Authentication/Authorization",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Ubuntu",
+  "SSH",
+  "VPN",
+  "udevd-bridge rootkit",
+  "AquaConnect",
+  "Ansible",
+  "GPG",
+  "Slack",
+  "GitHub",
+  "dd",
+  "netcat",
+  "bzip2",
+  "CCSS"
+ ],
+ "key_terms": [
+  "Rovion Vavilov",
+  "/bin/udevd-bridge rootkit",
+  "/etc/init/udevd-bridge.conf",
+  "/var/log/auth.log wiped",
+  "Reused SSH keys / RSA fingerprint",
+  "AquaConnect remote access",
+  "HQ office router admin interface",
+  "reverse shell",
+  "RAT on employee laptop",
+  "bastion server",
+  "multi-signature architecture",
+  "pool data"
+ ],
+ "usage": {
+  "input_tokens": 4911,
+  "output_tokens": 2443
+ }
+}

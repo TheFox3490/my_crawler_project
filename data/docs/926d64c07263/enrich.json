@@ -1,0 +1,45 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a Heroku status page for a concrete outage with observable symptoms, cause and resolution, describing a platform-wide incident on June 23.",
+ "document_kind": "status_update",
+ "company": "Heroku",
+ "incident_date": null,
+ "title": "Heroku platform outage after scheduled maintenance leaves dynos unable to start or restart (June 23)",
+ "short_description": "On June 23, from 18:14 to 19:43 UTC, a scheduled maintenance error left Heroku dynos unable to start or be restarted, causing elevated error rates across the platform. US customers could not scale, stop or restart dynos or route HTTP traffic, and all customers were unable to deploy while API and deployment services were locked down.",
+ "symptoms": "Elevated error rates across the platform, including H99 errors; dynos unable to start or be restarted; specific issue with starting/restarting PX dynos; US customers unable to scale, stop or restart dynos or route HTTP traffic; API and deployment services placed in lockdown and unavailable, blocking all deployments; slow recovery as affected software was restarted.",
+ "root_cause": "An issue arising from the scheduled maintenance earlier that morning: due to the scheduled maintenance, dynos were unable to start or be restarted, cascading into platform-wide elevated error rates. The document attributes the trigger to the scheduled maintenance rather than detailing the underlying defect.",
+ "resolution": "A fix was rolled out and affected software was restarted, bringing many dynos and applications back online; remaining dynos and anomalies were remediated. API access and deployment services were reopened, and error rates returned to normal. A separate issue with starting/restarting PX dynos was also addressed, after which the platform was monitored for further anomalies.",
+ "lessons_learned": "Heroku stated it would perform a retrospective and public follow-up as soon as possible.",
+ "incident_categories": [
+  "Configuration",
+  "Human Error/Operational",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Heroku",
+  "dynos",
+  "PX dynos",
+  "Heroku API",
+  "deployment services",
+  "HTTP routing"
+ ],
+ "key_terms": [
+  "H99",
+  "dyno",
+  "PX dyno",
+  "HTTP routing",
+  "API lockdown",
+  "deployment services",
+  "scheduled maintenance",
+  "error rates",
+  "18:14-19:43 UTC"
+ ],
+ "usage": {
+  "input_tokens": 1539,
+  "output_tokens": 1726
+ }
+}

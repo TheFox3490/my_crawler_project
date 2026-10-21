@@ -1,0 +1,49 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "A detailed external retelling (blog post) of Knight Capital's August 1, 2012 trading outage, describing a concrete technical failure, its cause, and its business impact.",
+ "document_kind": "external_analysis",
+ "company": "Knight Capital Group",
+ "incident_date": "2012-08-01",
+ "title": "Knight Capital SMARS deployment error triggers $460M loss in 45 minutes",
+ "short_description": "Knight Capital's SMARS order router had new Retail Liquidity Program (RLP) code deployed to only 7 of 8 servers; the eighth server kept outdated \"Power Peg\" code whose reactivated flag routed child orders without tracking parent-order fulfillment, flooding the market and causing a $460M loss that bankrupted the firm.",
+ "symptoms": "Starting at market open 9:30 AM ET, an avalanche of erroneous automated orders flooded the market; Knight executions made up more than 50% of trading volume in the first 45 minutes, driving some stocks up over 10% and others down. SMARS sent out 97 automated emails (from 8:01 AM) referencing \"Power Peg disabled\" that no one read. The firm processed 212 parent orders, sent millions of child orders, executed 4 million transactions across 154 stocks for more than 397 million shares, assumed ~$3.5B net long positions in 80 stocks and $3.15B net short in 74 stocks, and lost $460M in 45 minutes. There was no kill switch.",
+ "root_cause": "During a manual deployment (July 27–31, 2012) of new RLP code to eight SMARS servers, a technician failed to copy the new code to one server, and no second technician reviewed the deployment (no written procedures required review). That server retained old, unused \"Power Peg\" code (dead for 8 years) which repurposed an old flag; when activated, Power Peg routed child orders but no longer tracked cumulative shares against parent orders (tracking had been moved earlier in 2005), producing an endless order loop. Contributing factors: reliance on a manual, human-followed deployment process, no kill switch, and no documented incident-response procedures; attempting to fix it by uninstalling the working new code amplified the problem by activating Power Peg on all servers.",
+ "resolution": "The system was only stopped after 45 minutes of trading. Knight raised $400M from about a half-dozen investors within 48 hours to cover losses. Knight Capital Group was acquired by Getco LLC in December 2012; the merged company became KCG Holdings.",
+ "lessons_learned": "Deployments must be automated, repeatable, and as free from human error as possible; the engineers were not solely to blame—the process was inappropriate for the risk and prone to error. Continuous Delivery principles cited: releasing software should be a repeatable, reliable process, and you should automate as much as is reasonable. Configuration, deployment and test automation would have prevented the error.",
+ "incident_categories": [
+  "Deployment",
+  "Configuration",
+  "Human Error/Operational",
+  "Application"
+ ],
+ "infrastructure": [
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "SMARS",
+  "Power Peg",
+  "Retail Liquidity Program (RLP)",
+  "NYSE",
+  "NASDAQ",
+  "Knight Electronic Trading Group (ETG)"
+ ],
+ "key_terms": [
+  "SMARS",
+  "Power Peg",
+  "repurposed flag",
+  "Retail Liquidity Program",
+  "parent order",
+  "child order",
+  "kill switch",
+  "manual deployment",
+  "97 Power Peg disabled emails",
+  "212 parent orders",
+  "8 SMARS servers",
+  "$460 million loss"
+ ],
+ "usage": {
+  "input_tokens": 3002,
+  "output_tokens": 1254
+ }
+}

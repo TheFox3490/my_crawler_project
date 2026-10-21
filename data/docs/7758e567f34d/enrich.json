@@ -1,0 +1,55 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's own postmortem of a concrete BGP route leak that lasted 25 minutes and impacted Cloudflare and external networks.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2026-01-22",
+ "title": "BGP route leak from Cloudflare's Miami data center (January 22, 2026)",
+ "short_description": "An automated routing policy configuration error removed BOG04 prefix-list filters from BGP export policies on a single Cloudflare edge router in Miami, making the policies too permissive so that internal IPv6 prefixes were advertised to external peers and transit providers. The resulting route leak lasted 25 minutes, causing congestion, elevated loss and latency for Cloudflare traffic, and discarding of external networks' traffic.",
+ "symptoms": "Unintended BGP IPv6 advertisements from AS13335 in Miami to peers and providers; route leak lasting 25 minutes (20:25–20:50 UTC); congestion on Cloudflare backbone between Miami and Atlanta; elevated loss for some Cloudflare customer traffic; higher latency on those links; around 12 Gbps of non-downstream traffic discarded at peak by firewall filters designed to accept only Cloudflare/customer traffic; external parties' traffic funneled through Miami and affected.",
+ "root_cause": "An automated routing policy change intended to remove BGP announcements from Miami for the Bogotá (BOG04) data center was misapplied. Removing only the BOG04 prefix-list entries left the export policy statements too permissive: the \"route-type internal\" match in JunOS/JunOS EVO matches any non-external route type (including IBGP routes), so the term accepted and exported all internal IPv6 prefixes. This caused a mixture of RFC7908 Type 3 and Type 4 route leaks, violating valley-free routing by readvertising peer routes to peers and providers.",
+ "resolution": "At 20:50 UTC a network operator manually reverted the bad configuration change and paused automation for the router (impact stop). The triggering change was reverted from the code repository at 21:47 UTC; at 22:07 UTC operators confirmed automation was healthy to run again without the bug, and automation was unpaused on the Miami router at 22:40 UTC.",
+ "lessons_learned": "Patch the routing policy automation failure that caused the leak and mitigate similar failures immediately; add BGP community-based safeguards that explicitly reject routes received from providers and peers on external export policies; add automatic routing policy evaluation in CI/CD pipelines that detects empty or erroneous policy terms; improve early detection of network configuration issues and the negative effects of automated changes. More broadly: validate vendors' RFC9234 (BGP roles / Only-to-Customer attribute) implementation ahead of rollout, and encourage long-term adoption of RPKI ASPA to automatically reject routes with anomalous AS paths.",
+ "incident_categories": [
+  "Network",
+  "Configuration",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "BGP",
+  "IPv6",
+  "JunOS",
+  "JunOS EVO",
+  "HPE Juniper Networks",
+  "monocle",
+  "RIPE BGPlay",
+  "MRT files",
+  "AS13335",
+  "RFC7908",
+  "RFC9234",
+  "RPKI ASPA"
+ ],
+ "key_terms": [
+  "route leak",
+  "BGP export policy",
+  "prefix-list 6-BOG04-SITE-LOCAL",
+  "route-type internal",
+  "IBGP routes",
+  "AS path",
+  "valley-free routing",
+  "Type 3 and Type 4 route leaks (RFC7908)",
+  "Miami edge router",
+  "AS13335",
+  "only-to-customer (RFC9234)",
+  "automation policy platform"
+ ],
+ "usage": {
+  "input_tokens": 4800,
+  "output_tokens": 1157
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "doc_id": "1dcd82e1a196",
+ "url": "https://github.blog/news-insights/the-library/network-problems-last-friday/",
+ "wayback_url": null,
+ "name": "GitHub",
+ "title": null,
+ "description": "A misconfigured \"partial link failure\" detection feature on access switches caused redundant links to be wrongly disabled during testing, producing 18 minutes of hard downtime. The underlying day-long degradation turned out to be a vendor bug that prevented the new aggregation switches from learning a large fraction of MAC addresses, so most traffic was being flooded out every port and saturating uplinks.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://github.blog/news-insights/the-library/network-problems-last-friday/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:45:02.538922+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 11409,
+  "title": "Network problems last Friday - The GitHub Blog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://github.blog/news-insights/the-library/network-problems-last-friday/",
+   "final_url": "https://github.blog/news-insights/the-library/network-problems-last-friday/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 11409,
+   "title": "Network problems last Friday - The GitHub Blog"
+  }
+ ]
+}

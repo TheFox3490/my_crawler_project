@@ -1,0 +1,39 @@
+{
+ "doc_id": "d1306f74c28d",
+ "url": "https://resend.com/blog/incident-report-for-february-21-2024",
+ "wayback_url": null,
+ "name": "Resend Core Outage",
+ "title": "Resend Core Outage",
+ "description": "A failed database migration caused the production tables to be dropped. These were slowly recovered from backups during which the API was unavailable. The resolution was to increase database resources to increase the speed of recovery.",
+ "category": null,
+ "date_hint": "2024-02-21",
+ "sources": [
+  "jimmyl02"
+ ],
+ "secondary": false,
+ "final_url": "https://resend.com/blog/incident-report-for-february-21-2024",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:46:34.598534+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 3796,
+  "title": "Incident report for February 21st, 2024 · Resend"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://resend.com/blog/incident-report-for-february-21-2024",
+   "final_url": "https://resend.com/blog/incident-report-for-february-21-2024",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 3796,
+   "title": "Incident report for February 21st, 2024 · Resend"
+  }
+ ]
+}

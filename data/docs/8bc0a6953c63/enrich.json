@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is BrowserStack's own published report of a concrete security breach on 9 Nov 2014, with root cause, impact, resolution and prevention measures.",
+ "document_kind": "incident_report",
+ "company": "BrowserStack",
+ "incident_date": "2014-11-09",
+ "title": "BrowserStack security breach via unpatched Shellshock prototype machine (Nov 2014)",
+ "short_description": "An attacker gained unauthorized access to BrowserStack's AWS environment by exploiting the Shellshock vulnerability on an old, inactive prototype machine that lacked the patch. The machine held AWS API/secret keys, which the attacker used to create an IAM user, boot an instance, mount a production backup disk containing the database password, and partially copy a table of user data. BrowserStack took the service down, blocked the attacker IP, and partially retrieved data was limited to email IDs, hashed passwords and last tested URLs.",
+ "symptoms": "Unauthorized access to some users' registered email addresses; attacker sent a misleading email (falsely claiming shutdown) that reached fewer than 1% of users (~5,000). A database table copy operation locked the table, triggering monitoring alerts; logs showed an unrecognized IP that was immediately blocked. Service was temporarily taken down for several hours, inconveniencing users.",
+ "root_cause": "An old prototype machine (in use since before 2012, no longer actively used and therefore not patched) was penetrated via the Shellshock vulnerability. It still held the AWS API access key and secret key. Once the attacker obtained these keys he created an IAM user and key-pair, ran an instance in BrowserStack's AWS account, mounted a production component-service backup disk containing a config file with the database password, and whitelisted his IP on the database security group (AWS firewall). Contributing factors: inactive servers not stopped, unpatched software, and AWS keys left on a non-active machine.",
+ "resolution": "On receiving monitoring alerts, logs were checked, the attacker's unrecognized IP was identified and blocked, limiting the data retrieved. The service was temporarily taken down while each component was scrutinized. All existing AWS keys and passwords were revoked and regenerated. SSH, web server and AWS CloudTrail logs were reviewed, confirming via CloudTrail that no other services were compromised, no other machines booted, and AMIs/data stores were not copied. The attacker's IP and trace were retained for an official complaint to authorities.",
+ "lessons_learned": "All servers (active or not) must be patched with the latest security upgrades including Shellshock; inactive servers should be stopped and should not hold AWS keys. Communication could be improved (a complete picture rather than intermittent updates). Prevention measures: rotate/revoke all AWS keys and passwords, migrate all backups to encrypted backups and remove unencrypted ones, add checks/alerts on specified AWS actions, create and replace VM snapshots, evaluate VPC/VPN options, and conduct an external independent security audit.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Configuration",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Amazon Web Services (AWS)",
+  "AWS EC2",
+  "AWS IAM",
+  "AWS CloudTrail",
+  "Amazon SES",
+  "AWS security groups",
+  "VPC/VPN",
+  "VNC",
+  "SSH",
+  "bcrypt",
+  "Shellshock (Bash vulnerability)"
+ ],
+ "key_terms": [
+  "Shellshock vulnerability",
+  "unpatched prototype machine",
+  "AWS API access key and secret key",
+  "IAM user and key-pair",
+  "mounted backup disk",
+  "database password config file",
+  "database security group (AWS firewall)",
+  "table lock / monitoring alert",
+  "CloudTrail verification",
+  "bcrypt hashed passwords",
+  "VNC password 'nakula' (port 5901)",
+  "system user password 'c0stac0ff33'"
+ ],
+ "usage": {
+  "input_tokens": 3167,
+  "output_tokens": 2073
+ }
+}

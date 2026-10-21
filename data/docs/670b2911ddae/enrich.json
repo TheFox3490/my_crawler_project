@@ -1,0 +1,63 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Reddit's official engineering postmortem of a concrete production outage (the Pi-Day outage) with a detailed root cause, timeline, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Reddit",
+ "incident_date": "2023-03-14",
+ "title": "Reddit Pi-Day Outage: Kubernetes 1.24 Upgrade Breaks Calico Route Reflectors, Downing Legacy Cluster",
+ "short_description": "During a Kubernetes 1.23→1.24 upgrade of Reddit's critical legacy (Old Reddit) cluster on March 14, 2023, Calico route reflectors configured against the removed label `node-role.kubernetes.io/master` stopped peering, dropping all routes and bringing down workload networking. The resulting 314-minute site outage was resolved only by a full restore from backup.",
+ "symptoms": "Site came to a screeching halt ~2 minutes after the upgrade began (~19:00 UTC); 500 errors and a homepage with no posts for most user flows. The affected cluster fully lost all metrics (responders were flying blind), DNS broke for Consul (cross-environment dynamic DNS) and in-cluster records while public DNS still resolved. Pods took an extremely long time to start/stop, container images took minutes to pull (<100MB images over multi-gigabit links), Calico was unhealthy (calico-kube-controllers stuck in ContainerCreating, calico-typha pods would not restart), and the API server logged timeouts calling OPA admission controller webhooks. API server log volume jumped 5x at 19:04:49 UTC, and calico-node daemons began dropping routes to all nodes ~2 seconds before chaos. Total outage duration 314 minutes.",
+ "root_cause": "Proximate cause: Calico route reflector configuration used nodeSelector/peerSelector targeting the node label `node-role.kubernetes.io/master`. Kubernetes 1.24 removed references to \"master\" (terminology changed from \"master\" to \"control-plane\" in the 1.20 series), so after upgrading the reflectors matched no nodes and the cluster's routing mesh collapsed, dropping all routes for all nodes and killing workload networking. Contributing systemic cause: bespoke, inconsistent, undocumented clusters — the route reflector config had to be hand-edited via Calico's CLI (not the standard Kubernetes API), was committed nowhere, and the engineers who set it up had long since left, so no one knew it existed until an engineer recalled it during the postmortem. The nearly-EOL restore procedure predated the CRI-O switch and was written with Docker in mind, and the backup was taken on a different control plane node than the one used for restore, causing a hostname/TLS certificate mismatch.",
+ "resolution": "After ~2 hours of unsuccessful fix-forward attempts (restarting calico-typha, rolling-restarting the control plane, power-cycling all control plane components, deleting OPA webhook configs), the team chose to restore from backup — the only downgrade path, since Kubernetes has no supported downgrade procedure. They terminated all worker nodes (~20 minutes of API calls), then terminated two control plane nodes, downgraded components on the remaining one, restored the backup data to it, and launched new control plane nodes to join. Leftover issues: AWS capacity was exhausted for the control plane instance type, and new nodes initially failed to join because new TLS certificates had to be generated due to the backup/restore hostname mismatch. Traffic was brought back gradually at 1%→5%→10%→20%→35%→55%→80%→100% to avoid thundering-herd cache/scale problems, with touchy legacy services manually restarted. Outage ended after 314 minutes.",
+ "lessons_learned": "Make cluster upgrades safe. Unwind Reddit's inconsistent bespoke clusters into standardized, homogeneous infrastructure; codify everything possible into version control for consistent application and a clear historical record, and document exceptions in detail while evaluating replacements for them. Improve the backup/restore procedure (it was outdated, Docker-based, and untested on production) and keep it current. Add more pre-production clusters to test confidently instead of YOLO-ing to production, and build cluster-lifecycle tooling to make clusters replicable. \"Never waste a good crisis.\"",
+ "incident_categories": [
+  "Network",
+  "Configuration",
+  "Deployment",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Kubernetes",
+  "CDN",
+  "DNS"
+ ],
+ "tech_stack": [
+  "Kubernetes 1.23",
+  "Kubernetes 1.24",
+  "Calico",
+  "Calico route reflectors",
+  "calico-kube-controllers",
+  "calico-typha",
+  "calico-node",
+  "CRI-O",
+  "etcd",
+  "Consul",
+  "Open Policy Agent (OPA)",
+  "kubeadm",
+  "AWS EC2",
+  "Terraform",
+  "Docker",
+  "control plane",
+  "admission controller webhooks"
+ ],
+ "key_terms": [
+  "node-role.kubernetes.io/master",
+  "route reflectors",
+  "nodeSelector/peerSelector",
+  "Calico routes dropped",
+  "Kubernetes 1.23 to 1.24 upgrade",
+  "calico-node daemon",
+  "etcd TLS certificate hostname mismatch",
+  "restore from backup",
+  "consul DNS failure",
+  "CRI-O container stuck in ContainerCreating",
+  "OPA admission webhook timeouts",
+  "314-minute outage"
+ ],
+ "usage": {
+  "input_tokens": 6036,
+  "output_tokens": 2774
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a Google Cloud status page incident report describing a concrete networking outage with a stated root cause and customer impact.",
+ "document_kind": "status_update",
+ "company": "Google Cloud",
+ "incident_date": "2021-11-12",
+ "title": "Google Front End load balancing failure impacting multiple Google Cloud services in Europe",
+ "short_description": "Google's Front End (GFE) load balancing service experienced failures, degrading several downstream Google Cloud services primarily in Europe. A new infrastructure feature triggered a latent issue within internal network load balancer code.",
+ "symptoms": "Incident lasted 1 hour 44 minutes (00:30–02:14 US/Pacific), with the specific start noted as 00:36:24. Cloud Console users in Europe could not load the console or saw timeouts; Container Registry API inaccessible in europe-west1; Cloud Bigtable and Cloud Spanner returned UNAVAILABLE errors and latency for data and admin operations; Cloud Endpoints unavailable in europe-west1 and europe-west4; Firebase Messaging notification delivery issues in asia-southeast1; Cloud SQL probe creation request failures in europe-west1, europe-west4 and europe-west5; Cloud Eventarc unable to create triggers in europe-west1; App Engine traffic drop and elevated errors in europe-west1 and us-central1; Cloud Run increased HTTP 500s and authentication failures; Cloud Functions traffic drop; Cloud Monitoring UI affected. Customers experienced connectivity issues.",
+ "root_cause": "A new infrastructure feature triggered a latent issue within internal network load balancer code (Google Front End / GFE load balancing service). The error was caught within 4 minutes by automated safety systems, which slowed further spread.",
+ "resolution": "Mitigation involved rolling out a change to disable the vulnerable code path, completing approximately 1 hour 44 minutes after start. The issue was resolved for all affected products as of 2021-11-12 03:38 US/Pacific. A root cause fix was to complete rollout by 12 November 2021 21:00 US/Pacific.",
+ "lessons_learned": "The issue will be fully prevented going forward via a root cause fix scheduled to complete rollout by 12 November 2021 21:00 US/Pacific. Automated safety systems detected the error within 4 minutes and slowed its spread.",
+ "incident_categories": [
+  "Network",
+  "Configuration",
+  "Deployment",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Google Front End (GFE)",
+  "Cloud Load Balancing",
+  "Cloud Console",
+  "Cloud Bigtable",
+  "Cloud Spanner",
+  "Cloud SQL",
+  "Cloud Endpoints",
+  "Eventarc",
+  "App Engine",
+  "Container Registry",
+  "Cloud Run",
+  "Cloud Functions",
+  "Firebase Messaging",
+  "Cloud Monitoring",
+  "Cloud Networking"
+ ],
+ "key_terms": [
+  "GFE",
+  "Front End load balancing",
+  "latent issue",
+  "internal network load balancer code",
+  "new infrastructure feature",
+  "europe-west1",
+  "UNAVAILABLE error",
+  "Europe",
+  "disable vulnerable code path",
+  "networking issues"
+ ],
+ "usage": {
+  "input_tokens": 2958,
+  "output_tokens": 1347
+ }
+}

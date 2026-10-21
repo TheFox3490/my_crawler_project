@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed first-party postmortem of a concrete multi-hour outage at Discord caused by CPU soft lockups on a presence server.",
+ "document_kind": "postmortem",
+ "company": "Discord",
+ "incident_date": "2017-03-20",
+ "title": "Discord presence server CPU soft locks trigger thundering herd and cascading OOM in sessions cluster",
+ "short_description": "CPU soft lockups on a single presence server stalled its network stack, causing sessions nodes to attempt mass reconnection (a \"thundering herd\") that overloaded the remaining presence cluster. Buffered events filled in-memory queues on sessions servers, causing them to run out of memory and crash, repeatedly taking down Discord's real-time infrastructure.",
+ "symptoms": "Dramatic service degradation starting at 11:38; 1/3 of all connected sessions stalled; sessions cluster nodes OOM and crash starting ~11:50; presence cluster split brain; direct messages sent but not delivered (from ~14:52); repeated recurrences at 14:52 and after a 16:04 presence reboot; a series of 40 20-30 second CPU soft lockups fully stalling the network stack of the presence machine for up to 20 seconds; engineers unable to investigate due to Erlang throughput/contention.",
+ "root_cause": "CPU soft lockups on an individual presence server (only one server, likely a Google Cloud Platform hypervisor issue that Google escalated to P0) stalled its network stack. A bug that was fixed but not yet deployed meant the presence cluster did not properly handle the lost node and split-brained. An implicit dependency of sessions on presence, combined with millions of Erlang processes reconnecting simultaneously (thundering herd), overloaded the remaining presence servers and made session nodes buffer events until they ran out of memory. Contributing factor: issues in recently added configuration code delayed the API patches.",
+ "resolution": "Rolled out API patches limiting connections and message sending, then fully \"rebooted\" Discord and reconnected all clients (first reboot completed ~13:56, message sending re-enabled; second reboot started 16:24, recovered by ~16:40 with message sending enabled). The misbehaving presence server was isolated and rebooted at ~16:10, forcing its VM onto another physical host and resolving the soft locks. Presence server upgrades deployed at 1AM Tuesday fixed the split-brain bug, added a hard limit on in-flight connections from sessions to presence, and added a fast-fail mechanism. Status page declared resolved at 16:54.",
+ "lessons_learned": "Added a hard limit on in-flight connections from the sessions cluster to the presence server and a fast-fail mechanism to prevent cascading failure and improve access to debug information. Working with Google Cloud Platform's hypervisor team to investigate and resolve the root cause of the CPU soft lockups (escalated to P0). Adding additional tooling to automate detection and alerting around anomalous, hard-to-track problems like CPU soft lockups. Presence server was upgraded (previously untouched for almost a year) with plans for further improvements.",
+ "incident_categories": [
+  "Hardware",
+  "Application",
+  "Performance/Latency",
+  "Capacity",
+  "Configuration",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Virtualization/Hypervisor",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Erlang",
+  "Google Cloud Platform hypervisor",
+  "presence service",
+  "sessions service",
+  "API servers",
+  "websocket connections",
+  "status page"
+ ],
+ "key_terms": [
+  "CPU soft lockup",
+  "thundering herd",
+  "split brain",
+  "netsplit",
+  "sessions service",
+  "presence service",
+  "in-memory buffer",
+  "OOM",
+  "cascading failure",
+  "Erlang processes",
+  "websocket",
+  "fast-fail mechanism"
+ ],
+ "usage": {
+  "input_tokens": 2771,
+  "output_tokens": 1101
+ }
+}

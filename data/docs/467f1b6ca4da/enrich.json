@@ -1,0 +1,58 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed first-party postmortem describing a concrete multi-day outage of Cloudflare's control plane and analytics services, including root cause, timeline and remediation.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2023-11-02",
+ "title": "Cloudflare Control Plane and Analytics Outage Caused by Flexential PDX-04 Data Center Power Failure",
+ "short_description": "On November 2, 2023, a ground fault on a PGE transformer at Flexential's PDX-04 data center in Hillsboro, Oregon knocked out both utility feeds and all 10 generators, causing a total facility power loss after UPS batteries failed early. This took down Cloudflare's control plane and analytics services due to non-obvious dependencies (Kafka, ClickHouse) on PDX-04, forcing a failover to European disaster recovery sites and a full manual facility bootstrap.",
+ "symptoms": "Cloudflare's control plane (dashboard and APIs) and analytics/logging services experienced an outage from Nov 2 11:44 UTC until Nov 4 04:25 UTC. Customers saw intermittent errors when making modifications via dashboard or API, delay or loss of raw logs and analytics, unavailability of Magic WAN and bespoke APIs, and longer restarts for newer products like Stream. Some datasets not replicated in the EU had persistent gaps and unprocessed log push logs were unrecoverable. Network and security services (traffic through the network) were not impacted.",
+ "root_cause": "At ~11:40 UTC a ground fault occurred on a PGE 12,470-volt transformer at Flexential's PDX-04 facility, likely related to unplanned maintenance PGE was performing on the first power feed. The fault's protective shutdown also tripped all 10 of PDX-04's generators, leaving the facility with no utility or generator power. UPS batteries failed after only ~4 minutes instead of the expected ~10 minutes, and generators took far longer than 10 minutes to restore. Contributing factors: Flexential failed over to generators without informing Cloudflare; Flexential ran utility and generator power simultaneously; access control system was not battery-backed; overnight staff lacked an experienced electrical/operations expert; and Cloudflare had untested dependencies — critical services (Kafka, ClickHouse) lived only in PDX-04 while dependent services ran in the high availability cluster, and new products were not required to integrate with the HA cluster before GA. Cloudflare had never tested fully taking all of PDX-04 offline. Failed circuit breakers also hampered power restoration.",
+ "resolution": "Flexential restarted generators at 12:48 UTC, but faulty circuit breakers had to be replaced. At 13:40 UTC Cloudflare decided to fail over part of its control plane to disaster recovery sites in Europe (first services up at 13:43 UTC), where a thundering herd was controlled with rate limits; most control plane was restored there by 17:57 UTC. Flexential restored both utility feeds with clean power at 22:48 UTC. On November 3, Cloudflare began a full manual bootstrap of PDX-04 — rebuilding configuration management servers (3 hours) and then thousands of servers (10 minutes to 2 hours each) in dependency-based sequence. All services fully restored November 4, 2023, at 04:25 UTC.",
+ "lessons_learned": "Cloudflare implemented a \"Code Orange\" process shifting all non-critical engineering functions to control plane reliability. Planned changes: remove dependencies on core data centers for control plane configuration and power services via the distributed network; ensure the control plane on the network functions even if all core data centers are offline; require GA products to use the HA cluster with no dependencies on specific facilities; require tested disaster recovery plans for GA products; test blast radius of failures; implement rigorous chaos testing including full removal of each core facility; audit all core data centers; and create a logging/analytics DR plan ensuring no logs are dropped even if all core facilities fail. Also noted need to more rigorously enforce and test HA practices for unknown dependencies.",
+ "incident_categories": [
+  "Hardware",
+  "Capacity",
+  "Configuration",
+  "Third-party dependency",
+  "Human Error/Operational",
+  "Application"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Third-party service",
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Kafka",
+  "ClickHouse",
+  "Cloudflare control plane",
+  "Cloudflare dashboard",
+  "Cloudflare API",
+  "Magic WAN",
+  "Stream",
+  "disaster recovery sites",
+  "high availability cluster",
+  "UPS batteries",
+  "PDX-04"
+ ],
+ "key_terms": [
+  "Flexential PDX-04",
+  "PGE ground fault",
+  "12,470 volt transformer",
+  "UPS battery failure",
+  "generator startup failure",
+  "Kafka",
+  "ClickHouse",
+  "control plane outage",
+  "disaster recovery failover",
+  "thundering herd",
+  "circuit breaker failure",
+  "Code Orange"
+ ],
+ "usage": {
+  "input_tokens": 5008,
+  "output_tokens": 1242
+ }
+}

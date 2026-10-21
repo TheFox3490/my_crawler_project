@@ -1,0 +1,81 @@
+{
+ "doc_id": "65d2f2f5003f",
+ "url": "https://status.pagerduty.com/incidents/70m30bh7qfmx",
+ "wayback_url": null,
+ "name": "PagerDuty",
+ "title": null,
+ "description": "A third party service for sending SMS and making voice calls experienced an outage due to AWS having issues in a region.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20181208131813id_/https://status.pagerduty.com/incidents/70m30bh7qfmx",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20181208131813",
+ "fetched_at": "2026-10-21T20:23:57.058452+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 4778,
+  "title": "PagerDuty Status - Delayed or Duplicate Notifications Affecting Some Customers"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.pagerduty.com/incidents/70m30bh7qfmx",
+   "final_url": "https://status.pagerduty.com/incidents/70m30bh7qfmx",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 48,
+   "title": "PagerDuty Status Page"
+  },
+  {
+   "method": "browser",
+   "url": "https://status.pagerduty.com/incidents/70m30bh7qfmx",
+   "final_url": "https://status.pagerduty.com/incidents/70m30bh7qfmx",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 48,
+   "title": "PagerDuty Status Page"
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260220022856id_/https://status.pagerduty.com/incidents/70m30bh7qfmx",
+   "final_url": "https://web.archive.org/web/20260220022856id_/https://status.pagerduty.com/incidents/70m30bh7qfmx",
+   "status": 429,
+   "error": null,
+   "snapshot": "20260220022856",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20181208131813id_/https://status.pagerduty.com/incidents/70m30bh7qfmx",
+   "final_url": "https://web.archive.org/web/20181208131813id_/https://status.pagerduty.com/incidents/70m30bh7qfmx",
+   "status": 200,
+   "error": null,
+   "snapshot": "20181208131813",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 4778,
+   "title": "PagerDuty Status - Delayed or Duplicate Notifications Affecting Some Customers"
+  }
+ ]
+}

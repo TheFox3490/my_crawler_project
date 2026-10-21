@@ -1,0 +1,39 @@
+{
+ "doc_id": "0c8fbf2d4862",
+ "url": "https://status.openai.com/incidents/ssg8fh7sfyz3",
+ "wayback_url": null,
+ "name": "OpenAI",
+ "title": "OpenAI ChaGPT Unexpected Responses",
+ "description": "Due to a bad kernel deployment, specific GPU configurations would cause incorrect outputs to be returned which resulted in incorrect and incoherent tokens to be returned",
+ "category": null,
+ "date_hint": "2024-02-20",
+ "sources": [
+  "jimmyl02"
+ ],
+ "secondary": false,
+ "final_url": "https://status.openai.com/incidents/ssg8fh7sfyz3",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:46:34.064651+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 1195,
+  "title": "Unexpected responses from ChatGPT - OpenAI Status"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.openai.com/incidents/ssg8fh7sfyz3",
+   "final_url": "https://status.openai.com/incidents/ssg8fh7sfyz3",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 1195,
+   "title": "Unexpected responses from ChatGPT - OpenAI Status"
+  }
+ ]
+}

@@ -1,0 +1,47 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": false,
+ "relevance_reason": "This is an EPA Region 1 regulatory page about NPDES permit documents for the Merrimack Station power plant; it describes permitting history and effluent/thermal discharge conditions, not a technical incident or outage.",
+ "document_kind": "not_incident",
+ "company": null,
+ "incident_date": null,
+ "title": "EPA Region 1 Merrimack Station Final NPDES Permit No. NH0001465 (permit modification record)",
+ "short_description": "A U.S. EPA Region 1 web page collecting the National Pollutant Discharge Elimination System (NPDES) permit documents and public comment history for Merrimack Station, a 470 MW coal-fired power plant in Bow, New Hampshire (Permit No. NH0001465). It covers the 2011, 2014, 2017, 2020 and 2024 permit actions setting limits on cooling water withdrawals, thermal discharges, bottom ash transport water and flue gas desulfurization wastewater; no incident or outage is described.",
+ "symptoms": "",
+ "root_cause": "",
+ "resolution": "",
+ "lessons_learned": "",
+ "incident_categories": [],
+ "infrastructure": [],
+ "tech_stack": [
+  "Wet flue gas desulfurization (FGD) scrubber",
+  "FGD secondary wastewater treatment system (SWWTS)",
+  "Falling-film evaporator / brine concentrator",
+  "Forced circulation crystallizers",
+  "Zero Liquid Discharge (ZLD)",
+  "Open-cycle (once-through) cooling",
+  "Closed-cycle cooling / cooling towers",
+  "Fine-mesh wedgewire screens",
+  "Traveling screen system with low pressure spray wash",
+  "Fish return sluice",
+  "Biological treatment stage"
+ ],
+ "key_terms": [
+  "NPDES permit NH0001465",
+  "Clean Water Act",
+  "CWA § 316(b) cooling water intake",
+  "CWA § 316(a) thermal variance",
+  "thermal discharge",
+  "entrainment",
+  "impingement",
+  "bottom ash transport water",
+  "Steam Electric Effluent Limitation Guidelines (ELGs)",
+  "FGD wastewater",
+  "Outfall 003C",
+  "Hooksett Pool"
+ ],
+ "usage": {
+  "input_tokens": 7161,
+  "output_tokens": 1105
+ }
+}

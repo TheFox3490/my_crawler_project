@@ -1,0 +1,61 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Square's official engineering postmortem documenting a concrete widespread service outage with root cause, timeline, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Square",
+ "incident_date": "2017-03-16",
+ "title": "Widespread Service Outage - Merchant Authentication Service Overloaded (ALERT-2791)",
+ "short_description": "Square's merchant authentication service \"Multipass\" was unrecoverably overloaded by a bug in an adjacent service, causing a widespread outage affecting most Square products. Merchants were impacted from 10:02 AM to 11:55 AM PDT, with SMS two-factor authentication remaining down until 1:12 PM PDT.",
+ "symptoms": "Multipass began reporting timeouts at 10:02 AM; api.squareup.com was down; services depending on merchant identity failed across Square. Payment processing, Point of Sale, Dashboard, Appointments, and Payroll were all affected. Multipass's Redis database suddenly and unexpectedly peaked out on capacity. After service restoration, 2FA SMS codes were not being sent to customers due to a rush of SMS messages from the surge of logins.",
+ "root_cause": "Merchant authentication service (Multipass) was unrecoverably overloaded due to a bug in an adjacent service. Multipass's Redis database peaked out on capacity because a specific code path in Multipass retried a Redis optimistic transaction with a high upper bound (500 retries) and no backoff, creating a harmful feedback loop. A single-datacenter Roster (customer identity) deployment that coincided with the start of impact was suspected and rolled back but was not the cause; Roster remained available from other datacenters. The 2FA outage was caused by a rush of SMS messages from the sudden surge of logins overwhelming the SMS delivery path.",
+ "resolution": "Rolled back all software changes preceding the incident and restarted Multipass (neither resolved it). Engineers used Redis SLOWLOG and MONITOR to trace heavy operations to the retry code path. A fix reducing retries on Redis transactions was written, reviewed, built, and tested by 11:45. Multipass deploys rolled out to the West coast (11:48), East coast (11:59), and Japan (12:00) datacenters; multipass-redis recovered immediately and payments resumed. For the remaining 2FA SMS issue, Square contacted its SMS vendor and rebalanced outbound SMS phone numbers, adding new numbers (12:32) and clearing old ones (12:42); SMS 2FA recovered for everyone by 13:12.",
+ "lessons_learned": "Action items: (1) Determine if the single-datacenter Roster outage exacerbated Multipass-Redis retries and break additional dependencies between Multipass and Roster; (2) Audit other retry logic for the same flaw; (3) Audit cgroup constraints for correct application limits; (4) Re-affirm SLAs between services; (5) Improve in-app messaging of outages with iOS/Android POS teams; (6) Write a Redis runbook; (7) Hold a second postmortem for the SMS issue; (8) Stock the Operations Center conference room with testing equipment; (9) Follow up with the status page vendor to improve issquareup.com reliability.",
+ "incident_categories": [
+  "Application",
+  "Database",
+  "Configuration",
+  "Performance/Latency",
+  "Capacity",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Multipass",
+  "Roster",
+  "Redis",
+  "Linux cgroups",
+  "Redis SLOWLOG",
+  "Redis MONITOR",
+  "api.squareup.com",
+  "issquareup.com",
+  "SMS",
+  "two-factor authentication (2FA)",
+  "Point of Sale",
+  "Dashboard",
+  "Appointments",
+  "Payroll",
+  "Multipass-Redis"
+ ],
+ "key_terms": [
+  "ALERT-2791",
+  "Multipass",
+  "Roster",
+  "multipass-redis",
+  "Redis optimistic transaction",
+  "retry loop",
+  "500 retries no backoff",
+  "SLOWLOG",
+  "MONITOR",
+  "cgroups",
+  "2FA SMS",
+  "api.squareup.com"
+ ],
+ "usage": {
+  "input_tokens": 2949,
+  "output_tokens": 1495
+ }
+}

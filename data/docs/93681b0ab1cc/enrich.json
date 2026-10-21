@@ -1,0 +1,65 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Honeycomb's retrospective describing five public incidents and 20+ internal operational issues (Sept–early Oct), driven by rapid ingest growth, with concrete causes like AWS Kafka network throttling, a runbook topic-name typo, and a Linux EXT4 bug.",
+ "document_kind": "postmortem",
+ "company": "Honeycomb",
+ "incident_date": null,
+ "title": "Honeycomb September–October scale incidents: Kafka network throttling, retriever runbook error, and beagle processing delays",
+ "short_description": "From September to early October Honeycomb declared five public incidents amid over 20 internal issues, driven by rapid growth (ingest up 40% in a few weeks) as multiple components hit scaling inflection points at once. Failures included AWS network throttling of Kafka brokers, a runbook typo that crashed beagle in an SLO processing outage, and EXT4 filesystem corruption on retrievers.",
+ "symptoms": "Ingestion delays, crashed production Kafka metrics reporters that made it look like a production outage to redundant alerting, beagle processing delays, an SLO processing delay outage (beagle crash-looping), customer-visible data delayed by around 5 minutes at worst, EXT4 filesystem corruptions and crashes on retriever instances, and an undersized main RDS instance.",
+ "root_cause": "Accelerated growth (Honeycomb ingest grew 40% over a few weeks) causing multiple components to hit inflection points simultaneously. Contributing factors: AWS throttling Kafka brokers over network allowances; the Sarama library opening a single connection per leader regardless of partition count, causing connection-buffer contention; a stuck Kafka auto-balancer causing imbalances; a Linux bug causing EXT4 corruption on retrievers; Terraform deleting a Lambda deploy artifact; an RDS instance too small for the workload; and a runbook that wrongly inserted records into the beagle SLO database using topic \"honeycomb-prod.retriever_mutation\" instead of the correct \"honeycomb-prod.retriever-mutation\" (underscore vs hyphen), which crashed beagle in a loop.",
+ "resolution": "Scaled the Kafka cluster vertically for more network capacity and fast-tracked migrating the most impacted partitions to bigger instances (keeping public data delay to about 5 minutes at worst), then moved the rest over several days. Added ~50% extra Kafka capacity; manually balanced consumers; tuned Sarama buffer settings. Scaled retrievers horizontally (about a quarter extra capacity) and later again successfully. Scaled up the main RDS instance. After beagle caught up, backfilled the SLO data and reestablished all customers' services. Also migrating services to containers running in EKS. A later retriever scale-up about a week later went fine.",
+ "lessons_learned": "Distinct scaling patterns are needed per component; network limits were previously unknown and invisible, and automation had stability limitations. Traffic does not scale uniformly across customers, and bottlenecks may need vertical vs horizontal scaling (or other dimensions). Future scaling plans can collide (combinatorial scaling): scaling retrievers horizontally makes reads more likely to hit high 99th percentile values, vertical scaling doesn't address beagle's load, and horizontal scaling dilutes beagle's auto-scaling metrics; increasing scale in one environment ripples into others, and GROUP BY limits in Honeycomb queries prevent seeing all partitions/hosts at once. The team concluded adaptation comes from sustainable pacing—not too active (lose signal awareness) nor too sparse (constant firefighting)—and that incidents are learning opportunities.",
+ "incident_categories": [
+  "Capacity",
+  "Performance/Latency",
+  "Database",
+  "Configuration",
+  "Human Error/Operational",
+  "Data Integrity/Corruption",
+  "Deployment",
+  "Network",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Kubernetes",
+  "Message Broker/Queue",
+  "Serverless",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Kafka",
+  "Sarama",
+  "beagle",
+  "retriever",
+  "Honeycomb",
+  "AWS",
+  "RDS",
+  "S3",
+  "Lambda",
+  "EKS",
+  "Terraform",
+  "Linux",
+  "EXT4"
+ ],
+ "key_terms": [
+  "Kafka auto-balancer",
+  "network allowance throttling",
+  "Sarama single connection per leader",
+  "retriever_mutation vs retriever-mutation",
+  "beagle SLO processing delay",
+  "EXT4 filesystem corruption",
+  "Terraform Lambda artifact deletion",
+  "RDS scale-up",
+  "EKS container migration",
+  "partition imbalance",
+  "dogfood environment overload",
+  "SLO definition imbalance"
+ ],
+ "usage": {
+  "input_tokens": 3197,
+  "output_tokens": 2585
+ }
+}

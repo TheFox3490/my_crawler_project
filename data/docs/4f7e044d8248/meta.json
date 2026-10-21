@@ -1,0 +1,39 @@
+{
+ "doc_id": "4f7e044d8248",
+ "url": "https://aws.amazon.com/message/073024/",
+ "wayback_url": null,
+ "name": "Amazon",
+ "title": null,
+ "description": "A Kinesis cell newly migrated to a new architecture had an unusually high number of very low-throughput shards. The cell management system distributed the shards unevenly, so a few hosts ended up handling huge numbers of shards and produced abnormally large status messages. The system misinterpreted slow status messages as host failures, kicked off a redistribution storm, and overloaded the secure-connection provisioning subsystem. CloudWatch Logs, S3 event notifications, Firehose, ECS, Lambda, Redshift, MWAA, and Glue all degraded for ~7 hours.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://aws.amazon.com/message/073024/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:42.473441+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 12922,
+  "title": "Summary of the Amazon Kinesis Data Streams Service Event in Northern Virginia (US-EAST-1) Region"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://aws.amazon.com/message/073024/",
+   "final_url": "https://aws.amazon.com/message/073024/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 12922,
+   "title": "Summary of the Amazon Kinesis Data Streams Service Event in Northern Virginia (US-EAST-1) Region"
+  }
+ ]
+}

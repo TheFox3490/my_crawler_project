@@ -1,0 +1,44 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a Heroku status-page incident record describing a concrete global platform outage of the Heroku API, CLI, and Dashboard on June 8, 2023 with a stated root cause.",
+ "document_kind": "status_update",
+ "company": "Heroku",
+ "incident_date": "2023-06-08",
+ "title": "Heroku API, CLI, and Dashboard global outage",
+ "short_description": "On June 8, 2023 a database error (a foreign key using a smaller data type than the primary key it referenced) caused an overflow once the primary key exceeded the allowable value, breaking authentication and making new authorizations impossible. As a result customers could not interact with the Heroku API, CLI, or Dashboard and were unable to make changes, releases, or new deploys.",
+ "symptoms": "Between 15:06 UTC and 18:57 UTC customers were unable to interact with the Heroku API, CLI, and Dashboard with global impact. Authentication requests from the Dashboard, CLI, and API returned an \"Application error\" message with a 500 HTTP response. Customers could not make changes/releases or queries of their applications, and new deploys failed. Deployed applications continued to run as expected on the Common Runtime and in Private Spaces (non-API-running apps were unaffected). Impact start time 15:08 UTC, end time 18:24 UTC.",
+ "root_cause": "A database error in which a foreign key used a smaller data type than the primary key it referenced. This caused an overflow when the primary key exceeded the allowable value, resulting in an inability to create new authorizations within Heroku. The overflow broke authentication, which in turn prevented management of applications including new deployments.",
+ "resolution": "Engineers identified the root cause and actively worked on remediation. The Heroku API, Dashboard, and CLI were restored and working as expected; the incident was resolved, with the impact window running from 15:08 UTC to 18:24 UTC.",
+ "lessons_learned": "",
+ "incident_categories": [
+  "Database",
+  "Application",
+  "Authentication/Authorization",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Heroku API",
+  "Heroku CLI",
+  "Heroku Dashboard",
+  "Heroku Common Runtime",
+  "Heroku Private Spaces"
+ ],
+ "key_terms": [
+  "foreign key",
+  "primary key",
+  "data type overflow",
+  "500 HTTP",
+  "Application error",
+  "Authentication",
+  "new authorizations",
+  "Heroku API outage"
+ ],
+ "usage": {
+  "input_tokens": 1428,
+  "output_tokens": 1297
+ }
+}

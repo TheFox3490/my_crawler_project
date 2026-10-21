@@ -1,0 +1,50 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a status page write-up of a concrete OpenAI API outage with a stated root cause, impact and resolution.",
+ "document_kind": "status_update",
+ "company": "OpenAI",
+ "incident_date": "2023-03-18",
+ "title": "OpenAI API partial degradation from host network connectivity failures in Kubernetes cluster",
+ "short_description": "Between 18:52 and 20:19 PDT on 2023-03-18 the OpenAI API was partially degraded as some hosts unexpectedly lost network connectivity (DNS resolution failures and failed internal node diagnostic services), triggered by sudden changes in external traffic patterns that overwhelmed the hosts' network stacks. A few percent of requests to GPT 3.5 Turbo and text-davinci-003 returned 500s, with smaller levels of 500s and 499-induced timeouts on other models, especially the Moderation API.",
+ "symptoms": "Partial API degradation between 6:52 pm and 8:19 pm PDT. A few percent of requests to GPT 3.5 Turbo and text-davinci-003 experienced 500 errors; other models experienced a smaller level of 500s and 499-induced timeouts, particularly the Moderation API. Hosts were unable to resolve DNS and internal node diagnostic services failed. The primary monitoring (observability) service also went out, and some affected nodes had unrelated hardware problems, exacerbating response time.",
+ "root_cause": "Some hosts unexpectedly encountered network connectivity issues, manifesting as inability to resolve DNS and failures in internal node diagnostic services. These were believed to be triggered by sudden changes in external traffic patterns that overwhelmed the network stacks of some hosts. Contributing factors: the incident caused the primary monitoring service to go down (slowing response), and there were unrelated hardware problems on some of the affected nodes.",
+ "resolution": "Once the root cause was identified, the team adjusted to the new traffic patterns and took unavailable/unhealthy nodes out of circulation (removed unhealthy nodes), fixing the networking issue and restoring the API.",
+ "lessons_learned": "Added better observability around DNS failures and network traffic. Working with their cloud provider to better understand this pattern of unexpected host failure. Working to put services in place to better handle sudden changes in external traffic.",
+ "incident_categories": [
+  "Network",
+  "Capacity",
+  "Performance/Latency",
+  "Hardware"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Kubernetes"
+ ],
+ "tech_stack": [
+  "GPT 3.5 Turbo",
+  "text-davinci-003",
+  "Moderation API",
+  "DNS",
+  "Kubernetes",
+  "cloud provider"
+ ],
+ "key_terms": [
+  "network connectivity issues",
+  "DNS resolution failure",
+  "node diagnostic services",
+  "500 errors",
+  "499 induced timeouts",
+  "network stack overwhelmed",
+  "traffic pattern changes",
+  "unhealthy nodes removed",
+  "monitoring service outage",
+  "GPT 3.5 Turbo",
+  "text-davinci-003",
+  "Moderation API"
+ ],
+ "usage": {
+  "input_tokens": 1411,
+  "output_tokens": 1487
+ }
+}

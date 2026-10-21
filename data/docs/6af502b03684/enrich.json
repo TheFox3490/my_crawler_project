@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a technical case study of the real GLONASS April 1, 2014 broadcast-ephemeris failure and its impact on IGS receivers.",
+ "document_kind": "external_analysis",
+ "company": "GLONASS",
+ "incident_date": "2014-04-01",
+ "title": "GLONASS April 1, 2014 Bad Broadcast Ephemerides Incident",
+ "short_description": "Starting April 1, 2014, 21:00 UTC, all GLONASS satellites began transmitting erroneous Broadcast Ephemerides—probably due to a software update—producing broadcast satellite position errors up to about ±200 km. Normal transmissions resumed satellite-by-satellite, with full recovery around 7:00 UTC on April 2.",
+ "symptoms": "Broadcast satellite positions off by up to ±200 km between April 1, 21:00 UTC and April 2, 07:00 UTC; a consistent rotation of about 0.5 degrees (approx. -1763 arcsec) about the inertial equatorial x-axis; errors almost constant in along-track (S) per orbital plane and satellite-specific/periodic in out-of-plane (W, up to ~200 m) while radial R errors stayed sub-km. Number of GLONASS observations dropped about 10% on April 2; about 60 of ~180 CODE receivers were severely affected, some stopped tracking GLONASS and some even stopped GPS tracking. Only about 1/3 of GLONASS tracking data were missing in the affected slot, so IGS post-processed products were virtually unaffected.",
+ "root_cause": "Wrong Broadcast Ephemerides sent from all GLONASS satellites, probably caused by a software update activated on April 1, 2014 at 21:00 UTC (24h/0h Moscow Time). The error was identified by the GLONASS provider almost immediately after the new BE activation but was not communicated to GLONASS users. Contributing factor: broadcast ephemerides are a single point of failure for the IGS real-time service.",
+ "resolution": "The GLONASS provider switched back to the old software release satellite-by-satellite (starting April 1, 22:45 UTC); all satellites returned to correct broadcast messages around 7:00 UTC on April 2 (satellite 21 last). At the time of transition back to normal, satellites were visible at >20 deg elevation from at least one Russian Command Tracking Site. Impact on receivers depended on receiver type and firmware.",
+ "lessons_learned": "Broadcast Ephemerides are a single point of failure for the IGS real-time experiment, so an IGS real-time validation of all GNSS BE should be implemented (or BE use reconsidered); malfunctioning receivers should be collected and reported routinely; for fully deployed systems, GPS-only and GLONASS-only solutions (station coordinates, Earth Rotation Parameters) should be determined separately before combination to expose GNSS-specific problems; receiver firmware should follow the same principle; BE quality of all GNSS should be monitored using the predicted part of IGS ultra-rapid orbits.",
+ "incident_categories": [
+  "Application",
+  "Deployment",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "GLONASS",
+  "GPS",
+  "Broadcast Ephemerides",
+  "IGS",
+  "CODE",
+  "MGEX",
+  "Galileo",
+  "BeiDou",
+  "QZSS",
+  "SBAS",
+  "RINEX 3.x",
+  "RTCM3-MSM",
+  "NTRIP"
+ ],
+ "key_terms": [
+  "Broadcast Ephemerides",
+  "±200 km satellite position error",
+  "0.5 deg rotation about inertial x-axis",
+  "software update",
+  "GL-2 erroneous broadcast orbit",
+  "osculating elements",
+  "orbital plane 1",
+  "satellite-by-satellite rollback",
+  "21:00 UTC April 1 2014",
+  "CODE analysis",
+  "along-track S component",
+  "NTRIP real-time"
+ ],
+ "usage": {
+  "input_tokens": 6547,
+  "output_tokens": 1900,
+  "billed_cost_rub": 0.24875238172785
+ }
+}

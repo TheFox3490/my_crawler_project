@@ -1,0 +1,46 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is GitHub's official availability report describing a concrete DNS outage with root cause, timeline, and remediation.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2024-10-11",
+ "title": "DNS resolution failure at a GitHub site following a database migration",
+ "short_description": "A database migration caused the DNS infrastructure at one of GitHub's sites to fail resolving lookups, and recovery attempts cascaded to take down that site's DNS systems. Code search was 100% down for ~4 hours, with total impact lasting 19 hours 12 minutes.",
+ "symptoms": "Starting 05:59 UTC the DNS infrastructure at one GitHub site failed to resolve lookups; customer impact began ~17:31 UTC. 4% of Copilot users saw degraded IDE code completions, 25% of Actions workflow users had delays greater than 5 minutes, and 100% of code search requests failed for ~4 hours. Repointing the degraded DNS site to another site restored in-site connectivity but broke connectivity from healthy sites back to the degraded site. DNS resolution recovered at 21:46 UTC and was fully healthy at 22:16 UTC; lingering code search issues resolved 01:11 UTC on October 12. Total impact 19h12m.",
+ "root_cause": "The DNS infrastructure at one site started failing to resolve lookups following a database migration, and attempts to recover the database led to cascading failures that impacted that site's DNS systems.",
+ "resolution": "Repointing the degraded DNS site to a different site (18:05 UTC) was attempted but was unsuccessful and broke connectivity from healthy sites; a new plan was finalized at 20:52 UTC and temporary DNS resolution capabilities were deployed to the degraded site, with DNS recovering at 21:46 UTC and fully healthy at 22:16 UTC. Original functionality within the site was restored afterward and lingering code search issues were resolved at 01:11 UTC on October 12.",
+ "lessons_learned": "GitHub is working to harden resiliency and automation processes around this infrastructure so issues like this can be diagnosed and resolved faster in the future.",
+ "incident_categories": [
+  "Database",
+  "Network",
+  "Configuration",
+  "Deployment",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "DNS",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "DNS",
+  "GitHub Copilot",
+  "GitHub Actions",
+  "GitHub code search"
+ ],
+ "key_terms": [
+  "DNS resolution",
+  "database migration",
+  "temporary DNS resolvers",
+  "cascading failure",
+  "code search 100% failure",
+  "site repointing",
+  "cross-site connectivity",
+  "Copilot code completions",
+  "Actions workflow delays"
+ ],
+ "usage": {
+  "input_tokens": 1712,
+  "output_tokens": 902
+ }
+}

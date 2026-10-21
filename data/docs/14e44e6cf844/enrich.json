@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The post is a first-hand technical writeup of a concrete partial outage in Metrist's Azure CosmosDB service monitor caused by an unannounced Azure API breaking change, including symptoms, investigation, and the fix.",
+ "document_kind": "postmortem",
+ "company": "Metrist",
+ "incident_date": null,
+ "title": "Metrist Azure CosmosDB service monitor partial outage from unannounced breaking change requiring PartitionKey",
+ "short_description": "Azure published an unannounced breaking change to CosmosDB that made the previously optional PartitionKey field mandatory, causing Metrist's service monitor CreateContainer (plus InsertItem and DeleteItem) checks to fail in the East US and then Central US regions. The cause was only identified after hours of investigation and a sanity check through the Azure web portal.",
+ "symptoms": "Partial outage of the Azure CosmosDB service monitor starting September 14th at 18:42 UTC. Functional tests began returning errors (\"One of the specified inputs is invalid\" on CreateContainer) on some attempts in the East US region, then on every attempt, and after a few days spread to the Central US region. Other regions still worked and nothing was reported on the Azure status page.",
+ "root_cause": "Azure published a breaking change to CosmosDB (apparently rolled out gradually) that made a previously optional field — the container Partition Key — mandatory, breaking compatibility with Metrist's existing service monitor code that had not changed in months. The only clue came from the Azure web portal, where the \"New Container\" form showed Partition Key as required with a default of \"/id\".",
+ "resolution": "Manually setting the PartitionKey in the service monitor code with a simple .WithPartitionKey(\"/id\") fixed CreateContainer, plus similar changes to the InsertItem and DeleteItem checks. It took a full morning to fully debug and fix.",
+ "lessons_learned": "A production deploy of CosmosDB would almost certainly set a partition key regardless of whether it is required, so following provider best practices and recommendations and getting alerted to upcoming changes is the best way to prevent breaking API changes from impacting an application. Still, one must trust that cloud dependency providers will take the precautions necessary to avoid service interruption. The more deeply an API is ingrained into an app, the bigger and longer-lasting the effect of a breaking change.",
+ "incident_categories": [
+  "Third-party dependency",
+  "Configuration",
+  "Application",
+  "Database"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Azure CosmosDB",
+  "Azure East US region",
+  "Azure Central US region",
+  "Azure web portal",
+  "SQL Container",
+  "C#/.NET SDK",
+  "CreateContainer",
+  "InsertItem",
+  "DeleteItem",
+  "PartitionKey"
+ ],
+ "key_terms": [
+  "CreateContainer",
+  "PartitionKey",
+  "One of the specified inputs is invalid",
+  "/id",
+  "WithPartitionKey",
+  "WithThroughput",
+  "breaking change",
+  "East US",
+  "Central US",
+  "CosmosDB",
+  "service monitor",
+  "PartitionKey.None"
+ ],
+ "usage": {
+  "input_tokens": 2444,
+  "output_tokens": 1505
+ }
+}

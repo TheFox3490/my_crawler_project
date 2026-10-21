@@ -1,0 +1,46 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Dropbox's official postmortem describing a concrete outage caused by a buggy OS upgrade script that reinstalled active production machines.",
+ "document_kind": "postmortem",
+ "company": "Dropbox",
+ "incident_date": null,
+ "title": "Dropbox outage from OS upgrade script reinstalling active database machines",
+ "short_description": "During a planned maintenance window to upgrade the OS on some Dropbox machines, a subtle bug in the upgrade script caused it to reinstall a small number of machines that were still serving active production traffic. Some master-replica database pairs were impacted, taking the site down for several hours.",
+ "symptoms": "Service went down on Friday evening (5:30 PM PT) during scheduled maintenance. Most functionality was restored within 3 hours, but the large size of some databases slowed recovery and core service was only fully restored by 4:40 PM PT on Sunday. File data was never at risk; the affected databases only supported features such as photo album sharing, camera uploads, and some API features.",
+ "root_cause": "A subtle bug in the OS upgrade script that is supposed to check that there is no active data on a machine before reinstalling the OS. The bug caused the command to reinstall a small number of active machines. Some master-replica database pairs were impacted, which resulted in the site going down.",
+ "resolution": "Performed recovery from full and incremental backups stored in a separate environment. Most functionality was restored within 3 hours, and core service fully returned by 4:40 PM PT on Sunday. Recovery of large databases was slowed by the standard MySQL backup tool being slow for large data sets.",
+ "lessons_learned": "Added an additional layer of distributed state verification that requires machines to locally verify their state before executing incoming commands, so machines that self-identify as running critical processes can refuse potentially destructive operations. Also developed a tool that parallelizes the replay of binary logs for much faster recovery from large MySQL backups, which they plan to open source.",
+ "incident_categories": [
+  "Deployment",
+  "Configuration",
+  "Database"
+ ],
+ "infrastructure": [
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "MySQL",
+  "master-replica databases",
+  "OS upgrade script",
+  "binary logs",
+  "backups",
+  "data backups"
+ ],
+ "key_terms": [
+  "OS upgrade script",
+  "scheduled maintenance",
+  "reinstall active machines",
+  "master-replica pairs",
+  "MySQL",
+  "binary logs",
+  "backup recovery",
+  "distributed state verification",
+  "state verification"
+ ],
+ "usage": {
+  "input_tokens": 1741,
+  "output_tokens": 1417,
+  "billed_cost_rub": 0.13027542208395
+ }
+}

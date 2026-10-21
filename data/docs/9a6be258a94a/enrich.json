@@ -1,0 +1,60 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "A detailed first-party incident report describing a concrete GitLab.com database outage and six hours of production data loss with a timeline, root cause, and recovery steps.",
+ "document_kind": "incident_report",
+ "company": "GitLab",
+ "incident_date": "2017-01-31",
+ "title": "GitLab.com database incident: six hours of data lost after wrong directory deleted",
+ "short_description": "Spammers hammering the GitLab.com database caused write lockups and stopped replication; while troubleshooting, an engineer under fatigue deleted the PostgreSQL data directory on the wrong node (db1.cluster instead of db2.cluster), wiping production data and forcing a restore from a six-hour-old backup, losing six hours of database data.",
+ "symptoms": "Spammers creating snippets and a user acting as a CDN (47,000 IPs signing in with the same account) overloaded the database, causing write lockups and downtime. DB replication lagged too far behind (about 4 GB) and effectively stopped; db2.cluster refused to replicate and later hung. GitLab.com was taken offline for emergency maintenance. About 300 GB became ~4.5 GB after the erroneous deletion. Data between 5:20pm UTC and 11:25pm UTC from the database (projects, issues, merge requests, users, comments, snippets, etc.) was lost.",
+ "root_cause": "An influx of spam requests (snippets creation and abuse of a repository as a CDN) overloaded the database, causing a spike in writes, write lockups and replication lag/stop. Contributing factors: a fragile, error-prone, badly documented replication procedure relying on ad-hoc shell scripts; the on-call engineer, frustrated and working late, deleted the PostgreSQL data directory (/var/opt/gitlab/postgresql/data) on db1.cluster.gitlab.com instead of db2.cluster.gitlab.com. Additionally, none of the five backup/replication techniques worked reliably: LVM snapshots and regular backups only every 24 hours, pg_dump silently failing because PostgreSQL 9.2 binaries were used instead of 9.6 (data/PG_VERSION missing on workers), S3 bucket empty, and Azure disk snapshots not enabled for DB servers. max_wal_senders was too low and max_connections had to be reduced.",
+ "resolution": "GitLab.com was brought back online by restoring a six-hour-old database backup of the staging database (db1.staging.gitlab.com). Data was copied from the staging PostgreSQL data directory to production, the nfs-share01 server was used as temporary storage (/var/opt/gitlab/db-meltdown), and remaining production data including pg_xlog was tar'ed up as 20170131-db-meltdown-backup.tar.gz. Git/wiki repositories and self-managed installations were not affected.",
+ "lessons_learned": "GitLab stated they would publish a follow-up on why it happened and measures to prevent recurrence. Noted issues: replication procedure is fragile, error-prone, undocumented and relies on comment scripts; out of five backup/replication techniques none were reliable or set up; pg_basebackup silently waits for the master to initiate replication (up to 10 minutes), which can look like it is stuck; synchronisation removes webhooks once data is synced to staging, so they would be lost without a backup.",
+ "incident_categories": [
+  "Database",
+  "Human Error/Operational",
+  "Data Integrity/Corruption",
+  "Performance/Latency",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "PostgreSQL 9.6",
+  "PostgreSQL 9.2",
+  "pg_basebackup",
+  "pg_dump",
+  "WAL",
+  "db1.cluster.gitlab.com",
+  "db2.cluster.gitlab.com",
+  "db1.staging.gitlab.com",
+  "nfs-share01",
+  "LVM snapshots",
+  "Azure disk snapshots",
+  "S3",
+  "omnibus",
+  "Fog gem",
+  "strace"
+ ],
+ "key_terms": [
+  "replication lag",
+  "max_wal_senders",
+  "max_connections",
+  "pg_basebackup",
+  "snippets spam",
+  "WAL",
+  "pg_xlog",
+  "/var/opt/gitlab/postgresql/data",
+  "six-hour-old backup",
+  "data loss",
+  "database lockup",
+  "PG_VERSION"
+ ],
+ "usage": {
+  "input_tokens": 2866,
+  "output_tokens": 1827
+ }
+}

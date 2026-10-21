@@ -1,0 +1,39 @@
+{
+ "doc_id": "d1640848f2f2",
+ "url": "https://status.cloud.google.com/incident/compute/17003#5660850647990272",
+ "wayback_url": null,
+ "name": "Google",
+ "title": null,
+ "description": "Many changes to a rarely modified load balancer were applied through a very slow code path. This froze all public addressing changes for ~2 hours.",
+ "category": "Conflicts",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://status.cloud.google.com/incident/compute/17003#5660850647990272",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:29.520454+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 9792,
+  "title": "Google Cloud Status Dashboard"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.cloud.google.com/incident/compute/17003#5660850647990272",
+   "final_url": "https://status.cloud.google.com/incident/compute/17003#5660850647990272",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 9792,
+   "title": "Google Cloud Status Dashboard"
+  }
+ ]
+}

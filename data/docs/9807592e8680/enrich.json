@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Joyent's official postmortem describing the concrete us-east-1 datacenter outage of 2014-05-27, its root cause, impact and remediation.",
+ "document_kind": "postmortem",
+ "company": "Joyent",
+ "incident_date": "2014-05-27",
+ "title": "Joyent us-east-1 datacenter outage caused by mistyped reboot command rebooting all servers",
+ "short_description": "During upgrades of new capacity, an operator mistyped a remote-update command, specifying all servers in Joyent's us-east-1 datacenter instead of a select set, and the tooling lacked input validation to prevent it. Every server and customer instance was simultaneously rebooted, causing up to 2.5 hours of downtime for customer instances and a 1h17m API outage.",
+ "symptoms": "All us-east-1 API systems and customer instances rebooted simultaneously at 2014-05-27T20:13Z (13:13 PDT). Minimum customer instance downtime ~20 minutes, maximum 149 minutes (2.5 hours); 80% of instances back within 32 minutes, over 90% within 59 minutes. API fully restored by 2014-05-27T21:30Z (1 hour 17 minutes downtime). Extremely high contention on the TFTP boot infrastructure and DHCP/PXE boot systems. A small number of legacy nodes lagged due to a network card driver bug causing DHCP lease failures on boot. Full control plane (stateful components) failure required manual recovery.",
+ "root_cause": "An operator performing upgrades of new capacity using remote software-update tooling mis-typed the command to reboot a select set of new systems, instead specifying all servers in the datacenter. The tool lacked sufficient input validation/confirmation to prevent rebooting all servers without extra steps. Contributing factors: simultaneous reboot caused extreme contention on the throttled TFTP/DHCP PXE boot infrastructure (throttles were removed to speed boots); a known transient network card driver bug on legacy hardware caused DHCP lease failures on boot (~10% of the time); and complete failure of all stateful control plane components (which lost enough history to bring themselves online) required manual recovery.",
+ "resolution": "After the mass reboot, TFTP boot throttles were removed to allow compute nodes to boot faster, bringing most customer instances back online within 20-30 minutes. Afflicted legacy nodes that failed to obtain a DHCP lease were manually rebooted again as soon as identified. The extended API outage was resolved by manual recovery of stateful components in the control plane, with API fully restored by 2014-05-27T21:30Z.",
+ "lessons_learned": "Improve tooling so input validation is much stricter and will not allow all servers and control plane servers to be rebooted simultaneously; immediate fixes already begun, and rethink tools so \"full power\" tools are not the only means for routine tasks. Determine extra control plane recovery steps so all nodes can be safely rebooted simultaneously without operator intervention (record state per node to recover without human intervention). More aggressively migrate customer instances off older legacy hardware platforms on a case-by-case basis.",
+ "incident_categories": [
+  "Human Error/Operational",
+  "Configuration",
+  "Capacity",
+  "Hardware",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Datacenter",
+  "Bare-metal",
+  "DNS"
+ ],
+ "tech_stack": [
+  "SmartDataCenter (SDC)",
+  "DHCP",
+  "TFTP",
+  "PXE boot",
+  "us-east-1 API",
+  "compute nodes"
+ ],
+ "key_terms": [
+  "us-east-1",
+  "operator error",
+  "mis-typed reboot command",
+  "input validation",
+  "PXE boot",
+  "TFTP",
+  "DHCP lease failure",
+  "network card driver bug",
+  "legacy hardware",
+  "control plane",
+  "split brain",
+  "2F+1 failures"
+ ],
+ "usage": {
+  "input_tokens": 2542,
+  "output_tokens": 1097
+ }
+}

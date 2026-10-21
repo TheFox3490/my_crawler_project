@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is an official AWS postmortem of a concrete DynamoDB outage in US-East on September 20, with root cause, timeline, impact and corrective actions.",
+ "document_kind": "postmortem",
+ "company": "Amazon (AWS)",
+ "incident_date": "2015-09-20",
+ "title": "Amazon DynamoDB US-East service disruption caused by metadata service overload after a network disruption",
+ "short_description": "A brief network disruption at 2:19am PDT caused many DynamoDB storage servers to simultaneously request their membership data from DynamoDB's internal metadata service. Because membership lists had grown significantly due to rapid adoption of Global Secondary Indexes (GSIs), metadata service responses exceeded the retrieval/transmission time allowed by storage servers, so storage servers disqualified themselves from serving requests and retried, keeping the metadata service overloaded and cascading the outage to dependent AWS services.",
+ "symptoms": "Storage servers were unable to obtain their membership data and removed themselves from taking requests. The DynamoDB customer error rate rose beyond any level seen in three years, stabilizing at approximately 55% by 2:37am PDT. Unavailable servers continued retrying membership requests, maintaining high load on the metadata service, and previously-healthy storage servers had subsequent renewals fail and transitioned back to unavailable. Dependent services were affected: SQS saw elevated errors/latency and significantly elevated errors while traffic was disabled; EC2 Auto Scaling delivered increased API faults (2:15am-7:10am PDT) and was delayed bringing instances in/out of service (until 10:52am PDT); CloudWatch had delayed/missing EC2 metrics and elevated PutMetricData errors; the AWS Console login saw much higher latency. A residual 0.15%-0.25% error rate persisted with some customers having disproportionately high errors and tables stuck in updating/deleting.",
+ "root_cause": "A brief network disruption at 2:19am PDT impacted a portion of DynamoDB's storage servers, which then simultaneously queried the metadata service for their membership. A recent development — rapid customer adoption of Global Secondary Indexes (GSIs), which have their own partitions — significantly increased the partitions-per-table ratio and therefore the size of some storage servers' membership lists. The larger membership lists made metadata service processing time for some requests approach the storage servers' retrieval time allowance. Multiple simultaneous requests for these large memberships slowed processing further until it exceeded the allotted time limit, so storage servers failed membership renewal, became unavailable, and retried. The metadata service, under heavy load, also slowed for unaffected storage servers, causing them to become unavailable too, and their continued retries maintained the high load. Contributing factors: insufficiently detailed monitoring for the membership-size dimension and insufficient capacity allocated to the metadata service to handle these heavier requests.",
+ "resolution": "Initial capacity additions failed because the metadata service was too overloaded to accept administrative requests. At 5:06am PDT AWS paused requests to the metadata service, which decreased retry activity and relieved much of the load; with the service able to respond to administrative requests, significant capacity was added. Requests were then reactivated, storage servers put back into the customer request path, and normal load restored, with error rates low enough for most customers and dependent AWS services at 7:10am PDT. On Monday the remaining issue (a metadata partition still not taking its expected traffic volume, causing disproportionately high error rates for some customers) was restored to full traffic volume and closed out.",
+ "lessons_learned": "DynamoDB: significantly increased the metadata service capacity; instrumenting stricter monitoring on performance dimensions such as membership size to proactively plan capacity; reducing the rate at which storage nodes request membership data and lengthening the allowed query processing time; and longer term, segmenting the DynamoDB service so many metadata service instances each serve only portions of the storage server fleet to contain software, performance/capacity, or infrastructure failures. SQS: adjusting metadata caching so send/receive continue without prolonged access to the metadata table. EC2 Auto Scaling: adjust partitioning of work for more parallelism, prune superseded scaling activities, and increase capacity to process scaling activities. CloudWatch: adjust caching strategy for DynamoDB group membership data and require refresh for the smallest possible set of metrics, and faster metrics delivery via write-through caching. Console: reduce the long timeout on the DynamoDB-dependent login API call (change already in test process).",
+ "incident_categories": [
+  "Database",
+  "Network",
+  "Capacity",
+  "Performance/Latency",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Amazon DynamoDB",
+  "Global Secondary Indexes (GSIs)",
+  "DynamoDB metadata service",
+  "DynamoDB storage servers",
+  "Amazon Simple Queue Service (SQS)",
+  "EC2 Auto Scaling",
+  "Amazon CloudWatch Metrics",
+  "PutMetricData",
+  "AWS Console"
+ ],
+ "key_terms": [
+  "membership",
+  "metadata service",
+  "Global Secondary Indexes",
+  "network disruption",
+  "retry storm",
+  "55% error rate",
+  "2:19am PDT",
+  "partition",
+  "partitions-per-table ratio",
+  "timeout",
+  "PutMetricData",
+  "US-East"
+ ],
+ "usage": {
+  "input_tokens": 6502,
+  "output_tokens": 1919
+ }
+}

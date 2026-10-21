@@ -1,0 +1,39 @@
+{
+ "doc_id": "974d9aa36191",
+ "url": "https://slack.engineering/slacks-outage-on-january-4th-2021/",
+ "wayback_url": null,
+ "name": "Slack",
+ "title": null,
+ "description": "Network saturation in AWS's traffic gateways caused packet loss. An attempt to scale up caused more issues.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://slack.engineering/slacks-outage-on-january-4th-2021/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:45:53.781285+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 10333,
+  "title": "Slack’s Outage on January 4th 2021 | Engineering at Slack"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://slack.engineering/slacks-outage-on-january-4th-2021/",
+   "final_url": "https://slack.engineering/slacks-outage-on-january-4th-2021/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 10333,
+   "title": "Slack’s Outage on January 4th 2021 | Engineering at Slack"
+  }
+ ]
+}

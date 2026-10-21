@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Google's official incident report for GCE Incident #16007, describing a concrete outage with root cause, timeline, and prevention.",
+ "document_kind": "incident_report",
+ "company": "Google (Google Cloud Platform / Google Compute Engine)",
+ "incident_date": "2016-04-11",
+ "title": "GCE Incident #16007: Bad network configuration removed all Google Compute Engine IP blocks from BGP announcements, causing loss of external connectivity in all regions",
+ "short_description": "A software bug in Google's network configuration management software caused all Google Compute Engine IP blocks to be removed from the configuration pushed to the network, so sites stopped announcing them via BGP. As a result, inbound internet traffic to GCE instances in all regions was lost for 18 minutes (19:09–19:27 PT), dropping connections and breaking dependent services like VPNs and L3 network load balancers.",
+ "symptoms": "Inbound internet traffic to Compute Engine instances in all regions was not routed correctly, resulting in dropped connections and an inability to reconnect. VPNs and L3 network load balancers that depended on this network path failed. Cloud VPN in asia-east1 lost all traffic starting earlier at 18:14 PT. Internal monitoring showed user latency to GCE rising as users were routed to distant sites, and inbound traffic loss to GCE exceeded 95% by 19:09 after the last announcing site received the bad config at 19:07. Internal connectivity between GCE services (VMs, L7 HTTP/HTTPS load balancers) and outbound internet traffic were unaffected, as were App Engine and Cloud Storage.",
+ "root_cause": "A previously-unseen software bug in Google's network configuration management software. At 14:50 PT engineers removed an unused GCE IP block and propagated the change; a timing quirk left the block removed from one config file but not a second. The software, designed to 'fail safe' by reverting to the current configuration, instead triggered the bug and removed all GCE IP blocks from the new configuration and began pushing it. A second software bug prevented the canary step's conclusion (that the new configuration was unsafe) from propagating back to the push process, so the progressive rollout proceeded and site after site stopped announcing GCE IP blocks via BGP.",
+ "resolution": "Google's SREs, seeing a widespread problem once inbound traffic loss reached >95% at 19:09, reverted the most recent network configuration changes even before confirming the root cause. The outage ended at 19:27 PT, 18 minutes from detection to resolution. The team then froze all configuration changes to the network, worked overnight to confirm stability and no remaining customer impact, and by 07:00 on April 12 had established the root cause as a software bug in the network configuration management software.",
+ "lessons_learned": "Key lesson: a progressive-rollout safeguard can be undone by a system designed to mask partial failures. 14 distinct engineering changes were planned across prevention, detection and mitigation. Immediate steps: monitor targeted GCE network paths to detect if they change or cease to function; compare IP block announcements before and after a network configuration change to ensure identical size and coverage; add semantic checks for network configurations to ensure they contain specific Cloud IP blocks; and monitor directly for a decrease in capacity or redundancy even when the system is still functioning properly.",
+ "incident_categories": [
+  "Configuration",
+  "Network",
+  "Application",
+  "Deployment"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "Google Compute Engine (GCE)",
+  "Google Cloud Platform",
+  "Cloud VPN",
+  "BGP",
+  "L3 network load balancers",
+  "L7 (HTTP/HTTPS) load balancers",
+  "Google App Engine",
+  "Google Cloud Storage",
+  "network configuration management software"
+ ],
+ "key_terms": [
+  "BGP announcements",
+  "GCE IP blocks",
+  "asia-east1",
+  "canary step",
+  "progressive rollout",
+  "fail safe",
+  "network configuration management software",
+  "inbound traffic loss",
+  ">95% packet loss",
+  "defense in depth",
+  "revert configuration",
+  "software bug"
+ ],
+ "usage": {
+  "input_tokens": 5566,
+  "output_tokens": 1819
+ }
+}

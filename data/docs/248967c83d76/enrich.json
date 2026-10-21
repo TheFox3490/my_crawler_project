@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Travis CI's official postmortem describing a concrete outage in which an automated cleanup job permanently deleted the stable Google Compute Engine VM images used for builds.",
+ "document_kind": "postmortem",
+ "company": "Travis CI",
+ "incident_date": "2016-08-09",
+ "title": "Automated cleanup service deleted stable Google Compute Engine VM images",
+ "short_description": "An automated age-based image cleanup service on Travis CI's Google Compute Engine setup permanently deleted the stable VM base images used for GCE builds. Because the service only queried 100 image names (hardcoded default) sorted newest-first, the oldest stable images fell outside the results and appeared to be unused, so they were irrevocably deleted, immediately stopping builds.",
+ "symptoms": "Builds on the Google Compute Engine platform immediately stopped running. A 90-minute unscheduled outage followed while builds were moved to untested development images, and the backlog took under two hours more to clear. The move to new images broke many builds (e.g., the first version shipped without docker-compose, which many users relied on for running docker inside the VM), and users had to update software during builds, increasing build times.",
+ "root_cause": "The image cleanup service had a hardcoded default limit of 100 image names to query from the internal image catalog, sorted newest-first. The stable images were the oldest and thus were not included in the results, so the cleanup service believed they were no longer in the catalog and deleted them from GCE irrevocably. Contributing factors: images had not been updated in nine months; the cleanup service had been briefly disabled while troubleshooting a potential race condition and was then re-enabled; and development of an improved provisioning process had published many more images than in the prior 5-6 months.",
+ "resolution": "After identifying the issue, the team determined exact recreation of the deleted images was unachievable due to the old provisioning process, so they rolled forward to the available development images. Builds were up and running approximately 90 minutes after the images were deleted, and the backlog caused by the outage was cleared less than two hours later. Feature development was halted for over a week and an all-hands support effort was invoked, with every developer on customer support.",
+ "lessons_learned": "Implemented countermeasures: a reproducible image provisioning process allowing exact image rebuild; more frequent image updates; checks in multiple places to prevent deletion of production images; an automated VM image test suite; and disabling automatic image cleanup for now. Planned/ongoing: a unified image release process with better update communication and user-configurable early updates; and improved incident handling with a new on-call schedule starting October 24 that documents incident procedures and responsibilities.",
+ "incident_categories": [
+  "Configuration",
+  "Data Integrity/Corruption",
+  "Human Error/Operational",
+  "Deployment",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Google Compute Engine",
+  "Travis CI",
+  "AWS EC2",
+  "Docker",
+  "VMware vSphere",
+  "macOS/OS X",
+  "Linux",
+  "docker-compose"
+ ],
+ "key_terms": [
+  "image cleanup service",
+  "hardcoded limit of 100 image names",
+  "stable VM images",
+  "internal image catalog service",
+  "Google Compute Engine VM images",
+  "irrevocably deleted",
+  "age-based cleanup job",
+  "image provisioning process",
+  "docker-compose",
+  "roll forward"
+ ],
+ "usage": {
+  "input_tokens": 2459,
+  "output_tokens": 1494
+ }
+}

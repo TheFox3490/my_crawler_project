@@ -1,0 +1,46 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": false,
+ "relevance_reason": "The document is a Heroku engineering blog index/listing of recent articles and product announcements; it contains no description of the filesystem corruption incident, no timeline, cause, or resolution, so it is not an incident document despite the curated list entry.",
+ "document_kind": "not_incident",
+ "company": "Heroku",
+ "incident_date": null,
+ "title": "Heroku Engineering blog index (no incident content)",
+ "short_description": "This document is a listing of Heroku engineering blog posts and product announcements (CLI keychain credential storage, buildpacks, observability with MCP, AI search, .NET 10 support). It does not describe the referenced filesystem corruption incident on Heroku dynos.",
+ "symptoms": "",
+ "root_cause": "",
+ "resolution": "",
+ "lessons_learned": "",
+ "incident_categories": [],
+ "infrastructure": [],
+ "tech_stack": [
+  "Heroku CLI",
+  "Heroku Managed Inference and Agents",
+  "Model Context Protocol (MCP)",
+  "pack CLI",
+  "buildpacks",
+  ".NET 10",
+  "ASP.NET Core 10",
+  "C# 14",
+  "F# 10",
+  "AWS"
+ ],
+ "key_terms": [
+  "Heroku CLI",
+  "system keychain",
+  "credential manager",
+  "dynos",
+  "pack CLI",
+  "buildpacks",
+  "MCP",
+  "Managed Inference and Agents",
+  "RAG",
+  ".NET 10",
+  "observability",
+  "Splunk"
+ ],
+ "usage": {
+  "input_tokens": 2176,
+  "output_tokens": 682
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is Google Cloud's status-page incident report describing a concrete global outage with root cause, timeline, and remediation.",
+ "document_kind": "incident_report",
+ "company": "Google (Google Cloud)",
+ "incident_date": "2025-06-12",
+ "title": "Service Control null pointer crash loop causes global 503 errors across Google Cloud / Workspace APIs",
+ "short_description": "A policy change containing unintended blank fields was inserted into Service Control's regional Spanner policy tables and replicated globally within seconds, exercising an untested code path that hit a null pointer and sent Service Control binaries into a crash loop across all regions. This caused increased 503 errors in external API requests, impacting a broad set of Google Cloud, Google Workspace, and Google Security Operations products.",
+ "symptoms": "Increased 503 errors in external API requests and intermittent API and user-interface access issues across many products (e.g. BigQuery, Cloud Storage, Compute Engine, Gmail, Google Drive). Service Control binaries entered a crash loop across all regions. Cloud Service Health infrastructure was also down, and some customers' monitoring on Google Cloud failed, leaving them without a signal of the incident. Larger regions such as us-central1 and multi-region/us experienced extended impact (up to ~2h 40m) as restarted tasks created a herd effect that overloaded the underlying Spanner table. Several products had residual impact (e.g. Dataflow backlog in us-central1, Vertex AI Online Prediction elevated 5xx errors, delayed Personalized Service Health updates) for up to an hour or more after the primary issue was mitigated.",
+ "root_cause": "On May 29, 2025 a new feature for additional quota policy checks was added to Service Control, the core binary supporting Google's API management and control plane. The code path that ultimately failed was not exercised during region-by-region rollout (it required a policy change to trigger), lacked appropriate error handling, and was not feature flag protected; without error handling the null pointer caused the binary to crash. On June 12, 2025 at ~10:45am PDT a policy change with unintended blank fields was inserted into the regional Spanner tables Service Control uses, and given the global nature of quota management this metadata replicated globally within seconds. Exercising the quota checks pulled in the blank fields and hit the null pointer, putting binaries into a crash loop globally. Contributing factors: absence of feature flag protection (which would have caught the issue in staging), insufficient static analysis/testing for invalid data, and lack of randomized exponential backoff, causing a herd effect that overloaded the underlying Spanner table in larger regions like us-central1.",
+ "resolution": "Within 2 minutes SRE was triaging; within 10 minutes the root cause was identified and a red-button (disabling the failing policy serving path) was put in place; the red-button rollout completed within ~40 minutes, after which recovery began across regions starting with smaller ones. For us-central1, recovery took up to ~2h 40m as task creation was throttled to minimize impact on the underlying infrastructure and traffic was routed to multi-regional databases to reduce load. Service Control and API serving fully recovered across all regions by 18:18 PDT (larger regions like us-central1 and multi-region/us recovered around 13:49 PDT per the mini report), with dependent products recovering thereafter.",
+ "lessons_learned": "Immediately upon recovery, all changes to the Service Control stack and manual policy pushes were frozen until full remediation. Planned actions: modularize Service Control's architecture so functionality is isolated and fails open; audit all systems consuming globally replicated data and propagate replication incrementally with time to validate/detect issues; enforce that all changes to critical binaries be feature flag protected and disabled by default; improve static analysis and testing practices to correctly handle errors and fail open; audit and ensure systems employ randomized exponential backoff; improve external communications (automated and human); and ensure monitoring and communication infrastructure remains operational even when Google Cloud and primary monitoring products are down.",
+ "incident_categories": [
+  "Application",
+  "Configuration",
+  "Data Integrity/Corruption",
+  "Deployment",
+  "Capacity",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Service Control",
+  "Google Cloud Spanner",
+  "Google API management and control plane",
+  "Cloud Service Health",
+  "us-central1",
+  "multi-region/us",
+  "Gemini/Vertex AI Online Prediction",
+  "Cloud Dataflow",
+  "Personalized Service Health"
+ ],
+ "key_terms": [
+  "null pointer exception",
+  "Service Control",
+  "crash loop",
+  "503 errors",
+  "red-button",
+  "feature flag",
+  "blank fields",
+  "policy change",
+  "randomized exponential backoff",
+  "Spanner policy tables",
+  "metadata replication",
+  "us-central1 herd effect"
+ ],
+ "usage": {
+  "input_tokens": 5121,
+  "output_tokens": 1912
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Atlassian's official Post-Incident Review describing a concrete outage in which 883 sites (775 customers) were deleted, with a detailed timeline, root cause, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Atlassian",
+ "incident_date": "2022-04-05",
+ "title": "Atlassian April 2022 mass site deletion outage (Insight – Asset Management script)",
+ "short_description": "On April 5th, 2022 at 07:38 UTC, an incorrectly parameterized internal deletion script deleted 883 cloud sites (775 customers) instead of just the legacy \"Insight – Asset Management\" app, causing up to 14 days of lost access to Atlassian products. A communication gap passed site IDs instead of app IDs, and the deletion API had no warning to distinguish a site deletion from an app deletion.",
+ "symptoms": "775 customers (883 sites) lost access to their Atlassian products between 07:38 and 08:01 UTC on April 5th, 2022. Products unavailable: Jira family of products, Confluence, Atlassian Access, Opsgenie, and Statuspage. Outage lasted up to 14 days for a subset of customers, with first restorations on April 8th and all sites progressively restored by April 18th. Customer contact identifiers (Cloud URL, site System Admin contacts) were also deleted, blocking customers from filing support tickets and preventing proactive outreach. No customer lost more than five minutes of data; over 99.6% of customers were unaffected.",
+ "root_cause": "In 2021 Atlassian integrated the standalone app \"Insight – Asset Management\" natively into Jira Service Management, so the legacy standalone app needed to be deleted from customer sites. Two problems: (1) a communication gap between the team requesting the deletion and the team running it - they supplied IDs of the entire cloud site instead of the IDs of the app to be deleted; (2) insufficient system warnings - the deletion API accepted both site and app identifiers and assumed input was correct with no warning confirming the deletion type, so passing a site ID deleted the whole site. The script passed peer review (focused on the endpoint called) but did not cross-check the cloud site IDs against the Insight app, and staging tests could not detect the wrong IDs because they did not exist in staging. In Production a first run against 30 correctly-identified sites succeeded, but the subsequent run replaced Insight app IDs with site IDs and deleted 883 sites. Contributing factors included lack of universal soft-deletes and lack of automated multi-site, multi-product restoration capability (no runbooks for this scale).",
+ "resolution": "Major incident management was triggered April 5th at 08:17 UTC and escalated to Critical; the incident team worked 24/7 until all sites were restored. Restoration ran in three workstreams: detection, early recovery (Restoration 1 - creating new sites and re-mapping identifiers, ~48 hours per batch, restoring 53% of impacted users across 112 sites), and accelerated recovery (Restoration 2 - re-creating records and re-using old site identifiers, ~12 hours per site, restoring ~47% of impacted users across 771 sites between April 14th-17th). A code freeze across engineering was implemented April 8th and restorations tracked in a new Jira \"SITE\" project. All customer sites were progressively restored by April 18th. Databases were restored to a point five minutes before deletion, mostly meeting the RPO of one hour (a small number of early customers had Confluence/Insight databases restored further back, which was later recovered).",
+ "lessons_learned": "Four areas of change: (1) Establish universal \"soft deletes\" across all systems, globally preventing deletion of customer data/metadata that has not gone through a soft-delete process with staged rollout and tested rollback. (2) Accelerate the Disaster Recovery program to automate restoration for multi-site, multi-product deletion events at larger scale, with regular DR exercises. (3) Revise the incident management process for large-scale incidents, including sub-streams, tooling, and simulations. (4) Create a large-scale incident communications playbook - acknowledge incidents early through multiple channels, release public communications within hours, improve backup of key customer contacts, and retrofit support tooling so customers without a valid URL or Atlassian ID can contact support. Additional actions: improve backup of authorized account contacts, build a unified customer escalation system, and expedite 24/7 escalation management coverage.",
+ "incident_categories": [
+  "Human Error/Operational",
+  "Data Integrity/Corruption",
+  "Application",
+  "Configuration",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Amazon Web Services (AWS)",
+  "Availability Zones",
+  "Micros (internal PaaS)",
+  "Jira Software",
+  "Jira Service Management",
+  "Insight – Asset Management",
+  "Confluence",
+  "Atlassian Access",
+  "Opsgenie",
+  "Statuspage",
+  "Catalogue Service",
+  "Jira (SITE project)",
+  "Statuspage updates",
+  "Slack",
+  "Zoom"
+ ],
+ "key_terms": [
+  "Insight – Asset Management",
+  "site deletion",
+  "883 sites",
+  "775 customers",
+  "deletion script",
+  "soft delete",
+  "Restoration 1",
+  "Restoration 2",
+  "Cloud ID",
+  "RTO",
+  "RPO",
+  "Catalogue Service record"
+ ],
+ "usage": {
+  "input_tokens": 8997,
+  "output_tokens": 1798
+ }
+}

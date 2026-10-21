@@ -1,0 +1,55 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's own postmortem describing a concrete global outage caused by a bad Flowspec router rule that crashed all edge routers.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2015-08-25",
+ "title": "Cloudflare global edge router crash from a bad Flowspec rule",
+ "short_description": "Shortly after 09:47 UTC, a router rule pushed via Juniper Flowspec to mitigate a DDoS attack against a customer's DNS servers caused all of Cloudflare's edge routers to exhaust their RAM and crash network-wide. This dropped Cloudflare off the Internet, taking down DNS and the web proxy, so visitors saw DNS errors and \"No Route to Host\".",
+ "symptoms": "Cloudflare dropped off the Internet at 09:47 UTC; all services including DNS and the web proxy were down. Accessing Cloudflare.com or any site on Cloudflare's network returned a DNS error, and pings/traceroutes to the network gave \"No Route to Host\". BGP sessions were withdrawn as routers crashed; some routers failed to auto-reboot and were inaccessible via management ports, and recovered data centers were re-overloaded by traffic from the rest of the network.",
+ "root_cause": "An ops team member created a Flowspec router rule to drop DDoS attack packets the profiler reported as being between 99,971 and 99,985 bytes long (far above the network's 4,470-byte max packet size). Flowspec propagated the rule network-wide, and affected Juniper edge routers encountered the rule and consumed all their RAM until they crashed. Because Flowspec applied the rule to all routers rather than only the affected data centers, the failure was network-wide.",
+ "resolution": "Ops and network teams detected the incident via internal and external monitors, accessed some routers and confirmed they crashed on the bad rule, then removed the rule. Network operations teams in affected data centers were called to physically hard-reboot unresponsive routers. Full restoration of all services was achieved by 10:49 UTC (~1 hour). Remaining edge cases were mostly stale cached bad DNS responses, resolved by clearing the DNS cache.",
+ "lessons_learned": "Cloudflare reached out to Juniper to determine if this is a known bug, plans more extensive testing of Flowspec-provisioned filters, will evaluate isolating rule application to only the data centers that need updating instead of network-wide, and plans to proactively issue service credits to SLA-covered accounts. They emphasized adding more controls to eliminate such problems.",
+ "incident_categories": [
+  "Network",
+  "Configuration",
+  "Deployment",
+  "Human Error/Operational",
+  "Capacity",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Bare-metal",
+  "Datacenter",
+  "Network Provider",
+  "DNS"
+ ],
+ "tech_stack": [
+  "Juniper",
+  "Junos",
+  "Flowspec",
+  "Anycast",
+  "BGP",
+  "DNS",
+  "BGPlay"
+ ],
+ "key_terms": [
+  "Flowspec",
+  "edge routers",
+  "Juniper",
+  "Junos",
+  "packet-length 99971 99985",
+  "memory exhaustion / RAM crash",
+  "BGP session withdrawal",
+  "Anycast failover",
+  "DNS error",
+  "No Route to Host",
+  "DDoS attack on customer DNS",
+  "hard reboot"
+ ],
+ "usage": {
+  "input_tokens": 2473,
+  "output_tokens": 906
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "doc_id": "20076c80274c",
+ "url": "https://hacks.mozilla.org/2019/05/technical-details-on-the-recent-firefox-add-on-outage/",
+ "wayback_url": "https://web.archive.org/web/20250408175304/https://hacks.mozilla.org/2019/05/technical-details-on-the-recent-firefox-add-on-outage/",
+ "name": "Mozilla",
+ "title": null,
+ "description": "Most Firefox add-ons stopped working around May 4th 2019 when a certificate expired. Firefox requires a valid certificate chain to prevent malware. About nine hours later, Mozilla pushed a privileged add-on that injected a valid certificate into Firefox's certificate store, creating a valid chain and unblocking add-ons. This disabled effectively all add-ons, about 15,000, and the resolution took approximately 15-21 hours for most users. Some user data was lost. Previously Mozilla posted about the technical details.",
+ "category": "Time",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": true,
+ "final_url": "https://hacks.mozilla.org/2019/05/technical-details-on-the-recent-firefox-add-on-outage/",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:49:38.786621+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 15682,
+  "title": "Technical Details on the Recent Firefox Add-on Outage - Mozilla Hacks - the Web developer blog"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20250408175304id_/https://hacks.mozilla.org/2019/05/technical-details-on-the-recent-firefox-add-on-outage/",
+   "final_url": "https://web.archive.org/web/20250408175304id_/https://hacks.mozilla.org/2019/05/technical-details-on-the-recent-firefox-add-on-outage/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20250408175304",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260519144217id_/https://hacks.mozilla.org/2019/05/technical-details-on-the-recent-firefox-add-on-outage/",
+   "final_url": "https://web.archive.org/web/20260519144217id_/https://hacks.mozilla.org/2019/05/technical-details-on-the-recent-firefox-add-on-outage/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20260519144217",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20190509203019id_/https://hacks.mozilla.org/2019/05/technical-details-on-the-recent-firefox-add-on-outage/",
+   "final_url": "https://web.archive.org/web/20190509203019id_/https://hacks.mozilla.org/2019/05/technical-details-on-the-recent-firefox-add-on-outage/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20190509203019",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://hacks.mozilla.org/2019/05/technical-details-on-the-recent-firefox-add-on-outage/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 15682,
+   "title": "Technical Details on the Recent Firefox Add-on Outage - Mozilla Hacks - the Web developer blog"
+  }
+ ]
+}

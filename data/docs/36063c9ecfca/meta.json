@@ -1,0 +1,53 @@
+{
+ "doc_id": "36063c9ecfca",
+ "url": "https://www.scribd.com/doc/309574927/ShapeShift-Post-Mortem-Public",
+ "wayback_url": "http://web.archive.org/web/20160610080136/https://www.scribd.com/doc/309574927/ShapeShift-Post-Mortem-Public",
+ "name": "Shapeshift",
+ "title": null,
+ "description": "Poor security practices enabled an employee to steal $200,000 in cryptocurrency in 3 separate hacks over a 1 month period. The company's CEO expanded upon the story in a blog post.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://www.scribd.com/doc/309574927/ShapeShift-Post-Mortem-Public",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:50:25.756013+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 18364,
+  "title": "ShapeShift Post Mortem - Public"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20160610080136id_/https://www.scribd.com/doc/309574927/ShapeShift-Post-Mortem-Public",
+   "final_url": "https://web.archive.org/web/20160610080136id_/https://www.scribd.com/doc/309574927/ShapeShift-Post-Mortem-Public",
+   "status": 429,
+   "error": null,
+   "snapshot": "20160610080136",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://www.scribd.com/doc/309574927/ShapeShift-Post-Mortem-Public",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 18364,
+   "title": "ShapeShift Post Mortem - Public"
+  }
+ ]
+}

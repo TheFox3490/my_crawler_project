@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a Bitly CTO-authored incident report describing a concrete security breach in which credentials in a hosted source code repo were used to access offsite database backups, exposing hashed passwords.",
+ "document_kind": "postmortem",
+ "company": "Bitly",
+ "incident_date": "2014-05-08",
+ "title": "Bitly source code repository credentials compromised, granting access to offsite database backups",
+ "short_description": "Credentials for Bitly's offsite database backup storage were stored in a hosted source code repository; after an unauthorized access to an employee's account on that repository, the offsite static backup was compromised, exposing hashed user passwords (and connected Facebook/Twitter account credentials). The production database and network were not accessed.",
+ "symptoms": "Unusually high amount of traffic originating from Bitly's offsite database backup storage that was not initiated by Bitly; potential compromise of Bitly user credentials reported by another technology company's security team. Hashed passwords (salted BCrypt/HMAC, or previously salted MD5) were exposed. No production database, redirects, or Bitlinks were changed.",
+ "root_cause": "The hosted source code repository that contains the credentials for access to the offsite database backup storage was compromised: an unauthorized access on an employee's account on the source code repository was discovered in the security audit, giving the attacker access to the offsite static backup containing user credentials/hashed passwords. Contributing factor: sensitive backup credentials were stored in the source code repository.",
+ "resolution": "Assumed the user database was compromised and initiated the response plan, including protecting users' connected Facebook and Twitter accounts. Invalidated all Twitter and Facebook credentials; rotated all credentials for offsite storage systems; enabled detailed logging on offsite storage; rotated all SSL certificates; reset code deployment credentials; GPG-encrypted all sensitive credentials; enforced two-factor authentication on all third-party services company-wide and on all Bitly source code repository accounts; accelerated two-factor authentication for bitly.com and email confirmation of password changes; added audit details to user security pages; updated the iPhone App to support updated OAuth tokens.",
+ "lessons_learned": "A number of security-layer projects remain. Actions taken/continuing: GPG encryption of sensitive credentials, enforced two-factor authentication across third-party services company-wide, two-factor authentication for bitly.com, email confirmation of password changes, and additional audit details on user security pages.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Authentication/Authorization",
+  "Database"
+ ],
+ "infrastructure": [
+  "Third-party service",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "hosted source code repository",
+  "offsite database backup storage",
+  "BCrypt",
+  "HMAC",
+  "salted MD5",
+  "GPG",
+  "SSL certificates",
+  "OAuth",
+  "Facebook",
+  "Twitter",
+  "iPhone App"
+ ],
+ "key_terms": [
+  "source code repository",
+  "offsite database backup",
+  "hashed passwords",
+  "BCrypt",
+  "HMAC",
+  "salted MD5",
+  "unauthorized access",
+  "two-factor authentication",
+  "GPG encryption",
+  "OAuth tokens",
+  "credential rotation",
+  "backup credentials"
+ ],
+ "usage": {
+  "input_tokens": 1992,
+  "output_tokens": 1757
+ }
+}

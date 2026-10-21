@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a first-party Travis CI postmortem describing a concrete multi-day outage of container-based builds caused by a worker version rollout and a failed rollback.",
+ "document_kind": "postmortem",
+ "company": "Travis CI",
+ "incident_date": "2017-02-02",
+ "title": "Travis CI worker v2.6.2 rollout broke builds; rollback failed due to missing Docker Hub tag",
+ "short_description": "Rollout of Travis CI worker v2.6.2 for container-based Linux builds caused jobs to be incorrectly marked as failed. The attempt to roll back to v2.5.0 silently failed because v2.5.0 was not tagged on Docker Hub (only on quay.io), so builds kept running on the faulty v2.6.2 until emergency maintenance forced the fleet back to v2.5.0.",
+ "symptoms": "Jobs incorrectly marked as 'failed' with mismatched exit codes and job status on container-based (sudo: false) builds; build outages and start delays; partial capacity during emergency maintenance; new v2.5.0 instances failing to make it into service during the rollback.",
+ "root_cause": "A change in how the worker's Docker backend executes build scripts (bash run explicitly with a login shell) altered how bash handles exit codes, leading to jobs marked as failed; this regressed despite staging tests due to insufficient test diversity. Contributing factors: the recent move to pulling worker images from Docker Hub instead of quay.io left v2.5.0 untagged on Docker Hub, so the rollback image pull failed; missing alerting on image-pull errors delayed detection; and the fleet recycling process was slow (guards to avoid interrupting jobs up to a 2-hour timeout), making rollback take hours.",
+ "resolution": "On Saturday Feb 4 the on-call engineer identified and created the missing Docker Hub tag for the worker v2.5.0 image and got the rollback working. On Sunday Feb 5 Travis CI declared emergency maintenance and took aggressive actions to ensure all EC2 instances were running v2.5.0; the rollback was fully completed at 00:31 UTC and the incident was marked Resolved.",
+ "lessons_learned": "Added additional alerting so similar image-pull errors will be noticed in future. Discussing incremental and radical changes to the instance replacement process and tooling to deploy and roll back worker versions faster. Looking at improving test diversity in staging to catch such regressions. Considering a bigger move to an agent/pull-based process for running jobs so the worker version can be replaced without restarting user builds.",
+ "incident_categories": [
+  "Configuration",
+  "Deployment",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Travis CI worker (Go)",
+  "Docker",
+  "EC2",
+  "Docker Hub",
+  "quay.io",
+  "Google Compute Engine",
+  "vSphere",
+  "direct-lvm storage driver",
+  "local SSD",
+  "bash"
+ ],
+ "key_terms": [
+  "worker v2.6.2",
+  "worker v2.5.0",
+  "missing Docker Hub tag",
+  "image pull failure",
+  "login shell bash",
+  "exit code / job status mismatch",
+  "sudo: false container-based builds",
+  "rollback",
+  "direct-lvm",
+  "POOL_SIZE",
+  "emergency maintenance",
+  "docker pull-through cache"
+ ],
+ "usage": {
+  "input_tokens": 2821,
+  "output_tokens": 1400
+ }
+}

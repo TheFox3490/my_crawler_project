@@ -1,0 +1,53 @@
+{
+ "doc_id": "d7d81717c832",
+ "url": "https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/",
+ "wayback_url": "https://web.archive.org/web/20211016040522/https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/",
+ "name": "Cloudflare",
+ "title": null,
+ "description": "During a maintenance of their private backbone network, an engineer made a typo in the Atlanta datacenter network configuration, causing all traffic coming from America and Europe flowing to this only datacenter, crushing it.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20260917035827id_/https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20260917035827",
+ "fetched_at": "2026-10-21T17:48:57.261839+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 6058,
+  "title": "Cloudflare outage on July 17, 2020 | Cloudflare Blog"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20211016040522id_/https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/",
+   "final_url": "https://web.archive.org/web/20211016040522id_/https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20211016040522",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260917035827id_/https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/",
+   "final_url": "https://web.archive.org/web/20260917035827id_/https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/",
+   "status": 200,
+   "error": null,
+   "snapshot": "20260917035827",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 6058,
+   "title": "Cloudflare outage on July 17, 2020 | Cloudflare Blog"
+  }
+ ]
+}

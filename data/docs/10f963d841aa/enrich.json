@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's official postmortem describing a concrete six-hour outage on 2022-10-25 caused by a bad CDN release that returned HTTP 530 errors.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2022-10-25",
+ "title": "Cloudflare Tiered Cache release caused HTTP 530 errors (partial CDN outage)",
+ "short_description": "A software release of a CDN component containing a bug caused a subset of requests to fail with HTTP status code 530 for customers using Tiered Cache, Cloudflare Images, or Bandwidth Alliance. About 5% of all HTTP requests failed at peak, and the impact lasted almost six hours before an accelerated rollback completed.",
+ "symptoms": "Intermittent and then sharp increase in HTTP status code 530 errors reported by customers. An initial individual customer alert indicated an increase in 500 error codes. Impact grew as the release spread to more data centers, peaking at approximately 5% of all HTTP requests failing with status code 530. Content served directly from a data center's local cache was unaffected. Errors triggered alerts and growing customer reports.",
+ "root_cause": "A bug in a CDN software release introduced a side effect in how cacheable requests are handled across locations. Additional distributed tracing was added to the Tiered Cache logic: the new code wrapped the tiered cache entrypoint with an OpenTracing trace_fn(), and injected logic into the opentracing module that clears control headers on every request via clear_control_headers(). Normally data is extracted from these control headers before clearing, but internal tiered cache traffic expects control headers from the lower tier to be passed as-is. The combination of clearing headers while using an upper tier meant information critical to routing the request was missing — specifically the hostname needed for the internal DNS lookup for origin server IP addresses — so a 530 DNS error was returned to the client. The bug affected requests where Tiered Cache, Cloudflare Images, or Bandwidth Alliance was configured. Contributing factor: a blind spot in tests and the complexity of the system meant the issue was not spotted in the test environment; early investigation misleadingly pointed to an internal DNS system that also had a release rolling out (that was a side effect, not the cause).",
+ "resolution": "Confirmed a bad release was responsible by rolling back the release in a single data center (Atlanta) at 17:03 UTC and observing a drop in 530 errors. An accelerated global rollback then began and 530s decreased. Impact ended once the release was reverted in all data centers configured as Tiered Cache upper tiers at 18:04 UTC; the rollback was complete at 18:30 UTC (rollback completed in 87 minutes).",
+ "lessons_learned": "Fixes and follow-up steps to detect and prevent similar issues: include a larger data center configured as a Tiered Cache upper tier in an earlier stage of the release plan so similar issues are noticed before a global release; expand acceptance test coverage to include a broader set of configurations including various Tiered Cache topologies; alert more aggressively when full request context is missing and extra host information in control headers is needed; ensure the system correctly fails fast in an error like this, which would have helped identify the problem during development and test.",
+ "incident_categories": [
+  "Application",
+  "Deployment",
+  "Network"
+ ],
+ "infrastructure": [
+  "CDN",
+  "Datacenter",
+  "DNS"
+ ],
+ "tech_stack": [
+  "Cloudflare CDN",
+  "Tiered Cache",
+  "Cloudflare Images",
+  "Bandwidth Alliance",
+  "OpenTracing",
+  "Lua",
+  "internal DNS"
+ ],
+ "key_terms": [
+  "HTTP Status Code 530",
+  "530 DNS error",
+  "Tiered Cache",
+  "upper tier",
+  "control headers",
+  "clear_control_headers",
+  "opentracing",
+  "trace_fn",
+  "distributed tracing",
+  "internal DNS lookup",
+  "CDN rollback",
+  "Atlanta"
+ ],
+ "usage": {
+  "input_tokens": 2822,
+  "output_tokens": 1356
+ }
+}

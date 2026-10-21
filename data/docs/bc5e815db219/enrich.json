@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a first-hand Kickstarter postmortem describing a concrete MySQL replication outage on all replicas caused by a MySQL bug plus inconsistent backer-sequence data.",
+ "document_kind": "postmortem",
+ "company": "Kickstarter",
+ "incident_date": null,
+ "title": "All MySQL replicas stopped updating due to ignored ORDER BY in a backer-sequence query",
+ "short_description": "All of Kickstarter's MySQL replicas (served via Amazon RDS with MIXED replication) quit updating because a background job assigning backer sequences fell out of sync between master and replicas. A MySQL bug that sometimes ignores the ORDER BY clause, combined with out-of-order transaction commits, made the master and replicas produce different sequence values, and replication then broke with a duplicate-key error on a later unsafe row-based query.",
+ "symptoms": "All replicas stopped updating (not a single replaceable replica). SHOW SLAVE STATUS reported: \"Last_Error: Could not execute Update_rows event on table kickstarter.backings; Duplicate entry '123456-789' for key 'index_backings_on_project_id_and_sequence', Error_code: 1062; handler error HA_ERR_FOUND_DUPP_KEY\" at master log mysql-bin-changelog.169933, end_log_pos 12969124. Replicas served stale data; a range of backings rows were out of sync with the master, some inconsistent data over a month old. A later unsafe query (UPDATE ... ORDER BY rand() LIMIT 1) triggered row-based replication and produced ERROR 1062: Duplicate entry '4' for key 'index_foo_on_uniq_col' on the replica. Site was briefly stabilized, then the whole cycle repeated.",
+ "root_cause": "A MySQL bug that sometimes ignores the ORDER BY clause in an UPDATE statement. The affected background job assigned unique, incremental backer sequence numbers per project using a user-defined counter variable with ORDER BY pledged_at ASC, id ASC. Because MySQL ignored the ORDER BY, the master and replicas relied on their own implicit order. Contributing factor: a set of transactions hung waiting for locks after writing to the backings table and then finished out of order; since MySQL flushes a transaction's queries to the binlog on COMMIT, the order records were written to disk on the master differed from the order replicas replayed from the binlog, so the sequences diverged. Under MIXED/statement-based replication this non-determinism silently corrupted data for days/weeks until a later unsafe query forced row-based replication and the duplicate key broke replication.",
+ "resolution": "Over several hours the team kept the site stable, minimized the effects of stale replicas, communicated the issue to users, recovered, and sounded the all clear; the cycle then repeated itself. The document focuses on the root-cause investigation (locating the MySQL bug) rather than a detailed fix. No specific permanent remediation is stated.",
+ "lessons_learned": "Databases are intricate; the Rails community sometimes treats them as simple data stores hidden behind ActiveRecord and ActiveRelation. It's important to find opportunities to better understand how databases do what we ask them to do.",
+ "incident_categories": [
+  "Database",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "MySQL",
+  "Amazon RDS",
+  "InnoDB",
+  "MySQL MIXED replication",
+  "statement-based replication",
+  "row-based replication",
+  "binlog (mysql-bin-changelog)",
+  "Rails",
+  "ActiveRecord",
+  "ActiveRelation"
+ ],
+ "key_terms": [
+  "ORDER BY ignored",
+  "Error_code: 1062",
+  "Duplicate entry",
+  "HA_ERR_FOUND_DUPP_KEY",
+  "SHOW SLAVE STATUS",
+  "Last_Error",
+  "MIXED replication mode",
+  "row-based replication",
+  "statement-based replication",
+  "user-defined counter variable",
+  "backings table",
+  "mysql-bin-changelog"
+ ],
+ "usage": {
+  "input_tokens": 2460,
+  "output_tokens": 1355
+ }
+}

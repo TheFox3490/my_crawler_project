@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is CircleCI's official post-incident report describing a concrete workflows database outage with cause, impact and remediation.",
+ "document_kind": "incident_report",
+ "company": "CircleCI",
+ "incident_date": "2025-04-03",
+ "title": "CircleCI workflows database blue/green upgrade caused stale statistics and disk-bound queries",
+ "short_description": "During a blue/green upgrade of the CircleCI workflows database on April 3, 2025, the database statistics tables were left stale, so the query planner ran every query against disk and the database could not perform. Workflows/job start and cancel operations became slow or failed, and the team ultimately rolled back to the old primary.",
+ "symptoms": "From 22:08 to 23:45 UTC customers experienced increased latency and failures starting and canceling workflows and jobs, plus delays and difficulty viewing workflows in the UI. At 22:17 increased latency appeared in the workflows service and some jobs were dropped after exhausting their 10-minute retries. All queries on the new database were observed hitting disk, and the workflows queue backed up as pods were scaled down. Service was restored after reverting primary status to the old database; the queue returned to normal levels by 23:45.",
+ "root_cause": "The ANALYZE operation that rebuilds the database's statistics table (used for indexes) had been executed too early in the upgrade procedure. A second major version upgrade within the same deployment then made those statistics stale, leaving the planner without usable indexes, so all queries on the new database ran against disk after the blue/green cutover.",
+ "resolution": "The team upsized the database and disabled non business-critical operations, then scaled the workflows service down to a single pod to give the database capacity to recover while the statistics table was rebuilt. This did not improve performance, so at 23:19 the team re-enabled writes on the old database and reinstated its primary status, restoring service by 23:29. Workflow queue returned to normal by 23:45.",
+ "lessons_learned": "The blue/green database deployment procedures were updated to run an analysis procedure after every major version change. The team also tested running the analyze command while the database is under pressure to confirm it has no further degrading effects. Before any additional migrations, they will add automated tests and manual checkpoints throughout the process to identify and resolve issues before the blue/green cutover.",
+ "incident_categories": [
+  "Database",
+  "Performance/Latency",
+  "Deployment",
+  "Configuration",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Kubernetes",
+  "Cloud"
+ ],
+ "tech_stack": [
+  "CircleCI workflows service",
+  "workflows database",
+  "blue/green deployment",
+  "ANALYZE",
+  "database statistics table",
+  "workflows pods",
+  "workflows queue"
+ ],
+ "key_terms": [
+  "blue/green deployment",
+  "statistics table",
+  "ANALYZE",
+  "stale statistics",
+  "queries hitting disk",
+  "10 minute retries",
+  "jobs dropped",
+  "major version upgrade",
+  "indexes",
+  "workflows queue",
+  "database cutover",
+  "workflows pods"
+ ],
+ "usage": {
+  "input_tokens": 1817,
+  "output_tokens": 1816
+ }
+}

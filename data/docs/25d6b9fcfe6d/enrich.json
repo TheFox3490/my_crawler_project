@@ -1,0 +1,60 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is LaunchDarkly's official postmortem detailing a two-phase service disruption and its causes, mitigation, and follow-ups.",
+ "document_kind": "postmortem",
+ "company": "LaunchDarkly",
+ "incident_date": "2025-10-20",
+ "title": "AWS us-east-1 outage followed by internal flag-delivery failure causes extended LaunchDarkly outage",
+ "short_description": "A major AWS us-east-1 outage (degrading EC2, Lambda, DynamoDB, and Route 53) took down LaunchDarkly's US web app, API, and flag delivery, then an internal load-shedding change reverted flag delivery to a legacy routing path with cold caches, whose resulting SDK retry storm overwhelmed the streaming service and load balancer, extending the outage.",
+ "symptoms": "US web application and API became unstable and unavailable (customers unable to log in or manage flags); client-side streaming SDKs in the US could not receive flag updates; flag delivery updates delayed/unavailable; event ingestion degraded causing data loss in US and EU until 3:00 PM; in phase two, server-side SDKs across all regions hit ~99% connection errors globally, streaming load balancer became unresponsive, and US streaming remained down until late night; Federal environment saw moderate flag delivery delays and recoverable data loss; EU environment unaffected.",
+ "root_cause": "Phase one: LaunchDarkly's dependence on AWS us-east-1 services (EC2, Lambda, DynamoDB, Route 53 control plane) that were degraded or unavailable, preventing autoscaling of the US web app/API. Phase two: an internal change intended to reduce load on the web application unexpectedly reverted flag delivery to a legacy routing path with cold caches, causing excessive SDK retries that overwhelmed the streaming service and its load balancer; the infrastructure could not scale out due to ongoing EC2 provisioning issues, prolonging the outage.",
+ "resolution": "AWS's own recovery restored the web app/API by 11:40 AM on October 20. Phase two recovery was progressive: EU recovered quickly, APAC by mid-afternoon, and US streaming remained unavailable until late night; all streaming services fully recovered by 12:05 AM on October 21, and the public incident was resolved on the status page by 2:45 AM.",
+ "lessons_learned": "Decoupling the Flag Delivery Network from the feature management app; scaling out load balancers in all regions; accelerating migration to a new fault-tolerant delivery architecture; adding SDK/Relay Proxy automatic failover from streaming to polling; relocating DR orchestration systems out of us-east-1; investigating multi-region improvements for critical and vendor services; improving quarterly DR testing with more gameday realism; and improving incident communications to surface customer workarounds earlier.",
+ "incident_categories": [
+  "Third-party dependency",
+  "Capacity",
+  "Configuration",
+  "Data Integrity/Corruption",
+  "Performance/Latency",
+  "Network"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "DNS",
+  "Third-party service",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "AWS us-east-1",
+  "EC2",
+  "Lambda",
+  "DynamoDB",
+  "Route 53",
+  "LaunchDarkly SDKs",
+  "Relay Proxy",
+  "client-side streaming SDKs",
+  "server-side streaming SDKs",
+  "polling SDKs",
+  "Flag Delivery Network",
+  "load balancer"
+ ],
+ "key_terms": [
+  "us-east-1 outage",
+  "EC2 provisioning issues",
+  "autoscale unable",
+  "legacy routing path",
+  "cold caches",
+  "SDK retries",
+  "streaming service",
+  "load balancer unresponsive",
+  "~99% connection errors",
+  "event data loss",
+  "DynamoDB",
+  "Route 53"
+ ],
+ "usage": {
+  "input_tokens": 2440,
+  "output_tokens": 1491
+ }
+}

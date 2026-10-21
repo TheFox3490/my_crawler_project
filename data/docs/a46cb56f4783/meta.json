@@ -1,0 +1,39 @@
+{
+ "doc_id": "a46cb56f4783",
+ "url": "https://status.openai.com/incidents/4cckbrhr8hr0",
+ "wayback_url": null,
+ "name": "OpenAI",
+ "title": "DALL-E Web Interface Down",
+ "description": "Hosts were unable to properly join the cluster due to an expensive GPU diagnostics command causing initial health checks to fail. This occured due to a node restart for kubernetes upgrade. Resolution was to ensure node rejoined and implement load shedding tools.",
+ "category": null,
+ "date_hint": "2023-03-20",
+ "sources": [
+  "jimmyl02"
+ ],
+ "secondary": false,
+ "final_url": "https://status.openai.com/incidents/4cckbrhr8hr0",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:46:34.960568+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 3430,
+  "title": "DALL·E Web Interface Incident - OpenAI Status"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.openai.com/incidents/4cckbrhr8hr0",
+   "final_url": "https://status.openai.com/incidents/4cckbrhr8hr0",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 3430,
+   "title": "DALL·E Web Interface Incident - OpenAI Status"
+  }
+ ]
+}

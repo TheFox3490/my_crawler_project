@@ -1,0 +1,39 @@
+{
+ "doc_id": "76e689617bfb",
+ "url": "https://discuss.circleci.com/t/postmortem-may-21-2021-delay-in-starting-docker-jobs-machine-remote-docker-environments-blocked/40274",
+ "wayback_url": null,
+ "name": "CircleCI",
+ "title": null,
+ "description": "A routine RabbitMQ upgrade from 3.8.9 to 3.8.16 introduced a 15-minute consumer ack timeout that the changelog described as scoped to quorum queues but actually applied to all queue types. Consumers on the VM-destroyer queue gradually got their channels closed until the queue had zero consumers, so VMs in one region stopped being deleted; this eventually backed up VM creation and blocked Docker, machine, Windows, Mac, Arm, GPU, and remote-Docker jobs for ~12 hours.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://discuss.circleci.com/t/postmortem-may-21-2021-delay-in-starting-docker-jobs-machine-remote-docker-environments-blocked/40274",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:53.845187+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 11019,
+  "title": "Postmortem: May 21, 2021 - Delay in starting Docker Jobs. Machine &amp; remote Docker environments blocked - Announcements - CircleCI Discuss"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://discuss.circleci.com/t/postmortem-may-21-2021-delay-in-starting-docker-jobs-machine-remote-docker-environments-blocked/40274",
+   "final_url": "https://discuss.circleci.com/t/postmortem-may-21-2021-delay-in-starting-docker-jobs-machine-remote-docker-environments-blocked/40274",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 11019,
+   "title": "Postmortem: May 21, 2021 - Delay in starting Docker Jobs. Machine &amp; remote Docker environments blocked - Announcements - CircleCI Discuss"
+  }
+ ]
+}

@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Heroku's official incident review of a concrete security breach in which OAuth tokens and customer data were exfiltrated, with detailed timeline, root cause, and mitigations.",
+ "document_kind": "postmortem",
+ "company": "Heroku (Salesforce)",
+ "incident_date": "2022-04-13",
+ "title": "Heroku April 2022 Incident (Incident 2413): Leaked GitHub Integration OAuth Tokens via Compromised Machine Account",
+ "short_description": "A threat actor gained access to a Heroku database and downloaded stored customer GitHub integration OAuth tokens, using them to clone private repositories owned by Heroku and a small number of customers. The attacker also exfiltrated customer account data (usernames and hashed/salted passwords) and pipeline-level config vars for Review Apps and Heroku CI.",
+ "symptoms": "GitHub notified Salesforce on April 13, 2022 of a potential security issue. Stored customer GitHub integration OAuth tokens were downloaded (April 7, 2022). The actor enumerated customer repository metadata (April 8), downloaded a subset of Heroku private GitHub repositories containing some Heroku source code (April 9), and accessed/cloned private repositories of a small number of customers. Data was exfiltrated from the database storing usernames and uniquely hashed and salted passwords for customer accounts, and from another database storing pipeline-level config vars for Review Apps and Heroku CI. Containment actions (cutting off GitHub integration and rotating credentials) impacted customers.",
+ "root_cause": "The threat actor obtained initial access to the environment by leveraging a compromised token for a Heroku machine account. That access was gained from an archived private GitHub repository containing Heroku source code, which the actor reached via a third-party integration with that repository (the specific third-party integration could not be definitively confirmed). The unauthorized access was assessed to be part of a supply-chain type attack. Contributing factor: not all customers had multi-factor authentication (MFA) enabled and potential for password reuse.",
+ "resolution": "Within three hours of notification Heroku disabled the compromised user's OAuth token and GitHub account; notified affected customers April 15 and revoked all existing tokens from the Heroku Dashboard GitHub integration and prevented creation of new OAuth tokens. Rotated customer accounts on May 5, 2022, notified and provided remediation to pipeline config var-impacted customers on May 18, and placed further restrictions on token permissions, database access, and architecture changes. Implemented a production moratorium, disabled/rotated credentials of critical accounts, additional credential and key rotation, re-encryption, disabled internal automation, installed more threat detection tools, and shut down non-essential systems. Engaged a third-party incident response partner on April 14, 2022 and worked with GitHub and threat intelligence partners. No evidence of unauthorized access to Heroku systems by this actor since April 14, 2022.",
+ "lessons_learned": "Heroku intends to explore RFC-8705-based mutual TLS and private key protection for OAuth, and full fidelity between the Heroku GitHub OAuth integration and the GitHub App model to provide more modular access privileges. They are reviewing/removing third-party integrations that don't meet security standards. Customer best practices: never re-use passwords across Heroku and other sites, enable MFA, audit GitHub repositories/organizations and enable repository security policies, and review/trust connected integrations.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Data Integrity/Corruption",
+  "Authentication/Authorization",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Heroku",
+  "GitHub",
+  "GitHub OAuth integration",
+  "OAuth",
+  "Heroku Dashboard GitHub integration",
+  "Heroku Review Apps",
+  "Heroku CI",
+  "machine account",
+  "RFC-8705 mutual TLS",
+  "MFA",
+  "GitHub App model",
+  "password hashing and salting"
+ ],
+ "key_terms": [
+  "OAuth token exfiltration",
+  "machine account token",
+  "private GitHub repositories",
+  "pipeline-level config vars",
+  "Review Apps",
+  "Heroku CI",
+  "hashed and salted passwords",
+  "supply-chain attack",
+  "third-party integration",
+  "RFC-8705 mutual TLS",
+  "credential rotation",
+  "Incident 2413"
+ ],
+ "usage": {
+  "input_tokens": 2671,
+  "output_tokens": 1609
+ }
+}

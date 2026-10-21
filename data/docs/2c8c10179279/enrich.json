@@ -1,0 +1,35 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": false,
+ "relevance_reason": "The provided document is a marketing blog/news listing page with product announcements and customer stories; it contains no description of the eu-west-1 outage, its cause, impact, or resolution.",
+ "document_kind": "not_incident",
+ "company": "Elastic",
+ "incident_date": null,
+ "title": "Elastic blog listing page (no incident content present)",
+ "short_description": "The document is an Elastic blog page containing product announcements and customer case studies, not the referenced January 18, 2019 Elastic Cloud eu-west-1 incident report. No technical incident details are present in the text.",
+ "symptoms": "",
+ "root_cause": "",
+ "resolution": "",
+ "lessons_learned": "",
+ "incident_categories": [],
+ "infrastructure": [],
+ "tech_stack": [
+  "Elastic Cloud",
+  "Elasticsearch",
+  "Elastic Stack",
+  "Elastic Cloud Serverless",
+  "ES|QL",
+  "Elastic Security"
+ ],
+ "key_terms": [
+  "Elastic Cloud",
+  "AWS eu-west-1",
+  "Serverless",
+  "cross-project search",
+  "ES|QL"
+ ],
+ "usage": {
+  "input_tokens": 1516,
+  "output_tokens": 547
+ }
+}

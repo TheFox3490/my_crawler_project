@@ -1,0 +1,85 @@
+{
+ "doc_id": "f0ea40aaed81",
+ "url": "https://docs.google.com/document/d/1ScqXAdb6BjhsDzCo3qdPYbt1uULzgZqPO8zHeHHarS0/preview?sle=true&hl=en&forcehl=1#heading=h.dfbilqgnc5sf",
+ "wayback_url": null,
+ "name": "Gitlab",
+ "title": null,
+ "description": "After the primary locked up and was restarted, it was brought back up with the wrong filesystem, causing a global outage. See also HN discussion.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20201018005836id_/https://docs.google.com/document/d/1ScqXAdb6BjhsDzCo3qdPYbt1uULzgZqPO8zHeHHarS0/preview?sle=true&hl=en&forcehl=1#heading=h.dfbilqgnc5sf",
+ "status": 429,
+ "method": "wayback",
+ "wayback_snapshot": "20201018005836",
+ "fetched_at": "2026-10-21T19:26:11.752836+00:00",
+ "validation": {
+  "ok": false,
+  "reasons": [
+   "http_429"
+  ],
+  "text_chars": 603,
+  "title": ""
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://docs.google.com/document/d/1ScqXAdb6BjhsDzCo3qdPYbt1uULzgZqPO8zHeHHarS0/preview?sle=true&hl=en&forcehl=1#heading=h.dfbilqgnc5sf",
+   "final_url": "https://docs.google.com/document/d/1ScqXAdb6BjhsDzCo3qdPYbt1uULzgZqPO8zHeHHarS0/preview?sle=true&hl=en&forcehl=1#heading=h.dfbilqgnc5sf",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 186,
+   "title": "GitLab .com Downtime 2014-07-08 Postmortem - Google Docs"
+  },
+  {
+   "method": "browser",
+   "url": "https://docs.google.com/document/d/1ScqXAdb6BjhsDzCo3qdPYbt1uULzgZqPO8zHeHHarS0/preview?sle=true&hl=en&forcehl=1#heading=h.dfbilqgnc5sf",
+   "final_url": "https://docs.google.com/document/d/1ScqXAdb6BjhsDzCo3qdPYbt1uULzgZqPO8zHeHHarS0/preview?hl=en&forcehl=1&tab=t.0#heading=h.dfbilqgnc5sf",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 531,
+   "title": "GitLab .com Downtime 2014-07-08 Postmortem - Google Docs"
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260107210045id_/https://docs.google.com/document/d/1ScqXAdb6BjhsDzCo3qdPYbt1uULzgZqPO8zHeHHarS0/preview?sle=true&hl=en&forcehl=1#heading=h.dfbilqgnc5sf",
+   "final_url": "https://web.archive.org/web/20260107210045id_/https://docs.google.com/document/d/1ScqXAdb6BjhsDzCo3qdPYbt1uULzgZqPO8zHeHHarS0/preview?sle=true&hl=en&forcehl=1#heading=h.dfbilqgnc5sf",
+   "status": 200,
+   "error": null,
+   "snapshot": "20260107210045",
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 186,
+   "title": "GitLab .com Downtime 2014-07-08 Postmortem - Google Docs"
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20201018005836id_/https://docs.google.com/document/d/1ScqXAdb6BjhsDzCo3qdPYbt1uULzgZqPO8zHeHHarS0/preview?sle=true&hl=en&forcehl=1#heading=h.dfbilqgnc5sf",
+   "final_url": "https://web.archive.org/web/20201018005836id_/https://docs.google.com/document/d/1ScqXAdb6BjhsDzCo3qdPYbt1uULzgZqPO8zHeHHarS0/preview?sle=true&hl=en&forcehl=1#heading=h.dfbilqgnc5sf",
+   "status": 429,
+   "error": null,
+   "snapshot": "20201018005836",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  }
+ ]
+}

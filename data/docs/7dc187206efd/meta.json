@@ -1,0 +1,67 @@
+{
+ "doc_id": "7dc187206efd",
+ "url": "http://circleci.com/blog/mongohq-security-incident-response/",
+ "wayback_url": "https://web.archive.org/web/20180121023549/http://circleci.com/blog/mongohq-security-incident-response/",
+ "name": "CircleCI",
+ "title": null,
+ "description": "CircleCI's database provider, MongoHQ, was breached on October 27, 2013, and CircleCI's MongoDB was among the databases accessed; CircleCI was holding GitHub OAuth tokens, Heroku API tokens, AWS IAM keys, and SSH deploy/user keys for customers in that database. On notification, CircleCI shut down the site and all builds, then worked with GitHub, Heroku, and AWS to revoke every OAuth token, API token, IAM key, and SSH key it had handed out, and cycled all of its own keys and caches.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20180121023549id_/http://circleci.com/blog/mongohq-security-incident-response/",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20180121023549",
+ "fetched_at": "2026-10-21T17:49:51.912838+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 5530,
+  "title": "MongoHQ security incident response - CircleCI"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20180121023549id_/http://circleci.com/blog/mongohq-security-incident-response/",
+   "final_url": "https://web.archive.org/web/20180121023549id_/http://circleci.com/blog/mongohq-security-incident-response/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20180121023549",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20221003042904id_/http://circleci.com/blog/mongohq-security-incident-response/",
+   "final_url": "https://web.archive.org/web/20221003042904id_/http://circleci.com/blog/mongohq-security-incident-response/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20221003042904",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20180121023549id_/http://circleci.com/blog/mongohq-security-incident-response/",
+   "final_url": "https://web.archive.org/web/20180121023549id_/http://circleci.com/blog/mongohq-security-incident-response/",
+   "status": 200,
+   "error": null,
+   "snapshot": "20180121023549",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 5530,
+   "title": "MongoHQ security incident response - CircleCI"
+  }
+ ]
+}

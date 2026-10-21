@@ -1,0 +1,39 @@
+{
+ "doc_id": "0acc210b8660",
+ "url": "https://blog.npmjs.org/post/74949623024/2014-01-28-outage-postmortem.html",
+ "wayback_url": null,
+ "name": "NPM",
+ "title": null,
+ "description": "Fastly configuration change caused backend routing issue. To be exact, the issue is that we were setting the req.backend in a vcl_fetch function, and then calling restart to re-parse the rules. However, calling restart will reset the req.backend to the first backed in the list, which in this case happened to be Manta, rather than the load balanced CouchDB servers.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://blog.npmjs.org/post/74949623024/2014-01-28-outage-postmortem.html",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:43:57.962419+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 1314,
+  "title": "npm Blog Archive: 2014-01-28 Outage Postmortem"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://blog.npmjs.org/post/74949623024/2014-01-28-outage-postmortem.html",
+   "final_url": "https://blog.npmjs.org/post/74949623024/2014-01-28-outage-postmortem.html",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 1314,
+   "title": "npm Blog Archive: 2014-01-28 Outage Postmortem"
+  }
+ ]
+}

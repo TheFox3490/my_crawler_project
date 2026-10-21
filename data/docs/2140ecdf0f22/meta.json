@@ -1,0 +1,81 @@
+{
+ "doc_id": "2140ecdf0f22",
+ "url": "https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/",
+ "wayback_url": "https://web.archive.org/web/20250303152906/https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/",
+ "name": "Mozilla",
+ "title": null,
+ "description": "Most Firefox add-ons stopped working around May 4th 2019 when a certificate expired. Firefox requires a valid certificate chain to prevent malware. About nine hours later, Mozilla pushed a privileged add-on that injected a valid certificate into Firefox's certificate store, creating a valid chain and unblocking add-ons. This disabled effectively all add-ons, about 15,000, and the resolution took approximately 15-21 hours for most users. Some user data was lost. Previously Mozilla posted about the technical details.",
+ "category": "Time",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:49:32.542063+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 4424,
+  "title": "Add-Ons Outage Post-Mortem Result - Mozilla Hacks - the Web developer blog"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20250303152906id_/https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/",
+   "final_url": "https://web.archive.org/web/20250303152906id_/https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20250303152906",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260515173707id_/https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/",
+   "final_url": "https://web.archive.org/web/20260515173707id_/https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20260515173707",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20190712164704id_/https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/",
+   "final_url": "https://web.archive.org/web/20190712164704id_/https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20190712164704",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 4424,
+   "title": "Add-Ons Outage Post-Mortem Result - Mozilla Hacks - the Web developer blog"
+  }
+ ]
+}

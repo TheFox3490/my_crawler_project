@@ -1,0 +1,49 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a detailed third-party account of the concrete Northeast blackout of 2003, including its root cause (a software bug in the alarm system) and full sequence of events.",
+ "document_kind": "external_analysis",
+ "company": "FirstEnergy",
+ "incident_date": "2003-08-14",
+ "title": "Northeast blackout of 2003: FirstEnergy alarm system software bug leads to cascading grid failure",
+ "short_description": "A race condition software bug in General Electric Energy's Unix-based XA/21 energy management system stalled FirstEnergy's control room alarm system for over an hour, leaving operators unaware that overloaded 345 kV transmission lines (tripped by contact with untrimmed trees) needed load redistribution. The manageable local failure cascaded into the collapse of much of the Northeast grid, affecting an estimated 55 million people.",
+ "symptoms": "Control room alarm system failed silently for over an hour, depriving operators of both audio and visual alerts; unprocessed events queued up and the primary EMS server failed within 30 minutes, then the backup server failed at 14:54; operator console screen refresh slowed from 1–3 seconds to 59 seconds per screen. Cascading transmission line trips (Harding-Chamberlin, Hanna-Juniper, Star-South Canton 345 kV lines, then fifteen 138 kV lines), shutdown of 265 power plants/508 generating units, NYISO load dropping from 28,700 MW to 5,716 MW (80% loss); outages across eight U.S. states and Ontario affecting ~55 million people, boil-water advisories, transportation and communication disruption.",
+ "root_cause": "A software bug known as a race condition existed in General Electric Energy's Unix-based XA/21 energy management system (EMS); once triggered it stalled FirstEnergy's control room alarm system for over an hour without operators knowing, so they did not redistribute load after overloaded transmission lines dropped voltage. Triggering/contributing factors per the U.S.-Canada Power System Outage Task Force: FirstEnergy failed to assess voltage instability and the vulnerability of the Cleveland-Akron area and did not operate with appropriate voltage criteria; FE did not recognize the deteriorating condition of its system; FE failed to manage tree growth in its transmission rights-of-way (lines sagged into overgrown trees); an Eastlake generating plant went offline amid high demand; MISO's state estimator was mistakenly shut down at 12:15 p.m. after anomalous results from old data; four-to-five capacitor banks were offline for maintenance during high demand; and reliability organizations failed to provide effective real-time diagnostic support.",
+ "resolution": "Power was restored progressively: some areas within 4–8 hours, most places restored by midnight on August 14, the New York City Subway resumed limited service around 8 p.m., and full power was restored to New York City and parts of Toronto by August 16. Hydro-electric, coal- and oil-fired plants were brought online while nuclear plants were slowly brought out of \"safe mode.\" A joint U.S.-Canada task force investigated; the U.S. did not punish FirstEnergy because U.S. law did not then require enforceable reliability standards (Secretary Abraham, November 19, 2003).",
+ "lessons_learned": "The U.S.-Canada Power System Outage Task Force's April 2004 final report identified needed fixes including proper assessment of voltage instability, maintaining appropriate voltage criteria, managing tree growth in transmission rights-of-way, effective real-time diagnostic support among reliability organizations, and better coordination/reporting between regional operators (e.g., FirstEnergy notifying MISO of degraded situational awareness). The incident called into question the reliability of the electrical grid and required substantial investment to repair its shortcomings.",
+ "incident_categories": [
+  "Application",
+  "Human Error/Operational",
+  "Capacity",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "General Electric Energy XA/21 energy management system (Unix-based)",
+  "General Electric Harris XA21 EMS",
+  "MISO state estimator (SE)",
+  "PJM",
+  "American Electric Power (AEP) grid",
+  "FirstEnergy control room servers"
+ ],
+ "key_terms": [
+  "race condition",
+  "XA/21",
+  "energy management system (EMS)",
+  "control room alarm system failure",
+  "state estimator",
+  "cascading failure",
+  "345 kV transmission line",
+  "tree contact",
+  "voltage instability",
+  "FirstEnergy",
+  "MISO",
+  "load shedding"
+ ],
+ "usage": {
+  "input_tokens": 10041,
+  "output_tokens": 2067
+ }
+}

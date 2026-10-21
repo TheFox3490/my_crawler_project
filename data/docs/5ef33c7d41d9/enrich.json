@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is GitHub's own retrospective explaining two concrete September 2012 outages, their root causes (unwanted MySQL failovers, a Pacemaker segfault-induced partition and data drift) and remediation.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2012-09-11",
+ "title": "GitHub MySQL failover outages and Pacemaker cluster partition causing data drift (Sept 10–11)",
+ "short_description": "A MySQL schema migration generated excessive load that failed Percona Replication Manager health checks, triggering unwanted failovers and fail-back to a node with a cold InnoDB buffer pool, causing downtime and degraded performance. The next day, disabling Pacemaker maintenance-mode caused a segfault and cluster partition, leading to two simultaneous master elections in which a stale node was elected, producing 7 minutes of data drift and exposing 16 private repositories.",
+ "symptoms": "One hour and 46 minutes of downtime plus another hour of significantly degraded performance; Percona Replication Manager health checks failing on the master and unexpected failover/fail-back of the 'active' role; poor performance on node with cold InnoDB buffer pool; incorrect query results from the 'standby' node; Pacemaker segfault and cluster state partition (nodes 'a'/'b' rejecting messages from 'c' and vice versa); two simultaneous MySQL master elections; 7 minutes (8:19–8:26 AM PDT) of MySQL/Redis data drift; events appearing on wrong users' dashboards; repositories incorrectly routed, 16 private repos briefly accessible to non-collaborators; status site (Heroku) availability issues due to dynos maxing out shared database connections.",
+ "root_cause": "A two-pass zero-downtime MySQL schema migration produced higher database load than previously seen, causing Percona Replication Manager's health checks to fail on the master and triggering automated failover of the 'active' role; the newly selected node had a cold InnoDB buffer pool and performed poorly, causing health checks to fail again and the role to fail back. Disabling Pacemaker's maintenance-mode (which had blocked needed replication-master changes on the standby node) triggered a Pacemaker segfault that produced a cluster state partition; despite majority-quorum configuration, two simultaneous master elections occurred, and node 'c'—previously identified as out of date—was elected as the sole node, causing data drift. Contributing factors: reliance on automated failover and cold-cache performance on failover.",
+ "resolution": "Detected the out-of-date status, powered off node 'c' at 8:26 AM to end the partition and prevent further drift (taking down all production database access), then recovered cluster state on nodes 'a' and 'b': stopped all Pacemaker/Heartbeat processes on both nodes and restarted them on 'a', where MySQL started and assumed the 'active' role. Removed all leaked events, audited all incorrectly routed repositories, and directly contacted owners of the 16 private repos. For the status site, worked with Heroku Support to bring a production database online to handle traffic and added a database slave.",
+ "lessons_learned": "Changed Pacemaker configuration so failover of the 'active' database role will only occur when initiated manually by an operations team member. Investigating facilities for warming the InnoDB buffer pool of slave databases so failovers don't degrade performance. Performing a full audit of the Pacemaker/Heartbeat stack focusing on the code path that triggered the segfault, plus a strenuous round of hardware testing on the server where it occurred. Added a database slave to improve status-site availability.",
+ "incident_categories": [
+  "Database",
+  "Configuration",
+  "Performance/Latency",
+  "Data Integrity/Corruption",
+  "Human Error/Operational",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Bare-metal",
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "MySQL",
+  "Percona Replication Manager",
+  "Pacemaker",
+  "Heartbeat",
+  "DRBD",
+  "InnoDB",
+  "Redis",
+  "Heroku",
+  "dynos"
+ ],
+ "key_terms": [
+  "Pacemaker maintenance-mode",
+  "Percona Replication Manager health check",
+  "InnoDB buffer pool cold start",
+  "MySQL master election",
+  "cluster state partition",
+  "Pacemaker segfault",
+  "Heartbeat",
+  "DRBD-backed MySQL",
+  "two-pass zero-downtime migration",
+  "read_only variable",
+  "virtual IP failover",
+  "Redis/MySQL foreign key drift"
+ ],
+ "usage": {
+  "input_tokens": 3243,
+  "output_tokens": 2402
+ }
+}

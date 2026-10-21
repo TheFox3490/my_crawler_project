@@ -1,0 +1,40 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The post describes a concrete extended outage at Instapaper caused by hitting a system limit on its hosted database, with a migration resolution.",
+ "document_kind": "status_update",
+ "company": "Instapaper",
+ "incident_date": "2017-02-08",
+ "title": "Instapaper extended outage from hosted database system limit",
+ "short_description": "Starting February 8th at 12:30PM PT, Instapaper suffered an outage when its hosted database hit a system limit that prevented new articles from being saved. The service remained down through the next morning while data was migrated to a new database.",
+ "symptoms": "Outage beginning February 8th at 12:30PM PT and extending through the morning of February 9th; new articles could not be saved, causing an extended period of downtime.",
+ "root_cause": "Instapaper hit a system limit for its hosted database, which prevented new articles from being saved. The exact nature of the limit is not specified.",
+ "resolution": "Export all data from the old database and import it into a new database; service was expected to be fully recovered on February 9. No data was lost.",
+ "lessons_learned": "",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "hosted database",
+  "cloud service provider"
+ ],
+ "key_terms": [
+  "system limit",
+  "hosted database",
+  "database migration",
+  "data export/import",
+  "extended outage",
+  "new articles not saved"
+ ],
+ "usage": {
+  "input_tokens": 1330,
+  "output_tokens": 1010,
+  "billed_cost_rub": 0.0944228663235
+ }
+}

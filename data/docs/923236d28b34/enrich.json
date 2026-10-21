@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The article is a detailed third-party analysis of the concrete Ariane 5 maiden-flight failure, tracing the cause from a data-conversion overflow to the rocket's destruction.",
+ "document_kind": "external_analysis",
+ "company": "European Space Agency",
+ "incident_date": "1996-06-04",
+ "title": "Ariane 5 maiden flight destroyed by 64-bit to 16-bit conversion overflow in inertial guidance system",
+ "short_description": "Less than a minute into its maiden voyage, the Ariane 5 rocket was destroyed after an overflow error occurred when the inertial guidance system tried to convert the rocket's sideways velocity from a 64-bit number into a 16-bit space. The number was too big, both redundant guidance units shut down, and the on-board computer acted on a diagnostic error message as if it were valid flight data, steering the rocket off course until it self-destructed.",
+ "symptoms": "At 36.7 seconds after launch the guidance system's computer overflowed converting sideways velocity from 64-bit to 16-bit format and shut down; it passed control to an identical redundant unit that had already failed the same way milliseconds earlier. The on-board computer received numbers that looked like bizarre, impossible flight data but were actually a diagnostic error message. The rocket made an abrupt, unneeded course correction, swerved off course under the pressure of the boosters and main engine nozzles, aerodynamic forces began ripping the boosters from the rocket, and at 39 seconds after launch (altitude ~2.5 miles) the self-destruct mechanism finished off Ariane 5 and its payload of four expensive, uninsured scientific satellites.",
+ "root_cause": "An arithmetic overflow: the inertial guidance software tried to store the rocket's sideways velocity as a 16-bit value, but the number was too large for a 64-bit-to-16-bit conversion. The programmers had assumed this velocity figure would never be large enough to cause trouble (it never had been on Ariane 4), but Ariane 5 was a faster rocket. The particular calculation served no purpose once the rocket was in the air (its only function was to align the system before launch) yet was left running for the first 40 seconds of flight as a legacy \"special feature\" to ease restart after a countdown hold. Both redundant units ran the same software and so failed identically, and the conversion lacked error-protection code.",
+ "resolution": "The rocket and its payload were lost; the self-destruct had already destroyed Ariane 5. The Europeans planned to launch a new Ariane 5 the following spring. European investigators chose not to single out any particular contractor or department for blame, noting a decision was taken that was not analyzed or fully understood and whose in-flight implications were not realized.",
+ "lessons_learned": "A newly designated \"software architect\" was to oversee a process of more intensive and realistic ground simulation before the next launch. The article stresses that simulation can never anticipate every feature of real life, and that important, mission-critical software can hide tiny details with terrible consequences.",
+ "incident_categories": [
+  "Application",
+  "Human Error/Operational",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Ariane 5 rocket",
+  "Ariane 4 rocket",
+  "inertial guidance system",
+  "gyroscopes",
+  "accelerometers",
+  "on-board computer",
+  "boosters",
+  "main engine"
+ ],
+ "key_terms": [
+  "64-bit to 16-bit conversion",
+  "overflow error",
+  "inertial guidance system",
+  "sideways velocity",
+  "diagnostic error message",
+  "self-destruct mechanism",
+  "redundant unit",
+  "course correction",
+  "Ariane 5",
+  "Ariane 4",
+  "alignment function",
+  "40 seconds of flight"
+ ],
+ "usage": {
+  "input_tokens": 2538,
+  "output_tokens": 2121,
+  "billed_cost_rub": 0.1938042518841
+ }
+}

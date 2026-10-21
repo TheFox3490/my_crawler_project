@@ -1,0 +1,50 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "GitHub's own post is a postmortem-style report describing a series of concrete database outages on the mysql1 cluster, with timeline, causes, and mitigations.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2022-03-16",
+ "title": "Repeated outages from connection exhaustion on GitHub's mysql1 database cluster",
+ "short_description": "Resource contention during peak load on the shared mysql1 MySQL cluster caused the database proxy to reach its maximum number of connections, breaking all write operations across many GitHub services. Over a week (March 16-23) this recurred four times, each time recovered by failing over to a replica primary, plus an emergency index and throttling of webhook traffic.",
+ "symptoms": "All write operations failed, affecting git operations, webhooks, pull requests, API requests, issues, GitHub Packages, GitHub Codespaces, GitHub Actions, and GitHub Pages. The database proxying technology reached its maximum number of connections during peak hours. On March 17, connectivity issues appeared on the newly failed-over primary so applications could not connect to mysql1 until connections were reset. Outages lasted 5h36m (Mar 16), 2h28m (Mar 17), 2h53m (Mar 22), and 2h51m (Mar 23).",
+ "root_cause": "Resource contention in the mysql1 cluster during peak load combined with poor query performance for specific sets of circumstances, causing the database proxy to exhaust its connection limit. Contributing factors: the cluster is shared by multiple services with heavy read/write traffic, and the proactive failover on March 17 introduced a new load pattern that caused connectivity issues on the new primary.",
+ "resolution": "Failover to a healthy replica primary (four times total, including proactive failover on March 17); resetting connections after the failed-over primary had connectivity issues; implementing an index to fix the main query performance problem; and throttling webhook traffic to reduce load. Memory profiling was enabled on March 22 to analyze performance, which itself coincided with another connection failure requiring a further primary failover.",
+ "lessons_learned": "Started an audit of load patterns for the database during peak hours and a series of performance fixes based on the audit. Moving traffic to other databases to reduce load and speed up failover time. Reviewing change management procedures, particularly as they relate to monitoring and changes during high load in production. Continuing to scale infrastructure, including sharding databases and scaling hardware.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Performance/Latency",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "MySQL",
+  "ProxySQL",
+  "primary-replica cluster",
+  "GitHub Actions",
+  "GitHub Packages",
+  "GitHub Codespaces",
+  "GitHub Pages",
+  "webhooks"
+ ],
+ "key_terms": [
+  "mysql1",
+  "ProxySQL",
+  "maximum connections",
+  "primary failover",
+  "peak load",
+  "resource contention",
+  "query performance",
+  "index",
+  "memory profiling",
+  "webhook throttling",
+  "connection failure"
+ ],
+ "usage": {
+  "input_tokens": 2209,
+  "output_tokens": 1936
+ }
+}

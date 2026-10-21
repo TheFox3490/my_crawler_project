@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Mozilla's official postmortem on the concrete Firefox add-ons outage caused by an expired certificate, including root cause analysis, resolution, and lessons learned.",
+ "document_kind": "postmortem",
+ "company": "Mozilla",
+ "incident_date": "2019-05-04",
+ "title": "Firefox add-ons outage caused by expired signing certificate",
+ "short_description": "Around May 4, 2019, a signing certificate used by Firefox's add-on signing system expired, causing Firefox to disable effectively all add-ons (about 15,000). Mozilla recovered by delivering a fix through the Studies system (Normandy) that injected a valid certificate chain, restoring add-ons for most users within roughly 15-21 hours.",
+ "symptoms": "Effectively all Firefox add-ons (~15,000) stopped working/being enabled because Firefox requires a valid certificate chain to prevent malware. The outage affected a large base of users, and some user data was lost. Resolution took approximately 15-21 hours for most users. Fix delivery via Studies required some users to enable Telemetry, causing Mozilla to temporarily over-collect data that later had to be cleaned up.",
+ "root_cause": "A certificate expired in the system that generated add-on signatures. The responsible team knew the certificate was expiring but incorrectly believed Firefox ignored expiration dates — a misunderstanding partly caused by a previous incident in which end-entity certificate checking had been disabled, leading to confusion about the status of intermediate certificate checking. Additionally, the Firefox QA plan did not incorporate testing for certificate expiration (or generalized testing of how the browser behaves at future dates), so the problem was not detected — a fundamental oversight in the test plan.",
+ "resolution": "Mozilla developed a fix and delivered it via the Studies system (part of the internally named \"Normandy\" system), pushing a privileged add-on that injected a valid certificate into Firefox's certificate store, creating a valid chain and unblocking add-ons. Studies/Normandy was chosen because it checks for updates every 6 hours versus Balrog's 12 hours (with some confusion over whether it was 12 or 24). Over subsequent weeks Mozilla released a large number of fixes, including eight versions of the system add-on and six dot releases.",
+ "lessons_learned": "(1) Need better communication and documentation of these parts of the system, fed back into engineering and QA work to avoid missing things. (2) Need a fast update mechanism that is not coupled to Telemetry and Studies, so updates can quickly reach any user with automatic updates enabled. (3) During incidents, ensure QA is available (not just management, engineering, and operations) to test the inevitable fixes, since high urgency combined with limited/uncoordinated QA led to less thorough testing and defects in some earlier fixes.",
+ "incident_categories": [
+  "Application",
+  "Configuration",
+  "Deployment",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Firefox",
+  "Add-on signing certificate",
+  "Studies system",
+  "Normandy",
+  "Telemetry",
+  "Balrog",
+  "dot releases",
+  "system add-on"
+ ],
+ "key_terms": [
+  "certificate expiration",
+  "end-entity certificate checking",
+  "intermediate certificate",
+  "valid certificate chain",
+  "add-on signing",
+  "Normandy",
+  "Studies system",
+  "Balrog",
+  "Telemetry",
+  "system add-on",
+  "privileged add-on",
+  "dot release"
+ ],
+ "usage": {
+  "input_tokens": 2130,
+  "output_tokens": 1517
+ }
+}

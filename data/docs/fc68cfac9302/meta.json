@@ -1,0 +1,71 @@
+{
+ "doc_id": "fc68cfac9302",
+ "url": "https://hackingdistributed.com/2017/07/22/deep-dive-parity-bug/",
+ "wayback_url": "https://web.archive.org/web/20221226010429/https://hackingdistributed.com/2017/07/22/deep-dive-parity-bug/",
+ "name": "Parity",
+ "title": null,
+ "description": "$30 million of cryptocurrency value was diverted (stolen) with another $150 million diverted to a safe place (rescued), after a 4000-line software change containing a security bug was mistakenly labeled as a UI change, inadequately reviewed, deployed, and used by various unsuspecting third parties. See also this analysis.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": true,
+ "final_url": "https://web.archive.org/web/20221226010429id_/https://hackingdistributed.com/2017/07/22/deep-dive-parity-bug/",
+ "status": 429,
+ "method": "wayback",
+ "wayback_snapshot": "20221226010429",
+ "fetched_at": "2026-10-21T20:52:02.621439+00:00",
+ "validation": {
+  "ok": false,
+  "reasons": [
+   "http_429"
+  ],
+  "text_chars": 603,
+  "title": ""
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20221226010429id_/https://hackingdistributed.com/2017/07/22/deep-dive-parity-bug/",
+   "final_url": "https://web.archive.org/web/20221226010429id_/https://hackingdistributed.com/2017/07/22/deep-dive-parity-bug/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20221226010429",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20241120170156id_/https://hackingdistributed.com/2017/07/22/deep-dive-parity-bug/",
+   "final_url": "https://web.archive.org/web/20241120170156id_/https://hackingdistributed.com/2017/07/22/deep-dive-parity-bug/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20241120170156",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20170722154906id_/https://hackingdistributed.com/2017/07/22/deep-dive-parity-bug/",
+   "final_url": "https://web.archive.org/web/20170722154906id_/https://hackingdistributed.com/2017/07/22/deep-dive-parity-bug/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20170722154906",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  }
+ ]
+}

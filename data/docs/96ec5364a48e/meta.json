@@ -1,0 +1,81 @@
+{
+ "doc_id": "96ec5364a48e",
+ "url": "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
+ "wayback_url": "https://web.archive.org/web/20211104160742/https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
+ "name": "Cloudflare",
+ "title": null,
+ "description": "Backwards time flow from tracking the 27th leap second on 2016-12-31T23:59:60Z caused the weighted round-robin selection of DNS resolvers (RRDNS) to panic and fail on some CNAME lookups. Go's `time.Now()` was incorrectly assumed to be monotonic; this injected negative values into calls to `rand.Int63n()`, which panics in that case.",
+ "category": "Time",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:49:30.272871+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 6442,
+  "title": "How and why the leap second affected Cloudflare DNS"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20211104160742id_/https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
+   "final_url": "https://web.archive.org/web/20211104160742id_/https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20211104160742",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20260928090201id_/https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
+   "final_url": "https://web.archive.org/web/20260928090201id_/https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20260928090201",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20170102112428id_/https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
+   "final_url": "https://web.archive.org/web/20170102112428id_/https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20170102112428",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 6442,
+   "title": "How and why the leap second affected Cloudflare DNS"
+  }
+ ]
+}

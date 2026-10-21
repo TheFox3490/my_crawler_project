@@ -1,0 +1,57 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is the official CERC/Ministry of Power investigation report into two major real-world grid failures on 30 and 31 July 2012, describing antecedent conditions, sequence of events, root causes, restoration and remedial measures.",
+ "document_kind": "postmortem",
+ "company": "Power Grid Corporation of India (POWERGRID) / POSOCO (NLDC and RLDCs)",
+ "incident_date": "2012-07-30",
+ "title": "Collapse of the Indian NEW Grid on 30 and 31 July 2012",
+ "short_description": "On 30 July 2012 at 0233 hrs the Northern Grid blacked out across 8 states and Chandigarh after a skewed load-generation balance caused heavy power flows from the Western and Eastern Grids into the Northern Region (NR was over-drawing while WR was under-drawing/over-injecting), leading to under-frequency circuit-breaker tripping and, with no islanding, the loss of about 38,000 MW of NR load. On 31 July 2012 at 1300 hrs a second disturbance collapsed the Northern, Eastern and North-Eastern (NEW) Grids, affecting about 48,000 MW of consumer load across 21 states and 1 Union Territory.",
+ "symptoms": "30 July 2012: disturbance at 0233 hrs blacked out nearly the entire Northern Region (Delhi, Uttar Pradesh, Uttarakhand, Rajasthan, Punjab, Haryana, Himachal Pradesh, Jammu & Kashmir, plus Chandigarh); frequency just before the incident was 49.68 Hz; All India Demand Met about 99,700 MW and NR demand about 38,000 MW, with heavy over-drawal by NR constituents and heavy under-drawal/over-injection by WR; small pockets survived (3 Badarpur units, Narora on house load, Bhinmal area ~100 MW, Sahupuri area). 31 July 2012: disturbance at 1300 hrs affected Northern, Eastern and North-Eastern grids; pre-incident frequency 49.84 Hz; All India Demand Met about 100,500 MW and NEW Grid demand about 73,000 MW; approximately 48,000 MW of consumer load across 21 states and 1 Union Territory lost; surviving areas included Western Region, Narora, Anta/Dadri/Faridabad GPS, part of Delhi, and Sterlite/IB TPS, Bokaro Steel and CESC Kolkata in ER.",
+ "root_cause": "Skewed load-generation balance across regional grids: high load and monsoon failure meant NR drew a large quantum of power from WR and ER while rains reduced WR demand (under-drawing), so large power flows went WR to NR directly and via WR-ER-NR, stressing the system; the WR-NR inter-regional links were constrained by forced/planned outages of transmission elements and several units/lines were already out. A series of circuit breakers then tripped under under-frequency protection and, in the absence of islanding mechanisms, the entire NEW Grid collapsed. Contributing factors listed include grid indiscipline (overdrawals/underdrawals), depleted reliability margins, failure of defense mechanisms, absence of primary response from generators, insufficient situational awareness at Load Despatch Centres, inadequate dynamic reactive reserves, protection-system performance issues, and distortionary connectivity regulations.",
+ "resolution": "Immediately after each disturbance, restoration was taken up: startup supply was extended from intact neighboring grids (Eastern and Western Grids on 30 July; Western and Southern Regions on 31 July), hydro units were self-started (e.g. Uri, Salal, Chamera-1, Nathpa Jhakri, Karcham Wangtoo, Bhakra, Pong, Chibro/Khodri on 30 July), and emergency loads (Railways, Metros, Mines, airports) were restored by about 0800/1000 hrs (30 July) and about 1530 hrs (31 July). The Northern Regional System was fully restored by 1600 hrs on 30 July and the system fully restored by about 2130 hrs on 31 July 2012.",
+ "lessons_learned": "Post-disturbance actions taken: a Special Protection Scheme to shed load in NR for loss of injection from Gwalior via 400 kV Agra-Gwalior lines; review and implementation of transfer capability of inter-regional and critical links based on SIL limits; restoration of 765 kV Bina-Gwalior-Agra-II (charged at 400 kV); extensive protection-system audit; modification of Zone-III settings of 400 kV Bina-Gwalior-Agra; instructions to utilities/generators not to deviate from schedule. A Ministry of Power meeting on 6 August 2012 resolved that states put adequate defense plans, islanding schemes, under-frequency relays, rate-of-change-of-frequency relays, special protection schemes and automatic demand management schemes in place; prepare islanding schemes with PGCIL/CEA/NRPC within 3 months and implement within 6 months; carry out independent third-party protection audit within 1 month; adopt good O&M practices; prepare long/medium/short-term power procurement and network/demand management plans; strengthen and upgrade SLDCs with operator training/certification; POSOCO to evolve a contingency load-shedding protocol; all states to adhere to the IEGC and immediately follow NLDC/NRLDC instructions. The report also notes the need to tighten the stipulated grid frequency band and address institutional issues.",
+ "incident_categories": [
+  "Capacity",
+  "Configuration",
+  "Human Error/Operational",
+  "Network",
+  "Hardware"
+ ],
+ "infrastructure": [
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "400 kV transmission system",
+  "765 kV transmission lines",
+  "HVDC (Mundra-Mahendergarh, Vindhyachal back-to-back, Pusauli back-to-back)",
+  "TCSC",
+  "SVC",
+  "SCADA",
+  "PMU (phasor measurement units)",
+  "under-frequency relays",
+  "Special Protection Scheme",
+  "NLDC / RLDC / SLDC",
+  "Sequence of Event recorder",
+  "Disturbance recorder"
+ ],
+ "key_terms": [
+  "NEW Grid collapse",
+  "under-frequency protection",
+  "islanding schemes",
+  "skewed load-generation balance",
+  "overdrawal/underdrawal",
+  "49.68 Hz",
+  "49.84 Hz",
+  "WR-NR corridor",
+  "Gwalior-Agra 400 kV",
+  "HVDC Mundra-Mahendergarh",
+  "defense mechanisms failure",
+  "blackout across 21 states"
+ ],
+ "usage": {
+  "input_tokens": 14080,
+  "output_tokens": 3980,
+  "billed_cost_rub": 0.5275020465000001
+ }
+}

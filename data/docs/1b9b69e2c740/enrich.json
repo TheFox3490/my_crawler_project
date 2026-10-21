@@ -1,0 +1,50 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is AWS's official post-incident account of a concrete SimpleDB outage, describing symptoms, root cause, mitigation and lessons learned.",
+ "document_kind": "postmortem",
+ "company": "Amazon (AWS)",
+ "incident_date": null,
+ "title": "Amazon SimpleDB US-East disruption: lock service handshake timeout cascade after simultaneous storage node power loss (June 13)",
+ "short_description": "Power loss took down multiple SimpleDB storage nodes simultaneously in one US-East data center. The internal lock service rapidly de-registered the failed nodes, spiking load and raising handshake latencies above SimpleDB's too-low handshake timeout, so healthy storage and metadata nodes removed themselves from the cluster and could not rejoin.",
+ "symptoms": "SimpleDB was unavailable to all API calls except a fraction of eventually consistent reads from 9:16 PM to 11:16 PM (PDT); after that, elevated error rates for CreateDomain and DeleteDomain until 1:30 AM. API requests returned HTTP 500 server-side errors. Healthy storage and metadata nodes removed themselves from the production cluster after failing handshakes and could not rejoin, and metadata nodes could not authorize storage nodes to rejoin.",
+ "root_cause": "Power was lost to the servers hosting multiple SimpleDB storage nodes in a single data center, causing simultaneous failure. The failure pattern made the internal lock service rapidly de-register the failed storage nodes from their replication groups, causing a sudden significant load increase on the lock service, elevated handshake latencies, and handshake timeouts. The configured handshake timeout was too aggressive (chosen for rapid replica-failure detection), so after several retries and timeouts, healthy storage and metadata nodes removed themselves from the cluster. Nodes also removed themselves too eagerly after repeated handshake timeouts instead of waiting and retrying. Metadata nodes were down from the same issue and could not authenticate rejoin requests.",
+ "resolution": "Once identified, AWS manually increased the handshake timeout values and restarted a subset of metadata nodes so they could authorize the affected storage nodes to rejoin the cluster. By 11:16 PM all APIs except CreateDomain and DeleteDomain were normal; CreateDomain and DeleteDomain calls were throttled until 1:30 AM so the remaining metadata nodes could fully recover.",
+ "lessons_learned": "Two improvements: (1) set a longer lock service handshake timeout, since the original low value was too aggressive; (2) change node behavior so nodes do not immediately remove themselves from the cluster after multiple handshake timeouts, but instead wait and retry handshake requests later with an increased timeout. Both fixes were being rolled out to all SimpleDB Regions.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Performance/Latency",
+  "Configuration",
+  "Hardware"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Amazon SimpleDB",
+  "SimpleDB lock service",
+  "SimpleDB storage nodes",
+  "SimpleDB metadata nodes",
+  "US East Region"
+ ],
+ "key_terms": [
+  "handshake timeout",
+  "lock service",
+  "storage nodes",
+  "metadata nodes",
+  "de-registration",
+  "replication group",
+  "HTTP 500",
+  "CreateDomain",
+  "DeleteDomain",
+  "eventually consistent reads",
+  "power loss",
+  "node rejoin authorization"
+ ],
+ "usage": {
+  "input_tokens": 1940,
+  "output_tokens": 1359
+ }
+}

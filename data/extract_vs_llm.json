@@ -1,0 +1,1562 @@
+[
+ {
+  "id": "014667ed2b50",
+  "method": "legacy",
+  "cov": 0.9364485981308411,
+  "extra": 0.0,
+  "ratio": 0.9364485981308411,
+  "url": "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
+  "new_len": 10388,
+  "old_len": 11265
+ },
+ {
+  "id": "021f87073f3a",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.4891025641025641,
+  "ratio": 1.9573400250941029,
+  "url": "https://aws.amazon.com/message/4372T8/",
+  "new_len": 14829,
+  "old_len": 7578
+ },
+ {
+  "id": "0294a9aa7abc",
+  "method": "http",
+  "cov": 0.9832317073170732,
+  "extra": 0.0,
+  "ratio": 0.9832317073170732,
+  "url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
+  "new_len": 6303,
+  "old_len": 6426
+ },
+ {
+  "id": "04651a62ca5e",
+  "method": "http",
+  "cov": 0.9143179255918827,
+  "extra": 0.05146198830409357,
+  "ratio": 0.963923337091319,
+  "url": "https://www.honeycomb.io/blog/incident-review-designed-failing/",
+  "new_len": 8427,
+  "old_len": 8891
+ },
+ {
+  "id": "05568cd8edf9",
+  "method": "http",
+  "cov": 0.9969530773918343,
+  "extra": 0.00426049908703591,
+  "ratio": 1.0012187690432663,
+  "url": "https://blog.cloudflare.com/cloudflare-incident-on-january-24th-2023/",
+  "new_len": 16176,
+  "old_len": 16176
+ },
+ {
+  "id": "0acc210b8660",
+  "method": "http",
+  "cov": 0.992,
+  "extra": 0.08148148148148149,
+  "ratio": 1.08,
+  "url": "https://blog.npmjs.org/post/74949623024/2014-01-28-outage-postmortem.html",
+  "new_len": 1357,
+  "old_len": 1249
+ },
+ {
+  "id": "0cc160d07281",
+  "method": "http",
+  "cov": 0.9406593406593406,
+  "extra": 0.0,
+  "ratio": 0.9406593406593406,
+  "url": "https://www.chef.io/blog/2014/07/10/supermarket-intermittent-unresponsiveness-postmortem/",
+  "new_len": 4425,
+  "old_len": 4768
+ },
+ {
+  "id": "0fb5e9c4be24",
+  "method": "http",
+  "cov": 0.9872611464968153,
+  "extra": 0.0,
+  "ratio": 0.9872611464968153,
+  "url": "https://www.okta.com/blog/2022/03/oktas-investigation-of-the-january-2022-compromise/",
+  "new_len": 6254,
+  "old_len": 6360
+ },
+ {
+  "id": "10f963d841aa",
+  "method": "wayback",
+  "cov": 0.9402241594022416,
+  "extra": 0.0,
+  "ratio": 0.9402241594022416,
+  "url": "https://blog.cloudflare.com/partial-cloudflare-outage-on-october-25-2022/",
+  "new_len": 7584,
+  "old_len": 8204
+ },
+ {
+  "id": "1150d7f51c9d",
+  "method": "http",
+  "cov": 0.9932157394843962,
+  "extra": 0.08155583437892096,
+  "ratio": 1.0814111261872457,
+  "url": "https://status.cloud.google.com/incidents/1xkAB1KmLrh5g3v9ZEZ7",
+  "new_len": 8371,
+  "old_len": 8061
+ },
+ {
+  "id": "14e44e6cf844",
+  "method": "legacy",
+  "cov": 0.8388489208633093,
+  "extra": 0.1058282208588957,
+  "ratio": 0.9381294964028777,
+  "url": "https://metrist.io/blog/how-we-found-azures-unannounced-breaking-change/",
+  "new_len": 6629,
+  "old_len": 7295
+ },
+ {
+  "id": "14edb80186ca",
+  "method": "http",
+  "cov": 0.9982014388489209,
+  "extra": 0.521551724137931,
+  "ratio": 2.0863309352517985,
+  "url": "https://status.cloud.google.com/incident/storage/19002",
+  "new_len": 11377,
+  "old_len": 5651
+ },
+ {
+  "id": "18d021584828",
+  "method": "http",
+  "cov": 0.8357400722021661,
+  "extra": 0.36662106703146374,
+  "ratio": 1.3194945848375452,
+  "url": "https://github.com/valvesoftware/steam-for-linux/issues/3671",
+  "new_len": 7234,
+  "old_len": 6157
+ },
+ {
+  "id": "18fab5870936",
+  "method": "legacy",
+  "cov": 0.9337748344370861,
+  "extra": 0.06,
+  "ratio": 0.9933774834437086,
+  "url": "https://www.businessinsider.com.au/a-fire-in-a-telstra-exchange-is-causing-flight-delays-and-network-outages-2017-2",
+  "new_len": 1651,
+  "old_len": 1571
+ },
+ {
+  "id": "191805e3d350",
+  "method": "http",
+  "cov": 0.9194805194805195,
+  "extra": 0.0,
+  "ratio": 0.9194805194805195,
+  "url": "https://circleci.com/blog/jan-4-2023-incident-report/",
+  "new_len": 15243,
+  "old_len": 16535
+ },
+ {
+  "id": "1952cab1023e",
+  "method": "http",
+  "cov": 0.9784615384615385,
+  "extra": 0.0,
+  "ratio": 0.9784615384615385,
+  "url": "https://zerodha.com/marketintel/bulletin/105569/postmortem-trading-and-hanging-orders-on-12th-april-2018",
+  "new_len": 2993,
+  "old_len": 3092
+ },
+ {
+  "id": "1dcc7a9dbf2b",
+  "method": "http",
+  "cov": 0.9106566200215285,
+  "extra": 0.09032258064516129,
+  "ratio": 1.0010764262648009,
+  "url": "https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW",
+  "new_len": 18925,
+  "old_len": 19406
+ },
+ {
+  "id": "1e041a50c762",
+  "method": "browser",
+  "cov": 0.8766233766233766,
+  "extra": 0.0,
+  "ratio": 0.8766233766233766,
+  "url": "https://status.heroku.com/incidents/1042",
+  "new_len": 1423,
+  "old_len": 1782
+ },
+ {
+  "id": "20076c80274c",
+  "method": "legacy",
+  "cov": 0.9259927797833934,
+  "extra": 0.0,
+  "ratio": 0.9259927797833934,
+  "url": "https://hacks.mozilla.org/2019/05/technical-details-on-the-recent-firefox-add-on-outage/",
+  "new_len": 15770,
+  "old_len": 17134
+ },
+ {
+  "id": "2140ecdf0f22",
+  "method": "legacy",
+  "cov": 0.8803088803088803,
+  "extra": 0.0,
+  "ratio": 0.8803088803088803,
+  "url": "https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/",
+  "new_len": 4457,
+  "old_len": 5095
+ },
+ {
+  "id": "223cde811f6c",
+  "method": "browser",
+  "cov": 0.9114260407440212,
+  "extra": 0.02093244529019981,
+  "ratio": 0.9309123117803366,
+  "url": "https://blog.rust-lang.org/inside-rust/2023/07/21/crates-io-postmortem.html",
+  "new_len": 10921,
+  "old_len": 12013
+ },
+ {
+  "id": "2370c53244e5",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.499194847020934,
+  "ratio": 1.9967845659163987,
+  "url": "https://aws.amazon.com/message/2329B7/",
+  "new_len": 50288,
+  "old_len": 25187
+ },
+ {
+  "id": "244b71c8f13e",
+  "method": "legacy",
+  "cov": 0.982356647763075,
+  "extra": 0.0012812299807815502,
+  "ratio": 0.9836168872085697,
+  "url": "https://research.microsoft.com/en-us/um/people/mbj/Mars_Pathfinder/Authoritative_Account.html",
+  "new_len": 16321,
+  "old_len": 16800
+ },
+ {
+  "id": "248967c83d76",
+  "method": "legacy",
+  "cov": 0.9128630705394191,
+  "extra": 0.0,
+  "ratio": 0.9128630705394191,
+  "url": "https://blog.travis-ci.com/2016-09-30-the-day-we-deleted-our-vm-images/",
+  "new_len": 6503,
+  "old_len": 7302
+ },
+ {
+  "id": "27c98213a7de",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.5855595667870036,
+  "ratio": 2.412891986062718,
+  "url": "https://status.cloud.google.com/incident/cloud-networking/19009",
+  "new_len": 43409,
+  "old_len": 17998
+ },
+ {
+  "id": "2b16c9e8adcb",
+  "method": "legacy",
+  "cov": 0.9825673534072901,
+  "extra": 0.015873015873015872,
+  "ratio": 0.9984152139461173,
+  "url": "https://openai.com/blog/march-20-chatgpt-outage",
+  "new_len": 6056,
+  "old_len": 6056
+ },
+ {
+  "id": "2b771632be9f",
+  "method": "http",
+  "cov": 0.9850187265917603,
+  "extra": 0.05734767025089606,
+  "ratio": 1.0449438202247192,
+  "url": "https://status.cloud.google.com/incidents/mREMLwZFe3FuLLn3zfTw",
+  "new_len": 6058,
+  "old_len": 5936
+ },
+ {
+  "id": "2c5c083bf597",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.980806142034549,
+  "ratio": 52.1,
+  "url": "https://www.google.com/appsstatus/dashboard/incidents/k71P8nHp32hgcMSsC3mR",
+  "new_len": 5529,
+  "old_len": 1780
+ },
+ {
+  "id": "2d6f24cd2618",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.0,
+  "ratio": 1.0,
+  "url": "https://datatracker.ietf.org/doc/html/rfc789.html",
+  "new_len": 21962,
+  "old_len": 25433
+ },
+ {
+  "id": "31bce7dac1da",
+  "method": "http",
+  "cov": 0.9930795847750865,
+  "extra": 0.07518796992481203,
+  "ratio": 1.0738177623990772,
+  "url": "https://github.com/blog/2106-january-28th-incident-report",
+  "new_len": 9221,
+  "old_len": 8527
+ },
+ {
+  "id": "3351fad82398",
+  "method": "http",
+  "cov": 0.9356014580801945,
+  "extra": 0.0012970168612191958,
+  "ratio": 0.93681652490887,
+  "url": "https://www.traviscistatus.com/incidents/sxrh0l46czqn",
+  "new_len": 8068,
+  "old_len": 8695
+ },
+ {
+  "id": "340ced924d19",
+  "method": "http",
+  "cov": 0.9728453364817001,
+  "extra": 0.039627039627039624,
+  "ratio": 1.0129870129870129,
+  "url": "https://status.cloud.google.com/incidents/vLsxuKoRvykNHW3nnhsJ",
+  "new_len": 8871,
+  "old_len": 8959
+ },
+ {
+  "id": "3525f930041d",
+  "method": "browser",
+  "cov": 0.7250470809792844,
+  "extra": 0.0,
+  "ratio": 0.7250470809792844,
+  "url": "https://blog.thousandeyes.com/steam-outage-monitor-data-center-connectivity/",
+  "new_len": 3707,
+  "old_len": 5206
+ },
+ {
+  "id": "36063c9ecfca",
+  "method": "legacy",
+  "cov": 0.9957856712823601,
+  "extra": 0.014889815366289458,
+  "ratio": 1.0108368452739314,
+  "url": "https://www.scribd.com/doc/309574927/ShapeShift-Post-Mortem-Public",
+  "new_len": 17451,
+  "old_len": 17085
+ },
+ {
+  "id": "37d770b7e3a7",
+  "method": "legacy",
+  "cov": 0.9856670341786108,
+  "extra": 0.16448598130841122,
+  "ratio": 1.1797133406835723,
+  "url": "https://www.bungie.net/en/News/Article/48723",
+  "new_len": 10529,
+  "old_len": 9048
+ },
+ {
+  "id": "3abbde16b8db",
+  "method": "legacy",
+  "cov": 1.0,
+  "extra": 0.0,
+  "ratio": 1.0,
+  "url": "https://medium.com/medium-eng/the-curious-case-of-disappearing-polish-s-fa398313d4df",
+  "new_len": 11789,
+  "old_len": 11780
+ },
+ {
+  "id": "3f6407e32200",
+  "method": "http",
+  "cov": 0.8925964546402503,
+  "extra": 0.0,
+  "ratio": 0.8925964546402503,
+  "url": "https://slack.engineering/slacks-incident-on-2-22-22/",
+  "new_len": 16300,
+  "old_len": 18429
+ },
+ {
+  "id": "41576069f8de",
+  "method": "wayback",
+  "cov": 0.9261822376009228,
+  "extra": 0.0037220843672456576,
+  "ratio": 0.9296424452133795,
+  "url": "https://hacks.mozilla.org/2022/02/retrospective-and-technical-details-on-the-recent-firefox-outage/",
+  "new_len": 7737,
+  "old_len": 8481
+ },
+ {
+  "id": "42e72cc38127",
+  "method": "browser",
+  "cov": 0.9723502304147466,
+  "extra": 0.4461942257217848,
+  "ratio": 1.7557603686635945,
+  "url": "https://googleblog.blogspot.com/2009/01/this-site-may-harm-your-computer-on.html",
+  "new_len": 3784,
+  "old_len": 2176
+ },
+ {
+  "id": "454c29bfe1a1",
+  "method": "http",
+  "cov": 0.8022222222222222,
+  "extra": 0.0,
+  "ratio": 0.8022222222222222,
+  "url": "https://blog.turso.tech/incident-2023-12-04-data-leak-and-loss-in-some-free-tier-databases-7cba5bc7",
+  "new_len": 3499,
+  "old_len": 4411
+ },
+ {
+  "id": "467f1b6ca4da",
+  "method": "http",
+  "cov": 0.9985014985014985,
+  "extra": 0.003986048829098156,
+  "ratio": 1.0024975024975025,
+  "url": "https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/",
+  "new_len": 19934,
+  "old_len": 19882
+ },
+ {
+  "id": "470bbc980a09",
+  "method": "http",
+  "cov": 0.9002849002849003,
+  "extra": 0.052,
+  "ratio": 0.949667616334283,
+  "url": "https://www.honeycomb.io/blog/incident-review-shepherd-cache-delays/",
+  "new_len": 9667,
+  "old_len": 10665
+ },
+ {
+  "id": "48958d6a44e4",
+  "method": "http",
+  "cov": 0.9231517509727627,
+  "extra": 0.04909819639278557,
+  "ratio": 0.9708171206225681,
+  "url": "https://www.honeycomb.io/blog/incident-review-what-comes-up-must-first-go-down/",
+  "new_len": 9858,
+  "old_len": 10452
+ },
+ {
+  "id": "4df783f569a7",
+  "method": "http",
+  "cov": 0.8008213552361396,
+  "extra": 0.19917864476386038,
+  "ratio": 1.0,
+  "url": "https://eslint.org/blog/2018/07/postmortem-for-malicious-package-publishes",
+  "new_len": 5083,
+  "old_len": 5241
+ },
+ {
+  "id": "4e7d3c0464c1",
+  "method": "http",
+  "cov": 0.8839634941329857,
+  "extra": 0.04908835904628331,
+  "ratio": 0.9295958279009127,
+  "url": "https://status.cloud.google.com/incidents/eo76pxZiDgWVz4z3kmUv",
+  "new_len": 7207,
+  "old_len": 7741
+ },
+ {
+  "id": "5148304be3c5",
+  "method": "http",
+  "cov": 0.9906933457422057,
+  "extra": 0.0,
+  "ratio": 0.9906933457422057,
+  "url": "https://community.eveonline.com/news/dev-blogs/behind-the-scenes-of-a-long-eve-online-downtime/",
+  "new_len": 21626,
+  "old_len": 21862
+ },
+ {
+  "id": "52ab62c5dcd7",
+  "method": "browser",
+  "cov": 0.8015267175572519,
+  "extra": 0.0,
+  "ratio": 0.8015267175572519,
+  "url": "https://status.heroku.com/incidents/2558",
+  "new_len": 1198,
+  "old_len": 1647
+ },
+ {
+  "id": "53c3dd0d9f46",
+  "method": "wayback",
+  "cov": 0.9601181683899557,
+  "extra": 0.0,
+  "ratio": 0.9601181683899557,
+  "url": "https://blog.cloudflare.com/todays-outage-post-mortem-82515/",
+  "new_len": 6446,
+  "old_len": 6776
+ },
+ {
+  "id": "544ea3d3517d",
+  "method": "http",
+  "cov": 0.8421052631578947,
+  "extra": 0.0,
+  "ratio": 0.8421052631578947,
+  "url": "https://status.mailgun.com/incidents/p9nxxql8g9rh",
+  "new_len": 3814,
+  "old_len": 4705
+ },
+ {
+  "id": "5520ba7c12d5",
+  "method": "http",
+  "cov": 0.8357289527720739,
+  "extra": 0.0,
+  "ratio": 0.8357289527720739,
+  "url": "https://status.discordapp.com/incidents/dj3l6lw926kl",
+  "new_len": 8306,
+  "old_len": 10283
+ },
+ {
+  "id": "55f4b874cc45",
+  "method": "http",
+  "cov": 0.9417273673257024,
+  "extra": 0.0011037527593818985,
+  "ratio": 0.9427679500520292,
+  "url": "https://www.traviscistatus.com/incidents/z2b3lz2kwcfp",
+  "new_len": 9127,
+  "old_len": 10113
+ },
+ {
+  "id": "56eadcbb4231",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.4979050279329609,
+  "ratio": 1.9916550764951322,
+  "url": "https://aws.amazon.com/message/5467D2/",
+  "new_len": 28082,
+  "old_len": 14104
+ },
+ {
+  "id": "57860eddd6a8",
+  "method": "http",
+  "cov": 0.9511494252873564,
+  "extra": 0.14470284237726097,
+  "ratio": 1.1120689655172413,
+  "url": "https://github.blog/2021-12-01-github-availability-report-november-2021/",
+  "new_len": 3785,
+  "old_len": 3364
+ },
+ {
+  "id": "584059c746bd",
+  "method": "browser",
+  "cov": 0.9014989293361885,
+  "extra": 0.14081632653061224,
+  "ratio": 1.0492505353319057,
+  "url": "https://githubengineering.com/ddos-incident-report/",
+  "new_len": 5075,
+  "old_len": 4984
+ },
+ {
+  "id": "58e90f207c8a",
+  "method": "wayback",
+  "cov": 0.9083969465648855,
+  "extra": 0.0041841004184100415,
+  "ratio": 0.9122137404580153,
+  "url": "https://www.bloomberg.com/opinion/articles/2015-09-16/how-healthcare-gov-went-so-so-wrong",
+  "new_len": 7066,
+  "old_len": 7857
+ },
+ {
+  "id": "5cb678be4533",
+  "method": "http",
+  "cov": 0.9683453237410072,
+  "extra": 0.0007423904974016332,
+  "ratio": 0.9690647482014388,
+  "url": "https://building.buildkite.com/outage-post-mortem-for-august-23rd-82b619a3679b",
+  "new_len": 13512,
+  "old_len": 14220
+ },
+ {
+  "id": "5e84dee4ee14",
+  "method": "legacy",
+  "cov": 0.8935232282129535,
+  "extra": 0.00037936267071320183,
+  "ratio": 0.8938623262122753,
+  "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
+  "new_len": 27769,
+  "old_len": 31158
+ },
+ {
+  "id": "603ce8318deb",
+  "method": "http",
+  "cov": 0.9958275382475661,
+  "extra": 0.002785515320334262,
+  "ratio": 0.9986091794158554,
+  "url": "https://www.forbes.com/forbes/2000/1113/6613068a.html#6d1bdc036162",
+  "new_len": 7193,
+  "old_len": 7237
+ },
+ {
+  "id": "640686c5d9f8",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.0,
+  "ratio": 1.0,
+  "url": "https://aws.amazon.com/message/41926/",
+  "new_len": 5568,
+  "old_len": 5566
+ },
+ {
+  "id": "670b2911ddae",
+  "method": "wayback",
+  "cov": 0.9990825688073395,
+  "extra": 0.018034265103697024,
+  "ratio": 1.0174311926605504,
+  "url": "https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/",
+  "new_len": 22550,
+  "old_len": 22160
+ },
+ {
+  "id": "67906326cc19",
+  "method": "legacy",
+  "cov": 0.9285714285714286,
+  "extra": 0.01593625498007968,
+  "ratio": 0.943609022556391,
+  "url": "https://brew.sh/2018/08/05/security-incident-disclosure/",
+  "new_len": 2571,
+  "old_len": 2733
+ },
+ {
+  "id": "67f66cc4c84b",
+  "method": "wayback",
+  "cov": 0.9778869778869779,
+  "extra": 0.0,
+  "ratio": 0.9778869778869779,
+  "url": "https://www.pagerduty.com/blog/outage-post-mortem-april-13-2013/",
+  "new_len": 4136,
+  "old_len": 4273
+ },
+ {
+  "id": "67f8f42bf6f9",
+  "method": "http",
+  "cov": 0.9605077574047954,
+  "extra": 0.0019540791402051783,
+  "ratio": 0.9623883403855195,
+  "url": "https://gocardless.com/blog/incident-review-api-and-dashboard-outage-on-10th-october/",
+  "new_len": 21086,
+  "old_len": 21984
+ },
+ {
+  "id": "6933d4282e86",
+  "method": "http",
+  "cov": 0.9957173447537473,
+  "extra": 0.0,
+  "ratio": 0.9957173447537473,
+  "url": "https://aws.amazon.com/message/11201/",
+  "new_len": 13776,
+  "old_len": 13843
+ },
+ {
+  "id": "69459f38bf97",
+  "method": "http",
+  "cov": 0.9779033915724563,
+  "extra": 0.0,
+  "ratio": 0.9779033915724563,
+  "url": "https://blog.pythonanywhere.com/189/",
+  "new_len": 18207,
+  "old_len": 18884
+ },
+ {
+  "id": "6952e80d9c74",
+  "method": "http",
+  "cov": 0.991869918699187,
+  "extra": 0.000819000819000819,
+  "ratio": 0.9926829268292683,
+  "url": "https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/",
+  "new_len": 12131,
+  "old_len": 12275
+ },
+ {
+  "id": "69e001ec5820",
+  "method": "http",
+  "cov": 0.9226973684210527,
+  "extra": 0.005319148936170213,
+  "ratio": 0.9276315789473685,
+  "url": "https://blog.heroku.com/how-i-broke-git-push-heroku-main",
+  "new_len": 5943,
+  "old_len": 6455
+ },
+ {
+  "id": "6d124f145b2e",
+  "method": "wayback",
+  "cov": 1.0,
+  "extra": 0.04310344827586207,
+  "ratio": 1.045045045045045,
+  "url": "https://lkml.org/lkml/2009/1/2/373",
+  "new_len": 4313,
+  "old_len": 4218
+ },
+ {
+  "id": "6d7d9376155c",
+  "method": "http",
+  "cov": 0.9935691318327974,
+  "extra": 0.0,
+  "ratio": 0.9935691318327974,
+  "url": "https://dougseven.com/2014/04/17/knightmare-a-devops-cautionary-tale/",
+  "new_len": 9076,
+  "old_len": 9163
+ },
+ {
+  "id": "6d8b8b9df576",
+  "method": "legacy",
+  "cov": 0.9941927990708479,
+  "extra": 0.0,
+  "ratio": 0.9941927990708479,
+  "url": "https://medium.com/square-corner-blog/incident-summary-2017-03-16-2f65be39297",
+  "new_len": 8679,
+  "old_len": 8742
+ },
+ {
+  "id": "736a671c7830",
+  "method": "browser",
+  "cov": 0.9441624365482234,
+  "extra": 0.0017889087656529517,
+  "ratio": 0.9458544839255499,
+  "url": "https://tech.trivago.com/2021/10/05/postmortem-removing-all-users-from-github.com/trivago/",
+  "new_len": 11198,
+  "old_len": 11896
+ },
+ {
+  "id": "7783e0db5706",
+  "method": "http",
+  "cov": 0.9074074074074074,
+  "extra": 0.07547169811320754,
+  "ratio": 0.9814814814814815,
+  "url": "https://www.fastly.com/blog/summary-of-june-8-outage",
+  "new_len": 2919,
+  "old_len": 2984
+ },
+ {
+  "id": "785959f5a692",
+  "method": "http",
+  "cov": 0.8395904436860068,
+  "extra": 0.06463878326996197,
+  "ratio": 0.8976109215017065,
+  "url": "https://status.cloud.google.com/incidents/X8SNkK2BPyCrc1sveeiu",
+  "new_len": 5622,
+  "old_len": 6514
+ },
+ {
+  "id": "78f1f0d3e208",
+  "method": "http",
+  "cov": 0.9939393939393939,
+  "extra": 0.0,
+  "ratio": 0.9939393939393939,
+  "url": "https://community.eveonline.com/news/dev-blogs/about-the-boot.ini-issue/",
+  "new_len": 6427,
+  "old_len": 6546
+ },
+ {
+  "id": "7c98d675bf14",
+  "method": "legacy",
+  "cov": 0.9439024390243902,
+  "extra": 0.0,
+  "ratio": 0.9439024390243902,
+  "url": "https://m.signalvnoise.com/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/",
+  "new_len": 3932,
+  "old_len": 4235
+ },
+ {
+  "id": "7f44f45a9ea8",
+  "method": "http",
+  "cov": 0.7843822843822844,
+  "extra": 0.0,
+  "ratio": 0.7843822843822844,
+  "url": "https://azure.microsoft.com/en-us/blog/update-on-azure-storage-service-interruption/",
+  "new_len": 6709,
+  "old_len": 8583
+ },
+ {
+  "id": "81b8c12c6b56",
+  "method": "http",
+  "cov": 0.9285714285714286,
+  "extra": 0.02587601078167116,
+  "ratio": 0.9532374100719424,
+  "url": "https://blog.github.com/2018-10-30-oct21-post-incident-analysis/",
+  "new_len": 18150,
+  "old_len": 19228
+ },
+ {
+  "id": "82194e2e4749",
+  "method": "http",
+  "cov": 0.9772370486656201,
+  "extra": 0.0,
+  "ratio": 0.9772370486656201,
+  "url": "https://mailchimp.com/what-we-learned-from-the-recent-mandrill-outage/",
+  "new_len": 12371,
+  "old_len": 12677
+ },
+ {
+  "id": "88acb7765479",
+  "method": "http",
+  "cov": 0.9395061728395062,
+  "extra": 0.0,
+  "ratio": 0.9395061728395062,
+  "url": "https://status.discordapp.com/incidents/qk9cdgnqnhcn",
+  "new_len": 7840,
+  "old_len": 8561
+ },
+ {
+  "id": "8a22c583e5b8",
+  "method": "browser",
+  "cov": 0.8172043010752689,
+  "extra": 0.0,
+  "ratio": 0.8172043010752689,
+  "url": "https://status.heroku.com/incidents/1091",
+  "new_len": 3327,
+  "old_len": 4307
+ },
+ {
+  "id": "8bc0a6953c63",
+  "method": "http",
+  "cov": 0.9370698131760079,
+  "extra": 0.0041797283176593526,
+  "ratio": 0.9410029498525073,
+  "url": "https://www.browserstack.com/attack-and-downtime-on-9-November",
+  "new_len": 10088,
+  "old_len": 10838
+ },
+ {
+  "id": "8fdbe8bb0337",
+  "method": "legacy",
+  "cov": 0.9069212410501193,
+  "extra": 0.0,
+  "ratio": 0.9069212410501193,
+  "url": "https://keepthescore.co/blog/posts/deleting_the_production_database/",
+  "new_len": 3710,
+  "old_len": 4276
+ },
+ {
+  "id": "926d64c07263",
+  "method": "browser",
+  "cov": 0.8584905660377359,
+  "extra": 0.0,
+  "ratio": 0.8584905660377359,
+  "url": "https://status.heroku.com/incidents/642?postmortem",
+  "new_len": 2003,
+  "old_len": 2624
+ },
+ {
+  "id": "93681b0ab1cc",
+  "method": "http",
+  "cov": 0.9512867647058824,
+  "extra": 0.03271028037383177,
+  "ratio": 0.9834558823529411,
+  "url": "https://www.honeycomb.io/blog/incident-resolution-september-retrospective/",
+  "new_len": 10383,
+  "old_len": 10786
+ },
+ {
+  "id": "939adb4558e9",
+  "method": "http",
+  "cov": 0.9855832241153342,
+  "extra": 0.0,
+  "ratio": 0.9855832241153342,
+  "url": "https://labs.spotify.com/2013/06/04/incident-management-at-spotify/",
+  "new_len": 7525,
+  "old_len": 7752
+ },
+ {
+  "id": "948b8155de61",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.0037313432835820895,
+  "ratio": 1.00374531835206,
+  "url": "https://www.elastic.co/blog/elastic-cloud-incident-report-feburary-4-2019",
+  "new_len": 14063,
+  "old_len": 14085
+ },
+ {
+  "id": "94dfa1f96f9c",
+  "method": "http",
+  "cov": 0.9562923888470234,
+  "extra": 0.0,
+  "ratio": 0.9562923888470234,
+  "url": "https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/",
+  "new_len": 13065,
+  "old_len": 13790
+ },
+ {
+  "id": "9677007cb7e6",
+  "method": "http",
+  "cov": 0.9650537634408602,
+  "extra": 0.00554016620498615,
+  "ratio": 0.9704301075268817,
+  "url": "https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/",
+  "new_len": 7127,
+  "old_len": 7594
+ },
+ {
+  "id": "96ec5364a48e",
+  "method": "legacy",
+  "cov": 0.9192364170337739,
+  "extra": 0.001594896331738437,
+  "ratio": 0.920704845814978,
+  "url": "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
+  "new_len": 6536,
+  "old_len": 7182
+ },
+ {
+  "id": "974d9aa36191",
+  "method": "http",
+  "cov": 0.8684654300168634,
+  "extra": 0.0,
+  "ratio": 0.8684654300168634,
+  "url": "https://slack.engineering/slacks-outage-on-january-4th-2021/",
+  "new_len": 10357,
+  "old_len": 12051
+ },
+ {
+  "id": "9807592e8680",
+  "method": "legacy",
+  "cov": 0.9869565217391304,
+  "extra": 0.02014388489208633,
+  "ratio": 1.0072463768115942,
+  "url": "https://www.joyent.com/blog/postmortem-for-outage-of-us-east-1-may-27-2014",
+  "new_len": 6747,
+  "old_len": 6707
+ },
+ {
+  "id": "9ab2c3c2de1d",
+  "method": "http",
+  "cov": 0.981651376146789,
+  "extra": 0.002663115845539281,
+  "ratio": 0.9842726081258192,
+  "url": "https://mail.tarsnap.com/tarsnap-announce/msg00035.html",
+  "new_len": 7467,
+  "old_len": 7719
+ },
+ {
+  "id": "9c245d495846",
+  "method": "legacy",
+  "cov": 0.9949367088607595,
+  "extra": 0.4717741935483871,
+  "ratio": 1.8835443037974684,
+  "url": "https://indyweek.com/news/archives/human-error-caused-owasa-fluoride-overdose-owasa-sorry/",
+  "new_len": 7079,
+  "old_len": 3751
+ },
+ {
+  "id": "9dbc14f0fc78",
+  "method": "legacy",
+  "cov": 0.8173684210526316,
+  "extra": 0.007033248081841432,
+  "ratio": 0.8231578947368421,
+  "url": "https://www.joyent.com/blog/manta-postmortem-7-27-2015",
+  "new_len": 15647,
+  "old_len": 19010
+ },
+ {
+  "id": "9dc4ee17da04",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.0,
+  "ratio": 1.0,
+  "url": "https://aws.amazon.com/message/680587/",
+  "new_len": 7072,
+  "old_len": 7069
+ },
+ {
+  "id": "a048fc186e7a",
+  "method": "legacy",
+  "cov": 0.9760479041916168,
+  "extra": 0.0,
+  "ratio": 0.9760479041916168,
+  "url": "https://stackstatus.net/post/156407746074/outage-postmortem-january-24-2017",
+  "new_len": 1636,
+  "old_len": 1704
+ },
+ {
+  "id": "a05161b4c70d",
+  "method": "legacy",
+  "cov": 0.9918533604887984,
+  "extra": 0.0,
+  "ratio": 0.9918533604887984,
+  "url": "https://status.aws.amazon.com/s3-20080720.html",
+  "new_len": 4931,
+  "old_len": 4977
+ },
+ {
+  "id": "a18ebc9a6d83",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.0,
+  "ratio": 1.0,
+  "url": "https://aws.amazon.com/message/65648/",
+  "new_len": 34968,
+  "old_len": 34968
+ },
+ {
+  "id": "a27ca3043590",
+  "method": "legacy",
+  "cov": 0.9579288025889967,
+  "extra": 0.0,
+  "ratio": 0.9579288025889967,
+  "url": "https://slackhq.com/this-was-not-normal-really",
+  "new_len": 5867,
+  "old_len": 6161
+ },
+ {
+  "id": "a513ff7a488c",
+  "method": "legacy",
+  "cov": 0.9848484848484849,
+  "extra": 0.007633587786259542,
+  "ratio": 0.9924242424242424,
+  "url": "https://lkml.org/lkml/2012/7/1/203",
+  "new_len": 4374,
+  "old_len": 4645
+ },
+ {
+  "id": "a5706feca04b",
+  "method": "legacy",
+  "cov": 0.9612546125461254,
+  "extra": 0.008563273073263558,
+  "ratio": 0.9695571955719557,
+  "url": "https://blog.sentry.io/2015/07/23/transaction-id-wraparound-in-postgres",
+  "new_len": 10662,
+  "old_len": 11004
+ },
+ {
+  "id": "a63be516a82d",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.04565217391304348,
+  "ratio": 1.0478359908883828,
+  "url": "https://lists.ubuntu.com/archives/xubuntu-users/2025-November/012210.html",
+  "new_len": 4458,
+  "old_len": 4249
+ },
+ {
+  "id": "aae945a43a3c",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.4985661614092585,
+  "ratio": 1.994281045751634,
+  "url": "https://aws.amazon.com/message/12721/",
+  "new_len": 24816,
+  "old_len": 12447
+ },
+ {
+  "id": "ac954679da8e",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.0,
+  "ratio": 1.0,
+  "url": "https://aws.amazon.com/message/67457/",
+  "new_len": 17199,
+  "old_len": 17196
+ },
+ {
+  "id": "af4a66065803",
+  "method": "http",
+  "cov": 0.9988558352402745,
+  "extra": 0.0,
+  "ratio": 0.9988558352402745,
+  "url": "https://community.eveonline.com/news/dev-blogs/sleeping-beauty/",
+  "new_len": 8896,
+  "old_len": 9191
+ },
+ {
+  "id": "b2affc282845",
+  "method": "http",
+  "cov": 0.943089430894309,
+  "extra": 0.0,
+  "ratio": 0.943089430894309,
+  "url": "https://gist.github.com/jomo/2bae3821acb433d0446d",
+  "new_len": 2324,
+  "old_len": 2498
+ },
+ {
+  "id": "b5f56fb54447",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.0,
+  "ratio": 1.0,
+  "url": "https://zerodha.com/marketintel/bulletin/229363/post-mortem-of-technical-issue-august-29-2019",
+  "new_len": 2138,
+  "old_len": 2137
+ },
+ {
+  "id": "b8b17733c736",
+  "method": "http",
+  "cov": 0.9240105540897098,
+  "extra": 0.005113636363636364,
+  "ratio": 0.9287598944591029,
+  "url": "https://blog.cloudflare.com/18-november-2025-outage/",
+  "new_len": 17702,
+  "old_len": 19107
+ },
+ {
+  "id": "baea701ca008",
+  "method": "http",
+  "cov": 0.9719298245614035,
+  "extra": 0.005385996409335727,
+  "ratio": 0.9771929824561404,
+  "url": "https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident",
+  "new_len": 5420,
+  "old_len": 5556
+ },
+ {
+  "id": "bb980e127210",
+  "method": "http",
+  "cov": 0.956490727532097,
+  "extra": 0.06485355648535565,
+  "ratio": 1.0228245363766049,
+  "url": "https://incident.io/blog/intermittent-downtime",
+  "new_len": 14555,
+  "old_len": 14230
+ },
+ {
+  "id": "bb9ef69db791",
+  "method": "http",
+  "cov": 0.9989247311827957,
+  "extra": 0.5123359580052493,
+  "ratio": 2.0483870967741935,
+  "url": "https://status.cloud.google.com/incident/compute/15056#5719570367119360",
+  "new_len": 18877,
+  "old_len": 9469
+ },
+ {
+  "id": "bbfbe5aa1692",
+  "method": "legacy",
+  "cov": 1.0,
+  "extra": 0.0008006405124099279,
+  "ratio": 1.0008012820512822,
+  "url": "https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+  "new_len": 12276,
+  "old_len": 12264
+ },
+ {
+  "id": "bc3d57c41f53",
+  "method": "http",
+  "cov": 0.9284180386542591,
+  "extra": 0.02481203007518797,
+  "ratio": 0.9520400858983536,
+  "url": "https://www.traviscistatus.com/incidents/khzk8bg4p9sy",
+  "new_len": 14187,
+  "old_len": 15488
+ },
+ {
+  "id": "bc5e815db219",
+  "method": "legacy",
+  "cov": 1.0,
+  "extra": 0.0,
+  "ratio": 1.0,
+  "url": "https://kickstarter.engineering/the-day-the-replication-died-e543ba45f262",
+  "new_len": 5723,
+  "old_len": 5801
+ },
+ {
+  "id": "be7606526f97",
+  "method": "browser",
+  "cov": 0.7572815533980582,
+  "extra": 0.2571428571428571,
+  "ratio": 1.0194174757281553,
+  "url": "https://status.heroku.com/incidents/2451",
+  "new_len": 1107,
+  "old_len": 1182
+ },
+ {
+  "id": "c05f7eb51fae",
+  "method": "wayback",
+  "cov": 0.9596462133775566,
+  "extra": 0.30112721417069244,
+  "ratio": 1.373134328358209,
+  "url": "https://www.epicgames.com/fortnite/en-US/news/postmortem-of-service-outage-at-3-4m-ccu",
+  "new_len": 24888,
+  "old_len": 19156
+ },
+ {
+  "id": "c095bbfda445",
+  "method": "http",
+  "cov": 0.9688271604938271,
+  "extra": 0.0,
+  "ratio": 0.9688271604938271,
+  "url": "https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/",
+  "new_len": 31092,
+  "old_len": 32077
+ },
+ {
+  "id": "c0bcaf8737a7",
+  "method": "browser",
+  "cov": 0.8771067415730337,
+  "extra": 0.0,
+  "ratio": 0.8771067415730337,
+  "url": "https://allegro.tech/2018/08/postmortem-why-allegro-went-down.html",
+  "new_len": 12085,
+  "old_len": 13741
+ },
+ {
+  "id": "c0d245a45831",
+  "method": "wayback",
+  "cov": 0.9626943005181348,
+  "extra": 0.0,
+  "ratio": 0.9626943005181348,
+  "url": "https://razorpay.com/blog/day-of-rds-multi-az-failover/",
+  "new_len": 9624,
+  "old_len": 10115
+ },
+ {
+  "id": "c1143e5d67fa",
+  "method": "wayback",
+  "cov": 0.9302131216046803,
+  "extra": 0.00625,
+  "ratio": 0.9360635185959048,
+  "url": "https://www.henricodolfing.com/2019/06/project-failure-case-study-knight-capital.html",
+  "new_len": 21882,
+  "old_len": 23522
+ },
+ {
+  "id": "c3df61f054de",
+  "method": "wayback",
+  "cov": 0.9747899159663865,
+  "extra": 0.0,
+  "ratio": 0.9747899159663865,
+  "url": "https://status.bintray.com/incidents/w4dfr0rpznkt",
+  "new_len": 12584,
+  "old_len": 12586
+ },
+ {
+  "id": "c640b0a9ede8",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.005742411812961444,
+  "ratio": 1.0057755775577557,
+  "url": "https://blog.cloudflare.com/1-1-1-1-lookup-failures-on-october-4th-2023/",
+  "new_len": 12831,
+  "old_len": 13405
+ },
+ {
+  "id": "c71441cc46ea",
+  "method": "legacy",
+  "cov": 0.993127147766323,
+  "extra": 0.006872852233676976,
+  "ratio": 1.0,
+  "url": "https://users.csc.calpoly.edu/~jdalbey/SWE/Papers/att_collapse.html",
+  "new_len": 8673,
+  "old_len": 8859
+ },
+ {
+  "id": "c83198271def",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.0,
+  "ratio": 1.0,
+  "url": "https://aws.amazon.com/message/680342/",
+  "new_len": 20584,
+  "old_len": 20579
+ },
+ {
+  "id": "c91058ccd6c1",
+  "method": "http",
+  "cov": 0.9377777777777778,
+  "extra": 0.0,
+  "ratio": 0.9377777777777778,
+  "url": "https://status.twilio.com/incidents/wdrlk4qps0z1",
+  "new_len": 2299,
+  "old_len": 2482
+ },
+ {
+  "id": "ce07b271cb47",
+  "method": "http",
+  "cov": 0.9861878453038674,
+  "extra": 0.06544502617801047,
+  "ratio": 1.0552486187845305,
+  "url": "https://www.twilio.com/blog/2013/07/billing-incident-post-mortem-breakdown-analysis-and-root-cause.html",
+  "new_len": 7902,
+  "old_len": 7515
+ },
+ {
+  "id": "d128f3b51aad",
+  "method": "legacy",
+  "cov": 0.9913194444444444,
+  "extra": 0.0034904013961605585,
+  "ratio": 0.9947916666666666,
+  "url": "https://blog.sentry.io/2016/06/14/security-incident-june-12-2016",
+  "new_len": 5936,
+  "old_len": 5981
+ },
+ {
+  "id": "d1640848f2f2",
+  "method": "http",
+  "cov": 0.9917184265010351,
+  "extra": 0.5181086519114688,
+  "ratio": 2.0579710144927534,
+  "url": "https://status.cloud.google.com/incident/compute/17003#5660850647990272",
+  "new_len": 9837,
+  "old_len": 4940
+ },
+ {
+  "id": "d1daa50e85b6",
+  "method": "http",
+  "cov": 0.8473282442748091,
+  "extra": 0.02631578947368421,
+  "ratio": 0.8702290076335878,
+  "url": "https://status.launchdarkly.com/incidents/yltrp45vtxm2",
+  "new_len": 1147,
+  "old_len": 1435
+ },
+ {
+  "id": "d4467d77168a",
+  "method": "http",
+  "cov": 0.9719934102141681,
+  "extra": 0.0033783783783783786,
+  "ratio": 0.9752883031301482,
+  "url": "https://status.duo.com/incidents/4w07bmvnt359",
+  "new_len": 6217,
+  "old_len": 6566
+ },
+ {
+  "id": "d479c60b56d3",
+  "method": "http",
+  "cov": 0.9988118811881188,
+  "extra": 0.2540668441289559,
+  "ratio": 1.339009900990099,
+  "url": "https://status.cloud.google.com/incidents/fmEL9i2fArADKawkZAa2",
+  "new_len": 34096,
+  "old_len": 25935
+ },
+ {
+  "id": "d6d4f14b8937",
+  "method": "legacy",
+  "cov": 0.9984532095901005,
+  "extra": 0.1358768406961178,
+  "ratio": 1.1554524361948957,
+  "url": "http://42gems.com/blog/?p=735",
+  "new_len": 14237,
+  "old_len": 12343
+ },
+ {
+  "id": "d7d81717c832",
+  "method": "wayback",
+  "cov": 0.9968051118210862,
+  "extra": 0.0016,
+  "ratio": 0.9984025559105432,
+  "url": "https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/",
+  "new_len": 6125,
+  "old_len": 6164
+ },
+ {
+  "id": "da6d5f0e086e",
+  "method": "http",
+  "cov": 0.9971777986829727,
+  "extra": 0.04418394950405771,
+  "ratio": 1.0432737535277516,
+  "url": "https://status.cloud.google.com/incidents/6PM5mNd43NbMqjCZ5REh",
+  "new_len": 11198,
+  "old_len": 10956
+ },
+ {
+  "id": "da8e623fc6c8",
+  "method": "legacy",
+  "cov": 0.9667469879518072,
+  "extra": 0.0,
+  "ratio": 0.9667469879518072,
+  "url": "https://blog.cloudflare.com/incident-report-on-memory-leak-caused-by-cloudflare-parser-bug/",
+  "new_len": 20074,
+  "old_len": 20947
+ },
+ {
+  "id": "dbac7d226985",
+  "method": "legacy",
+  "cov": 1.0,
+  "extra": 0.08904109589041095,
+  "ratio": 1.0977443609022557,
+  "url": "https://stackstatus.net/post/147710624694/outage-postmortem-july-20-2016",
+  "new_len": 3099,
+  "old_len": 2787
+ },
+ {
+  "id": "dd7ea392b887",
+  "method": "browser",
+  "cov": 0.5522788203753352,
+  "extra": 0.0,
+  "ratio": 0.5522788203753352,
+  "url": "https://blog.thousandeyes.com/facebook-outage-deep-dive/",
+  "new_len": 3994,
+  "old_len": 7598
+ },
+ {
+  "id": "de19aeb06085",
+  "method": "http",
+  "cov": 0.9565217391304348,
+  "extra": 0.0,
+  "ratio": 0.9565217391304348,
+  "url": "https://signalvnoise.com/posts/3729-basecamp-network-attack-postmortem",
+  "new_len": 2698,
+  "old_len": 2829
+ },
+ {
+  "id": "de97a4858219",
+  "method": "legacy",
+  "cov": 0.9724137931034482,
+  "extra": 0.0,
+  "ratio": 0.9724137931034482,
+  "url": "https://m.signalvnoise.com/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/",
+  "new_len": 4513,
+  "old_len": 4651
+ },
+ {
+  "id": "dea6e3ba8d5e",
+  "method": "legacy",
+  "cov": 1.0,
+  "extra": 0.0,
+  "ratio": 1.0,
+  "url": "https://medium.com/@florian_7764/technical-post-mortem-of-the-august-incident-82ab4c3d6547",
+  "new_len": 6509,
+  "old_len": 6496
+ },
+ {
+  "id": "df1dc892c309",
+  "method": "http",
+  "cov": 0.9666381522668948,
+  "extra": 0.0017667844522968198,
+  "ratio": 0.9683490162532079,
+  "url": "https://circleci.statuspage.io/incidents/hr0mm9xmm3x6",
+  "new_len": 11568,
+  "old_len": 12333
+ },
+ {
+  "id": "e2867882a9be",
+  "method": "http",
+  "cov": 0.9447513812154696,
+  "extra": 0.7015706806282722,
+  "ratio": 3.165745856353591,
+  "url": "https://signalvnoise.com/posts/3728-basecamp-was-under-network-attack-this-morning",
+  "new_len": 5805,
+  "old_len": 1803
+ },
+ {
+  "id": "e5a357b76d8a",
+  "method": "http",
+  "cov": 0.994413407821229,
+  "extra": 0.509641873278237,
+  "ratio": 2.0279329608938546,
+  "url": "https://status.cloud.google.com/incident/compute/16007",
+  "new_len": 22465,
+  "old_len": 11264
+ },
+ {
+  "id": "e971cc3ac89f",
+  "method": "http",
+  "cov": 0.9484848484848485,
+  "extra": 0.00949367088607595,
+  "ratio": 0.9575757575757575,
+  "url": "https://wiki.gentoo.org/wiki/Github/2018-06-28",
+  "new_len": 13048,
+  "old_len": 13931
+ },
+ {
+  "id": "eaff26ee80ae",
+  "method": "legacy",
+  "cov": 0.9697986577181208,
+  "extra": 0.04145936981757877,
+  "ratio": 1.011744966442953,
+  "url": "http://yellerapp.com/posts/2014-08-04-postmortem1.html",
+  "new_len": 5999,
+  "old_len": 5875
+ },
+ {
+  "id": "ee35de6d1504",
+  "method": "legacy",
+  "cov": 0.98,
+  "extra": 0.0,
+  "ratio": 0.98,
+  "url": "https://www.bbc.co.uk/blogs/internet/entries/a37b0470-47d4-3991-82bb-a7d5b8803771",
+  "new_len": 4528,
+  "old_len": 4626
+ },
+ {
+  "id": "efdaa209df1f",
+  "method": "http",
+  "cov": 1.0,
+  "extra": 0.5213675213675214,
+  "ratio": 2.0892857142857144,
+  "url": "https://status.cloud.google.com/incident/compute/17007#5659118702428160",
+  "new_len": 7979,
+  "old_len": 3875
+ },
+ {
+  "id": "efe0536b8c93",
+  "method": "legacy",
+  "cov": 0.9477941176470588,
+  "extra": 0.0,
+  "ratio": 0.9477941176470588,
+  "url": "https://digital.ai/catalyst-blog/subversion-sha1-collision-problem-statement-prevention-and-remediation-options",
+  "new_len": 12337,
+  "old_len": 13205
+ },
+ {
+  "id": "f233c9ed0247",
+  "method": "wayback",
+  "cov": 1.0,
+  "extra": 0.0,
+  "ratio": 1.0,
+  "url": "https://medium.com/xandr-tech/2013-09-17-outage-postmortem-586b19ae4307",
+  "new_len": 8595,
+  "old_len": 8598
+ },
+ {
+  "id": "f3e144023562",
+  "method": "browser",
+  "cov": 0.9618138424821002,
+  "extra": 0.0,
+  "ratio": 0.9618138424821002,
+  "url": "https://allegro.tech/2015/01/allegro-cast-post-mortem.html",
+  "new_len": 4167,
+  "old_len": 4334
+ },
+ {
+  "id": "f508cb025822",
+  "method": "browser",
+  "cov": 0.9222222222222223,
+  "extra": 0.011904761904761904,
+  "ratio": 0.9333333333333333,
+  "url": "https://blog.rust-lang.org/inside-rust/2023/02/08/dns-outage-portmortem.html",
+  "new_len": 3623,
+  "old_len": 3845
+ },
+ {
+  "id": "f5d8cedd3761",
+  "method": "legacy",
+  "cov": 0.9335863377609108,
+  "extra": 0.042801556420233464,
+  "ratio": 0.9753320683111955,
+  "url": "https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015",
+  "new_len": 5496,
+  "old_len": 5645
+ },
+ {
+  "id": "f623d2d17f44",
+  "method": "http",
+  "cov": 0.9041749502982107,
+  "extra": 0.0236152855302705,
+  "ratio": 0.9260437375745527,
+  "url": "https://about.gitlab.com/2017/02/10/postmortem-of-database-outage-of-january-31/",
+  "new_len": 23923,
+  "old_len": 26243
+ },
+ {
+  "id": "f7c34e97847e",
+  "method": "http",
+  "cov": 0.9598583234946871,
+  "extra": 0.0,
+  "ratio": 0.9598583234946871,
+  "url": "https://blog.heroku.com/april-2022-incident-review",
+  "new_len": 8339,
+  "old_len": 8708
+ },
+ {
+  "id": "f817030e3d71",
+  "method": "legacy",
+  "cov": 1.0,
+  "extra": 0.0880281690140845,
+  "ratio": 1.0965250965250966,
+  "url": "https://stackstatus.net/post/96025967369/outage-post-mortem-august-25th-2014",
+  "new_len": 3108,
+  "old_len": 2814
+ },
+ {
+  "id": "fcc50f900058",
+  "method": "http",
+  "cov": 0.965060878771837,
+  "extra": 0.0,
+  "ratio": 0.965060878771837,
+  "url": "https://azure.microsoft.com/en-us/blog/summary-of-windows-azure-service-disruption-on-feb-29th-2012/",
+  "new_len": 19207,
+  "old_len": 20021
+ }
+]

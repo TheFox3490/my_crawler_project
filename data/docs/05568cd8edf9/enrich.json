@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Cloudflare's own detailed postmortem of the January 24, 2023 outage, describing the bug, timeline, impact, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Cloudflare",
+ "incident_date": "2023-01-24",
+ "title": "Cloudflare 121-minute outage (January 24, 2023) from service token client secret overwrite",
+ "short_description": "Several Cloudflare services were unavailable for 121 minutes on January 24, 2023 after a code release adding a \"last seen at\" field to service tokens overwrote the tokens' client secret values with empty strings, invalidating authentication for impacted accounts. The bug degraded Workers, Zero Trust, WARP, R2, Cache Reserve, Cache Purge, and CDN control plane functions.",
+ "symptoms": "WARP device posture uploads dropped to zero (raised an internal alert); WARP/Zero Trust users could not register or install on new devices or upgrade the app; Zero Trust device posture and re-auth policies failed, with posture rules defaulting to block; Gateway peaked at over 50,000 5XX errors/minute over baseline with over 10.5 million posture read errors and dropped connections or 5XX error pages; R2 saw elevated request failure rates and could not make outbound API requests; Cache Reserve entries in/out failed causing increased origin load; Cache Purge averaged 20 failing requests/second (max 70); Cloudflare API control plane failed; overall incident lasted 121 minutes.",
+ "root_cause": "The Access team's release adding a \"last seen at\" field to service tokens derived that value by scanning login events in the account's Kafka login event queue. To update \"last seen at\" it performed a read-write transaction, but the service token read redacts the \"client secret\" by default, so the subsequent write stored an empty \"client secret\". The database had a \"not null\" check, but an empty text string did not trigger as null, so the invalid token was written. Affected tokens only took effect once the token was modified/rotated, causing staggered impact. Four accounts were in this state, all internal to Cloudflare; two of them power multiple Cloudflare services (WARP, and the Cloudflare API), which is why many services failed. A contributing issue: during the fix, an update to the Cloudflare API account at 19:00 incorrectly overwrote it again, restarting impact.",
+ "resolution": "At 18:51 a temporary manual solution restored the correct WARP service token value, ending WARP/Zero Trust impact; at 18:56 the same was applied to the Cloudflare API account (Cache Purge, Cache Reserve, Images, R2), but an update at 19:00 overwrote the Cloudflare API account again, restarting that impact until it was corrected at 19:07. At 19:51 all affected accounts had their service tokens restored from a database backup, ending the incident.",
+ "lessons_learned": "Remediation plan: (Test) add unit tests to automatically catch service token overwrite issues before launch; (Alert) implement automatic alerting for dramatic increases in failed service token authentication requests; (Process) improve processes for faster rollbacks of specific database tables; (Implementation) update all relevant database fields to check for empty strings on top of existing \"not null\" checks.",
+ "incident_categories": [
+  "Application",
+  "Data Integrity/Corruption",
+  "Authentication/Authorization",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "CDN"
+ ],
+ "tech_stack": [
+  "Cloudflare WARP",
+  "Cloudflare Zero Trust",
+  "Cloudflare Access",
+  "Cloudflare Gateway",
+  "Cloudflare Workers",
+  "Cloudflare R2 Storage",
+  "Cloudflare Cache Reserve",
+  "Cloudflare Cache Purge",
+  "Cloudflare API",
+  "Kafka"
+ ],
+ "key_terms": [
+  "service tokens",
+  "client_secret",
+  "client_id",
+  "last seen at",
+  "empty string overwrite",
+  "not null check",
+  "WARP device posture",
+  "login event Kafka queue",
+  "device posture read errors",
+  "5XX errors",
+  "R2 outbound API requests",
+  "cache purge requests"
+ ],
+ "usage": {
+  "input_tokens": 4414,
+  "output_tokens": 1722
+ }
+}

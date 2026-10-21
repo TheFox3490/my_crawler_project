@@ -1,0 +1,53 @@
+{
+ "doc_id": "52ab62c5dcd7",
+ "url": "https://status.heroku.com/incidents/2558",
+ "wayback_url": null,
+ "name": "Heroku",
+ "title": null,
+ "description": "At 15:05 UTC on June 8, 2023, a database error occurred where a foreign key used a smaller data type than the primary key that it referenced. This error caused an overflow when the primary key exceeded the allowable value, resulting in an inability to create new authorizations within Heroku. This error also prevented customers from creating new deployments. The oncall operations then triggered the Heroku API full outage.",
+ "category": "Database",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://status.heroku.com/incidents/2558",
+ "status": 200,
+ "method": "browser",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:50.412003+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 1481,
+  "title": "Incident 2558 | Heroku Status"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.heroku.com/incidents/2558",
+   "final_url": "https://status.heroku.com/incidents/2558",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "too_little_text"
+   ],
+   "text_chars": 6,
+   "title": "Heroku Status"
+  },
+  {
+   "method": "browser",
+   "url": "https://status.heroku.com/incidents/2558",
+   "final_url": "https://status.heroku.com/incidents/2558",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 1481,
+   "title": "Incident 2558 | Heroku Status"
+  }
+ ]
+}

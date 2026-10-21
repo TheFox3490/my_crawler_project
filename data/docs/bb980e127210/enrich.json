@@ -1,0 +1,50 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed public postmortem from incident.io describing a concrete production outage caused by a poison-pill Pub/Sub event that triggered unhandled Go panics and repeated app crashes.",
+ "document_kind": "postmortem",
+ "company": "incident.io",
+ "incident_date": "2022-11-18",
+ "title": "Intermittent downtime from repeated crashes caused by a poison-pill event in the async worker queue",
+ "short_description": "A poison-pill event (a welcome message generated for a small subset of customers) processed by incident.io's async workers triggered an unhandled Go panic that repeatedly crashed the whole app, producing H10 \"App crashed\" errors on Heroku. The app experienced 13 minutes of downtime over a 32-minute window (15:40-16:12 GMT) while the team struggled to find the source because Heroku buffered and dropped the massive goroutine stacktrace logs.",
+ "symptoms": "Repeated Heroku H10 \"App crashed\" errors causing 13 minutes of downtime across a 32-minute period from 15:40 to 16:12 GMT; the dyno terminated shortly after each restart; on-call was paged; app recovered only after the offending Pub/Sub subscriptions were purged. Investigation was hampered because a Go panic printed stacktraces of ~300 goroutines, which Heroku buffered and dropped, Heroku's log rate limiting obscured pre-crash logs, and Go's immediate exit on an unhandled panic prevented Sentry error reporting from capturing the crash.",
+ "root_cause": "A bad (\"poison pill\") Pub/Sub message, used to generate a welcome message when people first enter an incident channel, caused the handler code to fail for a very small subset of customers. The generic event consumer applied a recover(), but the Google Cloud Pub/Sub sub.Receive implementation spawns several goroutines to handle the anonymous function; because Go goroutines have no meaningful link back to their parent, a panic in the child goroutine was unhandled and crashed the entire app. This was compounded by running web, worker and cron as a single Heroku binary/dyno, so crashing workers took down all app traffic.",
+ "resolution": "The team purged all GCP Pub/Sub subscriptions with unacked messages from around the time of the first crash (treating async events as best-effort) and disabled non-critical async features; by 16:12 the app stopped crashing and remained stable. At 16:48 they deployed a fix applying recover() to the generic event handler (covering all current and future subscriptions), and by 17:24 they deployed a physical split of web, worker and cron into different Heroku dyno tiers.",
+ "lessons_learned": "Follow-ups: physically split the application by work type (web, async workers, cron) into separate dynos to increase reliability and performance and to prevent one class of work from taking down others; improve the event system by ensuring panics are caught, including the easy-to-miss edge case where a third-party library (GCP Pub/Sub client) runs your code in an uncaught goroutine. They also socialised knowledge internally about Heroku Dyno restart policies and manual reboots, and reviewed best-practice incident comms. Outside of Heroku monitoring gaps, existing Pub/Sub subscription and worker performance dashboards were found extremely valuable, and limiting downtime to 13m was considered a success.",
+ "incident_categories": [
+  "Application",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Message Broker/Queue",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Go",
+  "Heroku",
+  "Heroku container buildpack",
+  "Heroku Postgres",
+  "GCP Pub/Sub",
+  "Corologix",
+  "PagerDuty",
+  "Sentry",
+  "Slack"
+ ],
+ "key_terms": [
+  "H10 - App crashed",
+  "poison pill",
+  "Go panic recover()",
+  "goroutine",
+  "sub.Receive",
+  "Pub/Sub subscription purge",
+  "Heroku dyno crash restart policy",
+  "unacknowledged messages",
+  "stacktrace",
+  "nil pointer dereference"
+ ],
+ "usage": {
+  "input_tokens": 4314,
+  "output_tokens": 1548
+ }
+}

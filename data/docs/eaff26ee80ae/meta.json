@@ -1,0 +1,53 @@
+{
+ "doc_id": "eaff26ee80ae",
+ "url": "http://yellerapp.com/posts/2014-08-04-postmortem1.html",
+ "wayback_url": "https://web.archive.org/web/20201018145502/http://yellerapp.com/posts/2014-08-04-postmortem1.html",
+ "name": "Yeller",
+ "title": null,
+ "description": "A network partition in a cluster caused some messages to get delayed, up to 6-7 hours. For reasons that aren't clear, a rolling restart of the cluster healed the partition. There's some suspicious that it was due to cached routes, but there wasn't enough logging information to tell for sure.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "http://yellerapp.com/posts/2014-08-04-postmortem1.html",
+ "status": 200,
+ "method": "legacy",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:50:43.092442+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 5970,
+  "title": "Yeller - Network Partition Processing Delay Postmortem"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20201018145502id_/http://yellerapp.com/posts/2014-08-04-postmortem1.html",
+   "final_url": "https://web.archive.org/web/20201018145502id_/http://yellerapp.com/posts/2014-08-04-postmortem1.html",
+   "status": 429,
+   "error": null,
+   "snapshot": "20201018145502",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "legacy",
+   "url": "legacy:cleaned_html",
+   "final_url": "http://yellerapp.com/posts/2014-08-04-postmortem1.html",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 5970,
+   "title": "Yeller - Network Partition Processing Delay Postmortem"
+  }
+ ]
+}

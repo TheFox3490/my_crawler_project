@@ -1,0 +1,39 @@
+{
+ "doc_id": "1766ac3d728a",
+ "url": "https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890",
+ "wayback_url": null,
+ "name": "CircleCI",
+ "title": null,
+ "description": "A deploy changed the type of a field in the PostgreSQL database used by the job-distribution service. Newly-written rows used the new type and old rows used the old type, so the distributor's strict schema validation failed on each scan and it stopped distributing work. Rolling back made the rows written between the two deploys unreadable, so distribution kept failing; recovery required hand-deploying a build that ignored the offending field, plus manual scaling.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:43:44.073539+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 3677,
+  "title": "Incident Report: November 8, 2021 - Jobs stuck in a &quot;not running&quot; state - Announcements - CircleCI Discuss"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890",
+   "final_url": "https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 3677,
+   "title": "Incident Report: November 8, 2021 - Jobs stuck in a &quot;not running&quot; state - Announcements - CircleCI Discuss"
+  }
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Honeycomb's first-person incident review of a concrete September 8, 2022 ingest outage with root-cause analysis, timeline, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Honeycomb",
+ "incident_date": "2022-09-08",
+ "title": "Honeycomb ingest outage: Shepherd schema-cache lock contention and OOM restarts",
+ "short_description": "On September 8, 2022, Honeycomb's ingest system went down repeatedly for over eight hours. Shepherd edge hosts ran out of memory and restarted (a \"shark fin\" metastable failure loop) tied to cascading crashes in the Refinery sampling cluster, ultimately traced to a table-wide lock in Shepherd's in-memory schema cache. The situation only stabilized after engineers reworked the cache to reduce contention and pre-fill it before hosts accepted traffic.",
+ "symptoms": "Repeated ingest outages over 8.5 hours (not all consecutive), impacting a serious portion of ingest data and most customers sending data at the time at least partially. Persisted \"shark fin\" pattern of requests stacking up and completing together, instead of the usual self-resolution within 15 minutes. Shepherd hosts ran out of memory (OOM) and restarted; cascading crashes in the Refinery cluster. Higher ingestion volume, filling connection pools, a rate-limiting host dying (unrelated), Kafka hiccups, a disk false-alarming, and degraded observability data caused by emergency aggressive sampling. Many engineers reported fatigue, stress, and difficulty thinking.",
+ "root_cause": "The exact trigger was never determined; the fix (cache pre-fill) worked but the initiating cause remains unknown. Key mechanism found: each Shepherd worker caches dataset schemas in memory, and every cache update acquired a lock that was table-wide, so backfilling a missing entry could cause unrelated requests to pile up (explaining shark fin graphs). The review identified opposing pressures: lowering database contention requires fewer Shepherd hosts, while lowering Shepherd-internal cache-table contention requires more hosts, potentially a no-win situation where any action worsens the problem. Contributing factor: although build artifacts get pinned via a manifest, service definitions are exempt, so a deployment of tweaked Shepherd charts rolled through during the incident and retriggered the shark fin pattern. An autoscaler added Shepherds (crashlooping demands CPU) when engineers tried to force a scale-down. A prior misdiagnosis assumed Refinery went bad first and caused Shepherd to queue data; in fact Shepherd going bad threw Refinery into a spiral.",
+ "resolution": "Engineers modified production code under pressure to reduce contention on the cache hot path and pre-fill the cache before Shepherd hosts accept traffic; the pre-fill fix, applied after a couple hours, instantly improved ingest, connection pools, Shepherds, and Kafka. Refinery was fixed by adding more hosts to its pool to sustain the load from Shepherd. Builds were pinned to maintain ingest stability. The fix was confirmed effective and most other temporary fixes were reverted.",
+ "lessons_learned": "The event exposed inaccurate and conflicting mental models of components. Shark fin diagrams require introducing a delay in observations before confirming any effect. The type of \"everything is broken\" outage is extremely exhausting; engineers were prompted to take time off, since human impact tends to outlast technical impact. Preferred approach is to stabilize, understand, then fix while rested, rather than develop/fix code under pressure while tired. They accepted they may never know how the factors combined, extended their runway, and are now pursuing longer-term fixes that circumvent the overall pattern.",
+ "incident_categories": [
+  "Application",
+  "Database",
+  "Configuration",
+  "Deployment",
+  "Capacity",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Message Broker/Queue"
+ ],
+ "tech_stack": [
+  "Shepherd",
+  "Refinery",
+  "Kafka",
+  "in-memory schema cache",
+  "autoscaler",
+  "connection pools",
+  "build/manifest pinning"
+ ],
+ "key_terms": [
+  "shark fin pattern",
+  "Shepherd cache",
+  "table-wide lock",
+  "schema cache backfill",
+  "cache pre-fill",
+  "OOM restart",
+  "Refinery sampling",
+  "metastable failure loop",
+  "database contention",
+  "Shepherd-internal contention",
+  "autoscaler",
+  "ingest system"
+ ],
+ "usage": {
+  "input_tokens": 3136,
+  "output_tokens": 1941
+ }
+}

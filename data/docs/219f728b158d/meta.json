@@ -1,0 +1,39 @@
+{
+ "doc_id": "219f728b158d",
+ "url": "https://github.blog/news-insights/company-news/github-availability-report-february-2026/",
+ "wayback_url": null,
+ "name": "GitHub",
+ "title": null,
+ "description": "A telemetry gap caused security policies to be auto-applied to backend storage accounts in GitHub's underlying compute provider, blocking access to critical VM metadata. All VM create/delete/reimage operations failed, taking out Actions hosted runners in every region, Codespaces, Copilot coding agent, CodeQL, Dependabot, GitHub Enterprise Importer, and Pages for ~5h53m.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://github.blog/news-insights/company-news/github-availability-report-february-2026/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:43:47.825134+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 7667,
+  "title": "GitHub availability report: February 2026 - The GitHub Blog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://github.blog/news-insights/company-news/github-availability-report-february-2026/",
+   "final_url": "https://github.blog/news-insights/company-news/github-availability-report-february-2026/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 7667,
+   "title": "GitHub availability report: February 2026 - The GitHub Blog"
+  }
+ ]
+}

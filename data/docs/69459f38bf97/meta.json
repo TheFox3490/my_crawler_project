@@ -1,0 +1,39 @@
+{
+ "doc_id": "69459f38bf97",
+ "url": "https://blog.pythonanywhere.com/189/",
+ "wayback_url": null,
+ "name": "PythonAnywhere",
+ "title": null,
+ "description": "A storage volume failure on one of storage servers caused a number of outages, starting with PythonAnywhere site and also with our users’ programs (including websites) that were dependent on that volume, and later spreading to other hosted sites.",
+ "category": "Hardware/Power Failures",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://blog.pythonanywhere.com/189/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:25.005826+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 18001,
+  "title": "Outage report 7 July 2020 - PythonAnywhere News"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://blog.pythonanywhere.com/189/",
+   "final_url": "https://blog.pythonanywhere.com/189/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 18001,
+   "title": "Outage report 7 July 2020 - PythonAnywhere News"
+  }
+ ]
+}

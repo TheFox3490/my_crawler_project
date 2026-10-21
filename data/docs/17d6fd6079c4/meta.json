@@ -1,0 +1,67 @@
+{
+ "doc_id": "17d6fd6079c4",
+ "url": "http://moneyandstate.com:80/looting-of-the-fox/",
+ "wayback_url": "https://web.archive.org/web/20190811214903/http://moneyandstate.com:80/looting-of-the-fox/",
+ "name": "Shapeshift",
+ "title": null,
+ "description": "Poor security practices enabled an employee to steal $200,000 in cryptocurrency in 3 separate hacks over a 1 month period. The company's CEO expanded upon the story in a blog post.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": true,
+ "final_url": "https://web.archive.org/web/20160423181318id_/http://moneyandstate.com:80/looting-of-the-fox/",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20160423181318",
+ "fetched_at": "2026-10-21T21:10:35.537872+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 33446,
+  "title": "The Hack at ShapeShift"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20190811214903id_/http://moneyandstate.com:80/looting-of-the-fox/",
+   "final_url": "https://web.archive.org/web/20190811214903id_/http://moneyandstate.com:80/looting-of-the-fox/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20190811214903",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20190709191856id_/http://moneyandstate.com:80/looting-of-the-fox/",
+   "final_url": "https://web.archive.org/web/20190709191856id_/http://moneyandstate.com:80/looting-of-the-fox/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20190709191856",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20160423181318id_/http://moneyandstate.com:80/looting-of-the-fox/",
+   "final_url": "https://web.archive.org/web/20160423181318id_/http://moneyandstate.com:80/looting-of-the-fox/",
+   "status": 200,
+   "error": null,
+   "snapshot": "20160423181318",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 33446,
+   "title": "The Hack at ShapeShift"
+  }
+ ]
+}

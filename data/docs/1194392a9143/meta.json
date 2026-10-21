@@ -1,0 +1,39 @@
+{
+ "doc_id": "1194392a9143",
+ "url": "https://codeascraft.com/2012/01/23/solr-bittorrent-index-replication/",
+ "wayback_url": "https://web.archive.org/web/20211201033341/https://codeascraft.com/2012/01/23/solr-bittorrent-index-replication/",
+ "name": "Etsy",
+ "title": null,
+ "description": "Sending multicast traffic without properly configuring switches caused an Etsy global outage.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20211201033341id_/https://codeascraft.com/2012/01/23/solr-bittorrent-index-replication/",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20211201033341",
+ "fetched_at": "2026-10-21T18:02:05.180164+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 21851,
+  "title": "Turbocharging Solr Index Replication with BitTorrent - Code as Craft"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20211201033341id_/https://codeascraft.com/2012/01/23/solr-bittorrent-index-replication/",
+   "final_url": "https://web.archive.org/web/20211201033341id_/https://codeascraft.com/2012/01/23/solr-bittorrent-index-replication/",
+   "status": 200,
+   "error": null,
+   "snapshot": "20211201033341",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 21851,
+   "title": "Turbocharging Solr Index Replication with BitTorrent - Code as Craft"
+  }
+ ]
+}

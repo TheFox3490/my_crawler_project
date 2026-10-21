@@ -1,0 +1,44 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "Status page record describing a concrete ChatGPT incident with an identified cause (bad inference kernel behavior on certain GPU configurations) and its resolution.",
+ "document_kind": "status_update",
+ "company": "OpenAI",
+ "incident_date": "2024-02-20",
+ "title": "ChatGPT degraded performance: incorrect inference kernel results on certain GPU configurations",
+ "short_description": "On February 20, 2024, an optimization to the user experience introduced a bug in the model's token-selection step; inference kernels produced incorrect results when used in certain GPU configurations, causing ChatGPT to return incorrect, incoherent word sequences. The issue was identified, remediated and resolved by February 22, 2024.",
+ "symptoms": "ChatGPT returned unexpected and incoherent responses; the model chose slightly wrong numbers in the token-sampling step, producing word sequences that made no sense. The incident page was marked as \"Degraded performance\" for ChatGPT.",
+ "root_cause": "An optimization to the user experience introduced a bug in the step where the model chooses the numbers that map to tokens (\"lost in translation\" effect). More technically, inference kernels produced incorrect results when used in certain GPU configurations.",
+ "resolution": "Upon identifying the cause of the incident, OpenAI rolled out a fix and confirmed the incident was resolved; ChatGPT was reported to be operating normally.",
+ "lessons_learned": "",
+ "incident_categories": [
+  "Deployment",
+  "Application",
+  "Performance/Latency",
+  "Hardware"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "ChatGPT",
+  "LLM inference",
+  "inference kernels",
+  "GPU",
+  "tokens"
+ ],
+ "key_terms": [
+  "inference kernels",
+  "bad kernel deployment",
+  "GPU configurations",
+  "incorrect results",
+  "token selection",
+  "incoherent tokens",
+  "degraded performance",
+  "ChatGPT unexpected responses"
+ ],
+ "usage": {
+  "input_tokens": 1413,
+  "output_tokens": 1321
+ }
+}

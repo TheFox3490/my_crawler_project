@@ -1,0 +1,59 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a detailed public postmortem/incident review of a concrete production outage at Honeycomb with a timeline, root cause, and corrective actions.",
+ "document_kind": "postmortem",
+ "company": "Honeycomb",
+ "incident_date": "2023-07-25",
+ "title": "Honeycomb total outage: feature-flag bug + MySQL deadlock (July 25, 2023)",
+ "short_description": "On July 25, 2023, Honeycomb suffered a total outage of all user-facing components (ingest, querying, triggers, SLOs, API). A subtle bug in a feature flag that migrates Retriever writes between query-engine clusters caused hosts to stop updating the schema 'last written' timestamps, undermining the load-bearing schema cache, so reads fell through to the central MySQL database, which locked up in an internal deadlock and ran out of connections, taking most services down.",
+ "symptoms": "All user-facing components impacted from 1:40 p.m. to 2:48 p.m. UTC; no data could be processed or accessed; queries/requests returned outdated information or simply failed; 10 minutes of partially degraded ingestion before a rapid failure cascade; API requests stopped; a massive onslaught of database connection errors (too many connections); all critical services reported 100% down; SHOW ENGINE INNODB STATUS and other commands would never return; some hosts failed internal checks and lagged. Total ~1h10m full outage, ~18m total ingest downtime, and ~47m degraded querying/alerting for roughly 2 hours of incident time.",
+ "root_cause": "A pre-existing but hidden bug in a query-engine feature flag: whenever the flag was switched, the goroutine that writes schema updates returned instead of continuing over the current iteration, so the affected hosts stopped writing the SetDatasetColumnsLastWritten timestamps and never retried even when the flag was switched back (a full reboot was required). Because deploys usually restarted all hosts around flag switches, the flaw was masked. On July 24 the switch happened at the tail end of a deployment window, so most but not all Retriever hosts stopped writing, and the schema cache (needed to keep the central MySQL 'main' database from being hit for every read) went cold. With the cache not refreshing, read volume to the database spiked, overloading it; a modest amount of writes then triggered a rare, non-deterministic deadlock inside MySQL's internals (not in Honeycomb's own transactions), locking thread after thread, exhausting all threads and connections. Contributing factors: the main MySQL database is a known Single Point of Failure; the cache is 'load-bearing' and shared by multiple services; local good decisions (feature flags, frequent deploys, suspending deploys during incidents, learning from prior near-misses) interacted to set the stage.",
+ "resolution": "Engineers knew ingest outages require manual circuit-breaking of all traffic, so they denied all traffic with 5xx errors. Attempts to kill stuck database connections failed (commands hung on the deadlocked locks) and they abandoned salvaging the DB, but it recovered on its own. They restarted all Retriever hosts to regenerate the freshness data. They split into two paths—making the schema cache service reload a longer history, and manually doing SQL surgery—and, since progress was made, manually updated the 'last written' timestamp of all schemas with traffic in the last day to now (introducing inaccurate freshness data), which made the cache updater reload the needed data. They reopened traffic incrementally with the circuit breaker (a few seconds, then ~30 seconds, then a third reset), restarted hosts on rotation (some required extra restarts), and let querying/alerting regain accuracy until full restoration at 3:35 p.m. UTC.",
+ "lessons_learned": "The team is exploring future architectures and long-term work to break apart SPOFs, strengthen the cache, lower database contention during new-schema 'update storms', and stabilize operation performance costs, plus instrumentation/experimentation to better detect these edge cases. Short term, risk is drastically reduced because the migration is complete and all code allowing writes behind the cache to be disabled has been removed, and expected recovery time is faster. They noted the ironic theme that trying to prevent a subtle bug (feature flags, frequent deploys, suspending deploys during incidents, lessons from prior near-misses) contributed to a larger outage, and plan to make SPOF trade-offs more explicit after reviews.",
+ "incident_categories": [
+  "Database",
+  "Application",
+  "Configuration",
+  "Deployment",
+  "Capacity",
+  "Performance/Latency",
+  "Human Error/Operational",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Retriever (storage/query engine)",
+  "Shepherd (ingest service)",
+  "MySQL",
+  "Amazon RDS",
+  "Honeycomb",
+  "feature flags",
+  "schema cache / in-memory cache",
+  "SQL",
+  "Slack",
+  "Zoom",
+  "SLOs/triggers"
+ ],
+ "key_terms": [
+  "SetDatasetColumnsLastWritten",
+  "Retriever",
+  "Shepherd",
+  "MySQL internal deadlock",
+  "schema cache",
+  "feature flag goroutine bug",
+  "'last written' timestamp",
+  "circuit breaking",
+  "database connection saturation",
+  "single point of failure",
+  "SHOW ENGINE INNODB STATUS",
+  "query engine cluster migration"
+ ],
+ "usage": {
+  "input_tokens": 12387,
+  "output_tokens": 2491
+ }
+}

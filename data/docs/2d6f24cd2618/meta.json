@@ -1,0 +1,39 @@
+{
+ "doc_id": "2d6f24cd2618",
+ "url": "https://datatracker.ietf.org/doc/html/rfc789.html",
+ "wayback_url": null,
+ "name": "ARPANET",
+ "title": null,
+ "description": "A malfunctioning IMP (Interface Message Processor) corrupted routing data, software recomputed checksums propagating bad data with good checksums, incorrect sequence numbers caused buffers to fill, full buffers caused loss of keepalive packets and nodes took themselves off the network. From 1980.",
+ "category": "Hardware/Power Failures",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://datatracker.ietf.org/doc/html/rfc789.html",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:21.184378+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 21941,
+  "title": "RFC 789 - Vulnerabilities of network control protocols: An example"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://datatracker.ietf.org/doc/html/rfc789.html",
+   "final_url": "https://datatracker.ietf.org/doc/html/rfc789.html",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 21941,
+   "title": "RFC 789 - Vulnerabilities of network control protocols: An example"
+  }
+ ]
+}

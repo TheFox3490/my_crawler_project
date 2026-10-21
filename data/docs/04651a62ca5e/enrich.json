@@ -1,0 +1,58 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "A Honeycomb engineering incident review describing concrete production incidents (SLO backfill loop and future-stamped telemetry) that degraded query performance and alerting, with symptoms, root cause, resolution and lessons.",
+ "document_kind": "postmortem",
+ "company": "Honeycomb",
+ "incident_date": null,
+ "title": "Working as Designed, But Still Failing: SLO backfill loop exhausting Lambda capacity and degrading trigger/SLO performance",
+ "short_description": "A convergence of edge cases at Honeycomb degraded query performance and alerting (triggers and SLOs). An enterprise customer's telemetry with future timestamps pushed trigger queries into cold storage via Lambda, while an SLI that never returned a valid result caused Basset to relaunch an SLO backfill every minute over up to 60 days of cold data, consuming the shared Lambda capacity.",
+ "symptoms": "Short trigger queries started consistently looking into cold storage via AWS Lambda, tying trigger performance to Lambda capacity and to other query types. The SLO measuring trigger runs began alerting; a BubbleUp view showed runs becoming spaced apart and taking longer or failing around 11:35 a.m. ET. Overall Lambda usage on the platform was far higher than the Lambda usage attributable to triggers, but this mismatch went unnoticed. The incident and direct investigation spanned roughly 9 hours, with the worst impact lasting 4 hours.",
+ "root_cause": "A convergence of factors rather than a single bug: (1) a known issue of future timestamps suddenly being used by an enterprise customer, which tripped usage alerts and hid their broken SLOs, so short trigger queries looked into cold storage via Lambda; (2) one SLO from a large enterprise customer whose SLI never returned a valid result (true, false, or null), so no cache line was created; whenever Basset encountered an SLO with no cache line it assumed a backfill was required, re-scanning as much as 60 days of cold data, and every minute another check relaunched the backfill, consuming all the Lambda capacity; (3) various query paths relying on a shared pool of resources. Contributing factors included a dominant but inaccurate theory (future-stamps in triggers) that the Incident Commander carried in and that most alerts appeared to validate, plus numerous red herrings during investigation.",
+ "resolution": "The team tweaked query timeouts and internal flags to bring things under control, then fixed the affected SLO on behalf of the customer. They added constraints at ingest time to restrict how much triggers may depend on Lambda, changed the default policy to clamp down on future-stamps more aggressively, and corrected the SLO behavior for failures. About one to two weeks of work was done to correct the system so this set of weird interactions is no longer a significant risk.",
+ "lessons_learned": "Complex interactions can break a system with no individual bug, so decoupling is used where possible to limit points of interaction (at the cost of duplicated effort, overhead, and organizational impact). Add tweakable controls (disable a trigger, restamp future data beyond a chosen limit). Fight alert fatigue by adding an extra alert tier when usage alerts are crossed often. Re-evaluate whether what is considered \"normal\" usage still matches the company's growth and ambitions, and don't assume unexpected-but-legitimate usage is abuse. Break out of a dominant but inadequate theory using contradictory evidence and fresh external viewpoints; support Incident Commanders to prevent cognitive overload (<br>), and improve on-call engineers' ability to search and categorize feature flags.",
+ "incident_categories": [
+  "Application",
+  "Performance/Latency",
+  "Capacity",
+  "Data Integrity/Corruption",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Serverless"
+ ],
+ "tech_stack": [
+  "AWS S3",
+  "AWS Lambda",
+  "Basset",
+  "BubbleUp",
+  "query engine hosts (hot storage)",
+  "cold storage",
+  "triggers",
+  "SLOs",
+  "SLIs",
+  "stream analysis",
+  "derived columns",
+  "feature flags",
+  "backfill"
+ ],
+ "key_terms": [
+  "Lambda capacity",
+  "SLO backfill",
+  "SLI never returned valid results",
+  "cache line",
+  "cold storage",
+  "hot storage",
+  "future timestamps / future-stamps",
+  "Basset",
+  "trigger queries",
+  "red herrings",
+  "60 days of cold data",
+  "BubbleUp"
+ ],
+ "usage": {
+  "input_tokens": 2827,
+  "output_tokens": 2221
+ }
+}

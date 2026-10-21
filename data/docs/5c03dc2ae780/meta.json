@@ -1,0 +1,39 @@
+{
+ "doc_id": "5c03dc2ae780",
+ "url": "https://incident.io/blog/clouds-caches-and-connection-conundrums",
+ "wayback_url": null,
+ "name": "incident.io",
+ "title": null,
+ "description": "After moving to Google Cloud they saw spikes of Postgres connection timeouts (~200 new connections/s) and memcached \"i/o timeout\" errors. Pool tuning (15m→30m max lifetime, static pool size, `MaxIdleConns` 2→20) helped each in turn but didn't eliminate the cache errors. The smoking gun was GKE Dataplane V2: bursts of parallel outbound calls (made worse by an accidental N+1 join) saturated the per-node `anetd` agent's CPU, dropping packets between the node and other services running on it.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://incident.io/blog/clouds-caches-and-connection-conundrums",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:45:18.929325+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 13140,
+  "title": "Clouds, caches and connection conundrums | Blog | incident.io"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://incident.io/blog/clouds-caches-and-connection-conundrums",
+   "final_url": "https://incident.io/blog/clouds-caches-and-connection-conundrums",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 13140,
+   "title": "Clouds, caches and connection conundrums | Blog | incident.io"
+  }
+ ]
+}

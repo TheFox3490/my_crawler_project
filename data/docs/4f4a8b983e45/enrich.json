@@ -1,0 +1,45 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a first-party write-up of a concrete database outage with a stated root cause, timeline, and resolution.",
+ "document_kind": "incident_report",
+ "company": "incident.io",
+ "incident_date": "2025-04-09",
+ "title": "PGAudit extension hang after Postgres 17 upgrade causes 2-minute database outage",
+ "short_description": "After upgrading to Postgres 17 and re-enabling the PGAudit extension in production, a routine migration (creating an empty table and adding an index) triggered a pathological interaction that hung PGAudit while holding critical database locks. The locks blocked other database operations, causing intermittent slowness across the dashboard, mobile app, Slack app, and API, and a hard database restart was required.",
+ "symptoms": "Intermittent availability issues from 14:16 to 14:27 UTC, including intermittent slowness across the dashboard, mobile app, Slack app, and API. PGAudit processes became unresponsive while holding critical database locks; timeouts continued climbing and the extension ignored timeout/kill signals. The primary database was unavailable for just under 2 minutes (14:25–14:27 UTC). On-call alerts and escalations remained operational throughout.",
+ "root_cause": "A routine database migration (creating an empty table and adding an index) triggered an unexpected/pathological interaction with the PGAudit extension, which became unresponsive while holding critical database locks. The stuck PGAudit processes would not respond to timeout signals, so the locks could not be released; the locked resources then blocked other database operations. PGAudit had been re-enabled in production after being temporarily disabled during the Postgres 17 upgrade, following successful staging testing.",
+ "resolution": "Attempts to kill the offending PGAudit processes failed because they ignored timeout signals. The primary database was restarted pre-emptively to forcibly end the stuck process, breaking the deadlock and causing just under 2 minutes of hard downtime (14:25–14:27 UTC). After restoring service, PGAudit was temporarily disabled and then completely removed to eliminate any risk of accidental reactivation until its safety could be guaranteed.",
+ "lessons_learned": "Continue investigating the issue, conduct an internal debrief, and in parallel enhance processes and monitoring capabilities to better detect, prevent, and respond to similar situations in the future.",
+ "incident_categories": [
+  "Database",
+  "Deployment",
+  "Configuration",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Postgres 17",
+  "PGAudit"
+ ],
+ "key_terms": [
+  "PGAudit",
+  "Postgres 17",
+  "PGAudit extension hang",
+  "critical database locks",
+  "timeout signals ignored",
+  "stuck process",
+  "database migration",
+  "create table",
+  "add index",
+  "primary database restart",
+  "deadlock",
+  "hard downtime"
+ ],
+ "usage": {
+  "input_tokens": 1670,
+  "output_tokens": 809
+ }
+}

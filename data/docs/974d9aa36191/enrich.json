@@ -1,0 +1,57 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Slack's official postmortem of a concrete production outage with a stated cause, timeline, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Slack",
+ "incident_date": "2021-01-04",
+ "title": "Slack outage on January 4th 2021: AWS Transit Gateway network saturation and failed web-tier scale-up",
+ "short_description": "One of Slack's AWS Transit Gateways (TGWs) became overloaded and began dropping packets as holiday traffic patterns caused an unexpected surge on the first working day of the year. The resulting packet loss and latency saturated Slack's web tier, while an attempted scale-up of 1,200 servers failed because provision-service hit resource bottlenecks under the degraded network.",
+ "symptoms": "Error rates creeping up as detected by external monitoring; widespread network degradation and packet loss; message-send success rate dropped to 99% by 6:57am PST (normally over 99.999%); dashboarding and alerting service became unavailable; web tier saturated by the 7am PST mini-peak; higher latency for calls from web tier to backends; instances marked unhealthy and deprovisioned, ending engineers' SSH sessions; autoscaling groups hit configured size limits with many broken, non-serving instances; load balancers showed extremely high health-check failure rates. Slack became unavailable, then degraded (slower, higher error rates) before full recovery.",
+ "root_cause": "One of Slack's AWS Transit Gateways became overloaded and dropped packets. TGWs are managed by AWS and intended to scale transparently, but they did not scale fast enough for Slack's unusual annual traffic pattern: low holiday traffic followed by a large first-Monday-back surge (cold client caches pulling more data). The underlying network problems combined with the 7am PST mini-peak to saturate the web tier, and increased packet loss caused high latency to backends. The attempted scale-up (1,200 servers) failed because provision-service, communicating over the same degraded network, hit two resource bottlenecks (most significantly the Linux open files limit, plus an exceeded AWS quota limit). Contributing factors: monitoring dashboards dependent on TGWs (dashboard service in a different VPC from its backend databases); autoscaling reacting to CPU/thread signals distorted by network waits; and broken instances hitting autoscaling-group size limits.",
+ "resolution": "Slack escalated the network degradation to AWS, whose engineers were alerted by internal monitoring to the packet drops and manually increased the TGW capacity; by 10:40am PST the change had rolled out across all Availability Zones and the network returned to normal. Slack disabled autoscaling downscaling to preserve serving capacity and aid investigation, cleared up broken instances, repaired provision-service (back in operation around 8:15am PST), and brought healthy instances into service. By 9:15am PST the web tier had enough functioning hosts; load balancer 'panic mode' (balancing across all instances when many fail health checks) plus retries and circuit breaking restored serving. It took an hour to provision enough instances due to the still-unhealthy network and slower provisioning.",
+ "lessons_learned": "Move the dashboard service instances into the same VPC as their databases to remove the TGW dependency for monitoring. AWS is reviewing its TGW scaling algorithms for large packet-per-second increases. Slack set a reminder to request preemptive upscaling of TGWs at the end of the next holiday season. Regularly load test provision-service to catch scaling problems. Reevaluate health-checking and autoscaling configurations to prevent inadvertently overloading provision-service in extreme circumstances.",
+ "incident_categories": [
+  "Network",
+  "Capacity",
+  "Performance/Latency",
+  "Third-party dependency",
+  "Configuration"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Network Provider",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "AWS",
+  "AWS Transit Gateway (TGW)",
+  "AWS VPC",
+  "Availability Zones",
+  "provision-service",
+  "Apache worker threads",
+  "autoscaling groups",
+  "load balancers",
+  "panic mode",
+  "circuit breaking",
+  "SSH"
+ ],
+ "key_terms": [
+  "Transit Gateway",
+  "packet loss",
+  "network saturation",
+  "packet-per-second increase",
+  "provision-service",
+  "Linux open files limit",
+  "AWS quota limit",
+  "autoscaling",
+  "panic mode",
+  "health check failures",
+  "VPC",
+  "web tier"
+ ],
+ "usage": {
+  "input_tokens": 3169,
+  "output_tokens": 1590
+ }
+}

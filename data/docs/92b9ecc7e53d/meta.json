@@ -1,0 +1,88 @@
+{
+ "doc_id": "92b9ecc7e53d",
+ "url": "https://blog.etsy.com/news/2012/demystifying-site-outages/",
+ "wayback_url": null,
+ "name": "Etsy",
+ "title": null,
+ "description": "First, a deploy that was supposed to be a small bugfix deploy also caused live databases to get upgraded on running production machines. To make sure that this didn't cause any corruption, Etsy stopped serving traffic to run integrity checks. Second, an overflow in ids (signed 32-bit ints) caused some database operations to fail. Etsy didn't trust that this wouldn't result in data corruption and took down the site while the upgrade got pushed.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20211204043649id_/https://blog.etsy.com/news/2012/demystifying-site-outages/",
+ "status": 429,
+ "method": "wayback",
+ "wayback_snapshot": "20211204043649",
+ "fetched_at": "2026-10-21T19:00:08.335818+00:00",
+ "validation": {
+  "ok": false,
+  "reasons": [
+   "http_429"
+  ],
+  "text_chars": 603,
+  "title": ""
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://blog.etsy.com/news/2012/demystifying-site-outages/",
+   "final_url": "https://www.etsy.com/blog",
+   "status": 403,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "http_403",
+    "bot_challenge",
+    "too_little_text"
+   ],
+   "text_chars": 43,
+   "title": "etsy.com"
+  },
+  {
+   "method": "browser",
+   "url": "https://blog.etsy.com/news/2012/demystifying-site-outages/",
+   "final_url": "https://www.etsy.com/blog",
+   "status": 301,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "bot_challenge",
+    "too_little_text"
+   ],
+   "text_chars": 0,
+   "title": "etsy.com"
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20211204043649id_/https://blog.etsy.com/news/2012/demystifying-site-outages/",
+   "final_url": "https://web.archive.org/web/20211204043649id_/https://blog.etsy.com/news/2012/demystifying-site-outages/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20211204043649",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20150323025439id_/https://blog.etsy.com/news/2012/demystifying-site-outages/",
+   "final_url": "https://web.archive.org/web/20150323025439id_/https://blog.etsy.com/news/2012/demystifying-site-outages/",
+   "status": 429,
+   "error": null,
+   "snapshot": "20150323025439",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  }
+ ]
+}

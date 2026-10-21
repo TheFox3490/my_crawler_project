@@ -1,0 +1,39 @@
+{
+ "doc_id": "1150d7f51c9d",
+ "url": "https://status.cloud.google.com/incidents/1xkAB1KmLrh5g3v9ZEZ7",
+ "wayback_url": null,
+ "name": "Google",
+ "title": null,
+ "description": "Google’s Front End load balancing service experienced failures resulting in impact to several downstream Google Cloud services in Europe. From preliminary analysis, the root cause of the issue was caused by a new infrastructure feature triggering a latent issue within internal network load balancer code.",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://status.cloud.google.com/incidents/1xkAB1KmLrh5g3v9ZEZ7",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:43:56.103957+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 8386,
+  "title": "Incident details | Google Cloud Service Health"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://status.cloud.google.com/incidents/1xkAB1KmLrh5g3v9ZEZ7",
+   "final_url": "https://status.cloud.google.com/incidents/1xkAB1KmLrh5g3v9ZEZ7",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 8386,
+   "title": "Incident details | Google Cloud Service Health"
+  }
+ ]
+}

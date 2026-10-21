@@ -1,0 +1,53 @@
+{
+ "doc_id": "2b74105e255a",
+ "url": "http://code.google.com/p/chromium/issues/detail?id=165171",
+ "wayback_url": "https://web.archive.org/web/20151008061104/http://code.google.com/p/chromium/issues/detail?id=165171",
+ "name": "Google",
+ "title": null,
+ "description": "A bad config caused a quota service to fail, which caused multiple services to fail (including gmail).",
+ "category": "Config Errors",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20151008061104id_/http://code.google.com/p/chromium/issues/detail?id=165171",
+ "status": 200,
+ "method": "wayback",
+ "wayback_snapshot": "20151008061104",
+ "fetched_at": "2026-10-21T18:15:49.821869+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 13681,
+  "title": "Issue 165171 - chromium - Incorrect SyncDataType parsing for throttled types causes chrome to crash - An open-source project to help move the web forward. - Google Project Hosting"
+ },
+ "attempts": [
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20151008061104id_/http://code.google.com/p/chromium/issues/detail?id=165171",
+   "final_url": "https://web.archive.org/web/20151008061104id_/http://code.google.com/p/chromium/issues/detail?id=165171",
+   "status": 429,
+   "error": null,
+   "snapshot": "20151008061104",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20151008061104id_/http://code.google.com/p/chromium/issues/detail?id=165171",
+   "final_url": "https://web.archive.org/web/20151008061104id_/http://code.google.com/p/chromium/issues/detail?id=165171",
+   "status": 200,
+   "error": null,
+   "snapshot": "20151008061104",
+   "ok": true,
+   "reasons": [],
+   "text_chars": 13681,
+   "title": "Issue 165171 - chromium - Incorrect SyncDataType parsing for throttled types causes chrome to crash - An open-source project to help move the web forward. - Google Project Hosting"
+  }
+ ]
+}

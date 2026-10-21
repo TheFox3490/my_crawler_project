@@ -1,0 +1,49 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is CircleCI's own postmortem, with a detailed timeline, of a multi-hour outage that prevented builds from running.",
+ "document_kind": "postmortem",
+ "company": "CircleCI",
+ "incident_date": null,
+ "title": "CircleCI build queue outage from saturated primary database and stuck build promotion",
+ "short_description": "At peak Wednesday-afternoon load, CircleCI's primary database backed up with queued operations to the point that it stopped catching up, preventing builds from being dequeued and run. A primary failover killed the queued operations but only gave temporary headroom, and after the runnable queue was drained, builds got stuck in the prior queue stage, with the build scheduler's failure-mode throttles further slowing recovery.",
+ "symptoms": "Rising queue of builds even though capacity was available but not being used; dequeueing of builds prevented by overall system load; queued DB operations backed up with no signs of catching up; site down; builds stuck between queue stages and blocked from moving into the runnable state; manually promoted builds flooded the next queue; build-scheduler throttles backing off when builders were needed; manually edited builds left in inconsistent state; three-hour gap in status updates.",
+ "root_cause": "Increased load during the busiest time of week (early Wednesday afternoon PDT) turned into backed-up queued DB operations until the primary database stopped catching up, blocking dequeueing of builds. The queue model had been known to need rebuilding. Recent suspicious changes were rolled back but could not be isolated because the queue depth had already saturated the system. Failing over to a different primary to kill queued operations only created temporary headroom. Separately, builds were blocked from moving into the runnable state, and throttles built into the build scheduling code to back off during failure triggered on standard conditions, throttling when they should have been working double time.",
+ "resolution": "Failed over to a different primary DB to kill off queued operations (Thursday 00:11 UTC). After realizing builds were stuck in a prior queue stage, manually forced builds into the runnable state, then quickly built tools to batch-promote existing builds and avoid flooding the next queue. Brought up excess capacity to handle the backlog, added new metrics to debug the throttling problem, and updated the throttling code to improve its behavior. Cleaned out builds left in broken state from manual edits. By Thursday 14:20 UTC the last leftover builds had run and the queue was cleared.",
+ "lessons_learned": "Focus on reliability efforts had been on architecture and infrastructure, leaving no tools on hand to reduce load on the system during an incident, so tools had to be built on the fly, causing lost time and manually edited builds in inconsistent state. Immediate plan: invest in tooling to bring similar situations under control much faster. The queue model needs to be rebuilt, and they are pushing to extract that piece and take the final strain off the database. Also noted dropping the ball on status updates for three hours.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Performance/Latency",
+  "Configuration",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Message Broker/Queue"
+ ],
+ "tech_stack": [
+  "CircleCI",
+  "primary database (DB cluster)",
+  "central scheduler",
+  "dispatcher",
+  "runnable build queue",
+  "build scheduling code"
+ ],
+ "key_terms": [
+  "queued DB operations",
+  "primary failover",
+  "runnable queue",
+  "build promotion",
+  "failure-mode throttles",
+  "build scheduler",
+  "dequeueing builds",
+  "queue depth",
+  "backlog",
+  "status updates"
+ ],
+ "usage": {
+  "input_tokens": 3528,
+  "output_tokens": 2279
+ }
+}

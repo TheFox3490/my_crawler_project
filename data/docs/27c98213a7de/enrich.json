@@ -1,0 +1,62 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Google's official postmortem for Cloud Networking Incident #19009, describing a concrete multi-region network outage with root cause, remediation, and impact analysis.",
+ "document_kind": "postmortem",
+ "company": "Google",
+ "incident_date": "2019-06-02",
+ "title": "Google Cloud Networking Incident #19009 – US East Coast network congestion outage",
+ "short_description": "Two normally-benign misconfigurations combined with a software bug caused datacenter automation software to deschedule the network control plane across multiple physical locations simultaneously, withdrawing BGP routing and causing severe network congestion and packet loss across multiple US Google Cloud regions for roughly 4 hours.",
+ "symptoms": "Elevated packet loss and network congestion in the eastern US (3h19m to 4h25m depending on region). Customers saw increased latency, intermittent errors, and connectivity loss to instances in us-central1, us-east1, us-east4, us-west2, northamerica-northeast1 and southamerica-east1. Compute Engine instances in us-east4, us-west2, northamerica-northeast1 and southamerica-east1 were inaccessible (packet loss up to 33% in us-east1). App Engine apps in those regions unavailable (us-central 23.2% RPS drop). Cloud Storage error rates reached 96.2% (us-west2), 79.3% (southamerica-east1), 62.4% (us-east4). Cloud Interconnect packet loss 50-100%. Cloud VPN gateways unreachable. Cloud Pub/Sub subscribe error rates up to 36% and a 27% global drop. BigQuery jobs.insert 27% errors. Cloud Spanner unavailable in us-east4/us-west2/northamerica-northeast1 and added latency (us-east1 >2s at p99). Cloud Console pages slow/partial. Stackdriver Monitoring 5-10% RPS drop, 8.4% login failures. G Suite and YouTube also affected.",
+ "root_cause": "Two normally-benign misconfigurations and a specific software bug combined: (1) network control plane jobs and supporting infrastructure in impacted regions were configured to be stopped in the face of a maintenance event; (2) the multiple cluster-management-software instances running the network control plane were marked as eligible for inclusion in a relatively rare maintenance event type; (3) the maintenance-event software had a bug allowing it to deschedule multiple independent software clusters at once, even across different physical locations. During a maintenance event starting at 11:45 US/Pacific, the automation descheduled the logical clusters running network control jobs and supporting infrastructure in multiple physical locations. The network initially ran in 'fail static' mode for several minutes, but then BGP routing between impacted locations was withdrawn, drastically reducing network capacity.",
+ "resolution": "Engineers were alerted two minutes after impact and engaged major-incident protocols; debugging was hampered by tool failures on the congested network. By 13:01 US/Pacific the incident was root-caused and the maintenance automation software was halted, then the network control plane and supporting infrastructure were re-enabled. Lost configuration data had to be rebuilt and redistributed, rolling out from 14:03. In parallel, teams redirected traffic away from affected regions. Network capacity recovery started at 15:19 and full service resumed at 16:10 US/Pacific; some Cloud Endpoints configuration issues persisted until 7 June.",
+ "lessons_learned": "Halt the datacenter automation software that deschedules jobs during maintenance events until safeguards prevent descheduling across multiple physical locations concurrently. Harden cluster management software to reject such requests regardless of origin. Reconfigure network control plane software to reject the implicated maintenance request type and to persist its configuration locally so it need not be rebuilt/redistributed (reducing recovery time by an order of magnitude). Extend 'fail static' mode to run longer after control plane loss. Review, update and test emergency response tooling/procedures for network failures, including customer communication tooling, and extend continuous disaster recovery testing to cover similarly catastrophic failures.",
+ "incident_categories": [
+  "Network",
+  "Configuration",
+  "Performance/Latency",
+  "Capacity",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter",
+  "Network Provider"
+ ],
+ "tech_stack": [
+  "Google Cloud Platform",
+  "Compute Engine",
+  "App Engine",
+  "Cloud Endpoints",
+  "Extensible Service Proxy (ESP)",
+  "Cloud Interconnect",
+  "Cloud VPN",
+  "Cloud Console",
+  "Stackdriver Monitoring",
+  "Cloud Pub/Sub",
+  "BigQuery",
+  "Cloud Spanner",
+  "Cloud Storage",
+  "G Suite",
+  "YouTube",
+  "BGP"
+ ],
+ "key_terms": [
+  "network control plane",
+  "cluster management software",
+  "maintenance event descheduling",
+  "BGP routing withdrawn",
+  "fail static",
+  "packet loss",
+  "defense in depth",
+  "service_control_network_fail_open",
+  "us-east4",
+  "us-central1",
+  "500 errors",
+  "network congestion"
+ ],
+ "usage": {
+  "input_tokens": 9457,
+  "output_tokens": 1795
+ }
+}

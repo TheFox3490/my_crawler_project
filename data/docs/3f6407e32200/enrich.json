@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "A detailed first-person postmortem of Slack's February 22, 2022 outage, describing a concrete cascading failure with root cause, mitigations, and lessons.",
+ "document_kind": "postmortem",
+ "company": "Slack",
+ "incident_date": "2022-02-22",
+ "title": "Slack outage of Feb 22, 2022: Consul agent restarts flushed cache nodes, overloaded Vitess datastore via GDM scatter query",
+ "short_description": "A Consul agent maintenance rollout deregistered memcached nodes, and Mcrib rapidly replaced and flushed cache nodes, dropping the cache hit rate. This forced the client boot's GDM membership scatter query to run against every shard of a sharded-by-user Vitess keyspace, overwhelming the datastore in a cascading failure that left many users unable to connect to Slack.",
+ "symptoms": "Users unable to connect to Slack (client boot failures showing an error page); many user tickets about connection problems; internal users also affected; multiple engineering teams paged/alerted. Client boot requests took much longer than usual and often failed. Severe overload of a Vitess keyspace containing channel membership sharded by user, with most queries to the channel membership tables timing out. Rising numbers of failed requests to Slack, database resource exhaustion, and a drop in cache hit rate.",
+ "root_cause": "Complex interaction between the application, Vitess datastores, caching tier, and Consul service discovery. Maintenance upgrading the Consul agent used a percentage-based rollout (PBR) step that updated 25% of the fleet, followed by slow sequential restarts. When a Consul agent restarted on a memcached node, the node deregistered from the service catalog and Mcrib replaced it, promoting empty spare nodes and flushing rejoining nodes, which dropped the cache hit rate. The GDM (Group Direct Message) membership query during client boot was a scatter query that had to run against every shard of the sharded-by-user Vitess keyspace because the sharding key was not part of the query; normally masked by a warm cache with long TTL (GDM membership is immutable). Combined with peak traffic, this hit a tipping point into a metastable cascading failure: low cache hit rates caused high database load and prevented the cache from refilling. Automated client retries (with exponential backoff and jitter) further contributed to load. Ironically, Mcrib's efficiency at detecting and repairing downed memcached instances increased cache churn and worsened severity.",
+ "resolution": "Paused the Consul agent restart operation early (though the cascade was already underway). Added a client boot request throttle to reduce load on the datastore; an initial increase of the rate limit was too aggressive and had to be walked back in smaller increments. Modified the inefficient GDM query to read from Vitess only the data missing from memcached instead of reading from every shard on each miss, and updated it to read from replicas as well as primaries since GDM data is immutable and tolerates staleness. Caches refilled, hit rates increased, database load dropped, and the client boot rate limit was slowly raised back to normal until service was fully restored.",
+ "lessons_learned": "Consul/caching architecture interactions are now more broadly understood, and the Consul rollout process was changed to avoid triggering this failure mode during upgrades. Noted that a network outage or partition affecting cache nodes could trigger the same (or worse, more coordinated) cascading failure; changes are being rolled out to the Mcrib control loop to prevent this. The problematic scatter query was modified to read from a table sharded by channel, and other high-volume cache-fronted scatter queries are being analyzed for similar risk. Longer-term projects are exploring ways to increase caching tier resilience. Reinforced understanding of cascading/metastable failures, dependency on a warm cache, and change as a triggering event.",
+ "incident_categories": [
+  "Database",
+  "Capacity",
+  "Performance/Latency",
+  "Configuration",
+  "Deployment",
+  "Third-party dependency",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Bare-metal",
+  "Datacenter",
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Vitess",
+  "MySQL",
+  "Memcached",
+  "Mcrouter",
+  "Mcrib",
+  "Consul",
+  "Serf",
+  "Slack client boot"
+ ],
+ "key_terms": [
+  "scatter query",
+  "keyspace sharded by user",
+  "cache hit rate",
+  "cascading failure",
+  "metastable state",
+  "client boot throttle",
+  "Group Direct Message (GDM) membership",
+  "Memcached cache ring",
+  "Consul agent restart",
+  "percentage-based rollout (PBR)",
+  "sharded-by-channel table",
+  "consistent hashing"
+ ],
+ "usage": {
+  "input_tokens": 4342,
+  "output_tokens": 1386
+ }
+}

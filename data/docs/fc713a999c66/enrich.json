@@ -1,0 +1,56 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is GitHub's official postmortem of a concrete DNS outage, describing the cause (Puppet manifest bug plus a circular DNS/provisioning dependency), the impact (42 min full downtime plus 1h35m partial), and the remediation.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2014-01-08",
+ "title": "GitHub DNS outage caused by a Puppet manifest bug and a corrupt zone file",
+ "short_description": "During a DNS hardening rollout on January 8th, a bug in GitHub's Puppet manifests restarted only the authoritative nameserver after an IP address change, while the caching nameserver kept querying an IP that no longer served DNS, causing query timeouts. A deployment run during incident response then rebuilt the zone file from a provisioning API call that itself depended on DNS, producing a corrupt zone that returned NXDOMAIN for many records, and memory exhaustion from spawned processes on fileservers extended the impact.",
+ "symptoms": "42 minutes of downtime affecting services for all customers, plus an additional 1 hour 35 minutes of downtime for a subset of repositories. Observable symptoms: certain DNS queries timing out; incorrectly returned NXDOMAIN for many records; corrupt DNS zone files; github.com performance not returning to normal with far higher-than-normal error rates; a subset of fileservers refusing connections due to memory exhaustion; a significant number of processes spawned during the DNS outage; back pressure in the routing layer preventing connections to healthy fileservers.",
+ "root_cause": "A bug in the Puppet manifests meant that when the new named-server configuration (with updated IP addresses for queries/responses) was applied, only the authoritative name server was restarted while the caching name server was not, leaving it requesting authoritative DNS records from an IP that was no longer serving DNS - creating the initial connection timeouts. A second contributing factor was a circular dependency between the internal provisioning service and DNS: a deployment run during the investigation made an API call to the internal provisioning system to construct a zone file, but that API call required working DNS, and its output was not sanity-checked before being converted into a zone file, removing a significant number of records and causing NXDOMAIN. The prolonged impact was caused by fileservers suffering memory exhaustion exacerbated by the spawning of a large number of processes during the DNS outage, creating back pressure in the routing layer; designed safety release valves that should have automatically removed these servers from service did not fire as intended.",
+ "resolution": "Caching and authoritative name servers were reloaded at 13:49 PST, resolving the DNS query timeouts. The missing DNS records were restored by performing the provisioning API call manually, validating the output, and updating the affected zones. The team manually removed all misbehaving fileservers from the routing layer, restoring service for surviving fileservers; they triaged disabled fileservers either by logging in and forcefully killing hung processes or, where nodes were too exhausted, relying on the HA daemon to STONITH the active node and bring up the secondary, then checked DRBD block devices for replication inconsistencies. Full service was restored for all customers by 15:47 PM PST.",
+ "lessons_learned": "Investigating further decoupling of internal and external DNS infrastructure to break the tight dependency between internal and external name servers. Reviewing configuration management code for other service restart bugs and improving backend testing (e.g. rspec-puppet) plus integration tests to ensure service management behaves as intended. Reviewing the cyclic dependency between the internal provisioning system and DNS resolvers, and updating the deployment procedure to verify API results before removing large numbers of records. Reviewing and testing all designed safety release valves in fileserver management systems and routing layers, since protective mechanisms failed to fire. Implementing process accounting controls, specifically testing Linux cgroups, to limit resource consumption and isolate application processes from administrative system functionality. Reviewing fileserver code for tight DNS dependencies; DNS requests should time out after 1 second and retry only 2 times total.",
+ "incident_categories": [
+  "Network",
+  "Configuration",
+  "Deployment",
+  "Data Integrity/Corruption",
+  "Capacity",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "DNS",
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "Puppet",
+  "caching name server",
+  "authoritative name server",
+  "DNS zone files",
+  "internal provisioning service",
+  "rspec-puppet",
+  "Linux cgroups",
+  "DRBD",
+  "HA daemon (STONITH)",
+  "firewall/router configuration"
+ ],
+ "key_terms": [
+  "NXDOMAIN",
+  "DNS amplification",
+  "Puppet manifest bug",
+  "caching name server",
+  "authoritative name server",
+  "zone file corruption",
+  "circular dependency",
+  "DNS query timeouts",
+  "memory exhaustion",
+  "back pressure",
+  "STONITH",
+  "DRBD"
+ ],
+ "usage": {
+  "input_tokens": 2972,
+  "output_tokens": 3056
+ }
+}

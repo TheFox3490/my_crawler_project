@@ -1,0 +1,50 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is GitHub's official postmortem-style writeup of a concrete DDoS attack that made github.com largely unreachable for ~2 hours.",
+ "document_kind": "postmortem",
+ "company": "GitHub",
+ "incident_date": "2014-03-11",
+ "title": "GitHub DDoS via crafted HTTP-to-HTTPS redirect and SSL connection exhaustion",
+ "short_description": "On March 11, GitHub was largely unreachable for roughly 2 hours due to an evolving DDoS attack. Attackers sent several thousand HTTP requests per second from thousands of IPs to a crafted URL on the non-SSL port, which redirected to HTTPS and consumed load balancer and application tier capacity; a second vector flooded SSL connections to exhaust SSL processing capacity.",
+ "symptoms": "github.com largely unreachable for roughly 2 hours; apparent backlog of connections at the load balancing tier; several thousand HTTP requests/second from thousands of IP addresses to a crafted URL on the non-SSL HTTP port being redirected to HTTPS; continued high number of SSL connections on load balancers after blocking the requests; elevated packets-per-second without significantly increased bandwidth; ~25 additional minutes of downtime between 23:05-23:30 UTC during countermeasure tuning; false positives impacting legitimate customers.",
+ "root_cause": "An evolving distributed denial of service attack using two vectors: thousands of HTTP requests per second to a crafted URL on the non-SSL HTTP port that were 301-redirected to HTTPS (consuming load balancer and application tier capacity), plus an SSL connection-exhaustion vector. Contributing factors: no pre-configured way to block the malicious requests, countermeasures not configured in advance in the load balancing tier and DDoS mitigation platform, and monitoring keyed on bandwidth/throughput rather than packets-per-second so the attack was not detected quickly.",
+ "resolution": "By 22:35 UTC the malicious request was blocked and the site appeared to be operating normally. The SSL connection vector was mitigated using the mitigation platform, though countermeasures required significant tuning to reduce false positives. By 23:34 UTC the site was fully operational; the attack continued but with no further customer impact.",
+ "lessons_learned": "Monitoring was adjusted to better detect and alert on attack-indicative traffic pattern changes, and robots can now automatically enable mitigation for the specific traffic pattern seen. GitHub is investigating controlled attack simulation to regularly test countermeasures, talking to 3rd party security consultants to review DDoS detection and mitigation, and added new Hubot templates for this attack type to recover faster.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Network",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "HTTPS",
+  "SSL",
+  "HTTP 301 redirect",
+  "load balancers",
+  "Hubot",
+  "DDoS mitigation platform",
+  "DDoS mitigation service provider",
+  "Linux"
+ ],
+ "key_terms": [
+  "DDoS",
+  "SSL connection exhaustion",
+  "crafted URL",
+  "301 redirect to HTTPS",
+  "non-SSL HTTP port",
+  "packets per second",
+  "load balancing tier",
+  "Slowloris",
+  "volumetric attack",
+  "complex attack",
+  "Hubot",
+  "rate limiting"
+ ],
+ "usage": {
+  "input_tokens": 2905,
+  "output_tokens": 859
+ }
+}

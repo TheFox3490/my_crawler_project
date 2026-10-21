@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a Google Cloud status page incident report describing a concrete 20-minute network outage with a stated root cause, impact and remediation.",
+ "document_kind": "incident_report",
+ "company": "Google",
+ "incident_date": "2022-05-20",
+ "title": "Google Cloud Networking packet loss from central US backbone fiber path failure",
+ "short_description": "A component failure on a fiber path from a central US gateway campus in Google's production backbone reduced available network bandwidth between the gateway and multiple edge locations, causing intermittent packet loss for inter-region traffic. The backbone automatically rerouted traffic onto remaining paths, but because the second-best path's augmentation was incomplete, traffic had to use the third-best path, extending the 20-minute disruption.",
+ "symptoms": "Intermittent packet loss for inter-region connectivity affecting multiple cloud regions from 13:47 to 14:07 US/Pacific. Packet loss for ingress/egress traffic to and from US Central Cloud regions; latency and errors for cross-region Cloud VPN with global routing (intra-region Classic and HA VPN unaffected); delays in global routing propagation on Cloud Router; latency and errors on Cloud Interconnect; elevated latency, HTTP 500 errors or transient API errors on Google Cloud Storage (until 14:17); failures for Export, Update and Delete operations plus delayed data replication in us-west1 on Cloud SQL (13:53–14:13); service availability issues on Messages (13:49–14:05).",
+ "root_cause": "A failure of a component on a fiber path from one of the central US gateway campuses in Google's production backbone (preliminary analysis: a hardware issue on an optical amplification component) reduced available network bandwidth between the gateway and multiple edge locations. Contributing factor: the network topology in that region was being augmented and the second-best path had not completed its augmentation, so some traffic had to reroute onto the third-best path, extending the traffic migration/convergence period; the disruption was more severe than anticipated.",
+ "resolution": "Google's automated repair mechanisms detected the decrease in available network bandwidth at 13:47 US/Pacific and automatically routed traffic through alternate links; the traffic rerouting completed at 14:06 US/Pacific, mitigating the issue with no manual intervention. The issue was resolved for all affected users as of 2022-05-20 14:07 US/Pacific.",
+ "lessons_learned": "Google is optimizing its global network to minimize automatic reconfiguration time around failures (convergence time). It intends to complete the topology augmentation in this network region by 11 July 2022, returning the network to the intended topology where any single fiber path failure can be rerouted quickly onto the second-best path, and will build automatic analysis to ensure the topology during augmentation always supports fast convergence.",
+ "incident_categories": [
+  "Network",
+  "Hardware",
+  "Performance/Latency",
+  "Capacity"
+ ],
+ "infrastructure": [
+  "Network Provider",
+  "Third-party service",
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Google Cloud Networking",
+  "Cloud VPN",
+  "Cloud Router",
+  "Cloud Interconnect",
+  "Google Cloud Storage",
+  "Cloud SQL",
+  "Google production backbone",
+  "Points of Presence (POPs)",
+  "internet exchanges"
+ ],
+ "key_terms": [
+  "packet loss",
+  "fiber path failure",
+  "gateway campus",
+  "production backbone",
+  "optical amplification component",
+  "network bandwidth decrease",
+  "traffic rerouting",
+  "convergence time",
+  "second-best path",
+  "third-best path",
+  "HTTP 500",
+  "us-west1"
+ ],
+ "usage": {
+  "input_tokens": 2637,
+  "output_tokens": 1104
+ }
+}

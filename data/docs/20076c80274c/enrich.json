@@ -1,0 +1,58 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "Mozilla's technical write-up of a concrete outage where an expired add-on signing certificate disabled most Firefox add-ons, including cause, impact and remediation.",
+ "document_kind": "postmortem",
+ "company": "Mozilla",
+ "incident_date": "2019-05-04",
+ "title": "Firefox add-ons disabled by expired intermediate signing certificate (May 2019)",
+ "short_description": "Mozilla let an intermediate certificate used to sign Firefox add-ons expire just after 1AM UTC on May 4, 2019, making the vast majority of add-ons (over 15,000) fail signature validation and become unverifiable/disabled. Mozilla recovered by issuing a new valid intermediate certificate and pushing it to Firefox via a system add-on delivered through the Normandy/Studies system.",
+ "symptoms": "Most add-ons stopped working / were automatically disabled in Firefox; add-ons signed with the expired intermediate certificate could not be loaded. Impact spread gradually because Firefox re-checks add-on validity roughly every 24 hours per user, so problems appeared at different times. Over 15,000 add-ons affected. In some cases users lost data associated with their add-ons (e.g., the multi-account containers add-on). Several groups remained affected: users who disabled Telemetry or Studies, Firefox for Android (Fennec), downstream Firefox ESR builds not opting into telemetry, users behind HTTPS man-in-the-middle proxies (key pinning interfered), and users of very old Firefox builds.",
+ "root_cause": "One of the intermediate certificates used to sign add-ons expired just after 1AM UTC on May 4, 2019; Firefox requires a valid certificate chain (root -> intermediate -> end-entity) to accept add-ons, so every add-on signed with that certificate became unverifiable and could not be loaded. Contributing factors: no mechanism to track 'time bombs' like expiring certificates, an update channel that was not responsive enough, the root certificate being held offline in a hardware security module (HSM) requiring an engineer to travel to the secure location and slowing emergency issuance, the signing service not being optimized for bulk re-signing of 15,000+ add-ons, and Firefox only re-validating add-ons about every 24 hours.",
+ "resolution": "Mozilla first disabled signing of new add-ons and pushed a hotfix suppressing re-validation of add-on signatures (later removed once fixes were available). Working in parallel, it issued a new valid intermediate certificate with the same subject name and public key as the old one and built a system add-on (SAO) that installs the certificate and forces Firefox to re-verify every add-on. The SAO was deployed via the Normandy Studies system beginning about 6 PM Pacific Friday May 3, shipped at 2:44 AM (under 9 hours), with another 6-12 hours for most users to receive it as clients check for Normandy updates every 6 hours. A Firefox 'dot release' patch installing the new certificate was later released for users not reached by the SAO (e.g., Studies/Telemetry disabled, Fennec, ESR, MITM-proxy users), and downstream builds required their maintainers to update.",
+ "lessons_learned": "Run a formal post-mortem and publish intended changes. Improve tracking/inventory of everything in Firefox that is a potential time bomb (e.g., expiring certificates) so none goes off unexpectedly. Build a mechanism to quickly push updates to users even when everything else is down, and separate opt-in for updates/hotfixes from Studies participation so users can opt out of everything else; make the update channel more responsive. Review the add-on security architecture to enforce the right security properties with the least risk of breakage.",
+ "incident_categories": [
+  "Configuration",
+  "Human Error/Operational",
+  "Application",
+  "Data Integrity/Corruption"
+ ],
+ "infrastructure": [
+  "Unknown"
+ ],
+ "tech_stack": [
+  "Firefox",
+  "add-on signing",
+  "intermediate certificate",
+  "root certificate",
+  "end-entity certificate",
+  "hardware security module (HSM)",
+  "system add-on (SAO)",
+  "Normandy",
+  "Studies system",
+  "Telemetry",
+  "Firefox ESR",
+  "Firefox for Android (Fennec)",
+  "TLS",
+  "WebPKI",
+  "key pinning"
+ ],
+ "key_terms": [
+  "intermediate certificate expired",
+  "add-on signing certificate",
+  "certificate chain validation",
+  "system add-on",
+  "Normandy Studies",
+  "hardware security module (HSM)",
+  "key pinning",
+  "dot release",
+  "Telemetry opt-out",
+  "multi-account containers",
+  "end-entity certificate",
+  "15,000 add-ons"
+ ],
+ "usage": {
+  "input_tokens": 4589,
+  "output_tokens": 2653
+ }
+}

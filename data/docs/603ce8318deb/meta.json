@@ -1,0 +1,39 @@
+{
+ "doc_id": "603ce8318deb",
+ "url": "https://www.forbes.com/forbes/2000/1113/6613068a.html#6d1bdc036162",
+ "wayback_url": null,
+ "name": "Sun",
+ "title": null,
+ "description": "Sun famously didn't include ECC in a couple generations of server parts. This resulted in data corruption and crashing. Following Sun's typical MO, they made customers that reported a bug sign an NDA before explaining the issue.",
+ "category": "Hardware/Power Failures",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://www.forbes.com/forbes/2000/1113/6613068a.html#6d1bdc036162",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:44:26.523559+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 7160,
+  "title": "Sun Screen"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://www.forbes.com/forbes/2000/1113/6613068a.html#6d1bdc036162",
+   "final_url": "https://www.forbes.com/forbes/2000/1113/6613068a.html#6d1bdc036162",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 7160,
+   "title": "Sun Screen"
+  }
+ ]
+}

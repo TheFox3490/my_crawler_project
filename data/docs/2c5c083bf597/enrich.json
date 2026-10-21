@@ -1,0 +1,45 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The Google Workspace Status Dashboard document describes a concrete Google Meet Livestream disruption with a stated root cause, impact figures and remediation steps.",
+ "document_kind": "status_update",
+ "company": "Google",
+ "incident_date": "2021-10-25",
+ "title": "Google Meet Livestream degraded quality of experience (rebuffering and latency)",
+ "short_description": "The backend message delivery mechanism for Google Meet Livestreams experienced an unexpected surge in workload that hit its configuration threshold, degrading livestream quality. Up to 15% of livestream viewers saw higher rebuffer rates and latency for a total of 4 hours across 25-26 October 2021.",
+ "symptoms": "Starting 25 October 2021 0400 PT and ending 26 October 2021 1000 PT, up to 15% of Google Meet livestream viewers experienced greater than 5% rebuffer rates, higher latency and intermittent frame/audio loss during livestream video playback. Quality was degraded for a total duration of 4 hours (3 hours on 25 October and 1 hour on 26 October). Viewers with ongoing livestream events were affected; impact was global.",
+ "root_cause": "The backend message delivery mechanism for Google Meet livestreams that assists with processing experienced an unexpected surge in workload that hit the configuration threshold. Preliminary analysis also cited a configuration change in how livestream media is published to viewers as the root cause under investigation.",
+ "resolution": "The issue was diagnosed by monitoring affected viewers who reported degraded performance. Google engineers mitigated the impact by reconfiguring the resources required for processing the affected delivery of data and system messages for higher quality of livestream playbacks. Google Meet service was later reported restored and resolved.",
+ "lessons_learned": "Improvements identified: increased resource allocation for the backend message delivery system in the short term and automatic detection of message delivery overload in the long term; enhancements to monitoring systems to capture real time livestream quality data for all volumes of traffic; and alert logic updates to proactively capture spikes in rebuffering rate before customer impact.",
+ "incident_categories": [
+  "Performance/Latency",
+  "Capacity",
+  "Configuration",
+  "Application"
+ ],
+ "infrastructure": [
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Google Meet",
+  "Google Meet Livestreams",
+  "Google Workspace",
+  "Google Workspace Status Dashboard"
+ ],
+ "key_terms": [
+  "Google Meet Livestreams",
+  "rebuffer rate",
+  "rebuffering",
+  "latency",
+  "backend message delivery mechanism",
+  "configuration threshold",
+  "workload surge",
+  "livestream media publishing",
+  "frame/audio loss",
+  "5% rebuffering"
+ ],
+ "usage": {
+  "input_tokens": 2416,
+  "output_tokens": 1479
+ }
+}

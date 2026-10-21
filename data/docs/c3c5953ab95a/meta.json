@@ -1,0 +1,71 @@
+{
+ "doc_id": "c3c5953ab95a",
+ "url": "http://sunnyday.mit.edu/papers/therac.pdf",
+ "wayback_url": null,
+ "name": "Therac-25",
+ "title": null,
+ "description": "The Therac-25 was a radiation therapy machine involved in at least six accidents between 1985 and 1987 in which patients were given massive overdoses of radiation. Because of concurrent programming errors, it sometimes gave its patients radiation doses that were thousands of times greater than normal, resulting in death or serious injury.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://web.archive.org/web/20080528094558id_/http://sunnyday.mit.edu/papers/therac.pdf",
+ "status": 429,
+ "method": "wayback",
+ "wayback_snapshot": "20080528094558",
+ "fetched_at": "2026-10-21T21:54:12.398376+00:00",
+ "validation": {
+  "ok": false,
+  "reasons": [
+   "http_429"
+  ],
+  "text_chars": 603,
+  "title": ""
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "http://sunnyday.mit.edu/papers/therac.pdf",
+   "final_url": "http://sunnyday.mit.edu/papers/therac.pdf",
+   "status": 503,
+   "error": null,
+   "snapshot": null,
+   "ok": false,
+   "reasons": [
+    "http_503_empty_body"
+   ],
+   "text_chars": 0,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20080528094558id_/http://sunnyday.mit.edu/papers/therac.pdf",
+   "final_url": "https://web.archive.org/web/20080528094558id_/http://sunnyday.mit.edu/papers/therac.pdf",
+   "status": 429,
+   "error": null,
+   "snapshot": "20080528094558",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  },
+  {
+   "method": "wayback",
+   "url": "https://web.archive.org/web/20000819003929id_/http://sunnyday.mit.edu/papers/therac.pdf",
+   "final_url": "https://web.archive.org/web/20000819003929id_/http://sunnyday.mit.edu/papers/therac.pdf",
+   "status": 429,
+   "error": null,
+   "snapshot": "20000819003929",
+   "ok": false,
+   "reasons": [
+    "http_429"
+   ],
+   "text_chars": 603,
+   "title": ""
+  }
+ ]
+}

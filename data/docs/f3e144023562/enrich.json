@@ -1,0 +1,50 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a first-person Allegro postmortem describing a concrete outage of its asynchronous distributed task processing subsystem, its causes, impact and prevention measures.",
+ "document_kind": "postmortem",
+ "company": "Allegro",
+ "incident_date": "2014-10-23",
+ "title": "Allegro asynchronous distributed task processing subsystem failure",
+ "short_description": "On 23 October 2014 a wrong blade server half running the active datacenter's task processing components (Gearman job server, Redis, Oracle, retrieval daemons) was restarted by mistake, and the daemons did not restart automatically due to loss of settings. A task counter reset caused daemons to retrieve millions of old tasks dating back to 11 September 2014, delaying processing for roughly 84 hours and breaking cart purchases, bulk offer editing and newsletter sending.",
+ "symptoms": "Features such as purchasing numerous offers via cart and bulk offer editing (including price list editing) did not work at all; the daily newsletter with new offers partially failed to send; parts of the internal administration panel were affected. The task processing subsystem failed to start automatically after restart due to loss of settings. The problem was undetected until 8:40 AM because of poor monitoring. Several million tasks were waiting to be processed (roughly 84 hours of work), and the panel with daemon statistics and settings was unavailable. Task processing delay ended 24 October around 7:00 PM.",
+ "root_cause": "On 23rd October at 4:19 AM the wrong half of a blade server in the active datacenter hosting key task-processing components (Gearman server, Redis servers and daemons retrieving tasks) was restarted by mistake. After relaunch, the daemons did not start automatically because settings were lost. For reasons not fully understood, after rebooting the daemons began retrieving tasks dated 11th September 2014, generating several million queued tasks; the suspected trigger was a code bug or an error in database connection configuration that prevented the continuously running daemon from saving the task counter. The subsystem also contained a SPOF, so a reboot or failure of one machine affected the whole site.",
+ "resolution": "The Site Reliability Engineering Team increased task processing efficiency to about twice the previous limits. The release scheduled for 23rd October and the overnight subscribed offer alerts were cancelled to reduce load. Unprocessable tasks (cart purchases and overdue subscriptions) were removed. When the daemons were found to be retrieving tasks dated 11th September 2014, the task counter was reset to the first task submitted on 23rd October 2014, which also fixed the task retrieving daemons administration panel. Processing delay ended 24 October around 7:00 PM.",
+ "lessons_learned": "The task processing subsystem must be monitored, since most system problems currently go unnoticed. Every restart of any Allegro Platform server must be supervised by an on-duty service specialist who verifies correct operation. It is unacceptable for a reboot or failure of one machine to affect the site, and steps are needed to increase reliability and resilience of system components (the system contains a SPOF). Old tasks will be removed from the database automatically.",
+ "incident_categories": [
+  "Configuration",
+  "Human Error/Operational",
+  "Capacity",
+  "Performance/Latency",
+  "Application"
+ ],
+ "infrastructure": [
+  "Bare-metal",
+  "Datacenter",
+  "Message Broker/Queue"
+ ],
+ "tech_stack": [
+  "Gearman job server",
+  "Redis",
+  "Oracle",
+  "task retrieving daemons",
+  "blade server"
+ ],
+ "key_terms": [
+  "asynchronous distributed task processing",
+  "Gearman job server",
+  "task counter",
+  "task retrieving daemons",
+  "Redis",
+  "Oracle",
+  "SPOF",
+  "blade server",
+  "active datacenter",
+  "administration panel",
+  "task queue"
+ ],
+ "usage": {
+  "input_tokens": 2018,
+  "output_tokens": 1473
+ }
+}

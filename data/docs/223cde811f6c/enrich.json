@@ -1,0 +1,54 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a crates.io postmortem describing a concrete production incident where a deployment broke crate downloads, including symptoms, timeline, root cause and corrective actions.",
+ "document_kind": "postmortem",
+ "company": "rust-lang (crates.io)",
+ "incident_date": "2023-07-20",
+ "title": "crates.io crate downloads broken by download URL generation bug",
+ "short_description": "On 2023-07-20 between 12:17 and 12:30 UTC, all crate downloads from crates.io failed because a production deployment contained a bug in the download URL generation that omitted a slash separator. About 3.7M requests failed at an average of 4.71K requests per second.",
+ "symptoms": "All crate downloads from crates.io were broken, affecting all users downloading crate files. Cargo showed spurious network errors: \"[6] Couldn't resolve host name (Could not resolve host: static.crates.iocrates)\" and \"failed to download from https://crates.io/api/v1/crates/serde_derive/1.0.173/download\". Downloads redirected to the malformed host https://static.crates.iocrates/... instead of https://static.crates.io/crates/.... Elevated request-per-second numbers for the download endpoint were seen in the Grafana dashboard due to cargo retries, and about 3.7M requests failed.",
+ "root_cause": "Pull request #6834, migrating the crates.io codebase to the object_store crate for AWS S3 access, refactored the crate and readme download endpoints' redirect URL generation. The production code path contained a bug where the URL built from the \"CDN prefix\" and \"path\" components was missing a slash separator, producing static.crates.iocrates instead of static.crates.io/crates. The tests introduced used values different from the production environment variable content, so the production code path was not tested properly. Contributing factors: no checklist for identifying high-impact pull requests, so the change was merged without review; the crate download endpoint was not tested on staging (the smoke test plan only covered publishing); and the code was structured so that testing different CDN prefix values was hard.",
+ "resolution": "The deploying developer immediately rolled back to the previous deployment through the Heroku user interface, taking about one minute; the system immediately recovered and produced correct redirect URLs. A fix (PR #6851 \"Fix download URL generation\") was developed and merged, with more tests for the broken code path using more real-world values, tested on staging before being deployed to production at 14:10 UTC.",
+ "lessons_learned": "Detection time could have been faster if the cargo retry behavior symptom was identified earlier, though the deploying developer's heightened awareness from the Grafana numbers helped fix it faster; the rollback response time was fast. All code should be structured so different code paths are easy to test. Clearer rules are needed on which pull requests require code review. The smoke test procedure should include crate downloads and should be automated as much as possible. Corrective actions: HIGH include crate downloads in the staging smoke test plan; MEDIUM automate staging smoke tests; MEDIUM develop rules for which PRs require explicit code review.",
+ "incident_categories": [
+  "Application",
+  "Deployment",
+  "Configuration",
+  "Human Error/Operational"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Third-party service",
+  "CDN"
+ ],
+ "tech_stack": [
+  "crates.io",
+  "cargo",
+  "object_store crate",
+  "AWS S3",
+  "Heroku",
+  "Grafana",
+  "Zulip",
+  "GitHub",
+  "static.crates.io CDN"
+ ],
+ "key_terms": [
+  "download URL generation",
+  "static.crates.iocrates",
+  "CDN prefix",
+  "missing slash separator",
+  "pull request #6834",
+  "pull request #6851",
+  "rollback",
+  "spurious network error",
+  "Couldn't resolve host name",
+  "object_store migration",
+  "Heroku deployment",
+  "Grafana dashboard"
+ ],
+ "usage": {
+  "input_tokens": 3585,
+  "output_tokens": 1044
+ }
+}

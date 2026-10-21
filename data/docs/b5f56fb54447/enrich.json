@@ -1,0 +1,47 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Zerodha's own postmortem describing a concrete technical outage of its order management system on August 29, 2019, including root cause and remediation.",
+ "document_kind": "postmortem",
+ "company": "Zerodha",
+ "incident_date": "2019-08-29",
+ "title": "OMS overload from unprecedented trade-splitting of a large penny-stock order",
+ "short_description": "Zerodha's order management system (OMS) suffered technical issues between 10:00 and 10:40 AM on August 29, 2019. A single order for 10 lakh (1 million) units of a sub-Rs 1 penny stock on BSE was executed in over 1 lakh individual trades instead of the usual few hundred, overloading the OMS.",
+ "symptoms": "Order placement was disrupted between 10:00 and 10:40 AM, preventing clients from placing orders. The OMS was overloaded. Clients with open orders placed before 10:00 AM that got executed at the exchanges during the affected period faced issues with additional margin blocks until overall positions could be reconciled with the exchanges.",
+ "root_cause": "A freak, unprecedented incident: a single order for 10 lakh (1 million) quantity placed around 9:40 AM on a sub-Rs 1 penny stock on BSE was executed in almost 1+ lakh (100,000+) individual trades, versus the normal up-to-several-hundred trades for a large single order, causing an overload in the OMS. How an exchange order is filled depends on market liquidity and cannot be predicted or controlled. Neither Zerodha nor OMS vendor Thomson Reuters/Refinitiv had encountered this before.",
+ "resolution": "Order placements resumed after 10:40 AM. Affected open-order clients had margin block issues until positions were reconciled with the exchanges. Refinitiv is working on a fix to the OMS to handle such cases. Until then, Zerodha limited the maximum allowed quantity per order for equity trades to 20,000, with larger quantities to be entered as multiple orders of 20,000; basket orders on Kite were planned to ease this. The limit affects less than 0.02% of clients.",
+ "lessons_learned": "Unforeseen edge cases and rare conditions can affect any technology business. Prevention measures: Refinitiv OMS fix to handle massive trade splitting, a temporary 20,000-quantity-per-order cap for equity trades, and planned basket orders on Kite to make splitting large orders convenient. Management affirmed it does not compromise on technology/product quality despite low brokerage.",
+ "incident_categories": [
+  "Application",
+  "Performance/Latency",
+  "Capacity",
+  "Third-party dependency"
+ ],
+ "infrastructure": [
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "Zerodha OMS",
+  "Thomson Reuters / Refinitiv OMS",
+  "Kite",
+  "BSE (Bombay Stock Exchange)"
+ ],
+ "key_terms": [
+  "order management system (OMS)",
+  "OMS overload",
+  "penny stock",
+  "sub Rs 1 stock",
+  "10 lakh quantity order",
+  "1+ lakh individual trades",
+  "BSE",
+  "Refinitiv",
+  "20,000 quantity limit",
+  "margin block",
+  "Kite basket orders",
+  "position reconciliation"
+ ],
+ "usage": {
+  "input_tokens": 1654,
+  "output_tokens": 1426
+ }
+}

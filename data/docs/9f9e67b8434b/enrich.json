@@ -1,0 +1,51 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": false,
+ "relevance_reason": "The document is a Google Cloud Observability product/marketing landing page (features, pricing, product catalog) and contains no description of any outage, failure, or incident.",
+ "document_kind": "not_incident",
+ "company": "Google Cloud",
+ "incident_date": null,
+ "title": "Google Cloud Observability (formerly Stackdriver) product and pricing page",
+ "short_description": "A Google Cloud product page describing the Observability suite (Cloud Logging, Cloud Monitoring, Managed Service for Prometheus, Cloud Trace, Cloud Profiler, Cloud Audit Logs), its features, use cases, and pricing. It documents no technical incident, outage, or failure.",
+ "symptoms": "",
+ "root_cause": "",
+ "resolution": "",
+ "lessons_learned": "",
+ "incident_categories": [],
+ "infrastructure": [],
+ "tech_stack": [
+  "Google Cloud Observability",
+  "Cloud Logging",
+  "Cloud Monitoring",
+  "Managed Service for Prometheus",
+  "Cloud Trace",
+  "Cloud Profiler",
+  "Cloud Audit Logs",
+  "Log Router",
+  "Log Analytics",
+  "BigQuery",
+  "Google Kubernetes Engine",
+  "App Engine",
+  "PromQL",
+  "Slack",
+  "PagerDuty"
+ ],
+ "key_terms": [
+  "Google Cloud Observability",
+  "Cloud Logging",
+  "Cloud Monitoring",
+  "Managed Service for Prometheus",
+  "Cloud Trace",
+  "Log Router",
+  "Log Analytics",
+  "SLO",
+  "uptime checks",
+  "Gemini",
+  "pricing",
+  "Stackdriver"
+ ],
+ "usage": {
+  "input_tokens": 5482,
+  "output_tokens": 847
+ }
+}

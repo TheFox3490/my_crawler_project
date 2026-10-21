@@ -1,0 +1,45 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The article analyzes an actual water utility incident: an operator error caused a fluoride overfeed at OWASA's treatment plant, and a water main break the next day triggered a water shortage.",
+ "document_kind": "external_analysis",
+ "company": "OWASA",
+ "incident_date": null,
+ "title": "OWASA fluoride feed overfeed and water main break cause Orange County water shortage",
+ "short_description": "An inaccurate operator keystroke set OWASA's fluoride feed pump to an 80 percent feed rate (normal range 8-12 percent), causing a fluoride overfeed that forced the water treatment plant to shut down; a major water main break the next day then caused a water shortage in Orange County.",
+ "symptoms": "Fluoride feed pump ran far above the commanded speed for roughly 3.25 hours; fluoride level reached 5.90 mg/L, exceeding state and federal primary drinking water standards by 1.9 mg/L. The February 3 water main break (near Summerfield Crossing Road and Foxcroft Drive) leaked about 1.2 million gallons, causing system pressure to plummet. Orange County suffered a water shortage; businesses closed, Chapel Hill and Carrboro were placed under states of emergency, residents bought bottled water and could not use or drink their water for more than 24 hours; low flow risks bacterial growth (tests later showed the water was not contaminated).",
+ "root_cause": "Human error: at 11:43 a.m. on February 2, a plant operator accidentally commanded the fluoride feed pump to increase its feed rate to 80 percent (normal operating range about 8-12 percent); the operator tried to change the command about twelve seconds later but the change didn't register, so the pump ran significantly faster than commanded for about 3.25 hours. A lead operator noticed the extra-high levels but did not take corrective action, so the issue was not resolved until after 2:40 p.m. Contributing to the separate water main break: the shallow (three feet deep) pipe failed through bending, possibly from increased water pressure, differential settling, or increased external loading / bending moment.",
+ "resolution": "OWASA stopped adding fluoride to the water and is reviewing its policies and seeking public input before reintroducing fluoride. The OWASA Board of Directors met to discuss the water shortage and agreed the agency would develop solutions to prevent the specific failures, assess outage risks more broadly, improve water system resiliency, and review communication practices during critical events. Water tests showed no contamination.",
+ "lessons_learned": "OWASA Board agreed to develop solutions to prevent the particular failures, assess outage risks more broadly, improve water system resiliency, and review OWASA's and its partners' communication practices during critical events, possibly turning again to outside parties for expertise and objectivity. OWASA apologized for the disruptions. Another public meeting was scheduled for February 23.",
+ "incident_categories": [
+  "Human Error/Operational",
+  "Hardware"
+ ],
+ "infrastructure": [
+  "Bare-metal"
+ ],
+ "tech_stack": [
+  "fluoride feed pump",
+  "water treatment plant",
+  "water main pipe",
+  "fluoride"
+ ],
+ "key_terms": [
+  "fluoride overfeed",
+  "fluoride feed pump",
+  "80 percent feed rate",
+  "5.90 mg/L",
+  "operator keystroke",
+  "water main break",
+  "1.2 million gallons",
+  "3.25 hours",
+  "OWASA",
+  "Chapel Hill",
+  "Carrboro",
+  "Orange County water shortage"
+ ],
+ "usage": {
+  "input_tokens": 2581,
+  "output_tokens": 2601
+ }
+}

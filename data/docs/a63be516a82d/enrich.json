@@ -1,0 +1,46 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is a public postmortem of a concrete security incident where the Xubuntu.org download page was compromised and served a malicious zip file.",
+ "document_kind": "postmortem",
+ "company": "Xubuntu",
+ "incident_date": "2025-10-15",
+ "title": "Xubuntu.org torrent download page compromise (malicious zip served)",
+ "short_description": "An attacker brute forced a vulnerable component of the Canonical-maintained WordPress installation behind xubuntu.org and injected code that changed download links, causing the downloads page to serve a malicious zip file (\"Xubuntu-Safe-Download.zip\") instead of the expected torrents. Only the website and its torrent links were affected.",
+ "symptoms": "For a short period in October, https://xubuntu.org/download/ served a malicious zip file named \"Xubuntu-Safe-Download.zip\" instead of the expected torrents. The compromise was first reported on October 15. Downloads page and links were altered by injected code. Impact limited to the website and its torrent links; cdimages.ubuntu.com, other official Ubuntu repositories, mirrors (if mirroring official resources), build systems, packages and installed Xubuntu versions were not affected.",
+ "root_cause": "A malicious actor gained unauthorized access by brute forcing a vulnerable component of the WordPress installation that Canonical maintains for the Xubuntu team. Once they had access, they injected code that changed the download links on the downloads page.",
+ "resolution": "The site was immediately locked down and the downloads page disabled, and an investigation began. Between October 15 and October 19, Canonical's infrastructure and security teams identified the method of unauthorized access, removed all malicious code and injected files, rolled back affected pages to a verified clean state, and hardened the WordPress instance. By October 19 community members confirmed the malicious zip file was removed and the site was clean. On November 11 Canonical confirmed the exploit path was addressed, the system hardened, and download access restored in a controlled read-only mode to allow migration to a new static site.",
+ "lessons_learned": "The team decided to switch to Hugo, a static site generator, to completely eliminate this attack vector (migration had been in the works as reliance on WordPress dynamic features decreased, but the breach compelled completion). The team reviewed how it manages its online presence and what steps to prevent future incidents. The community was thanked for rapid reporting (Reddit, Matrix, IRC) and multiple tickets raised with Canonical; users were advised to use checksums to verify downloads. Affected users should scan their computers with antivirus/anti-malware and delete the file.",
+ "incident_categories": [
+  "Security/DDoS",
+  "Application"
+ ],
+ "infrastructure": [
+  "Third-party service"
+ ],
+ "tech_stack": [
+  "WordPress",
+  "Hugo",
+  "Xubuntu",
+  "Ubuntu",
+  "Xfce",
+  "cdimages.ubuntu.com",
+  "Canonical infrastructure"
+ ],
+ "key_terms": [
+  "Xubuntu-Safe-Download.zip",
+  "WordPress",
+  "brute force",
+  "malicious zip",
+  "download links",
+  "torrent",
+  "Hugo static site generator",
+  "xubuntu.org/download",
+  "injected code",
+  "Canonical"
+ ],
+ "usage": {
+  "input_tokens": 2115,
+  "output_tokens": 1540
+ }
+}

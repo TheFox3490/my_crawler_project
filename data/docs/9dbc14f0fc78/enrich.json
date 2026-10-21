@@ -1,0 +1,53 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "This is Joyent's detailed postmortem of the July 27, 2015 Manta outage, describing the failure, root cause, and remediation.",
+ "document_kind": "postmortem",
+ "company": "Joyent",
+ "incident_date": "2015-07-27",
+ "title": "Manta outage: PostgreSQL transaction wraparound autovacuum and DROP TRIGGER exclusive lock contention",
+ "short_description": "On July 27, 2015 the Manta service served 500-level errors on ~22% of requests (peak 27%) for about 10 hours. Queries to one sharded PostgreSQL metadata database hung on locks because a wraparound autovacuum held a shared lock that conflicted with the exclusive table lock wanted by a component's \"DROP TRIGGER\" query, which in turn blocked all data-path shared locks.",
+ "symptoms": "Starting around 10:30 UTC, Manta served a high percentage of error responses; clients saw very high latency and 500-level errors on about 22% of all requests (PUT, GET, DELETE for objects and directories), peaking near 27% and varying between 19-23% for most of the window until ~20:45 UTC when it returned to zero. All queries to one sharded PostgreSQL metadata database were \"waiting\" (blocked on locks) while the only unblocked operation was an autovacuum started at 10:30:09. Only one metadata shard was affected, so a large percentage of requests still succeeded. A restart at ~14:11 restored service for only 5-10 minutes before another wraparound autovacuum re-triggered the blockage.",
+ "root_cause": "A wraparound autovacuum (kicked off at 10:30:09 UTC \"to prevent transaction id wraparound\") held a shared lock that conflicted with the exclusive whole-table lock wanted by a single \"DROP TRIGGER\" query. PostgreSQL blocks new shared-lock attempts while an exclusive lock is wanted (to avoid writer starvation), so that one DROP TRIGGER query blocked all subsequent data-path queries even though the autovacuum's own locks did not directly conflict with them. The DROP TRIGGER (drop-and-recreate to idempotently ensure a trigger is present) is normally quick and harmless, but only became disruptive under the locking constraints of the wraparound autovacuum. PostgreSQL's default wraparound autovacuum threshold is aggressive (kicks in if a table has gone at least 200 million transactions total and more than 150 million since the last freeze), and unlike a normal autovacuum it does not back off under lock contention. Contributing factor: historically poor tuning/monitoring of autovacuum operations on a 24/7 service.",
+ "resolution": "After an initial PostgreSQL restart (~14:11) only temporarily restored service, engineering tried to speed up the autovacuum; it completed after several hours and service briefly recovered, then another wraparound autovacuum kicked off. Around 20:40 UTC they tuned the PostgreSQL configuration to raise the threshold at which wraparound autovacuum is triggered, which quickly restored service and ended the incident (error rate back to zero by 20:45 UTC). Longer-term they plan to stop dropping/recreating the trigger so a manual \"VACUUM FREEZE\" on all shards can be performed without disruption.",
+ "lessons_learned": "Monitor the PostgreSQL statistics used to calculate when wraparound autovacuum should happen; ensure normal autovacuum operations complete regularly and that these statistics are updated. Examine relevant tunables and validate settings in a high-load pre-production environment. Avoid the disruptive drop-and-recreate trigger operation. Recognize that background autovacuum operations must be monitored much more closely, and that a database can go years without symptoms until wraparound suddenly causes a major disruption. They remain committed to PostgreSQL.",
+ "incident_categories": [
+  "Database",
+  "Application",
+  "Configuration",
+  "Performance/Latency"
+ ],
+ "infrastructure": [
+  "Cloud",
+  "Datacenter"
+ ],
+ "tech_stack": [
+  "Manta",
+  "PostgreSQL",
+  "Manatee",
+  "sharded PostgreSQL metadata tier",
+  "synchronous replication",
+  "autovacuum",
+  "VACUUM FREEZE",
+  "DROP TRIGGER",
+  "Multi-Version Concurrency Control (MVCC)"
+ ],
+ "key_terms": [
+  "transaction wraparound",
+  "wraparound autovacuum",
+  "DROP TRIGGER",
+  "exclusive table lock",
+  "shared lock",
+  "lock contention",
+  "VACUUM FREEZE",
+  "freezing tuples",
+  "500-level errors",
+  "metadata shard",
+  "Manatee failover",
+  "writer starvation"
+ ],
+ "usage": {
+  "input_tokens": 4363,
+  "output_tokens": 1491
+ }
+}

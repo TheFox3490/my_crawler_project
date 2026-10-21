@@ -1,0 +1,39 @@
+{
+ "doc_id": "9d5a79701498",
+ "url": "https://github.blog/news-insights/the-library/denial-of-service-attacks/",
+ "wayback_url": null,
+ "name": "GitHub",
+ "title": null,
+ "description": "Several thousand HTTP requests/second from thousands of IPs hit a crafted URL on port 80 that 301'd to HTTPS, followed by an SSL connection-exhaustion vector. Because GitHub's monitoring keyed on bandwidth rather than packets-per-second, the attack wasn't detected as a DDoS for a while; configuring countermeasures took ~2 hours of downtime.",
+ "category": "Uncategorized",
+ "date_hint": null,
+ "sources": [
+  "danluu"
+ ],
+ "secondary": false,
+ "final_url": "https://github.blog/news-insights/the-library/denial-of-service-attacks/",
+ "status": 200,
+ "method": "http",
+ "wayback_snapshot": null,
+ "fetched_at": "2026-10-21T17:45:02.643150+00:00",
+ "validation": {
+  "ok": true,
+  "reasons": [],
+  "text_chars": 8968,
+  "title": "Denial of Service Attacks - The GitHub Blog"
+ },
+ "attempts": [
+  {
+   "method": "http",
+   "url": "https://github.blog/news-insights/the-library/denial-of-service-attacks/",
+   "final_url": "https://github.blog/news-insights/the-library/denial-of-service-attacks/",
+   "status": 200,
+   "error": null,
+   "snapshot": null,
+   "ok": true,
+   "reasons": [],
+   "text_chars": 8968,
+   "title": "Denial of Service Attacks - The GitHub Blog"
+  }
+ ]
+}

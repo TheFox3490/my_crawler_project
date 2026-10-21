@@ -1,0 +1,49 @@
+{
+ "model": "deepseek/deepseek-v4.1-flash",
+ "is_incident_document": true,
+ "relevance_reason": "The document is a status page incident with a published write-up describing a concrete outage of DALL·E and text-curie-001, with root cause, resolution and follow-up actions.",
+ "document_kind": "postmortem",
+ "company": "OpenAI",
+ "incident_date": null,
+ "title": "DALL·E and text-curie-001 hosts failed to rejoin Kubernetes cluster due to GPU diagnostics command timeout",
+ "short_description": "Hosts serving DALL·E's Web Experience and the text-curie-001 API went offline because nodes failed to rejoin the Kubernetes cluster during a planned version upgrade; a GPU diagnostics command exceeded a timeout, causing initial health checks to fail. The reduced DALL·E capacity caused a request backlog and most image-generation requests timed out.",
+ "symptoms": "The hosts serving DALL·E's Web Experience and the text-curie-001 API went offline. DALL·E lost capacity and its request queue grew long enough that most requests timed out before image generations could be served. A database migration introduced for a load-shedding lever stalled due to unexpected row locks, was rolled back and retried, during which time DALL·E could not be served, worsening recovery time.",
+ "root_cause": "Nodes did not rejoin the Kubernetes cluster due to timing issues of a particular GPU diagnostics command that exceeded a timeout during the node cycling for a planned Kubernetes version upgrade. The timeout and boot script are managed by the service provider and were not under OpenAI's control; the behavior is unique to a particular node type in a particular region and was not anticipated. Contributing: DALL·E's large infrastructure and limited capacity meant moving to healthy nodes was not an option; the database migration used to add a load-shedding lever stalled on unexpected row locks and had to be rolled back and retried.",
+ "resolution": "text-curie-001 was quickly moved to an unaffected node and service restored. For DALL·E, healthy-node migration was not possible, so load-shedding levers were introduced; the database migration implementing one lever stalled, was rolled back, and then retried successfully. The incident was mitigated while investigation continued and additional capacity was added in other regions.",
+ "lessons_learned": "Implement additional levers for graceful load shedding, including rejecting all inbound requests when the request queue grows beyond a certain length if the request would certainly time out anyway. Investigate alternative means of serving greater numbers of requests given capacity constraints. Reconfigure nodes to gain full control over boot-up scripts and add new procedures to check for unexpected inconsistencies before full node cycles.",
+ "incident_categories": [
+  "Capacity",
+  "Deployment",
+  "Configuration",
+  "Performance/Latency",
+  "Database"
+ ],
+ "infrastructure": [
+  "Kubernetes",
+  "Cloud"
+ ],
+ "tech_stack": [
+  "Kubernetes",
+  "DALL·E",
+  "text-curie-001",
+  "GPU diagnostics command",
+  "database migration"
+ ],
+ "key_terms": [
+  "GPU diagnostics command",
+  "node failed to join cluster",
+  "Kubernetes version upgrade",
+  "node cycling",
+  "boot script timeout",
+  "load shedding",
+  "DALL·E request queue",
+  "text-curie-001",
+  "database migration rollback",
+  "unexpected row locks",
+  "capacity reduction"
+ ],
+ "usage": {
+  "input_tokens": 1692,
+  "output_tokens": 1697
+ }
+}
