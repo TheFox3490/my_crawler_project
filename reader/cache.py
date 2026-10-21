@@ -13,13 +13,17 @@ import time
 from pathlib import Path
 
 
+# bump when a fetch-side change makes old entries wrong (v2: legacy-encoding pages were stored as U+FFFD text)
+CACHE_VERSION = 2
+
+
 class DiskCache:
     def __init__(self, directory: str | Path | None = None, max_age: float | None = None) -> None:
         self.dir = Path(directory or os.environ.get("READER_CACHE_DIR") or ".reader_cache")
         self.max_age = max_age  # seconds; None = entries never expire
 
     def _path(self, engine: str, url: str) -> Path:
-        key = hashlib.sha256(f"{engine}\n{url}".encode("utf-8")).hexdigest()
+        key = hashlib.sha256(f"v{CACHE_VERSION}\n{engine}\n{url}".encode("utf-8")).hexdigest()
         return self.dir / key[:2] / f"{key}.json"
 
     def get(self, engine: str, url: str) -> dict | None:

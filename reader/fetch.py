@@ -8,6 +8,7 @@ without the seed/Wayback/legacy specifics.
 from __future__ import annotations
 
 import asyncio
+import codecs
 import io
 import re
 from dataclasses import dataclass, field
@@ -191,8 +192,41 @@ async def fetch_static(client: httpx.AsyncClient, url: str, retries: int = 2) ->
         ctype = r.headers.get("content-type", "")
         if is_pdf_response(r):
             return Page(url, str(r.url), "static", r.status_code, pdf=r.content, content_type="application/pdf")
-        return Page(url, str(r.url), "static", r.status_code, html=r.text, content_type=ctype)
+        return Page(url, str(r.url), "static", r.status_code, html=decode_html(r.content, r.charset_encoding),
+                    content_type=ctype)
     return Page(url, url, "static", error=error)
+
+
+META_CHARSET = re.compile(rb"""<meta[^>]+charset\s*=\s*["']?\s*([\w.:-]+)""", re.I)
+BOMS = ((codecs.BOM_UTF8, "utf-8-sig"), (codecs.BOM_UTF16_LE, "utf-16"), (codecs.BOM_UTF16_BE, "utf-16"))
+
+
+def decode_html(content: bytes, header_charset: str | None) -> str:
+    """
+    Bytes -> text. httpx alone trusts only the Content-Type charset and otherwise assumes UTF-8, which turns
+    legacy Russian pages declaring windows-1251 / koi8-r only in <meta> (or nowhere) into U+FFFD soup.
+    Order: BOM, header charset, <meta> charset (both only if the bytes really decode with them: servers
+    send charset=utf-8 for cp1251 pages), strict UTF-8, then statistical detection.
+    """
+    for bom, encoding in BOMS:
+        if content.startswith(bom):
+            return content.decode(encoding, errors="replace")
+    meta = META_CHARSET.search(content[:8192])
+    declared = [header_charset, meta.group(1).decode("ascii", "ignore") if meta else None]
+    for encoding in [e for e in declared if e] + ["utf-8"]:
+        try:
+            return content.decode(encoding)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    try:
+        from charset_normalizer import from_bytes
+
+        best = from_bytes(content).best()
+        if best is not None:
+            return str(best)
+    except ImportError:
+        pass
+    return content.decode("utf-8", errors="replace")
 
 
 def pdf_text(data: bytes) -> tuple[list[str], dict]:
