@@ -8,3 +8,12 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Secrets and local runtime files
+.env
+**/.env
+!.env.example
+logs/
+**/qdrant_local_data/.lock
+newkey.txt
+*key*.txt

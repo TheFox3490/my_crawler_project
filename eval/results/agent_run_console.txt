@@ -1,0 +1,133 @@
+﻿40 questions x 3 models | estimate ~81 ₽ | balance 862 ₽
+[deepseek/deepseek-v4.1-flash] g0_01   correct   tools=14     54s 0.53₽ 
+[deepseek/deepseek-v4.1-flash] g2_14   correct   tools=12     59s 0.46₽ 
+[deepseek/deepseek-v4.1-flash] g0_04   correct   tools=14     59s 0.46₽ 
+[deepseek/deepseek-v4.1-flash] g1_02   correct   tools=7      26s 0.22₽ 
+[deepseek/deepseek-v4.1-flash] g3_03   correct   tools=17     50s 0.61₽ 
+[deepseek/deepseek-v4.1-flash] g1_01   correct   tools=14     51s 0.49₽ 
+[deepseek/deepseek-v4.1-flash] g3_04   correct   tools=10     42s 0.46₽ 
+[deepseek/deepseek-v4.1-flash] g0_05   correct   tools=12     33s 0.43₽ 
+[deepseek/deepseek-v4.1-flash] g0_11   correct   tools=8      23s 0.21₽ 
+[deepseek/deepseek-v4.1-flash] g3_12   correct   tools=4      14s 0.13₽ 
+[deepseek/deepseek-v4.1-flash] g3_07   correct   tools=6      16s 0.18₽ 
+[deepseek/deepseek-v4.1-flash] g3_08   correct   tools=8      21s 0.25₽ 
+[deepseek/deepseek-v4.1-flash] g2_08   correct   tools=7      16s 0.25₽ 
+[deepseek/deepseek-v4.1-flash] g0_10   correct   tools=9      35s 0.38₽ 
+[deepseek/deepseek-v4.1-flash] g0_09   correct   tools=5      17s 0.15₽ 
+[deepseek/deepseek-v4.1-flash] g0_08   correct   tools=13     39s 0.59₽ 
+[deepseek/deepseek-v4.1-flash] g1_11   correct   tools=7      22s 0.20₽ 
+[deepseek/deepseek-v4.1-flash] g0_15   correct   tools=14     49s 0.52₽ 
+[deepseek/deepseek-v4.1-flash] g3_11   correct   tools=8      19s 0.31₽ 
+[deepseek/deepseek-v4.1-flash] g0_14   correct   tools=13     47s 0.47₽ 
+[deepseek/deepseek-v4.1-flash] nsap_07 correct   tools=25     72s 0.99₽ 
+[deepseek/deepseek-v4.1-flash] n1c_07  correct   tools=18     79s 0.74₽ 
+[deepseek/deepseek-v4.1-flash] nsap_11 correct   tools=21     72s 0.73₽ 
+[deepseek/deepseek-v4.1-flash] nsap_03 correct   tools=18     64s 0.64₽ 
+[deepseek/deepseek-v4.1-flash] n1c_08  correct   tools=17     68s 0.60₽ 
+[deepseek/deepseek-v4.1-flash] nsap_04 correct   tools=15     69s 0.66₽ 
+[deepseek/deepseek-v4.1-flash] n05     correct   tools=21     64s 0.75₽ 
+[deepseek/deepseek-v4.1-flash] p01     correct   tools=11     42s 0.44₽ 
+[deepseek/deepseek-v4.1-flash] n03     correct   tools=20     74s 0.72₽ 
+[deepseek/deepseek-v4.1-flash] p03     correct   tools=16     51s 0.61₽ 
+[deepseek/deepseek-v4.1-flash] u01     partial   tools=15     48s 0.42₽ 
+[deepseek/deepseek-v4.1-flash] u02     correct   tools=13     54s 0.47₽ 
+[deepseek/deepseek-v4.1-flash] u03     correct   tools=13     57s 0.56₽ 
+[deepseek/deepseek-v4.1-flash] u04     correct   tools=23     92s 1.41₽ 
+[deepseek/deepseek-v4.1-flash] u05     correct   tools=24     82s 1.15₽ 
+[deepseek/deepseek-v4.1-flash] u06     correct   tools=18     73s 0.84₽ 
+[deepseek/deepseek-v4.1-flash] u07     correct   tools=25     88s 1.06₽ 
+[deepseek/deepseek-v4.1-flash] u08     correct   tools=17     75s 0.74₽ 
+[deepseek/deepseek-v4.1-flash] u09     correct   tools=16     68s 0.65₽ 
+[deepseek/deepseek-v4.1-flash] u10     correct   tools=20     74s 0.76₽ 
+[openai/gpt-oss-120b] g2_14   correct   tools=5      44s 0.15₽ 
+[openai/gpt-oss-120b] g0_01   partial   tools=6      69s 0.20₽ 
+[openai/gpt-oss-120b] g0_04   correct   tools=6      71s 0.20₽ 
+[openai/gpt-oss-120b] g1_02   correct   tools=4      41s 0.12₽ 
+[openai/gpt-oss-120b] g3_03   wrong     tools=8      78s 0.27₽ 
+[openai/gpt-oss-120b] g1_01   correct   tools=5      55s 0.16₽ 
+[openai/gpt-oss-120b] g3_04   correct   tools=3      44s 0.10₽ 
+[openai/gpt-oss-120b] g0_11   correct   tools=3      31s 0.10₽ 
+[openai/gpt-oss-120b] g0_05   correct   tools=4      49s 0.12₽ 
+[openai/gpt-oss-120b] g3_12   correct   tools=4      31s 0.11₽ 
+[openai/gpt-oss-120b] g3_07   correct   tools=5      53s 0.19₽ 
+[openai/gpt-oss-120b] g0_10   partial   tools=7      73s 0.19₽ 
+[openai/gpt-oss-120b] g2_08   correct   tools=3      39s 0.09₽ 
+[openai/gpt-oss-120b] g3_08   wrong     tools=7      78s 0.28₽ 
+[openai/gpt-oss-120b] g0_09   correct   tools=2      27s 0.06₽ 
+[openai/gpt-oss-120b] g0_08   correct   tools=6      69s 0.24₽ 
+[openai/gpt-oss-120b] g1_11   correct   tools=4      52s 0.12₽ 
+[openai/gpt-oss-120b] g0_15   wrong     tools=6      79s 0.18₽ 
+[openai/gpt-oss-120b] g3_11   correct   tools=6      67s 0.19₽ 
+[openai/gpt-oss-120b] g0_14   correct   tools=10    110s 0.37₽ 
+[openai/gpt-oss-120b] nsap_07 wrong     tools=8     124s 0.35₽ 
+[openai/gpt-oss-120b] n1c_07  wrong     tools=8     134s 0.37₽ 
+[openai/gpt-oss-120b] nsap_03 wrong     tools=9     107s 0.48₽ 
+[openai/gpt-oss-120b] n1c_08  correct   tools=6      77s 0.20₽ 
+[openai/gpt-oss-120b] nsap_11 correct   tools=17    186s 1.28₽ 
+[openai/gpt-oss-120b] n05     correct   tools=13    105s 0.66₽ 
+[openai/gpt-oss-120b] n03     correct   tools=12     84s 0.38₽ 
+[openai/gpt-oss-120b] nsap_04 correct   tools=11    159s 0.55₽ 
+[openai/gpt-oss-120b] p03     correct   tools=6      61s 0.20₽ 
+[openai/gpt-oss-120b] p01     partial   tools=8      83s 0.31₽ 
+[openai/gpt-oss-120b] u01     partial   tools=4      72s 0.12₽ 
+[openai/gpt-oss-120b] u02     correct   tools=5      70s 0.13₽ 
+[openai/gpt-oss-120b] u03     wrong     tools=8     135s 0.27₽ 
+[openai/gpt-oss-120b] u04     wrong     tools=10    134s 0.65₽ 
+[openai/gpt-oss-120b] u05     correct   tools=8     125s 0.38₽ 
+[openai/gpt-oss-120b] u08     wrong     tools=9      93s 0.37₽ 
+[openai/gpt-oss-120b] u06     wrong     tools=12    164s 0.67₽ 
+[openai/gpt-oss-120b] u07     correct   tools=13    167s 0.89₽ 
+[openai/gpt-oss-120b] u09     partial   tools=6      92s 0.18₽ 
+[openai/gpt-oss-120b] u10     wrong     tools=9     126s 0.46₽ 
+[deepseek/deepseek-v4-flash] g2_14   correct   tools=6      39s 0.24₽ 
+[deepseek/deepseek-v4-flash] g0_04   correct   tools=6      39s 0.27₽ 
+[deepseek/deepseek-v4-flash] g3_03   correct   tools=10     54s 0.48₽ 
+[deepseek/deepseek-v4-flash] g1_02   correct   tools=10     52s 0.43₽ 
+[deepseek/deepseek-v4-flash] g0_01   correct   tools=24    134s 1.87₽ 
+[deepseek/deepseek-v4-flash] g1_01   correct   tools=6      34s 0.21₽ 
+[deepseek/deepseek-v4-flash] g3_04   correct   tools=13     91s 0.85₽ 
+[deepseek/deepseek-v4-flash] g0_05   correct   tools=11     60s 0.47₽ 
+[deepseek/deepseek-v4-flash] g0_11   correct   tools=13     79s 0.92₽ 
+[deepseek/deepseek-v4-flash] g3_12   wrong     tools=8      36s 0.30₽ 
+[deepseek/deepseek-v4-flash] g3_07   correct   tools=8      44s 0.42₽ 
+[deepseek/deepseek-v4-flash] g2_08   correct   tools=13     55s 0.65₽ 
+[deepseek/deepseek-v4-flash] g0_10   correct   tools=16     81s 0.89₽ 
+[deepseek/deepseek-v4-flash] g0_09   correct   tools=6      23s 0.18₽ 
+[deepseek/deepseek-v4-flash] g0_15   wrong     tools=0       8s 0.03₽ 
+[deepseek/deepseek-v4-flash] g3_08   correct   tools=27    124s 2.42₽ 
+[deepseek/deepseek-v4-flash] g3_11   wrong     tools=0       6s 0.03₽ 
+[deepseek/deepseek-v4-flash] g0_14   wrong     tools=0       3s 0.02₽ 
+[deepseek/deepseek-v4-flash] g1_11   wrong     tools=9      46s 0.30₽ 
+[deepseek/deepseek-v4-flash] g0_08   wrong     tools=20    140s 1.96₽ ERR GraphRecursionError: Recursion limit of 40 reached without h
+[deepseek/deepseek-v4-flash] nsap_07 correct   tools=17     97s 0.99₽ 
+[deepseek/deepseek-v4-flash] n1c_07  correct   tools=14    127s 0.93₽ 
+[deepseek/deepseek-v4-flash] nsap_11 correct   tools=18    114s 1.20₽ 
+[deepseek/deepseek-v4-flash] nsap_03 correct   tools=16     95s 0.75₽ 
+[deepseek/deepseek-v4-flash] nsap_04 correct   tools=10     93s 0.31₽ 
+[deepseek/deepseek-v4-flash] n1c_08  correct   tools=13    168s 0.98₽ 
+[deepseek/deepseek-v4-flash] n05     correct   tools=13    113s 0.82₽ 
+[deepseek/deepseek-v4-flash] p01     wrong     tools=0       1s 0.02₽ 
+[deepseek/deepseek-v4-flash] u01     partial   tools=11     48s 0.32₽ 
+[deepseek/deepseek-v4-flash] n03     correct   tools=14     89s 0.72₽ 
+[deepseek/deepseek-v4-flash] p03     correct   tools=8      63s 0.42₽ 
+[deepseek/deepseek-v4-flash] u02     wrong     tools=7      52s 0.28₽ 
+[deepseek/deepseek-v4-flash] u05     correct   tools=0       3s 0.02₽ 
+[deepseek/deepseek-v4-flash] u03     correct   tools=16     82s 0.67₽ 
+[deepseek/deepseek-v4-flash] u04     correct   tools=11     97s 0.67₽ 
+[deepseek/deepseek-v4-flash] u06     correct   tools=18    131s 1.28₽ 
+[deepseek/deepseek-v4-flash] u07     correct   tools=10    110s 0.37₽ 
+[deepseek/deepseek-v4-flash] u08     correct   tools=12     66s 0.42₽ 
+[deepseek/deepseek-v4-flash] u09     partial   tools=14    113s 0.85₽ 
+[deepseek/deepseek-v4-flash] u10     correct   tools=22    125s 1.40₽ 
+
+model                              n  score   pos   neg goldSeen goldCited badCite langOK errors tools   sec    ₽/q      ₽
+deepseek/deepseek-v4.1-flash      40   0.99  0.98  1.00     1.00      1.00    0.05   0.97      0  14.2    52   0.56   22.2
+openai/gpt-oss-120b               40   0.66  0.75  0.50     0.85      0.65    0.10   0.93      0   7.2    86   0.31   12.3
+deepseek/deepseek-v4-flash        40   0.78  0.65  1.00     0.69      0.69    0.00   0.47      1  11.2    73   0.66   26.4
+
+score: judge verdict (correct=1, partial=0.5); pos/neg: same on questions with/without an answer;
+goldSeen/goldCited: share of questions where a gold doc appeared in search / was cited;
+badCite: share of answers citing a URL not in the corpus or not seen in the run.
+
+Total cost incl. judge: 64.0 ₽ | balance now 801 ₽ | results: eval\results\agent_20261021T154339Z.jsonl
+Traceback (most recent call last):

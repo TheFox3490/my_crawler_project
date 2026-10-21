@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any, Literal, Optional
+from typing import Annotated, Any, Literal, Optional
 
 from langchain.agents import AgentState
 from langchain.tools import ToolRuntime
@@ -55,13 +55,18 @@ class IncidentAgentContext:
     thread_id: str
 
 
+def _keep_last(_previous: Any, new: Any) -> Any:
+    # Parallel tool calls in one step may each update these keys; the last write wins.
+    return new
+
+
 class IncidentAgentState(AgentState):
-    current_report_id: NotRequired[Optional[str]]
-    recent_report_ids: NotRequired[list[str]]
-    last_report_title: NotRequired[Optional[str]]
-    last_search_query: NotRequired[Optional[str]]
-    last_search_filters: NotRequired[dict[str, Any]]
-    last_shortlist: NotRequired[list[dict[str, Any]]]
+    current_report_id: NotRequired[Annotated[Optional[str], _keep_last]]
+    recent_report_ids: NotRequired[Annotated[list[str], _keep_last]]
+    last_report_title: NotRequired[Annotated[Optional[str], _keep_last]]
+    last_search_query: NotRequired[Annotated[Optional[str], _keep_last]]
+    last_search_filters: NotRequired[Annotated[dict[str, Any], _keep_last]]
+    last_shortlist: NotRequired[Annotated[list[dict[str, Any]], _keep_last]]
 
 
 class RuntimeInjectedInput(BaseModel):
