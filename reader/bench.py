@@ -32,15 +32,10 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from reader.rules import original_url
+
 REFERENCE = Path("parsed_danluu/danluu_postmortems_qdrant_ready.jsonl")
 WORD = re.compile(r"[a-z]{4,}")
-
-
-def original_url(url: str) -> str:
-    m = re.match(r"^https?://web\.archive\.org/web/\d+[a-z_]*/(.+)$", url.strip(), re.I)
-    if not m:
-        return url.strip()
-    return m.group(1) if re.match(r"^https?://", m.group(1)) else "http://" + m.group(1)
 
 
 def canonical_url(url: str) -> str:

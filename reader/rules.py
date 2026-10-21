@@ -40,8 +40,20 @@ def rule(matches: Callable[[ParseResult], bool], name: str | None = None):
     return register
 
 
+ARCHIVE_URL = re.compile(r"^https?://(?:web\.|wayback\.)?archive\.org/web/[^/]+/(.+)$", re.I)
+
+
+def original_url(url: str) -> str:
+    """Wayback snapshot address -> the archived page's own address; other URLs unchanged."""
+    m = ARCHIVE_URL.match(url.strip())
+    if not m:
+        return url.strip()
+    return m.group(1) if re.match(r"^https?://", m.group(1), re.I) else "http://" + m.group(1)
+
+
 def find_rule(url: str) -> Rule | None:
-    parsed = urlparse(url)
+    # a Wayback snapshot of a status page gets that site's rule, not web.archive.org's (none)
+    parsed = urlparse(original_url(url))
     parsed = parsed._replace(netloc=parsed.netloc.lower())
     return next((r for r in RULES if r.matches(parsed)), None)
 

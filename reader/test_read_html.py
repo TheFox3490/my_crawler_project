@@ -77,6 +77,12 @@ def main() -> int:
     results.append(check("domain rule chosen by URL", r["validation"]["rule"] == "google_status"
                          and "ISSUE SUMMARY" in r["markdown"], str(r["validation"]["rule"])))
 
+    for archived in ("https://web.archive.org/web/20180203120000id_/https://status.cloud.google.com/incident/compute/1",
+                     "http://web.archive.org/web/2018/status.cloud.google.com/incident/compute/1"):
+        r = read_html(GOOGLE_STATUS, archived)
+        results.append(check(f"domain rule through a Wayback address ({archived[:40]}...)",
+                             r["validation"]["rule"] == "google_status", str(r["validation"]["rule"])))
+
     lines = [f"Line {i}: the storage cluster lost quorum and writes were rejected." for i in range(20)]
     r = read_html(minimal_pdf(lines), "https://example.com/report.pdf")
     results.append(check("PDF bytes", r["validation"]["mode"] == "pdf" and "lost quorum" in r["markdown"],
