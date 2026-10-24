@@ -7,7 +7,7 @@ A turn of the agent as a stream of UI events (flask_app serves them as Server-Se
     {"type": "tool_end", "id", "name", "summary"} the tool returned; summary is a one-line description
     {"type": "retry", "reason": ...}              the answer shown so far is discarded (the citation check sent
                                                   it back to the model), a new one follows
-    {"type": "done", "answer", "artifact"}        the turn is over; the artifact is saved
+    {"type": "done", "answer", "artifact", "usage"}  the turn is over; the artifact is saved
     {"type": "error", "message": ...}
 """
 from __future__ import annotations
@@ -88,4 +88,5 @@ def stream_turn(agent: Any, store: Any, *, message: str, user_id: str, thread_id
     if artifact:
         artifacts.save_artifact(store, artifact)
     yield {"type": "done", "answer": artifact["answer"] if artifact else "",
-           "artifact": artifacts.preview(artifact) if artifact else None}
+           "artifact": artifacts.preview(artifact) if artifact else None,
+           "usage": artifact["usage"] if artifact else None}

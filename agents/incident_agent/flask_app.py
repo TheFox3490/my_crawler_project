@@ -13,6 +13,7 @@ HTTP API of the incident agent.
 Everything except /api/health and /api/login requires a signed-in user (session cookie, or HTTP Basic for
 scripts); users are added with `python -m agents.incident_agent.auth add-user <name>`. The user always comes
 from the login, and a conversation can only be used by the user who started it.
+Each user has daily limits on questions and rubles (spend.py); over a limit, a chat request gets 429.
 Conversations (LangGraph checkpoints) and artifacts live in SQLite (AGENT_DB_PATH), so they survive restarts.
 """
 from __future__ import annotations
@@ -30,7 +31,7 @@ from flask import Flask, Response, g, request, send_from_directory, session, str
 from langchain_core.messages import AIMessage, ToolMessage
 from werkzeug.middleware.proxy_fix import ProxyFix
 
-from . import artifacts
+from . import artifacts, spend
 from .agent import LLM_MODEL, build_agent, configure_logging, get_store
 from .auth import LoginLimiter, get_user_db, login_required
 from .schemas import IncidentAgentContext
@@ -156,37 +157,62 @@ def create_app() -> Flask:
     @app.get("/api/me")
     @login_required
     def me():
-        return {"user": g.user}
+        return {"user": g.user, "limits": spend.limits_status(users, g.user)}
 
-    @app.post("/api/chat")
-    @login_required
-    def chat():
+    def start_turn() -> tuple[str, str] | tuple[dict, int]:
+        """(message, thread_id) of a chat request, or an error response; checks ownership and daily limits."""
         payload = request.get_json(silent=True) or {}
         message = str(payload.get("message", "")).strip()
-        user_id = g.user
         thread_id = thread_id_from(payload)
         if not message:
             return {"error": "message is required"}, 400
         if thread_id is None:
             return {"error": "thread_id: up to 64 letters, digits, '-' or '_'"}, 400
+        if error := spend.limit_error(users, g.user):
+            return {"error": error, **spend.limits_status(users, g.user)}, 429
         if not owns(thread_id, create=True):
             return {"error": "thread not found"}, 404
+        return message, thread_id
+
+    def charge(username: str, thread_id: str, usage: dict | None) -> None:
+        """Count the turn against the user's daily limits (from the state when the turn failed midway)."""
+        if usage is None:
+            snapshot = agent.get_state({"configurable": {"thread_id": thread_id}})
+            _, turn = artifacts.current_turn((getattr(snapshot, "values", None) or {}).get("messages", []) or [])
+            usage = spend.turn_cost(turn)
+        users.add_spend(username, usage["total_rub"])
+
+    @app.post("/api/chat")
+    @login_required
+    def chat():
+        started = start_turn()
+        if isinstance(started[0], dict):
+            return started
+        message, thread_id = started
+        user_id = g.user
 
         logger.info("api_chat_started | %s", json.dumps(
             {"user_id": user_id, "thread_id": thread_id, "message_preview": _truncate(message, 300)},
             ensure_ascii=False))
-        result = agent.invoke(
-            {"messages": [{"role": "user", "content": message}]},
-            {"configurable": {"thread_id": thread_id}},
-            context=IncidentAgentContext(user_id=user_id, thread_id=thread_id),
-        )
+        try:
+            result = agent.invoke(
+                {"messages": [{"role": "user", "content": message}]},
+                {"configurable": {"thread_id": thread_id}},
+                context=IncidentAgentContext(user_id=user_id, thread_id=thread_id),
+            )
+        except Exception as e:  # provider errors, recursion limit: what was spent still counts
+            logger.exception("api_chat_failed | thread_id=%s", thread_id)
+            charge(user_id, thread_id, None)
+            return {"error": f"{type(e).__name__}: {str(e)[:300]}"}, 502
         _, turn = artifacts.current_turn(result["messages"])
         artifact = artifacts.build_artifact(result["messages"], user_id=user_id, thread_id=thread_id, model=LLM_MODEL)
         if artifact:
             artifacts.save_artifact(store, artifact)
+        charge(user_id, thread_id, artifact["usage"] if artifact else None)
         logger.info("api_chat_completed | %s", json.dumps(
             {"user_id": user_id, "thread_id": thread_id, "tool_calls": len(tool_trace(turn)),
-             "artifact_id": artifact and artifact["artifact_id"]}, ensure_ascii=False))
+             "artifact_id": artifact and artifact["artifact_id"],
+             "cost_rub": artifact and artifact["usage"]["total_rub"]}, ensure_ascii=False))
 
         return {
             "user_id": user_id,
@@ -194,27 +220,29 @@ def create_app() -> Flask:
             "assistant_message": artifact["answer"] if artifact else "",
             "tool_trace": tool_trace(turn),
             "artifact": artifacts.preview(artifact) if artifact else None,
+            "usage": artifact["usage"] if artifact else None,
+            "limits": spend.limits_status(users, user_id),
         }
 
     @app.post("/api/chat/stream")
     @login_required
     def chat_stream():
         """The same turn as /api/chat, as Server-Sent Events (see streaming.py for the event types)."""
-        payload = request.get_json(silent=True) or {}
-        message = str(payload.get("message", "")).strip()
+        started = start_turn()
+        if isinstance(started[0], dict):
+            return started
+        message, thread_id = started
         user_id = g.user
-        thread_id = thread_id_from(payload)
-        if not message:
-            return {"error": "message is required"}, 400
-        if thread_id is None:
-            return {"error": "thread_id: up to 64 letters, digits, '-' or '_'"}, 400
-        if not owns(thread_id, create=True):
-            return {"error": "thread not found"}, 404
 
         def events():
             yield f"data: {json.dumps({'type': 'start', 'thread_id': thread_id}, ensure_ascii=False)}\n\n"
             for event in stream_turn(agent, store, message=message, user_id=user_id, thread_id=thread_id,
                                      model=LLM_MODEL):
+                if event["type"] == "done":
+                    charge(user_id, thread_id, event.get("usage"))
+                    event["limits"] = spend.limits_status(users, user_id)
+                elif event["type"] == "error":
+                    charge(user_id, thread_id, None)
                 yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
 
         return Response(stream_with_context(events()), mimetype="text/event-stream",

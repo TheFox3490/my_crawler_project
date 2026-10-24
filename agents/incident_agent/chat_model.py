@@ -7,6 +7,9 @@ an agent loop the model never sees what it reasoned on the previous step. Both m
   - gpt-oss keeps it inside a tool loop and drops it after a final answer (harmony format)
 The provider's chat template decides what to drop, so we always send all of it.
 
+Streaming also keeps the provider's billed cost (usage.cost of the last chunk) in
+response_metadata["token_usage"]["cost"], where invoke() already has it.
+
 Reading: `reasoning_content` or `reasoning` of the response goes to AIMessage.additional_kwargs["reasoning_content"]
 (the key ChatDeepSeek and ChatOpenRouter use too), for invoke and for streaming.
 Sending back: `reasoning_echo_field` names the assistant-message field it is sent in. Which one works depends on
@@ -51,6 +54,10 @@ class ReasoningChatOpenAI(ChatOpenAI):
         if generation_chunk and choices and (reasoning := _reasoning_of(choices[0].get("delta") or {})):
             # chunks are merged by concatenating additional_kwargs strings
             generation_chunk.message.additional_kwargs[REASONING_KEY] = reasoning
+        # the billed cost comes once, with the usage of the last chunk; invoke() keeps it in
+        # response_metadata["token_usage"], streaming dropped it (spend.py reads it from there)
+        if generation_chunk and (cost := (chunk.get("usage") or {}).get("cost")) is not None:
+            generation_chunk.message.response_metadata["token_usage"] = {"cost": cost}
         return generation_chunk
 
     def _get_request_payload(self, input_, *, stop: list[str] | None = None, **kwargs: Any) -> dict:

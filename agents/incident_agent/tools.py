@@ -171,9 +171,10 @@ def search_incidents(query: str, company: str | None = None, runtime: ToolRuntim
     if runtime is None:
         raise RuntimeError("search_incidents expected ToolRuntime but did not receive it.")
 
-    def reply(payload: dict[str, Any], **state: Any) -> Command:
-        return Command(update={"messages": [ToolMessage(content=_compact(payload), tool_call_id=runtime.tool_call_id)],
-                               **state})
+    def reply(payload: dict[str, Any], usage: dict | None = None, **state: Any) -> Command:
+        # ToolMessage.artifact is kept in the history but never sent to the model: paid usage for spend.py
+        message = ToolMessage(content=_compact(payload), tool_call_id=runtime.tool_call_id, artifact=usage)
+        return Command(update={"messages": [message], **state})
 
     query = (query or "").strip()
     if not query:
@@ -197,7 +198,7 @@ def search_incidents(query: str, company: str | None = None, runtime: ToolRuntim
                query=query, company=company_name)
     with _qdrant_access():
         candidates = searcher.hybrid.candidates(query_text=query, per_list=searcher.per_list, keyword_filters=filters)
-    hits = searcher.rerank_candidates(query, candidates)
+    hits, rerank_tokens = searcher.rerank_candidates(query, candidates)
 
     results = [_hit_brief(h) for h in hits]
     payload: dict[str, Any] = {"query": query, "company": company_name, "results": results}
@@ -206,7 +207,8 @@ def search_incidents(query: str, company: str | None = None, runtime: ToolRuntim
                            "differently worded queries before concluding that there is no match.")
     _log_event("tool_result", tool_name="search_incidents", tool_call_id=runtime.tool_call_id,
                point_ids=[r["point_id"] for r in results], scores=[r["score"] for r in results])
-    return reply(payload, last_search_query=query, last_shortlist=results)
+    return reply(payload, usage={"paid": [{"model": searcher.model, "tokens": rerank_tokens}]},
+                 last_search_query=query, last_shortlist=results)
 
 
 @tool(args_schema=ReadIncidentInput)

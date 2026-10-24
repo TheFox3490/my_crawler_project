@@ -21,7 +21,7 @@ from typing import Optional, Sequence
 
 from search.hybrid_search import HybridSearch
 from search.qdrant_search_api import KeywordFilterSpec, QdrantSearchAPI, SearchHit
-from search.rerank import rerank
+from search.rerank import rerank_with_usage
 
 DOC_VECTORS = ["full", "summary", "symptoms", "cause", "fix"]
 RERANK_MODEL = "voyageai/rerank-2.5"
@@ -60,14 +60,18 @@ class RerankedSearch:
         """Top `limit` documents by reranker score; SearchHit.score is that score, payload["match"] its label."""
         candidates = self.hybrid.candidates(query_text=query_text, per_list=self.per_list,
                                             keyword_filters=keyword_filters)
-        return self.rerank_candidates(query_text, candidates, limit)
+        return self.rerank_candidates(query_text, candidates, limit)[0]
 
-    def rerank_candidates(self, query_text: str, candidates: list[SearchHit], limit: int = 5) -> list[SearchHit]:
-        """The second half of search(), split out so callers can lock Qdrant access around the first half only."""
+    def rerank_candidates(self, query_text: str, candidates: list[SearchHit],
+                          limit: int = 5) -> tuple[list[SearchHit], int]:
+        """
+        The second half of search(), split out so callers can lock Qdrant access around the first half only.
+        Returns (hits, reranker tokens billed).
+        """
         candidates = candidates[: self.pool]
         if not candidates:
-            return []
-        scores = rerank(self.model, query_text, [rerank_text(h.payload) for h in candidates])
+            return [], 0
+        scores, tokens = rerank_with_usage(self.model, query_text, [rerank_text(h.payload) for h in candidates])
         ranked = sorted(zip(candidates, scores), key=lambda pair: -pair[1])[:limit]
         return [SearchHit(point_id=h.point_id, payload={**h.payload, "match": match_label(s)}, score=s)
-                for h, s in ranked]
+                for h, s in ranked], tokens

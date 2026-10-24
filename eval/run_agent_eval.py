@@ -49,6 +49,7 @@ from langchain_core.messages import BaseMessage  # noqa: E402
 
 import agents.incident_agent.agent as agent_module  # noqa: E402
 from agents.incident_agent.schemas import IncidentAgentContext  # noqa: E402
+from agents.incident_agent import spend  # noqa: E402
 from agents.incident_agent.tools import get_searcher  # noqa: E402
 from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
 from langgraph.store.memory import InMemoryStore  # noqa: E402
@@ -192,6 +193,8 @@ def analyze_run(run: dict, corpus_urls: set[str]) -> dict:
                 if "sections" in payload and payload.get("url"):  # read_incident
                     opened.add(normalize_url(payload["url"]))
 
+    # model calls and reranker calls (the reranker's tokens come in the search results' ToolMessage.artifact)
+    billed = spend.turn_cost(run["messages"])["total_rub"] if run["messages"] else billed
     answer_for_judge = final_text
     cited = {normalize_url(u) for u in URL_RE.findall(answer_for_judge)}
     corpus_norm = {normalize_url(u) for u in corpus_urls}

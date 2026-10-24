@@ -8,6 +8,7 @@ endpoint, so only people added here can spend money on the model:
     python -m agents.incident_agent.auth passwd alice
     python -m agents.incident_agent.auth delete-user alice
     python -m agents.incident_agent.auth list-users
+    python -m agents.incident_agent.auth spend                 # what each user spent per day (spend.py)
 
 Every conversation belongs to the user who started it; the API hides other users' conversations.
 """
@@ -41,6 +42,9 @@ class UserDB:
                                "password_hash TEXT NOT NULL, created_at TEXT NOT NULL)")
             self._conn.execute("CREATE TABLE IF NOT EXISTS thread_owners (thread_id TEXT PRIMARY KEY, "
                                "username TEXT NOT NULL, created_at TEXT NOT NULL)")
+            self._conn.execute("CREATE TABLE IF NOT EXISTS spend (username TEXT NOT NULL, day TEXT NOT NULL, "
+                               "rub REAL NOT NULL DEFAULT 0, questions INTEGER NOT NULL DEFAULT 0, "
+                               "PRIMARY KEY (username, day))")
 
     def _now(self) -> str:
         return datetime.now(timezone.utc).isoformat()
@@ -84,6 +88,29 @@ class UserDB:
             self._conn.execute("INSERT OR IGNORE INTO thread_owners VALUES (?, ?, ?)", (thread_id, username, self._now()))
             row = self._conn.execute("SELECT username FROM thread_owners WHERE thread_id = ?", (thread_id,)).fetchone()
         return row[0] == username
+
+    @staticmethod
+    def _today() -> str:
+        return datetime.now(timezone.utc).date().isoformat()
+
+    def add_spend(self, username: str, rub: float) -> None:
+        """One more question and its cost for today (UTC)."""
+        with self._lock, self._conn:
+            self._conn.execute(
+                "INSERT INTO spend VALUES (?, ?, ?, 1) ON CONFLICT(username, day) "
+                "DO UPDATE SET rub = rub + excluded.rub, questions = questions + 1",
+                (username, self._today(), rub))
+
+    def spent_today(self, username: str) -> tuple[float, int]:
+        with self._lock:
+            row = self._conn.execute("SELECT rub, questions FROM spend WHERE username = ? AND day = ?",
+                                     (username, self._today())).fetchone()
+        return (row[0], row[1]) if row else (0.0, 0)
+
+    def spend_report(self, days: int = 7) -> list[tuple[str, str, float, int]]:
+        with self._lock:
+            return self._conn.execute("SELECT day, username, rub, questions FROM spend ORDER BY day DESC, username "
+                                      "LIMIT ?", (days * 100,)).fetchall()
 
     def threads_of(self, username: str) -> set[str]:
         with self._lock:
@@ -149,13 +176,17 @@ def _cli() -> None:
     from dotenv import load_dotenv
 
     load_dotenv()
-    usage = "usage: python -m agents.incident_agent.auth add-user|passwd|delete-user <name> | list-users"
+    usage = "usage: python -m agents.incident_agent.auth add-user|passwd|delete-user <name> | list-users | spend"
     if len(sys.argv) < 2:
         sys.exit(usage)
     command, db = sys.argv[1], get_user_db()
     if command == "list-users":
         for name, created in db.users():
             print(f"{name}  (since {created[:10]})")
+        return
+    if command == "spend":
+        for day, name, rub, questions in db.spend_report():
+            print(f"{day}  {name:20} {rub:8.2f} RUB  {questions:4} questions")
         return
     if len(sys.argv) != 3:
         sys.exit(usage)

@@ -7,7 +7,7 @@ An artifact keeps what a reader of the answer needs next to it:
   - sources: the incidents the answer cites, with title / company / date taken from the tool results
     (the citation check guarantees that every cited URL came from a tool)
   - seen / read: what the agent found and opened while answering, for "why this answer"
-  - usage: tokens and the billed cost of the turn's model calls
+  - usage: tokens and the cost of the turn: model calls and reranker calls (spend.turn_cost)
 Stored in the LangGraph store under ("incident_agent", "artifacts", user_id), keyed by artifact id.
 """
 from __future__ import annotations
@@ -22,6 +22,7 @@ from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from pipeline.common import canonical_url
 
 from .middleware import CHECK_FLAG, URL_RE
+from .spend import turn_cost
 
 ARTIFACT_NAMESPACE = ("incident_agent", "artifacts")
 
@@ -100,13 +101,12 @@ def build_artifact(messages: list, *, user_id: str, thread_id: str, model: str) 
     cited = dict.fromkeys(canonical_url(u.rstrip(".,;:!?)]}*_")) for u in URL_RE.findall(answer))
     sources = [seen.get(u) or known[u] for u in cited if u in seen or u in known]
 
-    usage = {"input_tokens": 0, "output_tokens": 0, "billed_rub": 0.0}
+    usage = {"input_tokens": 0, "output_tokens": 0, **turn_cost(turn)}
     for m in turn:
         if isinstance(m, AIMessage):
             u = m.usage_metadata or {}
             usage["input_tokens"] += u.get("input_tokens", 0)
             usage["output_tokens"] += u.get("output_tokens", 0)
-            usage["billed_rub"] += float(((m.response_metadata or {}).get("token_usage") or {}).get("cost") or 0.0)
 
     return {
         "artifact_id": f"art_{uuid4().hex[:12]}",
