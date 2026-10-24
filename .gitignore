@@ -29,3 +29,6 @@ data/*.log
 # Re-creatable search artifacts
 eval/results/candidates_*.json
 qdrant_local_data/collection/*_v3/
+
+# agent service database (conversations, artifacts)
+data/agent.sqlite*

@@ -2,14 +2,16 @@ from __future__ import annotations
 
 import logging
 import os
+import sqlite3
 from functools import lru_cache
 from pathlib import Path
+from typing import Any
 
 from dotenv import load_dotenv
 from langchain.agents import create_agent
 from langchain.agents.middleware import ToolCallLimitMiddleware
-from langgraph.checkpoint.memory import InMemorySaver
-from langgraph.store.memory import InMemoryStore
+from langgraph.checkpoint.sqlite import SqliteSaver
+from langgraph.store.sqlite import SqliteStore
 
 from .chat_model import ReasoningChatOpenAI
 from .middleware import check_citations
@@ -30,6 +32,7 @@ LLM_BASE_URL = os.getenv("OPENAI_BASE_URL")
 LLM_API_KEY = os.getenv("OPENAI_API_KEY")
 # assistant-message field the model's reasoning is sent back in; "none" disables it (see chat_model.py)
 LLM_REASONING_ECHO_FIELD = os.getenv("OPENAI_REASONING_ECHO_FIELD", "reasoning_content")
+AGENT_DB_PATH = os.getenv("AGENT_DB_PATH", "data/agent.sqlite")
 
 logger = logging.getLogger("incident_agent.agent")
 
@@ -65,13 +68,28 @@ def configure_logging(
 
 
 @lru_cache(maxsize=1)
-def get_checkpointer() -> InMemorySaver:
-    return InMemorySaver()
+def _db() -> sqlite3.Connection:
+    """One SQLite file for conversation checkpoints and the artifact store (AGENT_DB_PATH)."""
+    path = Path(AGENT_DB_PATH)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    # Flask serves requests from several threads; SqliteSaver and SqliteStore lock around the connection
+    conn = sqlite3.connect(path, check_same_thread=False)
+    conn.execute("PRAGMA journal_mode=WAL")
+    return conn
 
 
 @lru_cache(maxsize=1)
-def get_store() -> InMemoryStore:
-    return InMemoryStore()
+def get_checkpointer() -> SqliteSaver:
+    saver = SqliteSaver(_db())
+    saver.setup()
+    return saver
+
+
+@lru_cache(maxsize=1)
+def get_store() -> SqliteStore:
+    store = SqliteStore(_db())
+    store.setup()
+    return store
 
 
 def build_model(reasoning_echo_field: str | None = None, temperature: float = 0.0):
@@ -86,13 +104,17 @@ def build_model(reasoning_echo_field: str | None = None, temperature: float = 0.
     )
 
 
-def build_agent(*, research_updates: bool = False, reasoning_echo_field: str | None = None, temperature: float = 0.0):
+def build_agent(*, research_updates: bool = False, reasoning_echo_field: str | None = None, temperature: float = 0.0,
+                checkpointer: Any = None, store: Any = None):
     """
     reasoning_echo_field: None = OPENAI_REASONING_ECHO_FIELD, "none" = do not send reasoning back.
     research_updates: the research_update checkpoint tool. Off by default: with the reranked search it no longer
     changed answer quality (decoy set, 2026-10-24) but cost ~40% more tokens; turn it on for visible progress notes.
+    checkpointer / store: default to the SQLite ones (AGENT_DB_PATH); the eval passes in-memory ones.
     """
     model = build_model(reasoning_echo_field, temperature)
+    checkpointer = checkpointer if checkpointer is not None else get_checkpointer()
+    store = store if store is not None else get_store()
 
     agent = create_agent(
         model=model,
@@ -109,8 +131,8 @@ def build_agent(*, research_updates: bool = False, reasoning_echo_field: str | N
         ],
         state_schema=IncidentAgentState,
         context_schema=IncidentAgentContext,
-        checkpointer=get_checkpointer(),
-        store=get_store(),
+        checkpointer=checkpointer,
+        store=store,
     )
 
     logger.info(
@@ -119,7 +141,7 @@ def build_agent(*, research_updates: bool = False, reasoning_echo_field: str | N
         temperature,
         model.reasoning_echo_field,
         research_updates,
-        type(get_checkpointer()).__name__,
-        type(get_store()).__name__,
+        type(checkpointer).__name__,
+        type(store).__name__,
     )
     return agent.with_config({"recursion_limit": RECURSION_LIMIT})

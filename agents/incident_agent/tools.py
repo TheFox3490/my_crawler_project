@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import difflib
 import json
 import logging
@@ -23,8 +24,12 @@ logger = logging.getLogger("incident_agent.tools")
 SUMMARY_FIELDS = ("symptoms", "root_cause", "resolution", "lessons_learned")
 PASSAGE_CHARS = 700
 FIELD_CHARS = 700
-# Qdrant local mode is not thread-safe, and the eval runs agents in threads
-_QDRANT_LOCK = threading.Lock()
+# Qdrant local mode is not thread-safe (Flask and the eval run agents in threads); a server needs no lock
+_LOCAL_MODE_LOCK = threading.Lock()
+
+
+def _qdrant_access():
+    return _LOCAL_MODE_LOCK if get_search_api().qdrant_local_mode else contextlib.nullcontext()
 
 
 def _to_json_safe(value: Any) -> Any:
@@ -51,21 +56,6 @@ def _compact(payload: dict[str, Any]) -> str:
     return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
 
-def get_report_namespace(user_id: str) -> tuple[str, ...]:
-    return ("incident_agent", "reports", user_id)
-
-
-def load_saved_report(store: Any, user_id: str, report_id: str) -> dict[str, Any] | None:
-    """Reports saved by the former save_final_report tool (flask_app still shows them)."""
-    item = store.get(get_report_namespace(user_id), report_id)
-    if item is None:
-        return None
-    value = getattr(item, "value", None)
-    if value is None:
-        return None
-    return _to_json_safe(value)
-
-
 @lru_cache(maxsize=1)
 def get_searcher() -> RerankedSearch:
     return RerankedSearch.from_env()
@@ -88,7 +78,7 @@ def _companies() -> dict[str, str]:
     api = get_search_api()
     names: dict[str, str] = {}
     offset = None
-    with _QDRANT_LOCK:
+    with _qdrant_access():
         while True:
             points, offset = api.qdrant_client.scroll(api.collection_name, limit=256, offset=offset,
                                                       with_payload=["company"], with_vectors=False)
@@ -103,7 +93,7 @@ def _companies() -> dict[str, str]:
 def _doc_chunks(point_id: str) -> tuple[dict, ...]:
     """All passage chunks of a document, in reading order."""
     searcher = get_searcher()
-    with _QDRANT_LOCK:
+    with _qdrant_access():
         points, _ = searcher.api.qdrant_client.scroll(
             searcher.hybrid.chunk_collection, limit=1000, with_payload=True, with_vectors=False,
             scroll_filter=models.Filter(must=[models.FieldCondition(key="doc_point_id",
@@ -205,7 +195,7 @@ def search_incidents(query: str, company: str | None = None, runtime: ToolRuntim
     filters = [searcher.api.keyword_filter("company", [company_name])] if company_name else None
     _log_event("tool_called", tool_name="search_incidents", tool_call_id=runtime.tool_call_id,
                query=query, company=company_name)
-    with _QDRANT_LOCK:
+    with _qdrant_access():
         candidates = searcher.hybrid.candidates(query_text=query, per_list=searcher.per_list, keyword_filters=filters)
     hits = searcher.rerank_candidates(query, candidates)
 
@@ -227,7 +217,7 @@ def read_incident(point_id: str, chunks: list[int] | None = None) -> str:
     """
     api = get_search_api()
     _log_event("tool_called", tool_name="read_incident", point_id=point_id, chunks=chunks)
-    with _QDRANT_LOCK:
+    with _qdrant_access():
         hit = api.get_by_point_id(point_id) if point_id and point_id.strip() else None
     if hit is None:
         return _compact({"error": "document not found", "point_id": point_id})

@@ -21,10 +21,6 @@ def _keep_last(_previous: Any, new: Any) -> Any:
 
 
 class IncidentAgentState(AgentState):
-    # report keys are kept for threads saved before save_final_report was removed (flask_app reads them)
-    current_report_id: NotRequired[Annotated[Optional[str], _keep_last]]
-    recent_report_ids: NotRequired[Annotated[list[str], _keep_last]]
-    last_report_title: NotRequired[Annotated[Optional[str], _keep_last]]
     last_search_query: NotRequired[Annotated[Optional[str], _keep_last]]
     last_shortlist: NotRequired[Annotated[list[dict[str, Any]], _keep_last]]
 

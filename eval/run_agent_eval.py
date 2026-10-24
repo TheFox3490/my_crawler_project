@@ -49,7 +49,9 @@ from langchain_core.messages import BaseMessage  # noqa: E402
 
 import agents.incident_agent.agent as agent_module  # noqa: E402
 from agents.incident_agent.schemas import IncidentAgentContext  # noqa: E402
-from agents.incident_agent.tools import get_searcher, load_saved_report  # noqa: E402
+from agents.incident_agent.tools import get_searcher  # noqa: E402
+from langgraph.checkpoint.memory import InMemorySaver  # noqa: E402
+from langgraph.store.memory import InMemoryStore  # noqa: E402
 from pipeline.common import canonical_url  # noqa: E402
 
 QUESTIONS_FILE = Path("eval/questions.jsonl")
@@ -137,7 +139,6 @@ def run_agent_once(agent: Any, question: str, recursion_limit: int) -> dict:
     started = time.time()
     error = None
     messages: list[BaseMessage] = []
-    report = None
     try:
         result = agent.invoke(
             {"messages": [{"role": "user", "content": question}]},
@@ -145,8 +146,6 @@ def run_agent_once(agent: Any, question: str, recursion_limit: int) -> dict:
             context=IncidentAgentContext(user_id=user_id, thread_id=thread_id),
         )
         messages = result["messages"]
-        if result.get("current_report_id"):
-            report = load_saved_report(agent_module.get_store(), user_id, result["current_report_id"])
     except Exception as e:  # recursion limit, provider errors, malformed tool calls
         error = f"{type(e).__name__}: {str(e)[:300]}"
         try:
@@ -154,7 +153,7 @@ def run_agent_once(agent: Any, question: str, recursion_limit: int) -> dict:
             messages = (snapshot.values or {}).get("messages", [])
         except Exception:
             pass
-    return {"messages": messages, "report": report, "error": error, "latency_s": time.time() - started}
+    return {"messages": messages, "error": error, "latency_s": time.time() - started}
 
 
 def analyze_run(run: dict, corpus_urls: set[str]) -> dict:
@@ -194,12 +193,6 @@ def analyze_run(run: dict, corpus_urls: set[str]) -> dict:
                     opened.add(normalize_url(payload["url"]))
 
     answer_for_judge = final_text
-    if run["report"]:
-        answer_for_judge += "\n\n[Saved report]\n" + json.dumps(
-            {k: run["report"].get(k) for k in ("title", "summary", "likely_patterns", "similar_incidents",
-                                                 "recommended_checks", "possible_mitigations", "caveats", "references")},
-            ensure_ascii=False, indent=1,
-        )
     cited = {normalize_url(u) for u in URL_RE.findall(answer_for_judge)}
     corpus_norm = {normalize_url(u) for u in corpus_urls}
     return {
@@ -408,8 +401,10 @@ def main() -> None:
 
     for model, variant in [(m, v) for m in args.models for v in variants]:
         agent_module.LLM_MODEL = model
+        # in-memory state: eval threads must not end up in the service's SQLite database
         agent = agent_module.build_agent(research_updates=variant["research_updates"],
-                                         reasoning_echo_field=variant["echo"], temperature=variant["temperature"])
+                                         reasoning_echo_field=variant["echo"], temperature=variant["temperature"],
+                                         checkpointer=InMemorySaver(), store=InMemoryStore())
         price_in, price_out = prices[model]
         label = f"{model} [{variant['spec']}]" if variant["spec"] else model
 
