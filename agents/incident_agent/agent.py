@@ -74,21 +74,21 @@ def get_store() -> InMemoryStore:
     return InMemoryStore()
 
 
-def build_model(reasoning_echo_field: str | None = None):
+def build_model(reasoning_echo_field: str | None = None, temperature: float = 0.0):
     field = LLM_REASONING_ECHO_FIELD if reasoning_echo_field is None else reasoning_echo_field
     echo_field = None if field.lower() in ("", "none") else field
     return ReasoningChatOpenAI(
         model=LLM_MODEL,
         base_url=LLM_BASE_URL,
         api_key=LLM_API_KEY,
-        temperature=0.0,
+        temperature=temperature,
         reasoning_echo_field=echo_field,
     )
 
 
-def build_agent(*, research_updates: bool = True, reasoning_echo_field: str | None = None):
+def build_agent(*, research_updates: bool = True, reasoning_echo_field: str | None = None, temperature: float = 0.0):
     """reasoning_echo_field: None = OPENAI_REASONING_ECHO_FIELD, "none" = do not send reasoning back."""
-    model = build_model(reasoning_echo_field)
+    model = build_model(reasoning_echo_field, temperature)
 
     agent = create_agent(
         model=model,
@@ -108,8 +108,9 @@ def build_agent(*, research_updates: bool = True, reasoning_echo_field: str | No
     )
 
     logger.info(
-        "agent_built | model=%s | reasoning_echo=%s | research_updates=%s | checkpointer=%s | store=%s",
+        "agent_built | model=%s | temperature=%s | reasoning_echo=%s | research_updates=%s | checkpointer=%s | store=%s",
         LLM_MODEL,
+        temperature,
         model.reasoning_echo_field,
         research_updates,
         type(get_checkpointer()).__name__,

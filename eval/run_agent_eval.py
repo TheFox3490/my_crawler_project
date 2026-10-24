@@ -304,12 +304,13 @@ def judge(judge_model: Any, q: dict, answer: str, corpus: dict[str, dict]) -> di
 
 
 def parse_variant(spec: str) -> dict:
-    """"echo=reasoning_content,ru=off" -> {"echo": "reasoning_content", "research_updates": False}."""
+    """"echo=reasoning_content,ru=off,temp=1" -> {"echo": "reasoning_content", "research_updates": False, "temperature": 1.0}."""
     fields = dict(part.split("=", 1) for part in spec.split(",") if part)
-    unknown = set(fields) - {"echo", "ru"}
+    unknown = set(fields) - {"echo", "ru", "temp"}
     if unknown:
         raise SystemExit(f"unknown variant keys {unknown} in {spec!r}")
-    return {"echo": fields.get("echo"), "research_updates": fields.get("ru", "on") != "off", "spec": spec}
+    return {"echo": fields.get("echo"), "research_updates": fields.get("ru", "on") != "off",
+            "temperature": float(fields.get("temp", 0.0)), "spec": spec}
 
 
 # --------------------------------------------------------------------------- report
@@ -353,8 +354,9 @@ def main() -> None:
     parser.add_argument("--recursion-limit", type=int, default=40)
     parser.add_argument("--max-spend", type=float, default=150.0, help="abort before starting if the estimate exceeds this (₽)")
     parser.add_argument("--variants", nargs="+", default=[""],
-                        help='agent variants, e.g. "echo=none,ru=on": echo = field reasoning is sent back in '
-                             '(none = off, default OPENAI_REASONING_ECHO_FIELD), ru = research_update tool on/off')
+                        help='agent variants, e.g. "echo=none,ru=on,temp=1": echo = field reasoning is sent back in '
+                             '(none = off, default OPENAI_REASONING_ECHO_FIELD), ru = research_update tool on/off, '
+                             'temp = sampling temperature (default 0)')
     args = parser.parse_args()
     variants = [parse_variant(v) for v in args.variants]
 
@@ -412,7 +414,7 @@ def main() -> None:
     for model, variant in [(m, v) for m in args.models for v in variants]:
         agent_module.LLM_MODEL = model
         agent = agent_module.build_agent(research_updates=variant["research_updates"],
-                                         reasoning_echo_field=variant["echo"])
+                                         reasoning_echo_field=variant["echo"], temperature=variant["temperature"])
         price_in, price_out = prices[model]
         label = f"{model} [{variant['spec']}]" if variant["spec"] else model
 

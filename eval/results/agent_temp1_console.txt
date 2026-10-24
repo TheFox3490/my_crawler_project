@@ -1,0 +1,66 @@
+﻿5 gold docs outside parsed_danluu\danluu_postmortems_qdrant_ready.jsonl left out
+40 questions x 1 models x 1 variants | estimate ~40 ₽ | balance 326 ₽
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g0_04   correct   tools=5      25s 0.28₽ list / 0.32₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g2_14   correct   tools=8      28s 0.31₽ list / 0.39₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g0_01   correct   tools=8      28s 0.32₽ list / 0.40₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g1_02   correct   tools=7      38s 0.51₽ list / 0.55₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g3_03   partial   tools=15     52s 0.89₽ list / 0.87₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g1_01   correct   tools=18     67s 1.05₽ list / 1.02₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g0_11   correct   tools=7      20s 0.33₽ list / 0.39₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g3_04   correct   tools=13     48s 0.81₽ list / 0.77₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g0_05   correct   tools=10     38s 0.53₽ list / 0.63₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g3_07   correct   tools=5      16s 0.19₽ list / 0.26₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g3_12   correct   tools=6      15s 0.25₽ list / 0.26₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g2_08   correct   tools=7      22s 0.48₽ list / 0.39₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g0_10   correct   tools=15     50s 1.02₽ list / 0.87₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g0_08   correct   tools=5      16s 0.30₽ list / 0.26₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g0_09   correct   tools=6      20s 0.30₽ list / 0.34₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g1_11   correct   tools=5      20s 0.30₽ list / 0.28₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g3_11   correct   tools=7      22s 0.36₽ list / 0.38₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g0_15   correct   tools=16     59s 1.20₽ list / 1.02₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g0_14   correct   tools=13     52s 0.68₽ list / 0.82₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] nsap_07 correct   tools=16     53s 0.72₽ list / 0.82₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] n1c_07  correct   tools=17     64s 1.08₽ list / 1.06₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] g3_08   correct   tools=53    245s 6.54₽ list / 4.57₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] nsap_11 correct   tools=18     94s 1.86₽ list / 1.57₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] nsap_03 correct   tools=7      37s 0.38₽ list / 0.47₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] n1c_08  correct   tools=14     55s 0.71₽ list / 0.87₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] nsap_04 correct   tools=9      60s 0.68₽ list / 0.87₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] n05     correct   tools=15     54s 0.78₽ list / 0.86₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] n03     correct   tools=15     50s 0.88₽ list / 0.77₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] p01     correct   tools=12     32s 0.56₽ list / 0.59₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] p03     correct   tools=11     38s 0.58₽ list / 0.70₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] u01     partial   tools=14     44s 0.71₽ list / 0.81₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] u02     correct   tools=12     54s 0.97₽ list / 0.98₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] u03     correct   tools=10     52s 0.71₽ list / 0.67₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] u04     correct   tools=18     67s 1.11₽ list / 1.13₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] u05     correct   tools=16     71s 0.92₽ list / 1.03₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] u06     correct   tools=16     68s 0.97₽ list / 1.08₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] u07     correct   tools=12     69s 0.97₽ list / 1.11₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] u08     correct   tools=13     56s 0.69₽ list / 0.85₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] u09     correct   tools=18     76s 1.45₽ list / 1.24₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]] u10     correct   tools=14     77s 0.79₽ list / 1.04₽ billed 
+
+model                                                      n  score   pos   neg goldSeen goldCited badCite langOK errors tools kTokIn   sec    ₽/q      ₽ billed₽
+deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on,temp=1]  40   0.97  0.96  1.00     0.92      0.92    0.00   1.00      0  12.7    112    51   0.85   34.1    33.3
+
+score: judge verdict (correct=1, partial=0.5); pos/neg: same on questions with/without an answer;
+goldSeen/goldCited: share of questions where a gold doc appeared in search / was cited;
+badCite: share of answers citing a URL not in the corpus or not seen in the run.
+
+Total cost incl. judge: 35.3 ₽ at list prices, 35.0 ₽ billed | balance now 291 ₽ | results: eval\results\agent_20261024T143226Z.jsonl
+.\.venv\Scripts\python.exe : Exception ignored in: <function QdrantClient.__del__ at 0x000002A3A6DD9F80>
+At line:1 char:302
++ ... tch {} } }; .\.venv\Scripts\python.exe -W ignore -m eval.run_agent_ev ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Exception ignor...0002A3A6DD9F80>:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Traceback (most recent call last):
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\qdrant_client\qdrant_client.py", line 16
+9, in __del__
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\qdrant_client\qdrant_client.py", line 17
+8, in close
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\qdrant_client\local\qdrant_local.py", li
+ne 85, in close
+ImportError: sys.meta_path is None, Python is likely shutting down
