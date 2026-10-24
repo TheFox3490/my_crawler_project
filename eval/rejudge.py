@@ -61,7 +61,9 @@ def main() -> None:
     spent = defaultdict(float)
 
     def grade(model_name: str, model, row: dict) -> dict:
-        verdict = judge(model, questions[row["id"]], row["answer"], corpus)
+        # the gold the run was evaluated with (run_agent_eval leaves out gold docs outside its corpus)
+        question = {**questions[row["id"]], "gold_urls": row["gold_urls"]}
+        verdict = judge(model, question, row["answer"], corpus)
         tin, tout = verdict.pop("_usage", (0, 0))
         spent[model_name] += tin * prices[model_name][0] + tout * prices[model_name][1]
         return verdict

@@ -11,7 +11,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.store.memory import InMemoryStore
 
 from .chat_model import ReasoningChatOpenAI
-from .prompts import SYSTEM_PROMPT
+from .prompts import build_system_prompt
 from .schemas import IncidentAgentContext, IncidentAgentState
 
 from .tools import (
@@ -74,8 +74,9 @@ def get_store() -> InMemoryStore:
     return InMemoryStore()
 
 
-def build_model():
-    echo_field = None if LLM_REASONING_ECHO_FIELD.lower() in ("", "none") else LLM_REASONING_ECHO_FIELD
+def build_model(reasoning_echo_field: str | None = None):
+    field = LLM_REASONING_ECHO_FIELD if reasoning_echo_field is None else reasoning_echo_field
+    echo_field = None if field.lower() in ("", "none") else field
     return ReasoningChatOpenAI(
         model=LLM_MODEL,
         base_url=LLM_BASE_URL,
@@ -85,20 +86,21 @@ def build_model():
     )
 
 
-def build_agent():
-    model = build_model()
+def build_agent(*, research_updates: bool = True, reasoning_echo_field: str | None = None):
+    """reasoning_echo_field: None = OPENAI_REASONING_ECHO_FIELD, "none" = do not send reasoning back."""
+    model = build_model(reasoning_echo_field)
 
     agent = create_agent(
         model=model,
         tools=[
-            research_update,
+            *([research_update] if research_updates else []),
             search_incidents,
             search_incidents_hyde,
             get_incident_details,
             get_incident_markdown_chunk,
             save_final_report,
         ],
-        system_prompt=SYSTEM_PROMPT,
+        system_prompt=build_system_prompt(research_updates),
         state_schema=IncidentAgentState,
         context_schema=IncidentAgentContext,
         checkpointer=get_checkpointer(),
@@ -106,9 +108,10 @@ def build_agent():
     )
 
     logger.info(
-        "agent_built | model=%s | reasoning_echo=%s | checkpointer=%s | store=%s",
+        "agent_built | model=%s | reasoning_echo=%s | research_updates=%s | checkpointer=%s | store=%s",
         LLM_MODEL,
         model.reasoning_echo_field,
+        research_updates,
         type(get_checkpointer()).__name__,
         type(get_store()).__name__,
     )

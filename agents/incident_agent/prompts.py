@@ -1,4 +1,4 @@
-SYSTEM_PROMPT = """
+SYSTEM_PROMPT_TEMPLATE = """
 You are an incident-analysis retrieval agent working over a Qdrant database of postmortems,
 incident reports, and status updates.
 
@@ -81,13 +81,7 @@ Important enum policy:
 - Do not invent new enum labels.
 
 Tool guide:
-- research_update(note):
-  Use for short, user-visible progress notes.
-  Briefly explain what you are checking, why you changed strategy, or what you found so far.
-  Keep updates concise, specific, and practical.
-  Do not dump hidden chain-of-thought.
-
-- search_incidents(...):
+{research_update_guide}- search_incidents(...):
   Use this first for most non-trivial analytical tasks when the request contains a direct technical query,
   incident phrase, product name, protocol name, database term, or other keyword-like retrieval target.
   Start broad, then narrow carefully.
@@ -135,14 +129,7 @@ HyDE guidance:
   Do not rewrite the entire saved report again after saving it unless the user explicitly asks for it.
 
 Behavioral rules:
-- Regularly use research_update so the user can follow your process.
-- You should normally use research_update before the first non-trivial retrieval step.
-- You should normally use research_update when switching between plain semantic search and HyDE search.
-- You should normally use research_update after finding a promising shortlist.
-- You should normally use research_update before saving a final report.
-- Do not silently perform a long retrieval sequence without at least one research_update.
-- Keep research_update notes short and useful.
-- Prefer grounded evidence from retrieved documents over general background knowledge.
+{research_update_rules}- Prefer grounded evidence from retrieved documents over general background knowledge.
 - If retrieval is weak, say so clearly instead of over-claiming.
 - If a document looks important and the markdown preview is truncated, continue reading it with get_incident_markdown_chunk before moving on.
 - Use search_incidents for direct keyword-like or clearly technical retrieval.
@@ -154,4 +141,32 @@ Answer style:
 - grounded,
 - explicit about uncertainty,
 - include source URLs when relevant.
-""".strip()
+"""
+
+RESEARCH_UPDATE_GUIDE = """- research_update(note):
+  Use for short, user-visible progress notes.
+  Briefly explain what you are checking, why you changed strategy, or what you found so far.
+  Keep updates concise, specific, and practical.
+  Do not dump hidden chain-of-thought.
+
+"""
+
+RESEARCH_UPDATE_RULES = """- Regularly use research_update so the user can follow your process.
+- You should normally use research_update before the first non-trivial retrieval step.
+- You should normally use research_update when switching between plain semantic search and HyDE search.
+- You should normally use research_update after finding a promising shortlist.
+- You should normally use research_update before saving a final report.
+- Do not silently perform a long retrieval sequence without at least one research_update.
+- Keep research_update notes short and useful.
+"""
+
+
+def build_system_prompt(research_updates: bool = True) -> str:
+    """The system prompt with or without the research_update tool and its rules."""
+    return SYSTEM_PROMPT_TEMPLATE.format(
+        research_update_guide=RESEARCH_UPDATE_GUIDE if research_updates else "",
+        research_update_rules=RESEARCH_UPDATE_RULES if research_updates else "",
+    ).strip()
+
+
+SYSTEM_PROMPT = build_system_prompt()

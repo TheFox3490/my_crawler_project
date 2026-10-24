@@ -1,0 +1,45 @@
+﻿6 gold docs outside parsed_danluu\danluu_postmortems_qdrant_ready.jsonl left out
+9 questions x 1 models x 2 variants | estimate ~18 ₽ | balance 347 ₽
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] g3_03   correct   tools=18     60s 1.24₽ list / 0.98₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] u09     correct   tools=15     63s 0.87₽ list / 1.04₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] g3_03   correct   tools=12     50s 0.66₽ list / 0.78₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] g3_08   correct   tools=15     63s 1.05₽ list / 1.08₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] g3_08   correct   tools=11     36s 0.69₽ list / 0.67₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] u09     correct   tools=18     68s 1.10₽ list / 1.13₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] g3_08   correct   tools=28    199s 4.23₽ list / 3.33₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] g3_03   correct   tools=10     34s 0.54₽ list / 0.56₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] u09     partial   tools=13     74s 1.21₽ list / 1.10₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]] g3_08   correct   tools=3      11s 0.18₽ list / 0.21₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]] u09     correct   tools=9      43s 0.67₽ list / 0.73₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]] g3_03   correct   tools=20     70s 2.28₽ list / 1.44₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]] g3_03   correct   tools=7      24s 0.38₽ list / 0.41₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]] g3_08   correct   tools=21    108s 2.50₽ list / 1.96₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]] u09     correct   tools=7      53s 0.56₽ list / 0.76₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]] g3_08   wrong     tools=10     51s 0.82₽ list / 0.96₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]] g3_03   correct   tools=7      45s 0.64₽ list / 0.70₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]] u09     correct   tools=14     68s 1.08₽ list / 1.08₽ billed 
+
+model                                                      n  score   pos   neg goldSeen goldCited badCite langOK errors tools kTokIn   sec    ₽/q      ₽ billed₽
+deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]   9   0.94  0.94  0.00     1.00      1.00    0.00   1.00      0  15.6    172    72   1.29   11.6    10.7
+deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]   9   0.89  0.89  0.00     0.89      0.89    0.00   1.00      0  10.9    138    53   1.01    9.1     8.3
+
+score: judge verdict (correct=1, partial=0.5); pos/neg: same on questions with/without an answer;
+goldSeen/goldCited: share of questions where a gold doc appeared in search / was cited;
+badCite: share of answers citing a URL not in the corpus or not seen in the run.
+
+Total cost incl. judge: 21.2 ₽ at list prices, 19.6 ₽ billed | balance now 328 ₽ | results: eval\results\agent_20261024T140809Z.jsonl
+.\.venv\Scripts\python.exe : Exception ignored in: <function QdrantClient.__del__ at 0x0000016A36D09EE0>
+At line:1 char:302
++ ... tch {} } }; .\.venv\Scripts\python.exe -W ignore -m eval.run_agent_ev ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Exception ignor...00016A36D09EE0>:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Traceback (most recent call last):
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\qdrant_client\qdrant_client.py", line 16
+9, in __del__
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\qdrant_client\qdrant_client.py", line 17
+8, in close
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\qdrant_client\local\qdrant_local.py", li
+ne 85, in close
+ImportError: sys.meta_path is None, Python is likely shutting down

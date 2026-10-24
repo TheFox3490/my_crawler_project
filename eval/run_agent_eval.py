@@ -14,6 +14,9 @@ Judged by a separate LLM (not one of the compared models):
 Usage:
     python -m eval.run_agent_eval --models deepseek/deepseek-v4.1-flash openai/gpt-oss-120b --limit 2
     python -m eval.run_agent_eval  # all default models on the whole subset
+    # agent variants per model: reasoning sent back in <field> or not ("none"), research_update tool on/off
+    python -m eval.run_agent_eval --models deepseek/deepseek-v4.1-flash \
+        --variants echo=none,ru=on echo=reasoning_content,ru=on echo=reasoning_content,ru=off
 """
 from __future__ import annotations
 
@@ -119,6 +122,12 @@ def get_balance() -> float:
     return float(json.load(urllib.request.urlopen(req, timeout=30))["data"]["credits"])
 
 
+def billed_cost(message: Any) -> float:
+    """What the provider actually charged for one model response (routerai bills well above the /models prices)."""
+    usage = (getattr(message, "response_metadata", None) or {}).get("token_usage") or {}
+    return float(usage.get("cost") or 0.0)
+
+
 def is_russian(text: str) -> bool:
     letters = re.findall(r"[A-Za-zА-Яа-яЁё]", text)
     return bool(letters) and sum(1 for ch in letters if re.match(r"[А-Яа-яЁё]", ch)) / len(letters) > 0.3
@@ -169,6 +178,7 @@ def analyze_run(run: dict, corpus_urls: set[str]) -> dict:
     tool_calls: list[str] = []
     trace: list[dict] = []  # tool name + arguments in call order, for post-mortem of odd runs
     input_tokens = output_tokens = 0
+    billed = 0.0
     final_text = ""
 
     for m in run["messages"]:
@@ -177,6 +187,10 @@ def analyze_run(run: dict, corpus_urls: set[str]) -> dict:
             usage = getattr(m, "usage_metadata", None) or {}
             input_tokens += usage.get("input_tokens", 0)
             output_tokens += usage.get("output_tokens", 0)
+            billed += billed_cost(m)
+            reasoning = (getattr(m, "additional_kwargs", None) or {}).get("reasoning_content") or ""
+            if reasoning:
+                trace.append({"tool": "(reasoning)", "chars": len(reasoning), "text": reasoning[:1500]})
             for tc in getattr(m, "tool_calls", None) or []:
                 tool_calls.append(tc.get("name", "tool"))
                 trace.append({"tool": tc.get("name", "tool"), "args": tc.get("args", {})})
@@ -216,6 +230,7 @@ def analyze_run(run: dict, corpus_urls: set[str]) -> dict:
         "trace": trace,
         "input_tokens": input_tokens,
         "output_tokens": output_tokens,
+        "billed_rub": billed,
     }
 
 
@@ -281,17 +296,27 @@ def judge(judge_model: Any, q: dict, answer: str, corpus: dict[str, dict]) -> di
                 verdict = json.loads(match.group(0))
                 usage = getattr(response, "usage_metadata", None) or {}
                 verdict["_usage"] = (usage.get("input_tokens", 0), usage.get("output_tokens", 0))
+                verdict["_billed"] = billed_cost(response)
                 return verdict
             except json.JSONDecodeError:
                 pass
     return {"verdict": "ungraded", "reason": "judge returned no JSON", "_usage": (0, 0)}
 
 
+def parse_variant(spec: str) -> dict:
+    """"echo=reasoning_content,ru=off" -> {"echo": "reasoning_content", "research_updates": False}."""
+    fields = dict(part.split("=", 1) for part in spec.split(",") if part)
+    unknown = set(fields) - {"echo", "ru"}
+    if unknown:
+        raise SystemExit(f"unknown variant keys {unknown} in {spec!r}")
+    return {"echo": fields.get("echo"), "research_updates": fields.get("ru", "on") != "off", "spec": spec}
+
+
 # --------------------------------------------------------------------------- report
 def summarize(rows: list[dict]) -> None:
     score = {"correct": 1.0, "partial": 0.5, "wrong": 0.0}
-    print(f"\n{'model':<32}{'n':>4}{'score':>7}{'pos':>6}{'neg':>6}{'goldSeen':>9}{'goldCited':>10}"
-          f"{'badCite':>8}{'langOK':>7}{'errors':>7}{'tools':>6}{'sec':>6}{'₽/q':>7}{'₽':>7}")
+    print(f"\n{'model':<56}{'n':>4}{'score':>7}{'pos':>6}{'neg':>6}{'goldSeen':>9}{'goldCited':>10}"
+          f"{'badCite':>8}{'langOK':>7}{'errors':>7}{'tools':>6}{'kTokIn':>7}{'sec':>6}{'₽/q':>7}{'₽':>7}{'billed₽':>8}")
     by_model: dict[str, list[dict]] = defaultdict(list)
     for r in rows:
         by_model[r["model"]].append(r)
@@ -300,16 +325,18 @@ def summarize(rows: list[dict]) -> None:
         neg = [r for r in rs if not r["gold_urls"]]
         s = lambda xs: statistics.fmean([score.get(x["judge"].get("verdict"), 0.0) for x in xs]) if xs else 0.0
         print(
-            f"{model:<32}{len(rs):>4}{s(rs):>7.2f}{s(pos):>6.2f}{s(neg):>6.2f}"
+            f"{model:<56}{len(rs):>4}{s(rs):>7.2f}{s(pos):>6.2f}{s(neg):>6.2f}"
             f"{statistics.fmean([r['gold_seen'] for r in pos]) if pos else 0:>9.2f}"
             f"{statistics.fmean([r['gold_cited'] for r in pos]) if pos else 0:>10.2f}"
             f"{statistics.fmean([bool(r['cited_not_in_corpus'] or r['cited_not_seen']) for r in rs]):>8.2f}"
             f"{statistics.fmean([r['lang_ok'] for r in rs]):>7.2f}"
             f"{sum(bool(r['error']) for r in rs):>7}"
             f"{statistics.fmean([len(r['tool_calls']) for r in rs]):>6.1f}"
+            f"{statistics.fmean([r['input_tokens'] for r in rs]) / 1000:>7.0f}"
             f"{statistics.fmean([r['latency_s'] for r in rs]):>6.0f}"
             f"{statistics.fmean([r['cost_rub'] for r in rs]):>7.2f}"
             f"{sum(r['cost_rub'] for r in rs):>7.1f}"
+            f"{sum(r.get('billed_rub', 0.0) for r in rs):>8.1f}"
         )
     print("\nscore: judge verdict (correct=1, partial=0.5); pos/neg: same on questions with/without an answer;"
           "\ngoldSeen/goldCited: share of questions where a gold doc appeared in search / was cited;"
@@ -320,33 +347,54 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--models", nargs="+", default=DEFAULT_MODELS)
     parser.add_argument("--limit", type=int, default=None, help="only the first N questions of the subset (smoke test)")
+    parser.add_argument("--ids", nargs="+", default=None, help="only these question ids")
+    parser.add_argument("--repeats", type=int, default=1, help="run every question this many times")
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--recursion-limit", type=int, default=40)
     parser.add_argument("--max-spend", type=float, default=150.0, help="abort before starting if the estimate exceeds this (₽)")
+    parser.add_argument("--variants", nargs="+", default=[""],
+                        help='agent variants, e.g. "echo=none,ru=on": echo = field reasoning is sent back in '
+                             '(none = off, default OPENAI_REASONING_ECHO_FIELD), ru = research_update tool on/off')
     args = parser.parse_args()
+    variants = [parse_variant(v) for v in args.variants]
 
     agent_module.configure_logging(level=logging.WARNING, log_filename="agent_eval.log")
     questions = {q["id"]: q for q in (json.loads(l) for l in QUESTIONS_FILE.read_text(encoding="utf-8").splitlines() if l.strip())}
     if not SUBSET_FILE.exists():
         SUBSET_FILE.write_text(json.dumps(build_subset(list(questions.values())), indent=1), encoding="utf-8")
     subset = [questions[i] for i in json.loads(SUBSET_FILE.read_text(encoding="utf-8"))]
+    if args.ids:
+        subset = [questions[i] for i in args.ids]
     if args.limit:
         subset = subset[: args.limit]
+    subset = subset * args.repeats
 
     corpus = {}
     for line in CORPUS_FILE.read_text(encoding="utf-8").splitlines():
         if line.strip():
             d = json.loads(line)
             corpus[d["url"]] = d
+    # gold labels were refreshed for corpus v2; the agent still searches CORPUS_FILE, so gold docs outside it
+    # cannot be found and are left out (every affected question keeps at least one gold doc)
+    dropped = 0
+    for i, q in enumerate(subset):
+        kept = [u for u in q["gold_urls"] if u in corpus]
+        if q["gold_urls"] and not kept:
+            raise SystemExit(f"{q['id']}: none of its gold docs is in {CORPUS_FILE}")
+        dropped += len(q["gold_urls"]) - len(kept)
+        subset[i] = {**q, "gold_urls": kept}
+    if dropped:
+        print(f"{dropped} gold docs outside {CORPUS_FILE} left out")
 
     prices = fetch_prices()
     for model in args.models + [JUDGE_MODEL]:
         if model not in prices:
             raise SystemExit(f"Model not available at provider: {model}")
     # rough estimate: 150k input + 3k output tokens per agent run
-    estimate = sum(len(subset) * (150_000 * prices[m][0] + 3_000 * prices[m][1]) for m in args.models)
+    estimate = len(variants) * sum(len(subset) * (150_000 * prices[m][0] + 3_000 * prices[m][1]) for m in args.models)
     balance = get_balance()
-    print(f"{len(subset)} questions x {len(args.models)} models | estimate ~{estimate:.0f} ₽ | balance {balance:.0f} ₽")
+    print(f"{len(subset)} questions x {len(args.models)} models x {len(variants)} variants | estimate ~{estimate:.0f} ₽ "
+          f"| balance {balance:.0f} ₽")
     if estimate > args.max_spend or estimate > balance:
         raise SystemExit("Estimate exceeds --max-spend or balance; aborting.")
 
@@ -361,24 +409,28 @@ def main() -> None:
     rows: list[dict] = []
     write_lock = threading.Lock()
 
-    for model in args.models:
+    for model, variant in [(m, v) for m in args.models for v in variants]:
         agent_module.LLM_MODEL = model
-        agent = agent_module.build_agent()
+        agent = agent_module.build_agent(research_updates=variant["research_updates"],
+                                         reasoning_echo_field=variant["echo"])
         price_in, price_out = prices[model]
+        label = f"{model} [{variant['spec']}]" if variant["spec"] else model
 
-        def job(q: dict) -> dict:
+        def job(q: dict, model: str = model, label: str = label, agent: Any = agent) -> dict:
             run = run_agent_once(agent, q["question"], args.recursion_limit)
             a = analyze_run(run, set(corpus))
             gold = {normalize_url(u) for u in q["gold_urls"]}
             verdict = judge(judge_model, q, a["answer_for_judge"], corpus)
             judge_in, judge_out = verdict.pop("_usage", (0, 0))
+            judge_billed = verdict.pop("_billed", 0.0)
             row = {
-                "model": model, "id": q["id"], "source": q["source"], "type": q["type"], "lang": q["lang"],
+                "model": label, "llm": model, "id": q["id"], "source": q["source"], "type": q["type"], "lang": q["lang"],
                 "question": q["question"], "gold_urls": q["gold_urls"],
                 "error": run["error"], "latency_s": round(run["latency_s"], 1),
                 "tool_calls": a["tool_calls"], "trace": a["trace"], "input_tokens": a["input_tokens"], "output_tokens": a["output_tokens"],
                 "cost_rub": a["input_tokens"] * price_in + a["output_tokens"] * price_out,
                 "judge_cost_rub": judge_in * prices[JUDGE_MODEL][0] + judge_out * prices[JUDGE_MODEL][1],
+                "billed_rub": a["billed_rub"], "judge_billed_rub": judge_billed,
                 "gold_seen": bool(gold & set(a["seen"]) | gold & set(a["opened"])) if gold else None,
                 "gold_cited": bool(gold & set(a["cited"])) if gold else None,
                 "cited": a["cited"], "cited_not_in_corpus": a["cited_not_in_corpus"], "cited_not_seen": a["cited_not_seen"],
@@ -388,8 +440,8 @@ def main() -> None:
             with write_lock:
                 with out_path.open("a", encoding="utf-8") as f:
                     f.write(json.dumps(row, ensure_ascii=False) + "\n")
-            print(f"[{model}] {q['id']:<7} {verdict.get('verdict', '?'):<9} tools={len(a['tool_calls']):<3} "
-                  f"{row['latency_s']:>5.0f}s {row['cost_rub']:.2f}₽ {('ERR ' + run['error'][:60]) if run['error'] else ''}")
+            print(f"[{label}] {q['id']:<7} {verdict.get('verdict', '?'):<9} tools={len(a['tool_calls']):<3} "
+                  f"{row['latency_s']:>5.0f}s {row['cost_rub']:.2f}₽ list / {row['billed_rub']:.2f}₽ billed {('ERR ' + run['error'][:60]) if run['error'] else ''}")
             return row
 
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
@@ -397,7 +449,9 @@ def main() -> None:
 
     summarize(rows)
     total = sum(r["cost_rub"] + r["judge_cost_rub"] for r in rows)
-    print(f"\nTotal cost incl. judge: {total:.1f} ₽ | balance now {get_balance():.0f} ₽ | results: {out_path}")
+    billed = sum(r["billed_rub"] + r["judge_billed_rub"] for r in rows)
+    print(f"\nTotal cost incl. judge: {total:.1f} ₽ at list prices, {billed:.1f} ₽ billed "
+          f"| balance now {get_balance():.0f} ₽ | results: {out_path}")
 
 
 if __name__ == "__main__":
