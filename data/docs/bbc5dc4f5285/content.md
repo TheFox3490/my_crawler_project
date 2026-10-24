@@ -34,7 +34,7 @@ While this scenario with Channel File 291 is now incapable of recurring, it info
 
 Based on the findings in the RCA, here are some of the actions CrowdStrike has taken and will take moving forward:
 
-**Update Content Configuration System test procedures.**This work has been completed. This includes upgraded tests for Template Type development, with automated tests for all existing Template Types. Template Types are part of the sensor and contain predefined fields for threat detection engineers to leverage in Rapid Response Content.**Add additional deployment layers and acceptance checks for the Content Configuration System.**This work has been completed with an updated deployment ring process, ensuring Template Instances pass successive deployment rings before rollout into production.**Provide customers additional control over the deployment of Rapid Response Content updates.**New capabilities have been implemented and deployed to our cloud that allow customers to control how Rapid Response Content is deployed, with additional functionality planned for the future.**Prevent the creation of problematic Channel 291 files**. Validation for the number of input fields has been implemented to prevent this issue from happening.**Implement additional checks in the Content Validator.**Additional checks are planned for release into production by August 19, 2024.**Enhance bounds checking in the Content Interpreter for Rapid Response Content in Channel File 291.**Bounds checking was added on July 25, 2024, with general availability expected August 9, 2024. These fixes are being backported to all Windows sensor versions 7.11 and above through a sensor software hotfix release.**Engage two independent third-party software security vendors to conduct further review of the Falcon sensor code and end-to-end quality control and release processes**. This work has begun and will be ongoing as part of our focus on security and resilience by design.
+**Update Content Configuration System test procedures.** This work has been completed. This includes upgraded tests for Template Type development, with automated tests for all existing Template Types. Template Types are part of the sensor and contain predefined fields for threat detection engineers to leverage in Rapid Response Content.**Add additional deployment layers and acceptance checks for the Content Configuration System.** This work has been completed with an updated deployment ring process, ensuring Template Instances pass successive deployment rings before rollout into production.**Provide customers additional control over the deployment of Rapid Response Content updates.** New capabilities have been implemented and deployed to our cloud that allow customers to control how Rapid Response Content is deployed, with additional functionality planned for the future.**Prevent the creation of problematic Channel 291 files**. Validation for the number of input fields has been implemented to prevent this issue from happening.**Implement additional checks in the Content Validator.** Additional checks are planned for release into production by August 19, 2024.**Enhance bounds checking in the Content Interpreter for Rapid Response Content in Channel File 291.** Bounds checking was added on July 25, 2024, with general availability expected August 9, 2024. These fixes are being backported to all Windows sensor versions 7.11 and above through a sensor software hotfix release.**Engage two independent third-party software security vendors to conduct further review of the Falcon sensor code and end-to-end quality control and release processes**. This work has begun and will be ongoing as part of our focus on security and resilience by design.
 
 For additional details and defined terms, please refer to the RCA.
 
@@ -263,14 +263,14 @@ Tech Alerts keep you updated on important events requiring timely action. To be 
 - Technical Details on the outage can be found here: Read the blog Published 2024-07-20 0100 UTC
 - We assure our customers that
 *CrowdStrike is operating normally and this issue does not affect our Falcon platform systems*. If your systems are operating normally, there is no impact to their protection if the Falcon Sensor is installed. Falcon Complete and OverWatch services are not disrupted by this incident. - CrowdStrike has identified the trigger for this issue as a Windows sensor related content deployment and we have reverted those changes. The content is a channel file located in the %WINDIR%\System32\drivers\CrowdStrike directory.
-**Channel file “C-00000291*.sys” with timestamp of 2024-07-19 0527 UTC or later is the reverted (good) version.****Channel file “C-00000291*.sys” with timestamp of 2024-07-19 0409 UTC is the problematic version.**- Note: It is normal for multiple “C-00000291*.sys files to be present in the CrowdStrike directory – as long as
-**one**of the files in the folder has a timestamp of 05:27 UTC or later, that will be the active content.
+**Channel file “C-00000291 *.sys” with timestamp of 2024-07-19 0527 UTC or later is the reverted (good) version.****Channel file “C-00000291*.sys” with timestamp of 2024-07-19 0409 UTC is the problematic version.**- Note: It is normal for multiple “C-00000291 *.sys files to be present in the CrowdStrike directory – as long as
+**one** of the files in the folder has a timestamp of 05:27 UTC or later, that will be the active content.
 
-- Note: It is normal for multiple “C-00000291*.sys files to be present in the CrowdStrike directory – as long as
+- Note: It is normal for multiple “C-00000291 *.sys files to be present in the CrowdStrike directory – as long as
 
 - Symptoms include hosts experiencing a bugcheck\blue screen error related to the Falcon Sensor.
 - Windows hosts which have
-*not*been impacted do not require any action as the problematic channel file has been reverted.
+*not* been impacted do not require any action as the problematic channel file has been reverted.
 
 ## File Classification Status
 
@@ -398,7 +398,7 @@ Option 1:
 - Create a snapshot or backup of the disk volume before proceeding further as a precaution against unintended changes
 - Attach/mount the volume to to a new virtual server
 - Navigate to the %WINDIR%\System32\drivers\CrowdStrike directory
-- Locate the files matching “C-00000291*.sys”, and delete them
+- Locate the files matching “C-00000291 *.sys”, and delete them
 - Detach the volume from the new virtual server
 - Reattach the fixed volume to the impacted virtual server
 

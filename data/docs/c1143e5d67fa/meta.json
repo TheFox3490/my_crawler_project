@@ -12,15 +12,15 @@
  ],
  "secondary": true,
  "final_url": "https://web.archive.org/web/20190706160710id_/https://www.henricodolfing.com/2019/06/project-failure-case-study-knight-capital.html",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20190706160710",
  "fetched_at": "2026-10-21T17:49:30.920324+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 21590,
-  "title": "<data:blog.pageName/> - <data:blog.title/>"
+  "text_chars": 21888,
+  "title": "Case Study: The $440 million software error at Knight Capital"
  },
  "attempts": [
   {

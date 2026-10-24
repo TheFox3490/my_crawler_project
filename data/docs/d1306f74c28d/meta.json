@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://resend.com/blog/incident-report-for-february-21-2024",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:46:34.598534+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 3796,
-  "title": "Incident report for February 21st, 2024 · Resend"
+  "text_chars": 3842,
+  "title": "Incident report for February 21st, 2024"
  },
  "attempts": [
   {

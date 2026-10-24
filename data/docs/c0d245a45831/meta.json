@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20250207075402id_/https://razorpay.com/blog/day-of-rds-multi-az-failover/",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20250207075402",
  "fetched_at": "2026-10-21T17:49:13.030756+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 9558,
+  "text_chars": 9623,
   "title": "The Day of the RDS Multi-AZ Failover - Razorpay Tech"
  },
  "attempts": [

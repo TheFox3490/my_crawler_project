@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://indyweek.com/news/archives/human-error-caused-owasa-fluoride-overdose-owasa-sorry/",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:11.798624+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 7184,
-  "title": "Human Error Caused OWASA Fluoride Overdose, OWASA Very Sorry About That - INDY Week"
+  "text_chars": 7079,
+  "title": "Human Error Caused OWASA Fluoride Overdose, OWASA Very Sorry About That"
  },
  "attempts": [
   {

@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20201202234555id_/https://medium.com/xandr-tech/2013-09-17-outage-postmortem-586b19ae4307",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20201202234555",
  "fetched_at": "2026-10-21T17:49:37.552801+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 8563,
-  "title": "2013–09–17 Outage Postmortem. On September 17, 2013 starting at 17:54… | by Xandr Engineering | Xandr-Tech | Medium"
+  "text_chars": 8594,
+  "title": "2013–09–17 Outage Postmortem"
  },
  "attempts": [
   {

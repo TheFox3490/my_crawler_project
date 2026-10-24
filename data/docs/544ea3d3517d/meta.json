@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://status.mailgun.com/incidents/p9nxxql8g9rh",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:28.352190+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 4303,
-  "title": "mailgun Status - Website Intermittent Timeouts"
+  "text_chars": 3832,
+  "title": "Website Intermittent Timeouts"
  },
  "attempts": [
   {

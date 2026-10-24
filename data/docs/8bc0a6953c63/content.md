@@ -18,7 +18,7 @@ He began to copy one of our tables, which contained partial user information, in
 
 ## What was the extent of the damage?
 
-Our database logs confirmed that user data was partially copied, but no user test history was compromised. Therefore all user data remains wholly intact. Most crucially, ** credit card details were not compromised**, as we only store the last 4 digits of the credit card number, and all payment processing takes place through our payment processing partner. All user passwords are salted, and hashed with the powerful bcrypt algorithm, which creates an irreversible hash which cannot be cracked. However, as an added precaution, we suggest that users change their BrowserStack account passwords.
+Our database logs confirmed that user data was partially copied, but no user test history was compromised. Therefore all user data remains wholly intact. Most crucially, ** credit card details were not compromised **, as we only store the last 4 digits of the credit card number, and all payment processing takes place through our payment processing partner. All user passwords are salted, and hashed with the powerful bcrypt algorithm, which creates an irreversible hash which cannot be cracked. However, as an added precaution, we suggest that users change their BrowserStack account passwords.
 
 We were able to verify the actions of the hacker using AWS CloudTrail, which confirmed that no other services were compromised, no other machines were booted, and our AMIs and other data stores were not copied.
 
@@ -73,7 +73,7 @@ This incident catalyzed a complete transformation of our security infrastructure
 | Monitoring | Basic CloudTrail alerting | Advanced SIEM, automated anomaly detection, real-time threat intelligence |
 | Incident Record | One incident (this one — Nov 2014) | Zero critical security breaches in 10+ years since |
 
-###  Trusted by more than 50,000 customers globally
+### Trusted by more than 50,000 customers globally
 ## Frequently Asked Questions
 
 ### Was BrowserStack hacked?

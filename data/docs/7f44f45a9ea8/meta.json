@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://azure.microsoft.com/en-us/blog/update-on-azure-storage-service-interruption/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:08.781304+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 7241,
+  "text_chars": 8044,
   "title": "Update on Azure Storage Service Interruption | Microsoft Azure Blog"
  },
  "attempts": [

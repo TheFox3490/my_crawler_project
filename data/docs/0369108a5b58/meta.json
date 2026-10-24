@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://www.reddit.com/r/announcements/comments/4y0m56/why_reddit_was_down_on_aug_11/",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:21.022113+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 9762,
-  "title": "Why Reddit was down on Aug 11 : announcements"
+  "text_chars": 9474,
+  "title": "Why Reddit was down on Aug 11"
  },
  "attempts": [
   {

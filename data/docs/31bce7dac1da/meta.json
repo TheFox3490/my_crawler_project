@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://github.blog/news-insights/company-news/january-28th-incident-report/",
- "status": 200,
+ "final_url": "https://github.com/blog/2106-january-28th-incident-report",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:26.476724+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 9161,
-  "title": "January 28th Incident Report - The GitHub Blog"
+  "text_chars": 9220,
+  "title": "January 28th Incident Report"
  },
  "attempts": [
   {

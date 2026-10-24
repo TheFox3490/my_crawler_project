@@ -2,7 +2,7 @@
 
 **Flight 501**, which took place on June 4, 1996, was the first, and unsuccessful, test flight of the European Ariane 5 expendable launch system. Due to a malfunction in the control software the rocket veered off its flight path 37 seconds after launch and it was destroyed by its automated destruct system when high aerodynamic forces caused the core of the vehicle to disintegrate. It is one of the most infamous computer bugs in history.
 
-The breakup caused the loss of the payload: four Cluster mission spacecraft, resulting in a loss of more than US$370 million[1].
+The breakup caused the loss of the payload: four Cluster mission spacecraft, resulting in a loss of more than US$370 million.
 
 ## Summary
 
@@ -10,8 +10,7 @@ The Ariane 5 software reused the specifications from the Ariane 4, but the Arian
 
 Because of the different flight path, a data conversion from a 64-bit floating point to 16-bit signed integer value caused a hardware exception (more specifically, an arithmetic overflow, as the floating point number had a value too large to be represented by a 16-bit signed integer). Efficiency considerations had led to the disabling of the software handler (in Ada code) for this error trap, although other conversions of comparable variables in the code remained protected. This led to a cascade of problems, culminating in destruction of the entire flight.
 
-Although the report identifies a software bug as the direct cause,
-other investigators see the causes as system design failures and management issues.[2][3]
+Although the report identifies a software bug as the direct cause, other investigators see the causes as system design failures and management issues.
 
 - h) On the basis of those calculations the main computer commanded the booster nozzles, and somewhat later the main engine nozzle also, to make a large correction for an attitude deviation that had not occurred.
 - i) A rapid change of attitude occurred which caused the launcher to disintegrate at 39 seconds after H0 due to aerodynamic forces.
@@ -29,26 +28,26 @@ other investigators see the causes as system design failures and management issu
 
 Flight 501's high profile disaster brought the high risks associated with complex computing systems to the attention of the general public, politicians, and executives, resulting in increased support for research on ensuring the reliability of safety-critical systems. The subsequent automated analysis of the Ariane code was the first example of large-scale static code analysis by abstract interpretation.
 
-The failure also harmed the excellent success record of the European Space Agency's rocket family, set by the high success rate of the Ariane 4 model. Only recently have Ariane 5 launches become as reliable as those of the predecessor model. [ dubious – discuss]
+The failure also harmed the excellent success record of the European Space Agency's rocket family, set by the high success rate of the Ariane 4 model. Only recently have Ariane 5 launches become as reliable as those of the predecessor model.
 
 ## See also
 
 ## References
 
-- ↑ Dowson, M. (1997). "The Ariane 5 Software Failure".
+- Dowson, M. (1997). "The Ariane 5 Software Failure".
 *Software Engineering Notes*(2): 84.`{{cite journal}}`
 
 : Unknown parameter`|Volume=`
 
 ignored (`|volume=`
 
-suggested) (help) - ↑
+suggested) (help) -
 Nuseibeh, Bashar (1997). "Ariane 5: Who Dunnit?" (PDF).
 *IEEE Software*.**14**(3): 15–16.`{{cite journal}}`
 
 : Unknown parameter`|month=`
 
-ignored (help) - ↑ Le Lann, G. (1997). "An Analysis of the Ariane 5 Flight 501 Failure - A System Engineering Perspective".
+ignored (help) - Le Lann, G. (1997). "An Analysis of the Ariane 5 Flight 501 Failure - A System Engineering Perspective".
 *10th IEEE Intl. ECBS Conference*. pp. 339–346.`{{cite conference}}`
 
 : Unknown parameter`|booktitle=`

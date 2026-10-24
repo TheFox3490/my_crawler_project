@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://www.traviscistatus.com/incidents/z2b3lz2kwcfp",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:11.123327+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 9078,
-  "title": "Travis CI Status - Major outage on travis-ci.com"
+  "text_chars": 9128,
+  "title": "Major outage on travis-ci.com"
  },
  "attempts": [
   {

@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20260917035827id_/https://blog.cloudflare.com/cloudflare-outage-on-july-17-2020/",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20260917035827",
  "fetched_at": "2026-10-21T17:48:57.261839+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 6058,
-  "title": "Cloudflare outage on July 17, 2020 | Cloudflare Blog"
+  "text_chars": 6124,
+  "title": "Cloudflare outage on July 17, 2020"
  },
  "attempts": [
   {

@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://status.openai.com/incidents/ds7h4z02flf5",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:46:34.991999+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 1065,
+  "text_chars": 878,
   "title": "ChatGPT Outage - OpenAI Status"
  },
  "attempts": [

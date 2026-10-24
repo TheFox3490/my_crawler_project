@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://openai.com/blog/march-20-chatgpt-outage",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:15.165359+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 6022,
+  "text_chars": 6056,
   "title": "March 20 ChatGPT outage: Here’s what happened"
  },
  "attempts": [

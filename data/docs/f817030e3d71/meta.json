@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://stackstatus.net/post/96025967369/outage-post-mortem-august-25th-2014",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:20.222417+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 3094,
-  "title": "Stack Exchange Network Status — Outage Post-Mortem: August 25th, 2014"
+  "text_chars": 3107,
+  "title": "Stack Exchange Network Status"
  },
  "attempts": [
   {

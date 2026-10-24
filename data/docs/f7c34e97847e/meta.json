@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.heroku.com/blog/april-2022-incident-review/",
- "status": 200,
+ "final_url": "https://blog.heroku.com/april-2022-incident-review",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:09.873634+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 8302,
-  "title": "April 2022 Incident Review | Heroku"
+  "text_chars": 8341,
+  "title": "April 2022 Incident Review"
  },
  "attempts": [
   {

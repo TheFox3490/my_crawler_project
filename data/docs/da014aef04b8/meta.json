@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://blog.cloudflare.com/deep-dive-into-cloudflares-sept-12-dashboard-and-api-outage/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:44.960971+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 6959,
-  "title": "A deep dive into Cloudflare’s September 12, 2025 dashboard and API outage | Cloudflare Blog"
+  "text_chars": 6986,
+  "title": "A deep dive into Cloudflare’s September 12, 2025 dashboard and API outage"
  },
  "attempts": [
   {

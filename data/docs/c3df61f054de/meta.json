@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20210421222929id_/https://status.bintray.com/incidents/w4dfr0rpznkt",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20210421222929",
  "fetched_at": "2026-10-21T17:49:42.562487+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 12311,
-  "title": "Bintray Status - Malicious packages reported in JCenter"
+  "text_chars": 12709,
+  "title": "Malicious packages reported in JCenter"
  },
  "attempts": [
   {

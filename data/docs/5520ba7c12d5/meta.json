@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://discordstatus.com/incidents/dj3l6lw926kl",
- "status": 200,
+ "final_url": "https://status.discordapp.com/incidents/dj3l6lw926kl",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:57.779255+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 9854,
-  "title": "Discord Status - Connectivity Issues"
+  "text_chars": 8395,
+  "title": "Connectivity Issues"
  },
  "attempts": [
   {

@@ -1,22 +1,21 @@
 {
  "model": "deepseek/deepseek-v4.1-flash",
  "is_incident_document": true,
- "relevance_reason": "The document is GitHub's own detailed write-up of three concrete availability incidents (May 9, 10, 11) with stated root causes, impacts and mitigations.",
+ "relevance_reason": "The document is GitHub's detailed post-incident write-up of three concrete, causally-explained availability outages in May 2023.",
  "document_kind": "postmortem",
  "company": "GitHub",
- "incident_date": null,
- "title": "GitHub May 9–11 availability incidents: Git database failures and GitHub App auth-token cluster degradation",
- "short_description": "Three unrelated GitHub availability incidents in May. On May 9 a connection-saturation config change to the internal Git data service triggered a cluster failover whose rollback failed, causing an hour-plus outage plus extended pull-request/push data inconsistency. On May 10 an inefficient GitHub App permissions API invoked by a retry-on-timeout caller produced a 7x write-latency spike and up to 76% auth-token issuance failure. On May 11 a Git database cluster crash auto-failed-over but read replicas were not reattached.",
- "symptoms": "May 9: 8 of 10 status-portal services hit a major (red) outage; majority of downtime just over an hour; many services could not read newly-written Git data causing widespread failures; extended post-incident recovery of some pull request and push data. May 10: 7x increase in write latency for GitHub App permissions (yellow); auth-token request failure rate 8–15% for most of the incident, peaking at 76%; GitHub Actions workflows and GitHub Codespaces unable to access data and failing to launch. May 11: database cluster serving Git data crashed; average 15% of Git data requests failed or slow with peak 26% at the start; pull request push updates needed extra recovery work.",
- "root_cause": "May 9: a configuration change to the internal service serving Git data (intended to prevent connection saturation, previously rolled out successfully elsewhere in the Git backend) was followed by a cluster failover; the revert/rollback failed due to an internal infrastructure error. May 10: an inefficiently implemented API for managing GitHub App permissions that, under specific circumstances, produces very large writes and a timeout failure; it was invoked by a new caller that retried on timeouts. Contributing factor: observability optimized for high-volume patterns, not low-volume high-cost ones, making the specific circumstances hard to identify. May 11: a Git database cluster crash triggered an automated failover; the primary failover succeeded but read replicas were not attached, and the primary cannot handle full read/write load. Cause of the crash itself was still under investigation.",
- "resolution": "May 9: gradual failover completed, restoring write operations and ending broad impact; additional time needed to make Git data, website-visible contents and pull requests consistent. May 10: reduced load from internal and external paths to protect critical paths like GitHub Actions, identified root cause and improved the data access pattern; all suspended sources were re-enabled before statusing green. May 11: read replicas reattached, recovering core scenarios; extra work to recover pull request push updates until full resolution. All systems returned to normal operation.",
- "lessons_learned": "Updating the backing data model to avoid the large-write pattern, and as a temporary measure updating the API to check for the shift in installation state and fail the request if it would trigger large writes. Improving observability of high-cost, low-volume query patterns and the ability to diagnose/mitigate this class of issue quickly. Reviewing internal processes so changes are always deployed safely. Addressing the Git database crash that has caused more than one incident. Fixing database failover issues so failovers always recover fully without intervention. Analyzing the breadth of cross-service impact to reduce future impact.",
+ "incident_date": "2023-05-09",
+ "title": "GitHub May 2023 availability incidents (Git database config/failover and GitHub App token issuance)",
+ "short_description": "Three unrelated May 2023 outages degraded GitHub services: a connection-saturation config rollout to the Git database triggered a failover whose rollback failed (May 9), an inefficient GitHub App permissions API with a retry-on-timeout caller spiked auth-token cluster write latency (May 10), and a Git database crash auto-failed-over but left read replicas unattached (May 11).",
+ "symptoms": "On May 9, 8 of 10 status-portal services had a major (status red) outage; many services could not read newly-written Git data, and recovery of some pull request and push data was extended. On May 10, the GitHub App auth-token cluster saw a 7x increase in write latency for GitHub App permissions, with token request failure rate of 8-15% for most of the incident peaking at 76%. On May 11, a Git database crash caused an average of 15% of Git data requests to fail or be slow, peaking at 26% at the start, with additional work needed to recover pull request push updates. Impact cascaded to GitHub Actions workflows, GitHub Codespaces, and private GitHub Pages access.",
+ "root_cause": "May 9: a configuration change to the internal Git-data service intended to prevent connection saturation triggered a cluster failover; the attempt to roll back the change failed due to an internal infrastructure error. May 10: an inefficient implementation of an API for managing GitHub App permissions produced very large writes and a timeout failure under specific circumstances, invoked by a new caller that retried on timeouts. May 11: a database cluster serving Git data crashed, triggering an automated failover of the primary, but read replicas were not attached, and the primary alone cannot handle full read/write load. A contributing factor on May 10 was observability optimized for high-volume rather than low-volume high-cost patterns.",
+ "resolution": "May 9: reverted the config change, then completed a gradual failover that restored database write operations; additional time was required to make Git data, website-visible contents, and pull requests consistent for pushes received during the outage. May 10: reduced load from both internal and external paths, improved the data access pattern, then re-enabled all suspended sources before statusing green, with a temporary API check to fail requests that would trigger large writes. May 11: reattached the read replicas, after which core scenarios recovered, with extra work to recover pull request push updates.",
+ "lessons_learned": "Improve internal processes so changes deploy safely; analyze breadth of cross-service impact to reduce future failures; improve observability of high-cost, low-volume query patterns and the ability to diagnose and mitigate that class of issue quickly; address the Git database crash causing more than one incident; and fix database failover issues so failovers always recover fully without intervention.",
  "incident_categories": [
   "Database",
   "Configuration",
   "Deployment",
   "Performance/Latency",
-  "Application",
   "Capacity",
   "Data Integrity/Corruption"
  ],
@@ -24,31 +23,33 @@
   "Unknown"
  ],
  "tech_stack": [
-  "Git database cluster",
+  "GitHub",
+  "Git database",
   "read replicas",
   "GitHub App permissions API",
-  "GITHUB_TOKEN",
   "GitHub Actions",
+  "GITHUB_TOKEN",
   "GitHub Codespaces",
   "GitHub Pages",
-  "GitHub status portal"
+  "status portal"
  ],
  "key_terms": [
-  "connection saturation config change",
-  "Git backend failover",
-  "rollback failed internal infrastructure error",
-  "GitHub App permissions API",
-  "large writes timeout failure",
-  "retry-on-timeout caller",
-  "7x write latency increase",
-  "76% token issuance failure",
+  "connection saturation",
+  "config rollout",
+  "failover",
+  "rollback internal infrastructure error",
   "read replicas not attached",
-  "database cluster crash",
-  "automated failover",
-  "pull request push data inconsistency"
+  "GitHub App permissions API",
+  "write latency 7x",
+  "token issuance failure 76%",
+  "timeout retry",
+  "large writes",
+  "status red",
+  "Git data consistency"
  ],
  "usage": {
-  "input_tokens": 2709,
-  "output_tokens": 1906
+  "input_tokens": 2822,
+  "output_tokens": 1914,
+  "billed_cost_rub": 0.1810118764311
  }
 }

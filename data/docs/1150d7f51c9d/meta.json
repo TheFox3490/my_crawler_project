@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://status.cloud.google.com/incidents/1xkAB1KmLrh5g3v9ZEZ7",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:56.103957+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 8386,
-  "title": "Incident details | Google Cloud Service Health"
+  "text_chars": 8370,
+  "title": "Service Health"
  },
  "attempts": [
   {

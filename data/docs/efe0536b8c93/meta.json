@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://digital.ai/catalyst-blog/subversion-sha1-collision-problem-statement-prevention-and-remediation-options",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:28.186777+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 12274,
-  "title": "Subversion SHA1 Collision Problem Statement — Prevention and Remediation Options | Digital.ai"
+  "text_chars": 12336,
+  "title": "Subversion SHA1 Collision Problem Statement — Prevention and Remediation Options"
  },
  "attempts": [
   {

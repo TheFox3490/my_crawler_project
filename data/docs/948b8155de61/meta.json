@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://www.elastic.co/blog/elastic-cloud-incident-report-feburary-4-2019",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:58.669914+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 13925,
-  "title": "Elastic Cloud Incident Report: February 4, 2019 | Elastic Blog"
+  "text_chars": 14062,
+  "title": "Elastic Cloud Incident Report: February 4, 2019"
  },
  "attempts": [
   {

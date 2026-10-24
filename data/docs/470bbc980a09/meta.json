@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.honeycomb.io/blog/incident-review-shepherd-cache-delays",
- "status": 200,
+ "final_url": "https://www.honeycomb.io/blog/incident-review-shepherd-cache-delays/",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:15.258245+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 9574,
-  "title": "Incident Review: Shepherd Cache Delays | Honeycomb"
+  "text_chars": 9666,
+  "title": "Incident Review: Shepherd Cache Delays"
  },
  "attempts": [
   {

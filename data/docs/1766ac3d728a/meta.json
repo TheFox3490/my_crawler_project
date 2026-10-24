@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://discuss.circleci.com/t/incident-report-november-8-2021-jobs-stuck-in-a-not-running-state/41890",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:44.073539+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 3677,
-  "title": "Incident Report: November 8, 2021 - Jobs stuck in a &quot;not running&quot; state - Announcements - CircleCI Discuss"
+  "text_chars": 3710,
+  "title": "Incident Report: November 8, 2021 - Jobs stuck in a \"not running\" state"
  },
  "attempts": [
   {

@@ -275,7 +275,7 @@ We will provide an update by Thursday, 2025-06-12 14:00 PDT with current details
 
 Our engineers have identified the root cause and have applied appropriate mitigations.
 
-While our engineers have confirmed that the underlying dependency is recovered in all locations except us-central1, * we are aware that customers are still experiencing varying degrees of impact on individual google cloud products*. All the respective engineering teams are actively engaged and working on service recovery.
+While our engineers have confirmed that the underlying dependency is recovered in all locations except us-central1, * we are aware that customers are still experiencing varying degrees of impact on individual google cloud products *. All the respective engineering teams are actively engaged and working on service recovery.
 
 We do not have an ETA for full service recovery.
 

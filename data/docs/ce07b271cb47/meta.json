@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.twilio.com/en-us/blog/company/communications/billing-incident-post-mortem-breakdown-analysis-and-root-cause-html",
- "status": 200,
+ "final_url": "https://www.twilio.com/blog/2013/07/billing-incident-post-mortem-breakdown-analysis-and-root-cause.html",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:46:21.590076+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 7816,
-  "title": "Billing Incident Post-Mortem: Breakdown, Analysis and Root Cause | Twilio"
+  "text_chars": 7970,
+  "title": "Billing Incident Post-Mortem: Breakdown, Analysis and Root Cause"
  },
  "attempts": [
   {

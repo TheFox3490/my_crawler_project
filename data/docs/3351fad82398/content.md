@@ -83,14 +83,14 @@ The major contributing factors in this outage were
 `bash`
 
 is run explicitly with a login shell. This change appears to have effects on how bash handles exit codes, in a manner that we have fully investigated yet. This change was not detected by our staging environment tests and revealed insufficient diversity in how our tests reflect the variety of builds ou users are running. - It currently can take us multiple hours to fully cycle out instances because of the safe guards we have in place to do this
-*recycling*in a fashion that does not interrupt longer running (up to 2 hours for travis-ci.com users) jobs. - The recent move to pulling our
+*recycling* in a fashion that does not interrupt longer running (up to 2 hours for travis-ci.com users) jobs. - The recent move to pulling our
 `worker`
 
 Docker images from the Docker Hub, instead of quay, in support of using local registry caching. - Missing coverage in terms of alerting for the errors which were being logged when the image pulls failed.
 
 - As part of the incident resolution, we created additional alerting, so that we know we'll be notified about similar errors in the future.
 - We are discussing both incremental and radical ways to change our instance replacement process and tooling, so that we can more quickly deploy
-**and**rollback future worker versions. - We are looking at how we can better improve the diversity of our tests in staging, to help better catch these kinds of regressions before they impact user builds.
+**and** rollback future worker versions. - We are looking at how we can better improve the diversity of our tests in staging, to help better catch these kinds of regressions before they impact user builds.
 - Bigger picture, we discussing the potential for moving to a more agent/pull based process for running each job, which would let us more easily replace the worker version without requiring us to restart user builds.
 
 We couldn't be more sorry about this incident and the impact that the build outages and delays had on you, our users and customers. We always use problems like these as an opportunity for us to improve, and this will be no exception.

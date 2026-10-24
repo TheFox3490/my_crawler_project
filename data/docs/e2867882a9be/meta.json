@@ -12,15 +12,15 @@
  ],
  "secondary": true,
  "final_url": "https://signalvnoise.com/posts/3728-basecamp-was-under-network-attack-this-morning",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:43.167830+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 9704,
-  "title": "Basecamp was under network attack this morning – Signal v. Noise"
+  "text_chars": 5804,
+  "title": "Basecamp was under network attack this morning"
  },
  "attempts": [
   {

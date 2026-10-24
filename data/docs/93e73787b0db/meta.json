@@ -11,15 +11,15 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.epa.gov/npdes-permits/merrimack-station-final-npdes-permit-no-nh0001465",
- "status": 200,
+ "final_url": "https://www3.epa.gov/region1/npdes/merrimackstation/pdfs/ar/AR-1165.pdf",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:38.505054+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 27991,
+  "text_chars": 28171,
   "title": "Merrimack Station Final NPDES Permit No. NH0001465 | US EPA"
  },
  "attempts": [

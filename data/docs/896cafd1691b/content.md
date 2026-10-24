@@ -108,7 +108,7 @@ We saw two interesting things:
 - A significant proportion of incident ID sequences appeared to have suffered the same fate as the ones which had been reported.
 `log_cnt`
 
-appeared to be*exactly*the offset we were seeing. Highly suspicious.
+appeared to be *exactly* the offset we were seeing. Highly suspicious.
 
 Whilst No data had gone missing, or been misattributed, it was confusing for customers, and we needed to get to the bottom of it. As is so often the case, Stack Overflow provided us with some great signposting which led us to this interesting bit of Postgres source code:
 
@@ -182,7 +182,7 @@ The two main issues are I've seen are:
 
 - Relying on "security through" obscurity, but because people can guess the IDs (they just go up by one each time!) you potentially end up leaking that an object exists.
 - Indirectly leaking company metrics and growth numbers. If you're a payments API and someone just creates a payment for £1 each day for three days, with IDs
-**1000**,**1499**,**2001**etc, they'll quickly have a good idea how much volume you're doing. TIL that's generally called the German Tank Problem.
+**1000**,**1499**,**2001** etc, they'll quickly have a good idea how much volume you're doing. TIL that's generally called the German Tank Problem.
 
 Our *internal IDs* (i.e., our primary keys) are just references and hold no meaning other than being a reference to the row/entity, so they're not falling foul of the issue above.
 

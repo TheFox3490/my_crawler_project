@@ -1,3 +1,5 @@
+## Course of events
+
 In July 2017, a user impersonating Jake Wharton asked to include a package in JCenter.
 
 The package was valid from a technical perspective (including sources and a license, etc), but also contained malicious code.
@@ -10,11 +12,17 @@ Apparently these abuse report messages did not reach our monitoring system, due 
 
 In December 2018, Marton published a blog post raising the issue to the public attention.
 
+## Remediation
+
 We tackled the issue on two levels:
+
+#### From a technical perspective:
 
 Once we saw the blog, we immediately banned the fake user from Bintray and removed the malicious packages created by them, including any links to these packages in JCenter (please see the list of the deleted files below).
 
 We improved the observability of the reporting system by adding monitoring alerts and more logs. As Bintray relies on community feedback (like what Marton tried to do back in February), we can’t allow this input to be lost again.
+
+#### From a process and organizational perspective:
 
 We have refreshed the inclusion request process with the Support team. This process includes steps to deal with impersonation attempts, which were not followed.
 

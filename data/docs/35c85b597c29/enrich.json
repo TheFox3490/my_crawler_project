@@ -1,57 +1,67 @@
 {
  "model": "deepseek/deepseek-v4.1-flash",
  "is_incident_document": true,
- "relevance_reason": "The document is a first-hand technical retrospective by MIT Instrumentation Lab engineer Don Eyles describing the concrete Apollo 11 Lunar Module computer failures (program alarms and restarts) during the 1969 powered descent and their root cause.",
- "document_kind": "external_analysis",
+ "relevance_reason": "This is a detailed first-hand retrospective analysis of the Apollo 11 LM Guidance Computer 1202/1201 program alarms and software restarts caused by a rendezvous radar interface flaw that stole about 13% of CPU duty cycle, matching the curated incident.",
+ "document_kind": "postmortem",
  "company": "NASA",
  "incident_date": "1969-07-20",
- "title": "Apollo 11 Lunar Module guidance computer 1202/1201 program alarms and restarts during lunar landing",
- "short_description": "During the Apollo 11 powered descent on July 20, 1969, the Lunar Module Guidance Computer (LGC) running LUMINARY 99 was driven into overload, producing five program alarms (three 1202 \"no core sets\", one 1201 \"no VAC areas\") and software restarts. An uncorrected 800-Hz phasing problem in the rendezvous radar interface stole roughly 13% of the computer's duty cycle. The landing ultimately succeeded because the alarms were judged \"go\" and restart protection preserved the flight.",
- "symptoms": "PROG alarm light on the DSKY, display switching back to Verb 06 Noun 63, alarm codes 1202 (Executive alarm, \"no core sets\") and 1201 (\"no VAC areas\"), and onboard computer software restarts; approximately 13% of the computer's duty cycle consumed by the rendezvous radar interface. Alarms recurred at MET 102:36:55 and again around MET 102:42:17–102:42:57 while the lander was between 7400 and 770 feet. Armstrong's attention was diverted from evaluating the landing site, and heart rate rose from 120 to 150.",
- "root_cause": "The rendezvous radar (RR) was switched on during powered descent per crew procedures (in SLEW or AUTO mode to keep the antenna from moving, and to be warmed up for a possible abort). An interface control document (ICD) between the PGNS and the Grumman-provided ATCA specified the two systems' 28-volt 800-Hz voltages be \"frequency locked\" but did not specify the required phasing. This 800-Hz phasing mismatch, detected during LM-3 launch-site testing but never corrected, caused the shaft and trunnion resolvers to be excited out of phase with the CDU reference. Apollo 11 evidently hit a phase angle near 90 or 270 degrees, so the CDUs incremented/decremented LGC counters erroneously and generated spurious interrupts (TLOSS) that stole about 13% of computer time, exhausting the limited core sets and VAC areas and triggering the Executive to call BAILOUT with alarm codes 1202 and 1201. Contributing factor: faulty documentation and the fixed two-second guidance period of the software.",
- "resolution": "Mission Control in Houston declared each alarm a \"go\" (guidance officer Steve Bales, supported by Jack Garman of NASA and Russ Larson of MIT), and controller Charlie Duke passed the go to the crew; the Executive's restart protection resumed processing at the last registered waypoint so the landing continued. NASA approved the DELTAH and Aldrin keyed Verb 57 to fold in landing radar data, then Verb 16 Noun 68 to monitor it. Armstrong switched to ATT HOLD then P66 (rate-of-descent) and landed manually in the Sea of Tranquility at MET 102:45:40. The underlying radar counter-interrupt problem was later fixed (TLOSS-related SERVICER changes in time for Apollo 13 and later refinements).",
- "lessons_learned": "Restart protection—writing software so the computer could be restarted without interrupting a running maneuver—proved decisive and worked seamlessly. The fixed two-second guidance period was a real constraint that motivated the \"variable SERVICER\" concept (never flown). Lessons include the importance of complete interface control documentation (the 800-Hz phasing was unspecified and an uncorrected known issue), correct attribution of software problems (the LM-1 delta-V monitor shutdown was caused by faulty documentation, not a \"computer error\"), and the value of the priority-driven preemptive Executive/Waitlist design that remains state of the art.",
+ "title": "Apollo 11 Lunar Module Guidance Computer 1202/1201 Program Alarms and Restarts During Lunar Landing",
+ "short_description": "During the Apollo 11 powered descent on 1969-07-20, an uncorrected rendezvous radar interface flaw let the radar steal about 13% of the Lunar Module Guidance Computer's duty cycle, producing five Executive program alarms (1202 \"no core sets\" and 1201 \"no VAC areas\") and software restarts; a separate throttle-control instability also caused wild descent-engine thrust fluctuations. The landing succeeded after Mission Control called \"go\" for each alarm and Armstrong took manual control to land in the Sea of Tranquility.",
+ "symptoms": "Repeated program alarms: 1202 (no core sets) and 1201 (no VAC areas); PROG light and DSKY reverting to Verb 06 Noun 63; five computer alarms/software restarts; LGC overloaded; about 13% duty cycle lost; landing radar DELTAH integration and landing-site evaluation interrupted; Armstrong's heart rate rose from 120 to 150; descent-engine thrust fluctuated wildly in the separate throttle problem; throttle down occurred on time at MET 102:39:31; landing occurred at MET 102:45:40.",
+ "root_cause": "The rendezvous radar interface ICD between PGNS and Grumman's ATCA required the 28-volt 800-Hz voltages to be \"frequency locked\" but did not say \"phase synchronized\"; as built, the rendezvous radar electronic control/display units (ECDUs) stole LGC memory cycles (about 13% duty cycle), exhausting Executive core sets and VAC areas. BAILOUT then issued alarm codes 1202 or 1201 and restarted jobs. The RR was powered during descent only to be warmed up for a possible abort; the author attributes the problem to faulty documentation, not a checklist error. A separate Apollo 11 problem was a marginally stable throttle-control algorithm reacting to erroneous data.",
+ "resolution": "Mission Control's prior review had deemed 1202 a \"go\" unless it occurred too often or the trajectory deviated; Steve Bales, supported by Jack Garman and Russ Larson, approved \"go\" for each alarm, Aldrin cleared them with Verb 5 Noun 9, and Armstrong took manual control and landed safely at MET 102:45:40. Later, LUMINARY PCR 848 (July 23, 1969) was raised to prevent RR ECDUs from stealing LGC memory cycles.",
+ "lessons_learned": "The author stresses that the Apollo 11 alarms and the LM-1 premature engine shutdown were caused by faulty documentation/parameters rather than \"computer errors\" or \"checklist errors.\" Interface control documents must specify phase synchronization, not merely frequency locking, for shared electrical interfaces. The priority-driven preemptive Executive and restart protection allowed the software to tolerate resource exhaustion and restarts; later missions used erasable memory programs for malfunction workarounds, and the software control board made conservative no-major-change decisions for Apollo 17.",
  "incident_categories": [
-  "Application",
+  "Performance/Latency",
   "Capacity",
   "Hardware",
+  "Application",
+  "Configuration",
   "Human Error/Operational",
-  "Configuration"
+  "Third-party dependency"
  ],
  "infrastructure": [
-  "Bare-metal"
+  "Unknown"
  ],
  "tech_stack": [
   "Apollo Guidance Computer (AGC)",
   "Lunar Module Guidance Computer (LGC)",
   "LUMINARY 99",
-  "Executive and Waitlist (operating system)",
-  "Interpretive language",
-  "Basic (Yul) assembler",
-  "Rendezvous radar",
-  "Coupling Data Units (CDUs)",
-  "Attitude and Translation Control Assembly (ATCA)",
+  "SUNBURST",
+  "SUNDANCE",
+  "COLOSSUS",
+  "Display and Keyboard Unit (DSKY)",
   "Inertial Measurement Unit (IMU)",
-  "DSKY",
+  "rendezvous radar (RR)",
+  "attitude and translation control assembly (ATCA)",
   "Abort Guidance System (AGS)",
-  "PGNCS"
+  "Yul/Basic assembler",
+  "Interpretive language",
+  "Executive",
+  "Waitlist",
+  "BAILOUT",
+  "SERVICER",
+  "BURNBABY",
+  "Descent Propulsion System (DPS)",
+  "Reaction Control System (RCS)"
  ],
  "key_terms": [
   "1202 program alarm",
   "1201 program alarm",
-  "Executive alarm no core sets",
-  "Executive alarm no VAC areas",
-  "BAILOUT",
-  "TLOSS",
-  "800-Hz phasing / frequency lock",
-  "rendezvous radar",
+  "Executive alarm",
   "core sets",
   "VAC areas",
   "restart protection",
-  "coupling data units (CDUs)"
+  "rendezvous radar (RR)",
+  "phase synchronization",
+  "frequency locked",
+  "ATCA",
+  "LUMINARY 99",
+  "13% duty cycle"
  ],
  "usage": {
-  "input_tokens": 9682,
-  "output_tokens": 2664
+  "input_tokens": 9794,
+  "output_tokens": 12739,
+  "billed_cost_rub": 1.0494819138375
  }
 }

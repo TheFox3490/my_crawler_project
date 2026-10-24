@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://status.launchdarkly.com/incidents/yltrp45vtxm2",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:26.613209+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 1140,
-  "title": "LaunchDarkly Status - Rule attribute selector causing flag targeting web interface to crash"
+  "text_chars": 1146,
+  "title": "Rule attribute selector causing flag targeting web interface to crash"
  },
  "attempts": [
   {

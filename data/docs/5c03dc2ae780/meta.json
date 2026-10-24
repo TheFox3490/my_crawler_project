@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://incident.io/blog/clouds-caches-and-connection-conundrums",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:18.929325+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 13140,
+  "text_chars": 13313,
   "title": "Clouds, caches and connection conundrums | Blog | incident.io"
  },
  "attempts": [

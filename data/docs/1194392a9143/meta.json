@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20211201033341id_/https://codeascraft.com/2012/01/23/solr-bittorrent-index-replication/",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20211201033341",
  "fetched_at": "2026-10-21T18:02:05.180164+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 21851,
-  "title": "Turbocharging Solr Index Replication with BitTorrent - Code as Craft"
+  "text_chars": 11509,
+  "title": "Turbocharging Solr Index Replication with BitTorrent"
  },
  "attempts": [
   {

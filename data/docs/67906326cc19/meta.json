@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://brew.sh/2018/08/05/security-incident-disclosure/",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:11.393545+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 2551,
-  "title": "Security Incident Disclosure — Homebrew"
+  "text_chars": 2570,
+  "title": "Homebrew"
  },
  "attempts": [
   {

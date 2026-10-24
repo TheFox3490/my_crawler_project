@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://stackstatus.net/post/147710624694/outage-postmortem-july-20-2016",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:30.123178+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 3066,
-  "title": "Stack Exchange Network Status — Outage Postmortem - July 20, 2016"
+  "text_chars": 3098,
+  "title": "Stack Exchange Network Status"
  },
  "attempts": [
   {

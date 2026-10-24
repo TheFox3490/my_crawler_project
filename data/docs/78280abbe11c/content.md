@@ -10,7 +10,7 @@
 | Mission duration | 286 days Mission failure |
 | Spacecraft properties | |
 | Manufacturer | Lockheed Martin |
-| Launch mass | 638 kg (1,407 lb)[1] |
+| Launch mass | 638 kg (1,407 lb) |
 | Power | 500 watts |
 | Start of mission | |
 | Launch date | December 11, 1998, 18:45:51 UTC |
@@ -28,19 +28,15 @@ Mars Surveyor 98 mission logo
 
 The * Mars Climate Orbiter* (formerly the
 
-**Mars Surveyor '98 Orbiter**) was a robotic space probe launched by NASA on December 11, 1998, to study the Martian climate, Martian atmosphere, and surface changes and to act as the communications relay in the Mars Surveyor '98 program for Mars Polar Lander. However, on September 23, 1999, communication with the spacecraft was permanently lost as it went into orbital insertion. The spacecraft encountered Mars on a trajectory that brought it too close to the planet, and it was destroyed in the atmosphere.
-
-[2]An investigation attributed the failure to a measurement mismatch between two measurement systems: SI units (metric) by NASA and US customary units by spacecraft builder Lockheed Martin.
-
-[3]
+**Mars Surveyor '98 Orbiter**) was a robotic space probe launched by NASA on December 11, 1998, to study the Martian climate, Martian atmosphere, and surface changes and to act as the communications relay in the Mars Surveyor '98 program for Mars Polar Lander. However, on September 23, 1999, communication with the spacecraft was permanently lost as it went into orbital insertion. The spacecraft encountered Mars on a trajectory that brought it too close to the planet, and it was destroyed in the atmosphere. An investigation attributed the failure to a measurement mismatch between two measurement systems: SI units (metric) by NASA and US customary units by spacecraft builder Lockheed Martin.
 
 ## Mission background
 
-[edit]### History
+### History
 
-[edit]After the loss of *Mars Observer* and the onset of the rising costs associated with the future International Space Station, NASA began seeking less expensive, smaller probes for scientific interplanetary missions. In 1994, the Panel on Small Spacecraft Technology was established to set guidelines for future miniature spacecraft. The panel determined that the new line of miniature spacecraft should be under 1,000 kg (2,200 lb) with highly focused instrumentation.[4] In 1995, a new Mars Surveyor program began as a set of missions designed with limited objectives, low costs, and frequent launches. The first mission in the new program was Mars Global Surveyor, launched in 1996 to map Mars and provide geologic data using instruments intended for *Mars Observer*.[5] Following Mars Global Surveyor, *Mars Climate Orbiter* carried two instruments, one originally intended for Mars Observer, to study the climate and weather of Mars.
+After the loss of *Mars Observer* and the onset of the rising costs associated with the future International Space Station, NASA began seeking less expensive, smaller probes for scientific interplanetary missions. In 1994, the Panel on Small Spacecraft Technology was established to set guidelines for future miniature spacecraft. The panel determined that the new line of miniature spacecraft should be under 1,000 kg (2,200 lb) with highly focused instrumentation. In 1995, a new Mars Surveyor program began as a set of missions designed with limited objectives, low costs, and frequent launches. The first mission in the new program was Mars Global Surveyor, launched in 1996 to map Mars and provide geologic data using instruments intended for *Mars Observer*. Following Mars Global Surveyor, *Mars Climate Orbiter* carried two instruments, one originally intended for Mars Observer, to study the climate and weather of Mars.
 
-The primary science objectives of the mission included:[6]
+The primary science objectives of the mission included:
 
 - Determine the distribution of water on Mars
 - Monitor the daily weather and atmospheric conditions
@@ -51,21 +47,21 @@ The primary science objectives of the mission included:[6]
 
 ### Spacecraft design
 
-[edit]The *Mars Climate Orbiter* bus measured 2.1 m (6 ft 11 in) tall, 1.6 m (5 ft 3 in) wide and 2.0 m (6 ft 7 in) deep. The internal structure was largely constructed with graphite composite/aluminum honeycomb supports, a design found in many commercial airplanes. With the exception of the scientific instruments, battery and main engine, the spacecraft included dual redundancy on the most important systems.[6][7] The spacecraft weighed 638 kg (1,407 lb).[1]
+The *Mars Climate Orbiter* bus measured 2.1 m (6 ft 11 in) tall, 1.6 m (5 ft 3 in) wide and 2.0 m (6 ft 7 in) deep. The internal structure was largely constructed with graphite composite/aluminum honeycomb supports, a design found in many commercial airplanes. With the exception of the scientific instruments, battery and main engine, the spacecraft included dual redundancy on the most important systems. The spacecraft weighed 638 kg (1,407 lb).
 
-The spacecraft was three-axis stabilized and included eight hydrazine monopropellant thrusters: four 22 N (4.9 lbf) thrusters to perform trajectory corrections and four 0.9 N (3.2 ozf) thrusters to control attitude. Orientation of the spacecraft was determined by a star tracker, two Sun sensors and two inertial measurement units. Orientation was controlled by firing the thrusters or using three reaction wheels. To perform the Mars orbital insertion maneuver, the spacecraft also included a LEROS 1B main engine rocket,[8] providing 640 N (140 lbf) of thrust by burning hydrazine fuel with nitrogen tetroxide (NTO) oxidizer.[6][7]
+The spacecraft was three-axis stabilized and included eight hydrazine monopropellant thrusters: four 22 N (4.9 lbf) thrusters to perform trajectory corrections and four 0.9 N (3.2 ozf) thrusters to control attitude. Orientation of the spacecraft was determined by a star tracker, two Sun sensors and two inertial measurement units. Orientation was controlled by firing the thrusters or using three reaction wheels. To perform the Mars orbital insertion maneuver, the spacecraft also included a LEROS 1B main engine rocket, providing 640 N (140 lbf) of thrust by burning hydrazine fuel with nitrogen tetroxide (NTO) oxidizer.
 
-The spacecraft included a 1.3 m (4 ft 3 in) high-gain antenna to transceive data with the Deep Space Network over the x band. The radio transponder designed for the *Cassini–Huygens* mission was used as a cost-saving measure. It also included a two-way UHF radio frequency system to relay communications with Mars Polar Lander upon an expected landing on December 3, 1999.[6][7][9]
+The spacecraft included a 1.3 m (4 ft 3 in) high-gain antenna to transceive data with the Deep Space Network over the x band. The radio transponder designed for the *Cassini–Huygens* mission was used as a cost-saving measure. It also included a two-way UHF radio frequency system to relay communications with Mars Polar Lander upon an expected landing on December 3, 1999.
 
-The space probe was powered with a three-panel solar array, providing an average of 500 W at Mars. Deployed, the solar array measured 5.5 m (18 ft 1 in) in length. Power was stored in 12-cell, 16-amp-hour nickel-hydrogen batteries. The batteries were intended to be recharged when the solar array received sunlight and power the spacecraft as it passed into the shadow of Mars. When entering into orbit around Mars, the solar array was to be utilized in the aerobraking maneuver, to slow the spacecraft until a circular orbit was achieved. The design was largely adapted from guidelines from the Small Spacecraft Technology Initiative outlined in the book, *Technology for Small Spacecraft*.[6][7][4]
+The space probe was powered with a three-panel solar array, providing an average of 500 W at Mars. Deployed, the solar array measured 5.5 m (18 ft 1 in) in length. Power was stored in 12-cell, 16-amp-hour nickel-hydrogen batteries. The batteries were intended to be recharged when the solar array received sunlight and power the spacecraft as it passed into the shadow of Mars. When entering into orbit around Mars, the solar array was to be utilized in the aerobraking maneuver, to slow the spacecraft until a circular orbit was achieved. The design was largely adapted from guidelines from the Small Spacecraft Technology Initiative outlined in the book, *Technology for Small Spacecraft*.
 
-In an effort to simplify previous implementations of computers on spacecraft, *Mars Climate Orbiter* featured a single computer using an IBM RAD6000 processor implementing the POWER1 ISA, capable of 5, 10 or 20 MHz operation. Data storage was to be maintained on 128 MB of random-access memory (RAM) and 18 MB of flash memory. The flash memory was intended to be used for highly important data, including triplicate copies of the flight system software.[6]
+In an effort to simplify previous implementations of computers on spacecraft, *Mars Climate Orbiter* featured a single computer using an IBM RAD6000 processor implementing the POWER1 ISA, capable of 5, 10 or 20 MHz operation. Data storage was to be maintained on 128 MB of random-access memory (RAM) and 18 MB of flash memory. The flash memory was intended to be used for highly important data, including triplicate copies of the flight system software.
 
 ## Scientific instruments
 
-[edit]### Pressure Modulated Infrared Radiometer (PMIRR)
+### Pressure Modulated Infrared Radiometer (PMIRR)
 
-[edit]The Pressure Modulated Infrared Radiometer (PMIRR) uses narrow-band radiometric channels and two pressure modulation cells to measure atmospheric and surface emissions in the thermal infrared and a visible channel to measure dust particles and condensates in the atmosphere and on the surface at varying longitudes and seasons.[10] Its principal investigator was Daniel McCleese at JPL/CALTECH. Similar objectives were later achieved with *Mars Climate Sounder* on board *Mars Reconnaissance Orbiter*. Its objectives:[11]
+The Pressure Modulated Infrared Radiometer (PMIRR) uses narrow-band radiometric channels and two pressure modulation cells to measure atmospheric and surface emissions in the thermal infrared and a visible channel to measure dust particles and condensates in the atmosphere and on the surface at varying longitudes and seasons. Its principal investigator was Daniel McCleese at JPL/CALTECH. Similar objectives were later achieved with *Mars Climate Sounder* on board *Mars Reconnaissance Orbiter*. Its objectives:
 
 - Map the three-dimensional and time-varying thermal structure of the atmosphere from the surface to 80 km altitude.
 - Map the atmospheric dust loading and its global, vertical and temporal variation.
@@ -76,9 +72,9 @@ In an effort to simplify previous implementations of computers on spacecraft, *M
 
 ### Mars Color Imager (MARCI)
 
-[edit]The Mars Color Imager (MARCI) is a two-camera (medium-angle/wide-angle) imaging system designed to obtain pictures of the Martian surface and atmosphere. Under proper conditions, resolutions up to 1 km (3,300 ft) are possible.[12][13] The principal investigator on this project was Michael Malin at Malin Space Science Systems and the project was reincorporated on *Mars Reconnaissance Orbiter*.
+The Mars Color Imager (MARCI) is a two-camera (medium-angle/wide-angle) imaging system designed to obtain pictures of the Martian surface and atmosphere. Under proper conditions, resolutions up to 1 km (3,300 ft) are possible. The principal investigator on this project was Michael Malin at Malin Space Science Systems and the project was reincorporated on *Mars Reconnaissance Orbiter*.
 
-Its objectives:[12]
+Its objectives:
 
 - Observe Martian atmospheric processes at global scale and synoptically.
 - Study details of the interaction of the atmosphere with the surface at a variety of scales in both space and time.
@@ -91,7 +87,7 @@ Its objectives:[12]
 
 ## Mission profile
 
-[edit]| Date | Time (UTC) | Event |
+| Date | Time (UTC) | Event |
 |---|---|---|
 | Dec 11 1998 | 18:45:51 | Spacecraft launched |
 | Sep 23 1999 | 08:41:00 | Insertion begins. Orbiter stows solar array. |
@@ -99,33 +95,31 @@ Its objectives:[12]
 | 08:56:00 | Orbiter fires pyrotechnic devices which open valves to begin pressurizing the fuel and oxidizer tanks. | |
 | 09:00:46 | Main engine burn starts; expected to fire for 16 minutes 23 seconds. | |
 | 09:04:52 | Communication with spacecraft lost | |
-| 09:06:00 | Orbiter expected to enter Mars occultation, out of radio contact with Earth.[a] | |
-| 09:27:00 | Expected to exit Mars occultation.[a] | |
+| 09:06:00 | Orbiter expected to enter Mars occultation, out of radio contact with Earth. | |
+| 09:27:00 | Expected to exit Mars occultation. | |
 | Sep 25 1999 | Mission declared a loss. Reason for loss known. No further attempts to contact. |
 
 ### Launch and trajectory
 
-[edit]The *Mars Climate Orbiter* probe was launched on December 11, 1998, at 18:45:51 UTC by NASA from Space Launch Complex 17A at the Cape Canaveral Air Station in Florida, aboard a Delta II 7425 launch vehicle. The complete burn sequence lasted 42 minutes bringing the spacecraft into a Hohmann transfer orbit, sending the probe into a 9.5-month, 669 million km (416 million mi) trajectory.[6][9] At launch, *Mars Climate Orbiter* weighed 638 kg (1,407 lb) including propellant.[1]
+The *Mars Climate Orbiter* probe was launched on December 11, 1998, at 18:45:51 UTC by NASA from Space Launch Complex 17A at the Cape Canaveral Air Station in Florida, aboard a Delta II 7425 launch vehicle. The complete burn sequence lasted 42 minutes bringing the spacecraft into a Hohmann transfer orbit, sending the probe into a 9.5-month, 669 million km (416 million mi) trajectory. At launch, *Mars Climate Orbiter* weighed 638 kg (1,407 lb) including propellant.
 
 - Exploded diagram of Delta II launch vehicle with
 *Mars Climate Orbiter* - Launch of
-*Mars Climate Orbiter*by NASA on a Delta II 7425 launch vehicle - Interplanetary trajectory of
+*Mars Climate Orbiter* by NASA on a Delta II 7425 launch vehicle - Interplanetary trajectory of
 *Mars Climate Orbiter* - Aerobraking procedure to place
-*Mars Climate Orbiter*into orbit around Mars
+*Mars Climate Orbiter* into orbit around Mars
 
 ### Encounter with Mars
 
-[edit]- This image of Mars on September 7, 1999, is the only image acquired by the
+- This image of Mars on September 7, 1999, is the only image acquired by the
 *Orbiter*. - Diagram comparing the intended and actual trajectories of the
 *Orbiter*
 
-*Mars Climate Orbiter* began the planned orbital insertion maneuver on September 23, 1999, at 09:00:46 UTC. *Mars Climate Orbiter* went out of radio contact when the spacecraft passed behind Mars at 09:04:52 UTC, 49 seconds earlier than expected, and communication was never reestablished. Due to complications arising from human error, the spacecraft encountered Mars at a lower-than-anticipated altitude and it was either destroyed in the atmosphere or re-entered heliocentric space after leaving Mars's atmosphere.[2] *Mars Reconnaissance Orbiter* has since completed most of the intended objectives for this mission.
+*Mars Climate Orbiter* began the planned orbital insertion maneuver on September 23, 1999, at 09:00:46 UTC. *Mars Climate Orbiter* went out of radio contact when the spacecraft passed behind Mars at 09:04:52 UTC, 49 seconds earlier than expected, and communication was never reestablished. Due to complications arising from human error, the spacecraft encountered Mars at a lower-than-anticipated altitude and it was either destroyed in the atmosphere or re-entered heliocentric space after leaving Mars's atmosphere. *Mars Reconnaissance Orbiter* has since completed most of the intended objectives for this mission.
 
 ## Cause of failure
 
-[edit]The problem here was not the error; it was the failure of NASA's systems engineering, and the checks and balances in our processes, to detect the error. That's why we lost the spacecraft.
-
-[14]
+The problem here was not the error; it was the failure of NASA's systems engineering, and the checks and balances in our processes, to detect the error. That's why we lost the spacecraft.
 
 On November 10, 1999, the *Mars Climate Orbiter* Mishap Investigation Board released a Phase I report, detailing the suspected issues encountered with the loss of the spacecraft.
 
@@ -133,65 +127,57 @@ Previously, on September 8, 1999, Trajectory Correction Maneuver-4 (TCM-4) was c
 
 However, during the week between TCM-4 and the orbital insertion maneuver, the navigation team reported that it appeared the insertion altitude could be much lower than planned, at about 150–170 km (93–106 mi). Twenty-four hours prior to orbital insertion, calculations placed the orbiter at an altitude of 110 km (68 mi). 80 km (50 mi) was the minimum altitude that *Mars Climate Orbiter* was thought to be capable of surviving during this maneuver.
 
-During insertion, the orbiter was intended to skim through Mars's upper atmosphere, gradually aerobraking for weeks, but post-failure calculations showed that the spacecraft's trajectory would have taken it within 57 km (35 mi) of the surface. At this altitude, the spacecraft would likely have skipped violently off the denser-than-expected atmosphere,[ citation needed] and it was either destroyed in the atmosphere, or re-entered heliocentric space.
+During insertion, the orbiter was intended to skim through Mars's upper atmosphere, gradually aerobraking for weeks, but post-failure calculations showed that the spacecraft's trajectory would have taken it within 57 km (35 mi) of the surface. At this altitude, the spacecraft would likely have skipped violently off the denser-than-expected atmosphere, and it was either destroyed in the atmosphere, or re-entered heliocentric space.
 
-[2]
+The primary cause of this discrepancy was that one piece of ground software supplied by Lockheed Martin produced results in a United States customary unit, contrary to its Software Interface Specification (SIS), while a second system, supplied by NASA, expected those results to be in SI units, in accordance with the SIS. Specifically, software that calculated the total impulse produced by thruster firings produced results in pound-force seconds. The trajectory calculation software then used these results – expected to be in newton-seconds (incorrect by a factor of 4.45) – to update the predicted position of the spacecraft.
 
-The primary cause of this discrepancy was that one piece of ground software supplied by Lockheed Martin produced results in a United States customary unit, contrary to its Software Interface Specification (SIS), while a second system, supplied by NASA, expected those results to be in SI units, in accordance with the SIS. Specifically, software that calculated the total impulse produced by thruster firings produced results in pound-force seconds. The trajectory calculation software then used these results – expected to be in newton-seconds (incorrect by a factor of 4.45)[2] – to update the predicted position of the spacecraft.[2]
+Still, NASA does not place the responsibility on Lockheed for the mission loss; instead, various officials at NASA have stated that NASA itself was at fault for failing to make the appropriate checks and tests that would have caught the discrepancy.
 
-Still, NASA does not place the responsibility on Lockheed for the mission loss; instead, various officials at NASA have stated that NASA itself was at fault for failing to make the appropriate checks and tests that would have caught the discrepancy.[14]
+The discrepancy between calculated and measured position, resulting in the discrepancy between desired and actual orbit insertion altitude, had been noticed earlier by at least two navigators, whose concerns were dismissed because they "did not follow the rules about filling out [the] form to document their concerns". A meeting of trajectory software engineers, trajectory software operators (navigators), propulsion engineers, and managers was convened to consider the possibility of executing Trajectory Correction Maneuver-5, which was in the schedule. Attendees of the meeting recall an agreement to conduct TCM-5, but it was ultimately not done.
 
-The discrepancy between calculated and measured position, resulting in the discrepancy between desired and actual orbit insertion altitude, had been noticed earlier by at least two navigators, whose concerns were dismissed because they "did not follow the rules about filling out [the] form to document their concerns". A meeting of trajectory software engineers, trajectory software operators (navigators), propulsion engineers, and managers was convened to consider the possibility of executing Trajectory Correction Maneuver-5, which was in the schedule. Attendees of the meeting recall an agreement to conduct TCM-5, but it was ultimately not done.[14]
-
-The loss of the Mars Climate Orbiter took place two and a half months before the loss of the Mars Polar Lander. Inadequate funding and poor management have been cited as underlying causes of the failures. According to Thomas Young, chairman of the Mars Program Independent Assessment Team, the Mars Surveyor '98 program "was under funded by at least 30%."[15]
+The loss of the Mars Climate Orbiter took place two and a half months before the loss of the Mars Polar Lander. Inadequate funding and poor management have been cited as underlying causes of the failures. According to Thomas Young, chairman of the Mars Program Independent Assessment Team, the Mars Surveyor '98 program "was under funded by at least 30%."
 
 ### Project costs
 
-[edit]According to NASA, project costs for the orbiter and lander included $193.1 million[b] for spacecraft development and $42.8 million[c] for mission operations.[17] Adding in $91.7 million for launch[18][d] brought the total to $327.6 million.[e]
+According to NASA, project costs for the orbiter and lander included $193.1 million for spacecraft development and $42.8 million for mission operations. Adding in $91.7 million for launch brought the total to $327.6 million.
 
 ## See also
 
-[edit]## Notes
+## Notes
 
-[edit]## References
+- Planned but unaccounted for event.
+- $346 million in 2024
+- $77 million in 2024
+- $164 million in 2024
+- $586 million in 2024
 
-[edit]- 1 2 3 "1998 MARS CLIMATE ORBITER ARRIVES AT NASA'S KENNEDY SPACE CENTER FOR FINAL LAUNCH PREPARATIONS" (Press release). NASA. September 14, 1998. Archived from the original on October 8, 1999. Retrieved January 3, 2011.
-- 1 2 3 4 5 A. G. Stephenson; L. S. LaPiana; D. R. Mulville; P. J. Rutledge; F. H. Bauer; et al. (November 10, 1999).
-*Mars Climate Orbiter Mishap Investigation Board Phase I Report*(PDF). NASA. Archived (PDF) from the original on January 23, 2020. Retrieved May 11, 2021. - ↑ R. Lloyd (September 30, 1999). "Metric mishap caused loss of NASA orbiter".
-*CNN*. Archived from the original on October 24, 2019. Retrieved March 21, 2016. - 1 2 Panel on Small Spacecraft Technology, National Research Council (1994).
-*Technology for Small Spacecraft*. Washington D.C.: National Academy Press. pp. 6, 121–123. ISBN 0-309-05075-8. Archived from the original on June 29, 2024. Retrieved January 13, 2011. - ↑ Committee on Planetary and Lunar Exploration, Commission on Physical Sciences, Mathematics, and Applications, National Research Council (1995).
+## References
+
+- "1998 MARS CLIMATE ORBITER ARRIVES AT NASA'S KENNEDY SPACE CENTER FOR FINAL LAUNCH PREPARATIONS" (Press release). NASA. September 14, 1998. Archived from the original on October 8, 1999. Retrieved January 3, 2011.
+- A. G. Stephenson; L. S. LaPiana; D. R. Mulville; P. J. Rutledge; F. H. Bauer; et al. (November 10, 1999).
+*Mars Climate Orbiter Mishap Investigation Board Phase I Report*(PDF). NASA. Archived (PDF) from the original on January 23, 2020. Retrieved May 11, 2021. - R. Lloyd (September 30, 1999). "Metric mishap caused loss of NASA orbiter".
+*CNN*. Archived from the original on October 24, 2019. Retrieved March 21, 2016. - Panel on Small Spacecraft Technology, National Research Council (1994).
+*Technology for Small Spacecraft*. Washington D.C.: National Academy Press. pp. 6, 121–123. ISBN 0-309-05075-8. Archived from the original on June 29, 2024. Retrieved January 13, 2011. - Committee on Planetary and Lunar Exploration, Commission on Physical Sciences, Mathematics, and Applications, National Research Council (1995).
 *The Role of Small Missions in Planetary and Lunar Exploration*. Washington D.C.: National Academies Press. doi:10.17226/12285. hdl:2060/19960002222. ISBN 978-0-309-12250-4. S2CID 219866579. Archived from the original on October 17, 2012. Retrieved January 13, 2011.`{{cite book}}`
 
-: CS1 maint: multiple names: authors list (link) - 1 2 3 4 5 6 7 "Mars Climate Orbiter Arrival Press Kit" (PDF) (Press release). NASA. September 1999. Archived from the original (PDF) on March 12, 2011. Retrieved January 13, 2011.
-- 1 2 3 4 "Mars Climate Orbiter".
-*science.nasa.gov*. NASA. Archived from the original on June 29, 2024. Retrieved August 3, 2020. - ↑ "LEROS 1B". Archived from the original on September 3, 2011.
-- 1 2 "1998 Mars Missions Press Kit" (PDF) (Press release). NASA. December 1998. Archived from the original (PDF) on April 30, 2020. Retrieved January 13, 2011.
-- ↑ "Pressure Modulated Infrared Radiometer (PMIRR)".
-*nssdc.gsfc.nasa.gov*. NASA. Archived from the original on April 14, 2020. Retrieved February 19, 2011. - ↑ A. L. Albee (1988). "Workshop on Mars Sample Return Science".
-*Mars Sample Return Science*. Lunar and Planetary Institute: 25–29. Bibcode:1988msrs.work...25A. - 1 2 M. C. Malin; J. F. Bell, III; W. M. Calvin; M. A. Caplinger; R. T. Clancy; et al. (2001). "Mars Color Imager (MARCI) on the Mars Climate Orbiter" (PDF).
-*Journal of Geophysical Research*.**106**(E8): 17, 651–17, 672. Bibcode:2001JGR...10617651M. doi:10.1029/1999JE001145. Archived (PDF) from the original on January 23, 2020. Retrieved January 13, 2011. - ↑ "Mars Color Imager (MARCI)".
-*nssdc.gsfc.nasa.gov*. NASA. Archived from the original on April 14, 2020. Retrieved February 19, 2011. - 1 2 3 J. Oberg (December 1, 1999). "Why the Mars Probe went off course".
-*IEEE*. Archived from the original on July 30, 2021. Retrieved July 13, 2016. - ↑ J. Kaye (April 14, 2000). "NASA in the Hot Seat".
-*NewsHour with Jim Lehrer*. PBS. Archived from the original (transcript) on December 26, 2013. Retrieved April 22, 2009. - 1 2 3 4 Johnston, Louis; Williamson, Samuel H. (2023). "What Was the U.S. GDP Then?".
-*MeasuringWorth*. Retrieved November 30, 2023. United States Gross Domestic Product deflator figures follow the*MeasuringWorth*series. - ↑ "Mars Climate Orbiter Arrival Press Kit" (Press release). NASA. September 1999.
-- ↑ "Mars Climate Orbiter".
+: CS1 maint: multiple names: authors list (link) - "Mars Climate Orbiter Arrival Press Kit" (PDF) (Press release). NASA. September 1999. Archived from the original (PDF) on March 12, 2011. Retrieved January 13, 2011.
+- "Mars Climate Orbiter".
+*science.nasa.gov*. NASA. Archived from the original on June 29, 2024. Retrieved August 3, 2020. - "LEROS 1B". Archived from the original on September 3, 2011.
+- "1998 Mars Missions Press Kit" (PDF) (Press release). NASA. December 1998. Archived from the original (PDF) on April 30, 2020. Retrieved January 13, 2011.
+- "Pressure Modulated Infrared Radiometer (PMIRR)".
+*nssdc.gsfc.nasa.gov*. NASA. Archived from the original on April 14, 2020. Retrieved February 19, 2011. - A. L. Albee (1988). "Workshop on Mars Sample Return Science".
+*Mars Sample Return Science*. Lunar and Planetary Institute: 25–29. Bibcode:1988msrs.work...25A. - M. C. Malin; J. F. Bell, III; W. M. Calvin; M. A. Caplinger; R. T. Clancy; et al. (2001). "Mars Color Imager (MARCI) on the Mars Climate Orbiter" (PDF).
+*Journal of Geophysical Research*.**106**(E8): 17, 651–17, 672. Bibcode:2001JGR...10617651M. doi:10.1029/1999JE001145. Archived (PDF) from the original on January 23, 2020. Retrieved January 13, 2011. - "Mars Color Imager (MARCI)".
+*nssdc.gsfc.nasa.gov*. NASA. Archived from the original on April 14, 2020. Retrieved February 19, 2011. - J. Oberg (December 1, 1999). "Why the Mars Probe went off course".
+*IEEE*. Archived from the original on July 30, 2021. Retrieved July 13, 2016. - J. Kaye (April 14, 2000). "NASA in the Hot Seat".
+*NewsHour with Jim Lehrer*. PBS. Archived from the original (transcript) on December 26, 2013. Retrieved April 22, 2009. - Johnston, Louis; Williamson, Samuel H. (2023). "What Was the U.S. GDP Then?".
+*MeasuringWorth*. Retrieved November 30, 2023. United States Gross Domestic Product deflator figures follow the *MeasuringWorth* series. - "Mars Climate Orbiter Arrival Press Kit" (Press release). NASA. September 1999.
+- "Mars Climate Orbiter".
 *NASA Space Science Data Coordinated Archive*. Archived from the original on July 23, 2019.
 
 ## External links
 
-[edit]- Mars Surveyor '98 launch press kit Archived April 30, 2020, at the Wayback Machine
-*Mars Climate Orbiter*arrival at Mars press kit- Mars Climate Orbiter Mission Profile by NASA's Solar System Exploration
+- Mars Surveyor '98 launch press kit Archived April 30, 2020, at the Wayback Machine
+*Mars Climate Orbiter* arrival at Mars press kit- Mars Climate Orbiter Mission Profile by NASA's Solar System Exploration
 - NASA Space Science Data Coordinated Archive
 - Mars Climate Orbiter Mishap Investigation Board Phase I Report - November 10, 1999
-
-- Climate of Mars
-- NASA missions to Mars
-- Space accidents and incidents in the United States
-- Lockheed Martin space probes
-- Destroyed space probes
-- Metrication in the United States
-- Spacecraft launched in 1998
-- Spacecraft launched by Delta II rockets
-- December 1998 in the United States
-- 1998 in Florida
-- Jet Propulsion Laboratory space probes

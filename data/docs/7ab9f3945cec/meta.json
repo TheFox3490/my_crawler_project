@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://blog.cloudflare.com/cloudflare-incident-on-october-30-2023/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:45.003595+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 11106,
-  "title": "Cloudflare incident on October 30, 2023 | Cloudflare Blog"
+  "text_chars": 11160,
+  "title": "Cloudflare incident on October 30, 2023"
  },
  "attempts": [
   {

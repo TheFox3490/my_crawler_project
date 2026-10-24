@@ -62,7 +62,7 @@ On Tuesday, 19 July 2022 from 06:33 to Wednesday, 20 July 2022 21:20 US/Pacific,
 
 ### Infrastructure Services
 -
-**Google Compute Engine:**As data center temperatures started to increase, on Tuesday, 19 July 2022 at 08:06 US/Pacific Compute Engine terminated 42% of the Preemptible VMs (PVMs) across the europe-west2 region to reduce thermal load in zone europe-west2-a and ensure space for zonal failover activities in zones europe-west2-b and europe-west2-c.
+**Google Compute Engine:** As data center temperatures started to increase, on Tuesday, 19 July 2022 at 08:06 US/Pacific Compute Engine terminated 42% of the Preemptible VMs (PVMs) across the europe-west2 region to reduce thermal load in zone europe-west2-a and ensure space for zonal failover activities in zones europe-west2-b and europe-west2-c.
 
 When we proceeded to power down the impacted data center to mitigate the cooling overload on Tuesday, 19 July 2022 at 10:07 US/Pacific, Compute Engine terminated all VMs in the impacted data center, representing approximately 35% of the VMs in the europe-west2-a zone. We were able to re-enable PVM launches in the running europe-west2-b and europe-west2-c zones at 13:50 US/Pacific.
 
@@ -70,8 +70,8 @@ Power was restored on 19 July 2022 at 14:13 US/Pacific, at which point we began 
 
 A small number of VMs (approximately 0.6% of the europe-west2-a zone) encountered conflicts in our control plane state, requiring a manual reconciliation process. We completed this reconciliation for the “long tail” of all VMs on Thursday, 21 July 2022 at 02:32 US/Pacific. A small number of control plane requests to delete missing VMs during the incident required manual resolution, which was completed at 15:50 US/Pacific.
 
-Thursday, 21 July 2022 20:18 US/Pacific**Impact Mitigation time:** -
-**Persistent Disk (PD):**Approximately 38% of Persistent Disk volumes in zone europe-west2-a were unavailable from Tuesday, 19 July 2022 09:13 US/Pacific. Affected customers would observe unresponsive disks or I/O errors. In most cases, the GCE instances using these volumes were terminated shortly afterward, but about 1% of the unavailable Persistent Disk volumes in zone europe-west2-a were attached to instances that remained online throughout the incident. Approximately 96% of Persistent Disk volumes recovered automatically by 20:30 US/Pacific, but the remainder required additional work to recover, which completed on Wednesday, 20 July 2022 03:10 US/Pacific.
+Thursday, 21 July 2022 20:18 US/Pacific **Impact Mitigation time:** -
+**Persistent Disk (PD):** Approximately 38% of Persistent Disk volumes in zone europe-west2-a were unavailable from Tuesday, 19 July 2022 09:13 US/Pacific. Affected customers would observe unresponsive disks or I/O errors. In most cases, the GCE instances using these volumes were terminated shortly afterward, but about 1% of the unavailable Persistent Disk volumes in zone europe-west2-a were attached to instances that remained online throughout the incident. Approximately 96% of Persistent Disk volumes recovered automatically by 20:30 US/Pacific, but the remainder required additional work to recover, which completed on Wednesday, 20 July 2022 03:10 US/Pacific.
 
 Additionally, about 11% of Regional Persistent Disk volumes in the europe-west2 region experienced high disk latency at the beginning of the incident. Most of the Regional Persistent Disk volumes successfully detected the fault in zone europe-west2-a and switched to unreplicated mode, but about 8% of Regional Persistent Disk volumes in the europe-west2 region were unable to correctly detect the fault until the Persistent Disk team forced them into unreplicated mode, which completed around 11:50 US/Pacific. About 17% of Regional Persistent Disk customers in the europe-west2 region experienced errors performing control plane operations, including creating, deleting, attaching, detaching, and snapshotting Regional Persistent Disk volumes from 19 July 2022 07:18 US/Pacific to 13:40 US/Pacific as an unintended side effect of mitigation efforts.
 
@@ -79,8 +79,8 @@ As a result of mitigation efforts, 38% of customers were unable to create new Pe
 
 The Persistent Disk snapshot service was unavailable for 38% of customers in zone europe-west2-a from Tuesday, 19 July 2022 from 08:11 US/Pacific to 21:29 US/Pacific. During this time, affected customers could not create new Persistent Disk snapshots from disks located in zone europe-west2-a nor restore snapshots and disk images to disks in zone europe-west2-a. The total impact duration was 12 hours, 16 minutes.
 
-Wednesday, 20 July 2022 03:10 US/Pacific**Impact Mitigation time:** -
-**Google Cloud Storage:**On Tuesday, 19 July 2022 between 07:18 and 08:54 US/Pacific, ReadObject availability for buckets located in europe-west2 dropped to approximately 86%, and the entire region's availability to 96%. This impacted 24% of customer projects within this region. Customers would have received HTTP 500s when reading previously written data. All other operations, as well as read for new ingress, or data that was outside of the affected zones were not impacted. The total impact duration was 96 minutes.
+Wednesday, 20 July 2022 03:10 US/Pacific **Impact Mitigation time:** -
+**Google Cloud Storage:** On Tuesday, 19 July 2022 between 07:18 and 08:54 US/Pacific, ReadObject availability for buckets located in europe-west2 dropped to approximately 86%, and the entire region's availability to 96%. This impacted 24% of customer projects within this region. Customers would have received HTTP 500s when reading previously written data. All other operations, as well as read for new ingress, or data that was outside of the affected zones were not impacted. The total impact duration was 96 minutes.
 
 Google Cloud Storage (GCS) stores replicas in at least 2 independent colossus clusters. As a regional (not zonal) product, GCS leverages placement algorithms to ensure locations, network, and data center diversity when selecting colossus clusters [1]. There was a legacy placement algorithm isolated to just the europe-west2 region allowing for three colossus clusters in the region to be impacted by the same underlying issue relating to a single data center. In a small number of cases GCS had replicated regional data residing in two offline clusters, and subsequently some customers were unable to access and read some of their existing regional scoped data when the regional clusters were taken offline. Writes and other operations were not impacted.
 
@@ -93,44 +93,44 @@ Tuesday, 19 July 2022 08:54 US/Pacific.**Impact Mitigation time:**
 Tuesday, 19 July 2022 14:00 US/Pacific.**Impact Mitigation time:** -
 **Cloud Bigtable:**~70% of unreplicated Bigtable instances in europe-west2-a experienced 100% data plane unavailability from Tuesday, 19 July 2022 07:05 to Wednesday, 20 July 2022 02:20 US/Pacific. We observed failed control plane operations for 11% of instances that contained a replica in the europe-west2-a zone. Customers with replicated bigtables in europe-west2-a/b/c using Multi-Cluster routing may have seen increased latencies due to traffic failing over to other regions. The total impact duration was 19 hours, 15 minutes.
 
-Wednesday, 20 July 2022 02:20 US/Pacific**Impact Mitigation time:** -
-**Cloud Composer:**Cloud Composer environments (data-plane side) and operations (control-plane side) experienced degraded performance in europe-west2 on Tuesday, 19 July 2022 from 09:00 to 22:30 US/Pacific. Control plane operations experienced high failure rates (failure rate reached 100% at the peak). The number of Composer environments reporting a normal, operational state dropped by ~37%. Total capacity of all environments in the region (measured by the total number of tasks being executed in the whole region) was significantly reduced and the drop reached ~50% at the peak. The total impact duration was 13 hours, 30 minutes.
+Wednesday, 20 July 2022 02:20 US/Pacific **Impact Mitigation time:** -
+**Cloud Composer:** Cloud Composer environments (data-plane side) and operations (control-plane side) experienced degraded performance in europe-west2 on Tuesday, 19 July 2022 from 09:00 to 22:30 US/Pacific. Control plane operations experienced high failure rates (failure rate reached 100% at the peak). The number of Composer environments reporting a normal, operational state dropped by ~37%. Total capacity of all environments in the region (measured by the total number of tasks being executed in the whole region) was significantly reduced and the drop reached ~50% at the peak. The total impact duration was 13 hours, 30 minutes.
 
-Tuesday, 19 July 2022 22:30 US/Pacific**Impact Mitigation time:** -
+Tuesday, 19 July 2022 22:30 US/Pacific **Impact Mitigation time:** -
 **Cloud Data Fusion:**~20% of Data Fusion Instances in europe-west2 experienced service degradation, ranging from logs and metrics not being updated to complete loss of availability of their instance on Tuesday, 19 July 2022 10:15 to 21:30 US/Pacific. ~5% of instances were usable during the impact duration. The total impact duration was 11 hours, 15 minutes.
 
-Tuesday, 19 July 2022 21:30 US/Pacific**Impact Mitigation time:** -
-**Cloud Datastore:**Customers may have experienced timeouts and degraded service on approximately 1% of writes in the europe-west2 Datastore instance. The total impact duration was 9 hours, 25 minutes, on Tuesday, 19 July 2022 from approximately 12:30 to 19:30 US/Pacific.
+Tuesday, 19 July 2022 21:30 US/Pacific **Impact Mitigation time:** -
+**Cloud Datastore:** Customers may have experienced timeouts and degraded service on approximately 1% of writes in the europe-west2 Datastore instance. The total impact duration was 9 hours, 25 minutes, on Tuesday, 19 July 2022 from approximately 12:30 to 19:30 US/Pacific.
 
 Approximately 40% of customers experienced significant latency increase on query operations from Tuesday, 19 July 2022 09:45 to 12:45 US/Pacific.
 
-Tuesday, 19 July 2022 19:30 US/Pacific**Impact Mitigation time:** -
-**Cloud Dataproc:**On Tuesday, 19 July 2022, from 08:00 US/Pacific to 22:00 US/Pacific, customers experienced increased error rates in creating and scaling up clusters in europe-west2. About 24% of CREATE operations and 13% of UPDATE operations were affected. Due to a backlog of queued requests requiring manual attention, error rates for old CREATE/DELETE requests remained elevated until Thursday, 21 July 2022 16:45 US/Pacific (this did not impact availability of already-running clusters). Some Dataproc clusters that were allocated in the impacted zone were unavailable during power down. Most of these came up by 19 July 2022 22:00 US/Pacific. By this time, CREATE operations in all zones began working. A few existing clusters were impacted by the long tail recovery in Google Compute Engine and were restored when that effort completed on Thursday, 21 July 2022 02:32 US/Pacific.
+Tuesday, 19 July 2022 19:30 US/Pacific **Impact Mitigation time:** -
+**Cloud Dataproc:** On Tuesday, 19 July 2022, from 08:00 US/Pacific to 22:00 US/Pacific, customers experienced increased error rates in creating and scaling up clusters in europe-west2. About 24% of CREATE operations and 13% of UPDATE operations were affected. Due to a backlog of queued requests requiring manual attention, error rates for old CREATE/DELETE requests remained elevated until Thursday, 21 July 2022 16:45 US/Pacific (this did not impact availability of already-running clusters). Some Dataproc clusters that were allocated in the impacted zone were unavailable during power down. Most of these came up by 19 July 2022 22:00 US/Pacific. By this time, CREATE operations in all zones began working. A few existing clusters were impacted by the long tail recovery in Google Compute Engine and were restored when that effort completed on Thursday, 21 July 2022 02:32 US/Pacific.
 
 Primary impact duration was approximately 14 hours.
 
-Tuesday, 19 July 2022 22:00 US/Pacific**Impact Mitigation time:** -
-**Cloud Firestore:**Firestore streaming (listen, write) requests via Webchannel were 100% unavailable in the europe-west2 instance on Tuesday, 19 July 2022 from 07:15 to 09:55 US/Pacific. The total impact duration was 2 hours, 40 minutes.
+Tuesday, 19 July 2022 22:00 US/Pacific **Impact Mitigation time:** -
+**Cloud Firestore:** Firestore streaming (listen, write) requests via Webchannel were 100% unavailable in the europe-west2 instance on Tuesday, 19 July 2022 from 07:15 to 09:55 US/Pacific. The total impact duration was 2 hours, 40 minutes.
 
-Tuesday, 19 July 2022 09:55 US/Pacific**Impact Mitigation time:** -
-**Cloud Secret Manager**Cloud Secret Manager experienced an outage for secrets that were exclusively stored in europe-west2 from Tuesday, 19 July 2022 07:29 to 08:46 US/Pacific.
+Tuesday, 19 July 2022 09:55 US/Pacific **Impact Mitigation time:** -
+**Cloud Secret Manager** Cloud Secret Manager experienced an outage for secrets that were exclusively stored in europe-west2 from Tuesday, 19 July 2022 07:29 to 08:46 US/Pacific.
 
 Secret Manager is a global service that lets users define in which regions to store a given secret. The regional service instances for europe-west2 were deployed in the impacted data center. The total impact duration was 1 hour, 17 minutes.
 
-Tuesday, 19 July 2022 08:46 US/Pacific**Impact Mitigation time:** -
-**Cloud Spanner:**A more comprehensive investigation into our Cloud Spanner logs indicated no evidence of any customer impact. If you were impacted, please contact Google Cloud Support using https://cloud.google.com/support, and we will review your logs.
+Tuesday, 19 July 2022 08:46 US/Pacific **Impact Mitigation time:** -
+**Cloud Spanner:** A more comprehensive investigation into our Cloud Spanner logs indicated no evidence of any customer impact. If you were impacted, please contact Google Cloud Support using https://cloud.google.com/support, and we will review your logs.
 
 -
-**Cloud SQL:**Customers experienced downtime on Tuesday, 19 July 2022 starting at 09:25 US/Pacific. 36% of zonal (non-HA) instances in europe-west2-a were affected. Additionally, 31% of regional (HA) instances whose primaries were located in europe-west2-a experienced extended downtime because they were unable to successfully fail over to another zone. Finally, customers experienced some failures during the incident for backup, instance creation, update, delete, restart, export, and Database Migration Service operations. The total impact duration was 17 hours, 30 minutes.
+**Cloud SQL:** Customers experienced downtime on Tuesday, 19 July 2022 starting at 09:25 US/Pacific. 36% of zonal (non-HA) instances in europe-west2-a were affected. Additionally, 31% of regional (HA) instances whose primaries were located in europe-west2-a experienced extended downtime because they were unable to successfully fail over to another zone. Finally, customers experienced some failures during the incident for backup, instance creation, update, delete, restart, export, and Database Migration Service operations. The total impact duration was 17 hours, 30 minutes.
 
-Tuesday, 19 July 2022 21:00 US/Pacific**Impact Mitigation time:** -
-**Dataflow:**Approximately 8% of Dataflow streaming jobs running in europe-west2 were stuck from Tuesday, 19 July 2022 07:11 to 12:38 US/Pacific. There was limited impact to batch Dataflow jobs. Some new Dataflow jobs could not be initiated. The total impact duration was 5 hours, 27 minutes.
+Tuesday, 19 July 2022 21:00 US/Pacific **Impact Mitigation time:** -
+**Dataflow:** Approximately 8% of Dataflow streaming jobs running in europe-west2 were stuck from Tuesday, 19 July 2022 07:11 to 12:38 US/Pacific. There was limited impact to batch Dataflow jobs. Some new Dataflow jobs could not be initiated. The total impact duration was 5 hours, 27 minutes.
 
-Tuesday, 19 July 2022 12:38 US/Pacific**Impact Mitigation time:** -
-**Datastream:**Datastream streams experienced errors and processing lag in europe-west2-a as a result of impact on the data-plane infrastructure and services from Tuesday, 19 July 2002 09:05 to Wednesday, 20 July 2022 03:00 US/Pacific. Customers were advised to run their streams in another region. The total impact duration was 17 hours, 55 minutes.
+Tuesday, 19 July 2022 12:38 US/Pacific **Impact Mitigation time:** -
+**Datastream:** Datastream streams experienced errors and processing lag in europe-west2-a as a result of impact on the data-plane infrastructure and services from Tuesday, 19 July 2002 09:05 to Wednesday, 20 July 2022 03:00 US/Pacific. Customers were advised to run their streams in another region. The total impact duration was 17 hours, 55 minutes.
 
-Wednesday, 20 July 2022 03:00 US/Pacific**Impact Mitigation time:** -
-**Google App Engine, Cloud Functions, and Cloud Run:**Customers may have experienced high error rates for Google App Engine, Cloud Functions and Cloud Run in europe-west2. Customers with a multi-region architecture could failover to another region.
+Wednesday, 20 July 2022 03:00 US/Pacific **Impact Mitigation time:** -
+**Google App Engine, Cloud Functions, and Cloud Run:** Customers may have experienced high error rates for Google App Engine, Cloud Functions and Cloud Run in europe-west2. Customers with a multi-region architecture could failover to another region.
 
 Traffic for ~72% of projects from Cloud Tasks, Cloud Scheduler, Eventarc, Cloud Pubsub to App Engine and Cloud Functions experienced up to 18% dropped requests/events on Tuesday, 19 July 2022 07:18 to 10:05 US/Pacific.
 
@@ -142,39 +142,39 @@ Traffic from other sources (including end-users) to ~35% of App Engine, Cloud Fu
 - Cloud Run: 3 hours, 36 minutes
 
 Tuesday, 19 July 2022 10:05 US/Pacific (App Engine Standard, Cloud Functions, Cloud Run) and Tuesday, 19 July 2022 20:30 US/Pacific (App Engine Flexible)**Impact Mitigation time:** -
-**Google BigQuery:**On Tuesday, 19 July 2022 between 04:40 US/Pacific and 13:43 US/Pacific, 12% of the projects in europe-west2 experienced errors and dataset unavailability. This was caused by mitigations and the power down of one of the data centers serving the europe-west2-a zone, which reduced the storage and compute capacity available to BigQuery. As a regional service, BigQuery was able to mitigate some of this capacity loss by shifting load to other data centers. However, BigQuery datasets which happened to be hosted solely in that data center were unavailable during the power down.
+**Google BigQuery:** On Tuesday, 19 July 2022 between 04:40 US/Pacific and 13:43 US/Pacific, 12% of the projects in europe-west2 experienced errors and dataset unavailability. This was caused by mitigations and the power down of one of the data centers serving the europe-west2-a zone, which reduced the storage and compute capacity available to BigQuery. As a regional service, BigQuery was able to mitigate some of this capacity loss by shifting load to other data centers. However, BigQuery datasets which happened to be hosted solely in that data center were unavailable during the power down.
 
-Tuesday, 19 July 2022 13:43 US/Pacific**Impact Mitigation time:** -
-**Google Cloud Tasks:**Cloud Tasks automatically distributes projects across cloud zones within a region. 6% of projects in europe-west2 were loaded in the data center that was powered down on Tuesday, 19 July 2022 10:05 US/Pacific, and stopped delivering tasks until 13:24, after which delivery was resumed. No tasks were executed in any newly created queues in the region and in any existing queues in the impacted zone. However, as a regional service, Cloud Task was eventually able to mitigate all of the capacity loss by shifting load to other zones. The total impact duration was 3 hours, 19 minutes.
+Tuesday, 19 July 2022 13:43 US/Pacific **Impact Mitigation time:** -
+**Google Cloud Tasks:** Cloud Tasks automatically distributes projects across cloud zones within a region. 6% of projects in europe-west2 were loaded in the data center that was powered down on Tuesday, 19 July 2022 10:05 US/Pacific, and stopped delivering tasks until 13:24, after which delivery was resumed. No tasks were executed in any newly created queues in the region and in any existing queues in the impacted zone. However, as a regional service, Cloud Task was eventually able to mitigate all of the capacity loss by shifting load to other zones. The total impact duration was 3 hours, 19 minutes.
 
-Tuesday, 19 July 2022 13:24 US/Pacific**Impact Mitigation time:** -
-**Google Cloud Scheduler:**Cloud Scheduler automatically distributes projects across Cloud zones within a region. 6% of projects in europe-west2 were loaded in the datacenter that was powered down on Tuesday, 19 July 2022 10:05 US/Pacific and stopped executing jobs until 13:24, after which execution was resumed. As a regional service, Cloud Scheduler was eventually able to mitigate all of the capacity loss by shifting load to other zones. The total impact duration was 3 hours, 19 minutes.
+Tuesday, 19 July 2022 13:24 US/Pacific **Impact Mitigation time:** -
+**Google Cloud Scheduler:** Cloud Scheduler automatically distributes projects across Cloud zones within a region. 6% of projects in europe-west2 were loaded in the datacenter that was powered down on Tuesday, 19 July 2022 10:05 US/Pacific and stopped executing jobs until 13:24, after which execution was resumed. As a regional service, Cloud Scheduler was eventually able to mitigate all of the capacity loss by shifting load to other zones. The total impact duration was 3 hours, 19 minutes.
 
-Tuesday, 19 July 2022 13:24 US/Pacific**Impact Mitigation time:** -
-**Cloud Filestore:**45% of instances in europe-west2-a experienced service unavailability from Tuesday, 19 July 2022 10:05 US/Pacific to Wednesday, 20 July 2022 01:10 US/Pacific. This impact lasted until the mitigation time. At this point customers with working instances experienced no additional issues. 6.4% of impacted instances did not recover automatically and had to be recovered manually, which completed on Wednesday, 20 July 18:32 US/Pacific. The symptoms of these varied from unavailability to degraded availability. Customers were advised to fail over to another region, if possible. The total impact duration was 10 hours, 30 minutes.
+Tuesday, 19 July 2022 13:24 US/Pacific **Impact Mitigation time:** -
+**Cloud Filestore:** 45% of instances in europe-west2-a experienced service unavailability from Tuesday, 19 July 2022 10:05 US/Pacific to Wednesday, 20 July 2022 01:10 US/Pacific. This impact lasted until the mitigation time. At this point customers with working instances experienced no additional issues. 6.4% of impacted instances did not recover automatically and had to be recovered manually, which completed on Wednesday, 20 July 18:32 US/Pacific. The symptoms of these varied from unavailability to degraded availability. Customers were advised to fail over to another region, if possible. The total impact duration was 10 hours, 30 minutes.
 
-Wednesday, 20 July 2022 01:10 US/Pacific**Impact Mitigation time:** -
-**Google Kubernetes Engine:**15% of zonal clusters in europe-west2-a and 57% of regional & zonal cluster nodes in europe-west2-a were fully unavailable from Tuesday, 19 July 2022 from 09:30 to 21:30 US/Pacific. Regional cluster control planes remained available, but overall cluster health may have been impacted by node unavailability. Customers were encouraged to move their workloads to other regions if possible. The approximate impact duration was 12 hours. However, a few clusters experienced lag through the next day due to underlying GCE impact.
+Wednesday, 20 July 2022 01:10 US/Pacific **Impact Mitigation time:** -
+**Google Kubernetes Engine:** 15% of zonal clusters in europe-west2-a and 57% of regional & zonal cluster nodes in europe-west2-a were fully unavailable from Tuesday, 19 July 2022 from 09:30 to 21:30 US/Pacific. Regional cluster control planes remained available, but overall cluster health may have been impacted by node unavailability. Customers were encouraged to move their workloads to other regions if possible. The approximate impact duration was 12 hours. However, a few clusters experienced lag through the next day due to underlying GCE impact.
 
-Tuesday, 19 July 2022 21:30 US/Pacific**Impact Mitigation time:** -
-**Looker:**Looker instances in europe-west2 were unavailable or experienced degraded performance starting Tuesday, July 19, 2022 09:33 through Wednesday, July 20, 2022 at 05:57 US/Pacific. Once temperatures inside the data center returned to safe levels, the Looker team restored file systems for impacted customers, and all Looker instances were back online on Wednesday, July 20, 2022 at 05:57 US/Pacific. The total impact duration was 20 hours, 24 minutes.
+Tuesday, 19 July 2022 21:30 US/Pacific **Impact Mitigation time:** -
+**Looker:** Looker instances in europe-west2 were unavailable or experienced degraded performance starting Tuesday, July 19, 2022 09:33 through Wednesday, July 20, 2022 at 05:57 US/Pacific. Once temperatures inside the data center returned to safe levels, the Looker team restored file systems for impacted customers, and all Looker instances were back online on Wednesday, July 20, 2022 at 05:57 US/Pacific. The total impact duration was 20 hours, 24 minutes.
 
-Wednesday, 20 July 2022 05:57 US/Pacific**Impact Mitigation time:** -
-**Managed Service for Microsoft Active Directory:**28.57% of the Managed Active Directory domains configured in the europe-west2 region were impacted during the incident. Starting July 19, 2022 09:20:00 US/Pacific, the impacted customers had one less domain controller (DC) serving incoming traffic. However, the domains continued to operate with reduced redundancy. Furthermore, periodic backups (12h frequency) were not performed for the impacted domains during the incident window. Subsequent backups were successful. The total impact duration was 12 hours, 30 minutes.
+Wednesday, 20 July 2022 05:57 US/Pacific **Impact Mitigation time:** -
+**Managed Service for Microsoft Active Directory:** 28.57% of the Managed Active Directory domains configured in the europe-west2 region were impacted during the incident. Starting July 19, 2022 09:20:00 US/Pacific, the impacted customers had one less domain controller (DC) serving incoming traffic. However, the domains continued to operate with reduced redundancy. Furthermore, periodic backups (12h frequency) were not performed for the impacted domains during the incident window. Subsequent backups were successful. The total impact duration was 12 hours, 30 minutes.
 
-Tuesday, 19 July 2022 21:50 US/Pacific**Impact Mitigation time:** -
-**Memorystore for Memcached:**20.8% of instances in europe-west2 experienced degraded performance and availability issues resulting in a total cache flush. Impact start was Tuesday 19 July at 09:35 US/Pacific.All instances with VMs in europe-west2-a were unavailable or performed with degraded performance for the entire duration of the event. Instances that were only located in europe-west2-a were unavailable. Instances with some VMs in europe-west2-a lost their corresponding memcache availability (storage/access).All affected instances experienced a cache flush. DELETE, and RECREATE operations were unavailable for instances located in europe-west2-a. CREATE operations were not affected. UPDATE was not affected as there were no requests during that time but was theoretically unavailable. The total impact duration was 1 day, 5 hours, 27 minutes.
+Tuesday, 19 July 2022 21:50 US/Pacific **Impact Mitigation time:** -
+**Memorystore for Memcached:** 20.8% of instances in europe-west2 experienced degraded performance and availability issues resulting in a total cache flush. Impact start was Tuesday 19 July at 09:35 US/Pacific.All instances with VMs in europe-west2-a were unavailable or performed with degraded performance for the entire duration of the event. Instances that were only located in europe-west2-a were unavailable. Instances with some VMs in europe-west2-a lost their corresponding memcache availability (storage/access).All affected instances experienced a cache flush. DELETE, and RECREATE operations were unavailable for instances located in europe-west2-a. CREATE operations were not affected. UPDATE was not affected as there were no requests during that time but was theoretically unavailable. The total impact duration was 1 day, 5 hours, 27 minutes.
 
-Wednesday, 20 July 2022 15:02 US/Pacific**Impact Mitigation time:** -
+Wednesday, 20 July 2022 15:02 US/Pacific **Impact Mitigation time:** -
 **Memorystore for Redis:**~10% of instances in europe-west2 experienced timeouts with the management API (create, update, delete, etc) from Tuesday, 19 July 2022 09:24 to Wednesday, 20 July 2022 21:19 US/Pacific. Customers whose instances are located in the affected data center in the europe-west2-a zone were unable to access their instances. Additionally, all affected instances experienced a cache flush. In total, ~39% of basic-tier instances in europe-west2-a were affected. The total impact duration was 11 hours, 11 minutes.
 
-Wednesday, 20 July 2022 21:19 US/Pacific**Impact Mitigation time:** -
-**Vertex AI online prediction:**Vertex AI prediction showed an elevated error rate on Tuesday, 19 July 2022 from 10:00 to 15:11 US/Pacific for a total impact duration of 5 hours 11 minutes.
+Wednesday, 20 July 2022 21:19 US/Pacific **Impact Mitigation time:** -
+**Vertex AI online prediction:** Vertex AI prediction showed an elevated error rate on Tuesday, 19 July 2022 from 10:00 to 15:11 US/Pacific for a total impact duration of 5 hours 11 minutes.
 
-Tuesday, 19 July 2022 15:11 US/Pacific**Impact Mitigation time:** -
-**Virtual Private Cloud (VPC):**Approximately 35% of the VMs in the europe-west2-a zone were unreachable from Tuesday, 19 July 2022 10:06 US/ Pacific to 20:32 US/ Pacific. This includes all Cloud traffic into and out of 1275 / 3509 VMs in europe-west2-a . Both the control plane and the data plane were impacted. The total impact duration was 10 hours, 26 minutes.
+Tuesday, 19 July 2022 15:11 US/Pacific **Impact Mitigation time:** -
+**Virtual Private Cloud (VPC):** Approximately 35% of the VMs in the europe-west2-a zone were unreachable from Tuesday, 19 July 2022 10:06 US/ Pacific to 20:32 US/ Pacific. This includes all Cloud traffic into and out of 1275 / 3509 VMs in europe-west2-a . Both the control plane and the data plane were impacted. The total impact duration was 10 hours, 26 minutes.
 
-Tuesday, 19 July 2022 20:32 US/Pacific**Impact Mitigation time:**
+Tuesday, 19 July 2022 20:32 US/Pacific **Impact Mitigation time:**
 
 ## Update 12:12 PDT
 
@@ -199,30 +199,30 @@ We sincerely apologize to our customers who were impacted by this service disrup
 
 ### Customer Impact:
 -
-**Google Cloud Storage:**Some customers with data replicated only in the impacted region experienced HTTP 500 errors. Customers with data replicated outside of the impacted region were not affected. -
-**Google BigQuery:**Some customers experienced dataset unavailability. -
-**Google App Engine and Cloud Functions:**Customers may have experienced high error rates for Google App Engine and Cloud Functions in europe-west2. Customers could failover to another region. -
-**Dataflow:**Some Dataflow streaming jobs running in the impacted area were stuck. Some new Dataflow jobs could not be initiated. -
-**Persistent Disk (PD):**Customers were unable to create PD devices in the impacted zone. Instances in the impacted zone were terminated, and therefore weren’t able to access their PD devices. A small number of Replicated PD volumes experienced delays in the failover to a healthy zone. -
-**API Gateway:**Customers saw an elevated number of clone exits and spikes in europe-west2. -
-**Cloud Spanner:**There was no impact for customers that were below our recommended CPU usage. Customers above the limit saw some latency impact. Some multi-region customers running in europe-west2 experienced increased latency. -
-**Google Cloud Tasks:**Customers experienced high latency for API requests. Some queues were not being loaded, impacting tasks. Customers may have also seen high delivery latency for their tasks, depending on which cell was serving their queues. -
-**Google Compute Engine:**Customers impacted by this issue would have experienced abnormal instance terminations for instances which were running in the impacted building. Affected customers who experienced an instance failure in europe-west2-a were advised to launch new instances in other zones of europe-west2. -
-**Vertex AI online prediction:**End-point Vertex AI prediction displayed time out errors for some customers. -
-**VPC (Traffic Virtnet):**VPCs in zone europe-west2-a were inaccessible. Customers also experienced 100% packet loss to zone europe-west2-a. Customers were unable to make any control plane changes in europe-west2-a. -
-**Cloud Firestore:**Firestore streaming (listen, write) requests via Webchannel were affected. -
-**Cloud Datastore:**Customers may have experienced timeouts and degraded service. -
-**Looker:**Customers hosted in europe-west2 experienced significantly increased failed requests. -
-**Cloud Composer:**Cloud Composer running environments and operations experienced degraded performance in europe-west2. Resource creation experienced high failure rates. -
-**Cloud Data Fusion:**Data Fusion Instances in europe-west2 were unavailable, and pipelines configured to run in europe-west2 were failing. Customers in europe-west2 were not able to create new pipelines. -
-**Managed Service for Microsoft Active Directory:**Customers were unable to perform any operations on Managed Active Directory domains which were single region (europe-west2). Customers also experienced a degraded experience if one domain controller remained unavailable due to zonal impact. -
-**Cloud Dataproc:**Customers were not able to create or scale up clusters in europe-west2-a. Some customers in europe-west2-c experienced elevated error rates during cluster creation and scale up. Customers were able to choose a different zone to create clusters. -
-**Cloud Bigtable:**Some customers in europe-west2 experienced service unavailability and elevated latency. Customer workloads using replicated databases with impacted replicas in europe-west2, could be moved to the region close to the other replicas to reduce latency. -
-**Datastream:**Datastream streams experienced errors and processing lag as a result of impact on the data-plane infrastructure and services. Customers were advised to run their streams in another region. -
-**Google Kubernetes Engine:**A proportion of clusters in europe-west2-a were fully unavailable, and nodepools for some regional clusters in europe-west2 were disrupted. Customers were encouraged to move their workloads to other regions if possible. -
-**Cloud Filestore:**A small number of customers in europe-west2-a may have experienced service unavailability. Customers with working instances experienced no issues. Customers were advised to fail over to another region, if possible. -
-**MemoryStore for Memcached:**Some existing instances in europe-west2-a were unavailable. Additionally, customers may have experienced degraded performance in europe-west2. Instance creation was not affected. -
-**MemoryStore for Redis:**Customers experienced timeouts with the management API (create, update, delete ,etc) and cache flushes. -
-**Cloud SQL:**Customers experienced operation failures for backups, creates, Database Migration Service operations, updates, deletes, restarts and exports. Cloud SQL experienced instance unavailability for several zonal instances in europe-west2. A number of HA instances also experienced failover issues in europe-west2.
+**Google Cloud Storage:** Some customers with data replicated only in the impacted region experienced HTTP 500 errors. Customers with data replicated outside of the impacted region were not affected. -
+**Google BigQuery:** Some customers experienced dataset unavailability. -
+**Google App Engine and Cloud Functions:** Customers may have experienced high error rates for Google App Engine and Cloud Functions in europe-west2. Customers could failover to another region. -
+**Dataflow:** Some Dataflow streaming jobs running in the impacted area were stuck. Some new Dataflow jobs could not be initiated. -
+**Persistent Disk (PD):** Customers were unable to create PD devices in the impacted zone. Instances in the impacted zone were terminated, and therefore weren’t able to access their PD devices. A small number of Replicated PD volumes experienced delays in the failover to a healthy zone. -
+**API Gateway:** Customers saw an elevated number of clone exits and spikes in europe-west2. -
+**Cloud Spanner:** There was no impact for customers that were below our recommended CPU usage. Customers above the limit saw some latency impact. Some multi-region customers running in europe-west2 experienced increased latency. -
+**Google Cloud Tasks:** Customers experienced high latency for API requests. Some queues were not being loaded, impacting tasks. Customers may have also seen high delivery latency for their tasks, depending on which cell was serving their queues. -
+**Google Compute Engine:** Customers impacted by this issue would have experienced abnormal instance terminations for instances which were running in the impacted building. Affected customers who experienced an instance failure in europe-west2-a were advised to launch new instances in other zones of europe-west2. -
+**Vertex AI online prediction:** End-point Vertex AI prediction displayed time out errors for some customers. -
+**VPC (Traffic Virtnet):** VPCs in zone europe-west2-a were inaccessible. Customers also experienced 100% packet loss to zone europe-west2-a. Customers were unable to make any control plane changes in europe-west2-a. -
+**Cloud Firestore:** Firestore streaming (listen, write) requests via Webchannel were affected. -
+**Cloud Datastore:** Customers may have experienced timeouts and degraded service. -
+**Looker:** Customers hosted in europe-west2 experienced significantly increased failed requests. -
+**Cloud Composer:** Cloud Composer running environments and operations experienced degraded performance in europe-west2. Resource creation experienced high failure rates. -
+**Cloud Data Fusion:** Data Fusion Instances in europe-west2 were unavailable, and pipelines configured to run in europe-west2 were failing. Customers in europe-west2 were not able to create new pipelines. -
+**Managed Service for Microsoft Active Directory:** Customers were unable to perform any operations on Managed Active Directory domains which were single region (europe-west2). Customers also experienced a degraded experience if one domain controller remained unavailable due to zonal impact. -
+**Cloud Dataproc:** Customers were not able to create or scale up clusters in europe-west2-a. Some customers in europe-west2-c experienced elevated error rates during cluster creation and scale up. Customers were able to choose a different zone to create clusters. -
+**Cloud Bigtable:** Some customers in europe-west2 experienced service unavailability and elevated latency. Customer workloads using replicated databases with impacted replicas in europe-west2, could be moved to the region close to the other replicas to reduce latency. -
+**Datastream:** Datastream streams experienced errors and processing lag as a result of impact on the data-plane infrastructure and services. Customers were advised to run their streams in another region. -
+**Google Kubernetes Engine:** A proportion of clusters in europe-west2-a were fully unavailable, and nodepools for some regional clusters in europe-west2 were disrupted. Customers were encouraged to move their workloads to other regions if possible. -
+**Cloud Filestore:** A small number of customers in europe-west2-a may have experienced service unavailability. Customers with working instances experienced no issues. Customers were advised to fail over to another region, if possible. -
+**MemoryStore for Memcached:** Some existing instances in europe-west2-a were unavailable. Additionally, customers may have experienced degraded performance in europe-west2. Instance creation was not affected. -
+**MemoryStore for Redis:** Customers experienced timeouts with the management API (create, update, delete ,etc) and cache flushes. -
+**Cloud SQL:** Customers experienced operation failures for backups, creates, Database Migration Service operations, updates, deletes, restarts and exports. Cloud SQL experienced instance unavailability for several zonal instances in europe-west2. A number of HA instances also experienced failover issues in europe-west2.
 
 - All times are US/Pacific

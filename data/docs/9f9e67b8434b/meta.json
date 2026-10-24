@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://cloud.google.com/products/observability",
- "status": 200,
+ "final_url": "https://www.stackdriver.com/post-mortem-october-23-stackdriver-outage/",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:58.612007+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 19883,
-  "title": "Observability: cloud monitoring and logging | Google Cloud"
+  "text_chars": 19552,
+  "title": "Observability: cloud monitoring and logging"
  },
  "attempts": [
   {

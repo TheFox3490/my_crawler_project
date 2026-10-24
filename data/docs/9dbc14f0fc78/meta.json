@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://www.joyent.com/blog/manta-postmortem-7-27-2015",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:11.795557+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 18202,
-  "title": "Postmortem for July 27 outage of the Manta service | Joyent"
+  "text_chars": 18201,
+  "title": "Postmortem for July 27 outage of the Manta service"
  },
  "attempts": [
   {

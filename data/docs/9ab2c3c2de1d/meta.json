@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://mail.tarsnap.com/tarsnap-announce/msg00035.html",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:46:13.882689+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 8029,
+  "text_chars": 7466,
   "title": "Tarsnap outage 2016-07-24 10:15:19--11:40:04"
  },
  "attempts": [

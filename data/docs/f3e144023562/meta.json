@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://blog.allegro.tech/2015/01/allegro-cast-post-mortem.html",
- "status": 301,
+ "final_url": "https://allegro.tech/2015/01/allegro-cast-post-mortem.html",
+ "status": null,
  "method": "browser",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:56.061862+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 4144,
-  "title": "Post-mortem report on 23-24, October 2014 failure | blog.allegro.tech"
+  "text_chars": 4158,
+  "title": "Post-mortem report on 23-24, October 2014 failure"
  },
  "attempts": [
   {

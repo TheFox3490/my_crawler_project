@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20230602082218id_/https://news.ycombinator.com/item?id=1769761",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20230602082218",
  "fetched_at": "2026-10-21T19:07:30.525021+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 56359,
-  "title": "MongoDB&#x27;s lead developer: Foursquare outage post mortem | Hacker News"
+  "text_chars": 68508,
+  "title": "MongoDB's lead developer: Foursquare outage post mortem"
  },
  "attempts": [
   {

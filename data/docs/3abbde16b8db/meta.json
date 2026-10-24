@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://medium.com/medium-eng/the-curious-case-of-disappearing-polish-s-fa398313d4df",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:13.705003+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 11665,
-  "title": "The curious case of the disappearing Polish S — Medium Engineering — Medium"
+  "text_chars": 11788,
+  "title": "The curious case of the disappearing Polish S — Medium Engineering"
  },
  "attempts": [
   {

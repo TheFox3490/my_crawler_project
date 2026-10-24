@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://www.traviscistatus.com/incidents/sxrh0l46czqn",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:10.347254+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 7928,
-  "title": "Travis CI Status - Container-based Linux Precise infrastructure emergency maintenance"
+  "text_chars": 8069,
+  "title": "Container-based Linux Precise infrastructure emergency maintenance"
  },
  "attempts": [
   {

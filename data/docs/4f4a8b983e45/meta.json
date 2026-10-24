@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://status.incident.io/incidents/01JRDFKAGE07YYDY0KZR137BX3/write-up",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:38.764029+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 2483,
+  "text_chars": 2433,
   "title": "Intermittent failures - incident.io Status"
  },
  "attempts": [

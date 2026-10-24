@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20180121023549id_/http://circleci.com/blog/mongohq-security-incident-response/",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20180121023549",
  "fetched_at": "2026-10-21T17:49:51.912838+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 5530,
-  "title": "MongoHQ security incident response - CircleCI"
+  "text_chars": 5570,
+  "title": "MongoHQ security incident response"
  },
  "attempts": [
   {

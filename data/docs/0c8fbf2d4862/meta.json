@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://status.openai.com/incidents/ssg8fh7sfyz3",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:46:34.064651+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 1195,
+  "text_chars": 1222,
   "title": "Unexpected responses from ChatGPT - OpenAI Status"
  },
  "attempts": [

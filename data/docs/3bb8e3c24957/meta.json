@@ -11,15 +11,15 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://blog.google/company-news/inside-google/company-announcements/todays-outage-for-several-google/",
- "status": 200,
+ "final_url": "https://googleblog.blogspot.com/2014/01/todays-outage-for-several-google.html",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:56.711354+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 2408,
+  "text_chars": 2415,
   "title": "Today’s outage for several Google services"
  },
  "attempts": [

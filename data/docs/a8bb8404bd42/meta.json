@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://blog.cloudflare.com/5-december-2025-outage/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:42.644206+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 9020,
-  "title": "Cloudflare outage on December 5, 2025 | Cloudflare Blog"
+  "text_chars": 9095,
+  "title": "Cloudflare outage on December 5, 2025"
  },
  "attempts": [
   {

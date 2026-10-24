@@ -12,14 +12,14 @@
  ],
  "secondary": true,
  "final_url": "https://web.archive.org/web/20160423181318id_/http://moneyandstate.com:80/looting-of-the-fox/",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20160423181318",
  "fetched_at": "2026-10-21T21:10:35.537872+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 33446,
+  "text_chars": 33691,
   "title": "The Hack at ShapeShift"
  },
  "attempts": [

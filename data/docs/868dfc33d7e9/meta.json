@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20160405171627id_/https://blog.bitly.com/post/85260908544/more-detail",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20160405171627",
  "fetched_at": "2026-10-21T18:34:42.215657+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 3998,
-  "title": "Bitly | Blog &mdash; More Detail"
+  "text_chars": 4034,
+  "title": "More Detail"
  },
  "attempts": [
   {

@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://www.datadoghq.com/blog/2020-09-25-infrastructure-connectivity-issue/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:45.740915+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 12936,
+  "text_chars": 13065,
   "title": "2020-09-25 Incident: Infrastructure connectivity issue impacting multiple systems | Datadog"
  },
  "attempts": [

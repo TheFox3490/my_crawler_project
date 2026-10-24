@@ -43,14 +43,14 @@ refuses to connect to`db1`
 
 being too low. This setting is used to limit the number of`WAL (= replication)`
 
-clients*Team-member-1*adjusts`max_wal_senders`
+clients *Team-member-1* adjusts`max_wal_senders`
 
 to`32`
 
 on`db1`
 
 , restarts PostgreSQL- PostgreSQL complains about too many semaphores being open, refusing to start
-*Team-member-1*adjusts`max_connections`
+*Team-member-1* adjusts`max_connections`
 
 to`2000`
 
@@ -61,7 +61,7 @@ from`8000`
 having been used for almost a year)`db2.cluster`
 
 still refuses to replicate, though it no longer complains about connections; instead it just hangs there not doing anything- At this point frustration begins to kick in. Earlier this night
-*team-member-1*explicitly mentioned he was going to sign off as it was getting late (23:00 or so local time), but didn’t due to the replication problems popping up all of a sudden.
+*team-member-1* explicitly mentioned he was going to sign off as it was getting late (23:00 or so local time), but didn’t due to the replication problems popping up all of a sudden.
 
 At 2017/01/31 11pm-ish UTC, *team-member-1* thinks that perhaps `pg_basebackup`
 
@@ -80,8 +80,8 @@ We are performing emergency database maintenance, https://t.co/r11UmmDLDE will b
 — GitLab.com Status (@gitlabstatus) January 31, 2017
 
 - LVM snapshots are by default only taken once every 24 hours.
-*Team-member-1*happened to run one manually about six hours prior to the outage because he was working in load balancing for the database. - Regular backups seem to also only be taken once per 24 hours, though
-*team-member-1*has not yet been able to figure out where they are stored. According to*team-member-2*these don’t appear to be working, producing files only a few bytes in size. *Team-member-3*: It looks like`pg_dump`
+*Team-member-1* happened to run one manually about six hours prior to the outage because he was working in load balancing for the database. - Regular backups seem to also only be taken once per 24 hours, though
+*team-member-1* has not yet been able to figure out where they are stored. According to *team-member-2* these don’t appear to be working, producing files only a few bytes in size. *Team-member-3*: It looks like`pg_dump`
 
 may be failing because PostgreSQL 9.2 binaries are being run instead of 9.6 binaries. This happens because omnibus only uses Pg 9.6 if data/PG_VERSION is set to 9.6, but on workers this file does not exist. As a result it defaults to 9.2, failing silently. No SQL dumps were made as a result. Fog gem may have cleaned out older backups.- Disk snapshots in Azure are enabled for the NFS server, but not for the DB servers.
 - The synchronisation process removes webhooks once it has synchronised data to staging. Unless we can pull these from a regular backup from the past 24 hours they will be lost

@@ -11,15 +11,15 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://about.roblox.com/newsroom/2022/01/roblox-return-to-service-10-28-10-31-2021",
- "status": 200,
+ "final_url": "https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:43.178659+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 30878,
+  "text_chars": 31094,
   "title": "Roblox Return to Service | Roblox"
  },
  "attempts": [

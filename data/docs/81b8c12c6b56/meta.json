@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://github.blog/news-insights/company-news/oct21-post-incident-analysis/",
- "status": 200,
+ "final_url": "https://blog.github.com/2018-10-30-oct21-post-incident-analysis/",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:29.087734+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 17981,
-  "title": "October 21 post-incident analysis - The GitHub Blog"
+  "text_chars": 18149,
+  "title": "October 21 post-incident analysis"
  },
  "attempts": [
   {

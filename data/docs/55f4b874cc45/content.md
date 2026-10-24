@@ -31,7 +31,7 @@ We have held an internal incident retrospective to learn more about how the data
 
 It took us a day to uncover the root cause of the original database truncation. Using our API logs, and with information from our upstream provider about the IP address the query originated from, we were able to identify a truncate query run during tests using the Database Cleaner gem. The shell the tests ran in unknowingly had a DATABASE
 
-*URL environment variable set as our production database. It was an old terminal window in a tmux session that had been used for inspecting production data many days before. The developer returned to this window and executed the test suite with the DATABASE*URL still set.This raised the question of
+*URL environment variable set as our production database. It was an old terminal window in a tmux session that had been used for inspecting production data many days before. The developer returned to this window and executed the test suite with the DATABASE* URL still set.This raised the question of
 
 *why*, when needing to debug or inspect production data, we connected our development environment to a production database with write access. The answer to this was that our tooling and processes made it difficult to connect to the read-only follower, which is why connecting to the primary database was a common shortcut.We realised that while seeking to understand the problem, then quickly applying steps to rectify the situation, we inadvertantly left user-facing applications running. This was an error that resulted in the creation of replicated user ids.
 
@@ -45,7 +45,7 @@ Steps we have taken to avoid accidental database table truncation:
 
 - Revoked the truncate permission on our databases, effectively making it impossible for tables to be truncated.
 - Patched our internal spec
-*helpers to check for the DATABASE*URL environment variable. - Added a shell prompt warning to our developer tooling to make the shell prompt warn when a DATABASE_URL is set.
+*helpers to check for the DATABASE* URL environment variable. - Added a shell prompt warning to our developer tooling to make the shell prompt warn when a DATABASE_URL is set.
 - Submitted a Pull Request to the Database Cleaner gem to safeguard against accidentally using a remote DATABASE_URL.
 
 Steps we have taken to avoid compounding issues:

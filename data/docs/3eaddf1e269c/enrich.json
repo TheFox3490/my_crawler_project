@@ -1,16 +1,16 @@
 {
  "model": "deepseek/deepseek-v4.1-flash",
  "is_incident_document": true,
- "relevance_reason": "This is a Hacker News discussion thread analyzing the concrete Foursquare MongoDB outage, describing its cause, impact, and remediation in detail.",
+ "relevance_reason": "The thread discusses a concrete, specific outage: Foursquare's MongoDB shards ran out of memory under load, causing downtime, with quoted analysis of the root cause and architecture.",
  "document_kind": "external_analysis",
  "company": "Foursquare",
  "incident_date": null,
- "title": "Foursquare MongoDB shard ran out of memory under load due to data fragmentation, no monitoring",
- "short_description": "Foursquare's MongoDB instances ran out of memory because the whole check-in working set (needed to compute badges on each check-in) had to stay in RAM, and migrating 5% of data to a new shard did not free memory due to page fragmentation. With no monitoring on the MongoDB servers, the rising memory use went undetected until the shards became unresponsive, causing 17 hours of downtime across two days.",
- "symptoms": "MongoDB ran out of memory under read load; queries spilled to disk and rapidly queued up, leaving the system unresponsive (poorly behaved, non-graceful failure). Foursquare suffered 17 hours of downtime over two days. Initial outage reports blamed MongoDB or called the cause unknown. Reads had low locality: each check-in required reading all of a user's check-in history.",
- "root_cause": "Foursquare check-in documents are small (~300 bytes), so 13-14 fit on each 4KB page; removing 5% of the data from shard0 to a new third shard left pages sparse (fragmented) rather than freeing whole pages, so the same amount of RAM was still required. The system needed most of the data hot in memory (badge calculation examined each user's entire check-in history). There was no monitoring/reporting on the MongoDB instances, so steadily growing memory usage went unnoticed, and the shard was already known to be growing. Foursquare admits it had hit the problem once before and solved it, but failed to monitor growth and iterate the fix.",
- "resolution": "Migrated data to a new third shard and manually compacted the slaves to reclaim fragmented space. Foursquare states that with notifications/alerting in place 12 hours earlier they could have added the third shard, migrated data, and compacted the slaves without any downtime; the vendor (10gen/Eliot) indicated the issue could have been fixed without downtime given ~12 hours notice.",
- "lessons_learned": "Set up memory/load monitoring and alerting on database servers (e.g. Zabbix on a cheap monitoring instance) to catch growth days or weeks ahead. Do capacity planning and design for scale from day one. Add emergency controls to turn off RAM-heavy features (\"dark mode\") to shrink the working set during an outage. Consider alternatives to keeping all check-in history in RAM: summary/running-tally tables, online index compaction, a compressed check-in format (e.g. 64-bit placeIDs + 32-bit timestamps), moving check-ins to a queue and computing badges offline/in batches, and careful sharding-algorithm design. Foursquare acknowledges it screwed up and is working to avoid repeating it.",
+ "title": "Foursquare MongoDB outage: shards ran out of memory under check-in load",
+ "short_description": "Foursquare's sharded MongoDB deployment (shard0 on Amazon EC2) ran out of memory as check-in volume grew, because the badge/check-in query pattern required reading each user's entire check-in history to stay resident in RAM. With no monitoring on the MongoDB instances the high memory load went undetected until it became catastrophic, causing prolonged downtime.",
+ "symptoms": "MongoDB instances ran out of memory and had to fall back to disk, dropping to \"extremely slow\" territory; read/write queue backlog built up on the database; large amount of downtime. Moving 5% of data from shard0 to a new third shard did not free RAM because of file fragmentation, so the data files still needed the same amount of memory. The failure was not graceful (\"catastrophic\") rather than a gradual degradation, and initial outage reports blamed MongoDB or cited an unknown cause.",
+ "root_cause": "A query/access pattern with low data locality: each user check-in triggered a read of all of that user's check-in history, requiring the (nearly) entire data set to remain hot in RAM. Check-in documents are small (~300 bytes), so many fit on a 4KB page (13-14 objects per page), and removing 5% of data just made pages sparser rather than freeing whole pages (encountered fragmentation / \"swiss cheese\" address space, 1 in 20^13 chance of 13 consecutive objects being in the removed 5%). Sharding on user ID for locality left shard imbalance as growth pushed a shard past memory capacity. Contributing factor: no monitoring or reporting on the MongoDB instances, so the steadily growing memory usage went unnoticed until it crossed the threshold. Compacting/auto-compaction would only have delayed the crash, not prevented it.",
+ "resolution": "Foursquare migrated 5% of the data from shard0 to a newly added third shard (which failed to free memory due to fragmentation) and eventually rebalanced. Discussed remedies include online/auto-compaction, block-aware data removal, monitoring/alerting at appropriate levels, turning features off in emergencies (\"darkmode\"/kill switches), and reworking badge computation (running tallies, batching, background processing) so the full check-in history need not be in RAM. Foursquare acknowledged monitoring was not in place and prioritized adding it.",
+ "lessons_learned": "Monitoring and alerting on database servers are extremely important, especially for systems designed around storing data in RAM; had the high load been seen sooner, downtime could likely have been avoided. Plan for capacity and how your data scales from day one, rather than deferring it until you have users. Building sharded systems requires thinking about what happens when nodes exceed capacity, including graceful handling and rebalancing before running out. Openness and taking responsibility during incidents earned both Foursquare and 10gen respect, in contrast to blame-shifting.",
  "incident_categories": [
   "Database",
   "Capacity",
@@ -22,36 +22,31 @@
  ],
  "tech_stack": [
   "MongoDB",
-  "10gen",
-  "Amazon EC2",
-  "Zabbix",
-  "Memcached",
+  "Amazon EC2 (high-memory quadruple extra large instances)",
   "Redis",
+  "Memcached",
   "Scala",
   "Lift",
-  "Cassandra",
-  "BigTable",
-  "PostgreSQL",
-  "RAMCloud",
-  "vmtouch"
+  "MySQL",
+  "Zabbix"
  ],
  "key_terms": [
   "out of memory",
-  "sharding",
   "shard0",
-  "data fragmentation",
+  "third shard",
   "300-byte check-in documents",
   "4KB page",
-  "66 GB RAM",
-  "compaction",
-  "working set in RAM",
-  "check-in history badge calculation",
-  "MongoDB slave repair",
-  "monitoring gap"
+  "fragmentation",
+  "check-in history read",
+  "66-68.4GB RAM",
+  "low locality access pattern",
+  "BSON",
+  "no monitoring",
+  "shard imbalance"
  ],
  "usage": {
-  "input_tokens": 9779,
-  "output_tokens": 1941,
-  "billed_cost_rub": 0.30846561339165
+  "input_tokens": 10228,
+  "output_tokens": 1761,
+  "billed_cost_rub": 0.2983810965564
  }
 }

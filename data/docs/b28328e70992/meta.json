@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://discord.com/blog/authentication-outage",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:46:34.512180+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 13788,
+  "text_chars": 13837,
   "title": "25% or 6 to 4: The 11/6/23 Authentication Outage"
  },
  "attempts": [

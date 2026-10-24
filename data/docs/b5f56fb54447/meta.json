@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://zerodha.com/marketintel/bulletin/229363/post-mortem-of-technical-issue-august-29-2019",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:46:31.664802+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 2129,
+  "text_chars": 2137,
   "title": "Post-mortem of technical issue – August 29, 2019"
  },
  "attempts": [

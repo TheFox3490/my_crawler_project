@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://status.heroku.com/incidents/1091",
- "status": 200,
+ "status": null,
  "method": "browser",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:12.715271+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 3603,
-  "title": "Incident 1091 | Heroku Status"
+  "text_chars": 3326,
+  "title": "Heroku Status is now available on Salesforce Trust"
  },
  "attempts": [
   {

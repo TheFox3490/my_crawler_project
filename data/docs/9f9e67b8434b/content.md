@@ -64,40 +64,159 @@ This service was built with Gemini. You must be 18 or older to use it. Do not en
 
 All features
 
-| Log management | Log Router allows customers to control where logs are sent. All logs, including audit logs, platform logs, and user logs, are sent to the Cloud Logging API where they pass through the log router. The log router checks each log entry against existing rules to determine which log entries to discard, which to ingest, and which to include in exports. |
-| Proactive monitoring | Cloud Monitoring allows you to create alerting policies to notify you when metrics, health check results, and uptime check results meet specified criteria. Integrated with a wide variety of notification channels, including Slack and PagerDuty. |
-| Prometheus as a managed service | Offload the scaling and management of Prometheus infrastructure, updates, storage, and more with Managed Service for Prometheus. Avoid vendor lock-in and keep all of the open source tools you use today for visualization, alerting, and analysis of Prometheus metrics. |
-| Custom visualization | Cloud Monitoring provides default out-of-the-box dashboards and allows you to define custom dashboards with powerful visualization tools to suit your needs. |
-| Health check monitoring | Cloud Monitoring provides uptime checks to web applications and other internet-accessible services running on your cloud environment. You can configure uptime checks associated with URLs, groups, or resources, such as instances and load balancers. |
-| Service monitoring | Service monitoring provides out-of-the-box telemetry and dashboards that allow troubleshooting in context through topology and context graphs, plus automation of health monitoring through SLOs and error budget management. |
-| Latency management | Cloud Trace provides latency sampling and reporting for App Engine, including per-URL statistics and latency distributions. |
-| Performance and cost management | Cloud Profiler provides continuous profiling of resource consumption in your production applications, helping you identify and eliminate potential performance issues. |
-| Security management | Cloud Audit Logs provides near real-time user activity visibility across Google Cloud. |
+Log management
+
+Log Router allows customers to control where logs are sent. All logs, including audit logs, platform logs, and user logs, are sent to the Cloud Logging API where they pass through the log router. The log router checks each log entry against existing rules to determine which log entries to discard, which to ingest, and which to include in exports.
+
+Proactive monitoring
+
+Cloud Monitoring allows you to create alerting policies to notify you when metrics, health check results, and uptime check results meet specified criteria. Integrated with a wide variety of notification channels, including Slack and PagerDuty.
+
+Prometheus as a managed service
+
+Offload the scaling and management of Prometheus infrastructure, updates, storage, and more with Managed Service for Prometheus. Avoid vendor lock-in and keep all of the open source tools you use today for visualization, alerting, and analysis of Prometheus metrics.
+
+Custom visualization
+
+Cloud Monitoring provides default out-of-the-box dashboards and allows you to define custom dashboards with powerful visualization tools to suit your needs.
+
+Health check monitoring
+
+Cloud Monitoring provides uptime checks to web applications and other internet-accessible services running on your cloud environment. You can configure uptime checks associated with URLs, groups, or resources, such as instances and load balancers.
+
+Service monitoring
+
+Service monitoring provides out-of-the-box telemetry and dashboards that allow troubleshooting in context through topology and context graphs, plus automation of health monitoring through SLOs and error budget management.
+
+Latency management
+
+Cloud Trace provides latency sampling and reporting for App Engine, including per-URL statistics and latency distributions.
+
+Performance and cost management
+
+Cloud Profiler provides continuous profiling of resource consumption in your production applications, helping you identify and eliminate potential performance issues.
+
+Security management
+
+Cloud Audit Logs provides near real-time user activity visibility across Google Cloud.
 
 Pricing
 
 The pricing for Google Cloud Observability lets you control your usage and spending. Google Cloud Observability products are priced by data volume or usage. You can use the free data usage allotments to get started with no upfront fees or commitments.
 
-Feature | Price | Free allotment per month | Effective date |
-|---|---|---|---|
-Logging storage | $0.50/GiB; One-time charge for streaming logs into log bucket storage for indexing, querying, and analysis; includes up to 30 days of storage in log buckets. No additional charges for querying and analyzing log data. | First 50 GiB/project/month | July 1, 2018 |
-Logging retention | $0.01 per GiB per month for logs retained more than 30 days; billed monthly according to retention. | Logs retained for the default retention period don't incur a retention cost. | April 1, 2023 |
-No additional charge | Not applicable | Not applicable | |
-No additional charge | Not applicable | Not applicable |
+Feature
 
-Feature | Price | Free allotment per month | Effective date |
-|---|---|---|---|
-Prometheus-format Monitoring data, such as most OTLP metrics and metrics ingested by using Managed Service for Prometheus | $0.060/million samples $0.048/million samples: next 50-250 billion samples ingested $0.036/million samples: next 250-500 billion samples ingested $0.024/million samples: >500 billion samples ingested | Not applicable | August 8, 2023 |
-All other Monitoring data | $0.2580/MiB $0.1510/MiB: next 100,000–250,000 MiB $0.0610/MiB: >250,000 MiB | All non-chargeable Google Cloud metrics First 150 MiB per billing account for metrics charged by bytes ingested | July 1, 2018 |
-Monitoring API calls | No charge for write API calls Read API calls: $0.50/million time series returned♥ | Write API calls: Not applicable Read API calls: First 1 million time series returned per billing account | October 2, 2025 |
-Monitoring API calls | $0.01/1,000 Read API calls (Write API calls are free) | First 1 million Read API calls included per billing account | July 1, 2018 through October 1, 2025 |
-Execution of Monitoring uptime checks | $0.30/1,000 executions | 1 million executions per Google Cloud project | October 1, 2022 |
-Execution of Monitoring synthetic monitors | $1.20/1,000 executions | 100 executions per billing account | November 1, 2023 |
-$0.35 per month for each metric reference in an alerting policy $0.50 per 1,000,000 points returned by the query of a metric alerting policy condition♣ | Not applicable | September 1, 2027 |
+Price
 
-Feature | Price | Free allotment per month | Effective date |
-|---|---|---|---|
-Trace ingestion | $0.20/million spans | First 2.5 million spans | November 1, 2018 |
+Free allotment per month
+
+Effective date
+
+Logging storage1
+
+$0.50/GiB;
+
+One-time charge for streaming logs into log bucket storage for indexing, querying, and analysis; includes up to 30 days of storage in log buckets. No additional charges for querying and analyzing log data.
+
+First 50 GiB/project/month
+
+July 1, 2018
+
+Logging retention2
+
+$0.01 per GiB per month for logs retained more than 30 days; billed monthly according to retention.
+
+Logs retained for the default retention period don't incur a retention cost.
+
+April 1, 2023
+
+Feature
+
+Price
+
+Free allotment per month
+
+Effective date
+
+Prometheus-format Monitoring data, such as most OTLP metrics and metrics ingested by using Managed Service for Prometheus
+
+$0.060/million samples†: first 0-50 billion samples ingested#
+
+$0.048/million samples: next 50-250 billion samples ingested
+
+$0.036/million samples: next 250-500 billion samples ingested
+
+$0.024/million samples: >500 billion samples ingested
+
+Not applicable
+
+August 8, 2023
+
+All other Monitoring data
+
+$0.2580/MiB6: first 150–100,000 MiB
+
+$0.1510/MiB: next 100,000–250,000 MiB
+
+$0.0610/MiB: >250,000 MiB
+
+All non-chargeable Google Cloud metrics
+
+First 150 MiB per billing account for metrics charged by bytes ingested
+
+July 1, 2018
+
+Monitoring API calls
+
+No charge for write API calls
+
+Read API calls: $0.50/million time series returned♥
+
+Write API calls: Not applicable
+
+Read API calls: First 1 million time series returned per billing account
+
+October 2, 2025
+
+Monitoring API calls
+
+$0.01/1,000 Read API calls (Write API calls are free)
+
+First 1 million Read API calls included per billing account
+
+July 1, 2018 through October 1, 2025
+
+Execution of Monitoring uptime checks
+
+$0.30/1,000 executions‡
+
+1 million executions per Google Cloud project
+
+October 1, 2022
+
+Execution of Monitoring synthetic monitors
+
+$1.20/1,000 executions*
+
+100 executions per billing account
+
+November 1, 2023
+
+$0.35 per month for each metric reference in an alerting policy
+
+$0.50 per 1,000,000 points returned by the query of a metric alerting policy condition♣
+
+Not applicable
+
+September 1, 2027
+
+Feature
+
+Price
+
+Free allotment per month
+
+Effective date
 
 1 Storage volume counts the actual size of the log entries prior to indexing. There are no storage charges for logs stored in the Required log bucket.
 

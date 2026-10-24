@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20180107140657id_/https://paritytech.io/the-multi-sig-hack-a-postmortem/",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20180107140657",
  "fetched_at": "2026-10-21T20:27:06.607906+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 7249,
+  "text_chars": 7290,
   "title": "The Multi-sig Hack: A Postmortem"
  },
  "attempts": [

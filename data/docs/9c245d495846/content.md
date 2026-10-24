@@ -60,4 +60,4 @@ The OWASA board of directors met Thursday night to discuss the water shortage an
 
 OWASA says it has stopped adding fluoride to the water, and
 
-*The News & Observer*reports that the agency is reviewing its policies and seeking public input before reintroducing it to the water supply.
+*The News & Observer* reports that the agency is reviewing its policies and seeking public input before reintroducing it to the water supply.

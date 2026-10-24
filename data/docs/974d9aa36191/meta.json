@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://slack.engineering/slacks-outage-on-january-4th-2021/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:53.781285+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 10333,
-  "title": "Slack’s Outage on January 4th 2021 | Engineering at Slack"
+  "text_chars": 10356,
+  "title": "Slack’s Outage on January 4th 2021"
  },
  "attempts": [
   {

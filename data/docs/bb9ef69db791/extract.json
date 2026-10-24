@@ -1,6 +1,8 @@
 {
- "method": "trafilatura+unwrap_google_status",
+ "method": "reader",
  "mode": "default",
+ "rule": "google_status",
+ "signals": [],
  "chars": 18876,
  "headings": 28
 }

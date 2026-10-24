@@ -1,6 +1,10 @@
 {
- "method": "trafilatura",
+ "method": "reader",
  "mode": "recall",
- "chars": 19817,
+ "rule": null,
+ "signals": [
+  "mode_disagree"
+ ],
+ "chars": 19552,
  "headings": 2
 }

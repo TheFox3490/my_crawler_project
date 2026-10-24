@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.heroku.com/blog/how-i-broke-git-push-heroku-main/",
- "status": 200,
+ "final_url": "https://blog.heroku.com/how-i-broke-git-push-heroku-main",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:57.705895+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 5885,
-  "title": "How I Broke `git push heroku main` | Heroku"
+  "text_chars": 5942,
+  "title": "How I Broke `git push heroku main`"
  },
  "attempts": [
   {

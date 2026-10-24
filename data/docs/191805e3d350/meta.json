@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://circleci.com/blog/jan-4-2023-incident-report/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:52.733491+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 15099,
+  "text_chars": 15242,
   "title": "CircleCI Jan 4, 2023 security incident report - CircleCI"
  },
  "attempts": [

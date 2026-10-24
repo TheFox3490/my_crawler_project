@@ -13,7 +13,7 @@ Early June 8, a customer pushed a valid configuration change that included the s
 
 Here’s a timeline of the day’s activity (all times are in UTC):
 
-**09:47 **Initial onset of global disruption**09:48** Global disruption identified by Fastly monitoring**09:58 **__Status post__ is published**10:27 **Fastly Engineering identified the customer configuration**10:36** Impacted services began to recover**11:00** Majority of services recovered**12:35** Incident mitigated**12:44** Status post resolved**17:25** Bug fix deployment began
+**09:47 **Initial onset of global disruption** 09:48** Global disruption identified by Fastly monitoring **09:58 **__Status post__ is published** 10:27 **Fastly Engineering identified the customer configuration** 10:36** Impacted services began to recover **11:00** Majority of services recovered **12:35** Incident mitigated **12:44** Status post resolved **17:25** Bug fix deployment began
 
 Once the immediate effects were mitigated, we turned our attention to fixing the bug and communicating with our customers. We created a permanent fix for the bug and began deploying it at 17:25.
 

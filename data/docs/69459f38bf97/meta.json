@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://blog.pythonanywhere.com/189/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:25.005826+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 18001,
-  "title": "Outage report 7 July 2020 - PythonAnywhere News"
+  "text_chars": 18181,
+  "title": "Outage report 7 July 2020"
  },
  "attempts": [
   {

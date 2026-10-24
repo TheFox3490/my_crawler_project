@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://en.wikipedia.org/wiki/Mars_Climate_Orbiter",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:30.973096+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 17965,
+  "text_chars": 17601,
   "title": "Mars Climate Orbiter - Wikipedia"
  },
  "attempts": [

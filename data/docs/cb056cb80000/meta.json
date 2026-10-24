@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://regmedia.co.uk/2017/02/23/kcl_external_review.pdf",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:12.291479+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 35719,
+  "text_chars": 35741,
   "title": "AGILE in Financial Services"
  },
  "attempts": [

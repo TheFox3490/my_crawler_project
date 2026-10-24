@@ -12,7 +12,7 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20220427012208id_/https://lkml.org/lkml/2009/1/2/373",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20220427012208",
  "fetched_at": "2026-10-21T17:49:27.892434+00:00",

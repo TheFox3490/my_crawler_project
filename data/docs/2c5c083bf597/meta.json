@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://www.google.com/appsstatus/dashboard/incidents/k71P8nHp32hgcMSsC3mR",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:04.974390+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 5613,
-  "title": "Incident details | Google Workspace Status Dashboard"
+  "text_chars": 5528,
+  "title": "Google Workspace Status Dashboard"
  },
  "attempts": [
   {

@@ -1,6 +1,8 @@
 {
- "method": "pdf",
- "mode": "pdf",
- "chars": 190560,
- "headings": 1
+ "method": "reader",
+ "mode": "default",
+ "rule": null,
+ "signals": [],
+ "chars": 186494,
+ "headings": 0
 }

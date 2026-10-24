@@ -11,15 +11,15 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.thousandeyes.com/blog/steam-outage-monitor-data-center-connectivity",
- "status": 301,
+ "final_url": "https://blog.thousandeyes.com/steam-outage-monitor-data-center-connectivity/",
+ "status": null,
  "method": "browser",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:41.471795+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 3668,
+  "text_chars": 3706,
   "title": "Steam Outage: How to Monitor Data Center Connectivity"
  },
  "attempts": [

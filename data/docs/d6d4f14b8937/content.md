@@ -3,7 +3,7 @@ A few years or so back, I put up a bunch of my high school and early college pap
 **To the Intel Corp. Board of Directors: A Post Mortem Report of the Pentium Flaw
 Abstract**
 
-###  The Pentium “FDIV Bug”
+### The Pentium “FDIV Bug”
 Using the basic Microsoft Windows calculator, a Pentium user could check for the presence of the flaw by performing the following calculation:
 
 (4195835 * 3145727) / 3145727

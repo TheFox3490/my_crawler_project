@@ -1,21 +1,19 @@
 {
  "model": "deepseek/deepseek-v4.1-flash",
  "is_incident_document": true,
- "relevance_reason": "The post is a first-hand technical writeup of a concrete partial outage in Metrist's Azure CosmosDB service monitor caused by an unannounced Azure API breaking change, including symptoms, investigation, and the fix.",
+ "relevance_reason": "First-hand account of a concrete partial outage: an unannounced Azure CosmosDB breaking change that made a previously optional field mandatory, breaking Metrist's service monitor.",
  "document_kind": "postmortem",
  "company": "Metrist",
  "incident_date": null,
- "title": "Metrist Azure CosmosDB service monitor partial outage from unannounced breaking change requiring PartitionKey",
- "short_description": "Azure published an unannounced breaking change to CosmosDB that made the previously optional PartitionKey field mandatory, causing Metrist's service monitor CreateContainer (plus InsertItem and DeleteItem) checks to fail in the East US and then Central US regions. The cause was only identified after hours of investigation and a sanity check through the Azure web portal.",
- "symptoms": "Partial outage of the Azure CosmosDB service monitor starting September 14th at 18:42 UTC. Functional tests began returning errors (\"One of the specified inputs is invalid\" on CreateContainer) on some attempts in the East US region, then on every attempt, and after a few days spread to the Central US region. Other regions still worked and nothing was reported on the Azure status page.",
- "root_cause": "Azure published a breaking change to CosmosDB (apparently rolled out gradually) that made a previously optional field — the container Partition Key — mandatory, breaking compatibility with Metrist's existing service monitor code that had not changed in months. The only clue came from the Azure web portal, where the \"New Container\" form showed Partition Key as required with a default of \"/id\".",
- "resolution": "Manually setting the PartitionKey in the service monitor code with a simple .WithPartitionKey(\"/id\") fixed CreateContainer, plus similar changes to the InsertItem and DeleteItem checks. It took a full morning to fully debug and fix.",
- "lessons_learned": "A production deploy of CosmosDB would almost certainly set a partition key regardless of whether it is required, so following provider best practices and recommendations and getting alerted to upcoming changes is the best way to prevent breaking API changes from impacting an application. Still, one must trust that cloud dependency providers will take the precautions necessary to avoid service interruption. The more deeply an API is ingrained into an app, the bigger and longer-lasting the effect of a breaking change.",
+ "title": "Azure CosmosDB unannounced breaking change (mandatory Partition Key) breaks Metrist's CosmosDB service monitor",
+ "short_description": "Azure CosmosDB silently made a previously optional field (the Partition Key) mandatory, so Metrist's service monitor's CreateContainer calls began failing with \"One of the specified inputs is invalid\" in the East US and later Central US regions. Adding an explicit .WithPartitionKey(\"/id\") resolved the partial outage.",
+ "symptoms": "Partial outage of Metrist's Azure CosmosDB service monitor starting September 14 at 18:42 UTC. CreateContainer errors reading \"One of the specified inputs is invalid\"; failures were intermittent at first (75% of runs failed, 25% succeeded on Sep 14) then steady. Sep 15-20: ~90% of 140 daily tests failed in East US. First Central US error Sep 19 at 19:13 UTC, reaching 100% failures by Sep 20. By Sep 21, 100% of East US test runs failed. Only some regions were affected and nothing was reported on Azure's status page.",
+ "root_cause": "Azure published an unannounced breaking change to the CosmosDB API contract, making a previously optional field that Metrist considered irrelevant (the Partition Key) mandatory. Metrist's service monitor code had not changed in months and the SDK did not set a sane Partition Key default, so the newly required field caused the CreateContainer (and InsertItem/DeleteItem) requests to be rejected. The change appeared to be rolled out gradually across regions.",
+ "resolution": "After ruling out SDK versions, throughput values and container creation issues, and confirming the requirement via the Azure web portal's \"New Container\" form, the team manually set the partition key with .WithPartitionKey(\"/id\") in CreateContainer, plus similar changes to the InsertItem and DeleteItem checks. This restored the monitor in the 2 affected regions; it took a full morning to debug.",
+ "lessons_learned": "Following providers' best practices and recommendations and getting alerted to upcoming changes is the best way to prevent a breaking API change from impacting an application. A production CosmosDB deploy would almost always set a partition key regardless of whether it is required, but such breaking changes cannot always be avoided. Metrist notes that having a service monitor break in a controlled, purpose-built environment is preferable to a real customer outage.",
  "incident_categories": [
   "Third-party dependency",
-  "Configuration",
-  "Application",
-  "Database"
+  "Application"
  ],
  "infrastructure": [
   "Cloud",
@@ -23,32 +21,32 @@
  ],
  "tech_stack": [
   "Azure CosmosDB",
+  "Azure SDK",
+  "SQL Container",
+  "Partition Key",
   "Azure East US region",
   "Azure Central US region",
   "Azure web portal",
-  "SQL Container",
-  "C#/.NET SDK",
-  "CreateContainer",
-  "InsertItem",
-  "DeleteItem",
-  "PartitionKey"
+  "Infrastructure as Code",
+  "Metrist service monitor"
  ],
  "key_terms": [
+  "One of the specified inputs is invalid",
   "CreateContainer",
   "PartitionKey",
-  "One of the specified inputs is invalid",
-  "/id",
-  "WithPartitionKey",
-  "WithThroughput",
-  "breaking change",
-  "East US",
-  "Central US",
-  "CosmosDB",
-  "service monitor",
-  "PartitionKey.None"
+  ".WithPartitionKey(\"/id\")",
+  "optional field made mandatory",
+  "unannounced breaking change",
+  "InsertItem",
+  "DeleteItem",
+  "East US region",
+  "Central US region",
+  "400 throughput",
+  "CosmosDB SDK"
  ],
  "usage": {
-  "input_tokens": 2444,
-  "output_tokens": 1505
+  "input_tokens": 2565,
+  "output_tokens": 2122,
+  "billed_cost_rub": 0.19094524433985
  }
 }

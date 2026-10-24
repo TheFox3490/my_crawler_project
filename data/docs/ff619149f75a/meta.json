@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://blog.cloudflare.com/cloudflare-incident-on-august-21-2025/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:54.363925+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 8866,
-  "title": "Cloudflare incident on August 21, 2025 | Cloudflare Blog"
+  "text_chars": 8879,
+  "title": "Cloudflare incident on August 21, 2025"
  },
  "attempts": [
   {

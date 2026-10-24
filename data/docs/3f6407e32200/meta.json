@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://slack.engineering/slacks-incident-on-2-22-22/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:54.263122+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 16238,
-  "title": "Slack’s Incident on 2-22-22 | Engineering at Slack"
+  "text_chars": 16299,
+  "title": "Slack’s Incident on 2-22-22"
  },
  "attempts": [
   {

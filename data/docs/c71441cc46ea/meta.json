@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://users.csc.calpoly.edu/~jdalbey/SWE/Papers/att_collapse.html",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:50.837574+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 3039,
-  "title": "All Circuits are Busy Now: The 1990 AT&amp;T Long Distance Network Collapse"
+  "text_chars": 8672,
+  "title": "All Circuits are Busy Now: The 1990 AT&T Long Distance Network Collapse"
  },
  "attempts": [
   {

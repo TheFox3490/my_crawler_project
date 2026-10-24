@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://github.blog/news-insights/company-news/february-service-disruptions-post-incident-analysis/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:34.025191+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 9320,
-  "title": "February service disruptions post-incident analysis - The GitHub Blog"
+  "text_chars": 9484,
+  "title": "February service disruptions post-incident analysis"
  },
  "attempts": [
   {

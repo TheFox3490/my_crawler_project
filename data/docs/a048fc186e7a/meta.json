@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://stackstatus.net/post/156407746074/outage-postmortem-january-24-2017",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:31.574198+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 1962,
-  "title": "Stack Exchange Network Status — Outage Postmortem - January 24 2017"
+  "text_chars": 1635,
+  "title": "Stack Exchange Network Status"
  },
  "attempts": [
   {

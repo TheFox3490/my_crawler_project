@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://status.aws.amazon.com/s3-20080720.html",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:36.239909+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 5237,
-  "title": "AWS Service Health Dashboard - Amazon S3 Availability Event: July 20, 2008"
+  "text_chars": 4979,
+  "title": "AWS Service Health Dashboard"
  },
  "attempts": [
   {

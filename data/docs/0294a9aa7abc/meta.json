@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:46.310175+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 6288,
-  "title": "More details about the October 4 outage - Engineering at Meta"
+  "text_chars": 6302,
+  "title": "More details about the October 4 outage"
  },
  "attempts": [
   {

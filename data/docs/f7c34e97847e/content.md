@@ -43,9 +43,9 @@ Security Best Practices for Our Customers
 
 In addition to the actions that have already been communicated to our customers and the additional security enhancements we are making, please keep the following best practices in mind:
 
-**Never re-use your passwords across Heroku and other websites.**Password re-use increases the probability of your Heroku account being compromised due to a security issue in another service. We suggest using password managers such as the one available in your operating system, your browser, or open source and commercial password managers.**Enable MFA on your Heroku account**to significantly reduce the probability of password based compromise. Here are some resources to help with your MFA journey:- For guidance on setting up MFA, visit the MFA article in the Heroku Dev Center .
+**Never re-use your passwords across Heroku and other websites.** Password re-use increases the probability of your Heroku account being compromised due to a security issue in another service. We suggest using password managers such as the one available in your operating system, your browser, or open source and commercial password managers.**Enable MFA on your Heroku account** to significantly reduce the probability of password based compromise. Here are some resources to help with your MFA journey:- For guidance on setting up MFA, visit the MFA article in the Heroku Dev Center .
 - Set up recovery codes so you have a backup to your primary MFA verification method.
 - For additional details, bookmark the Heroku Multi-Factor Authentication FAQ. This resource is updated regularly with the latest information.
-**Audit your GitHub repositories and organizations**against GitHub best practices and consider enabling GitHub repository security policies when possible. Review any integration that you connect to your GitHub repositories and ensure that the integration is trusted.
+**Audit your GitHub repositories and organizations** against GitHub best practices and consider enabling GitHub repository security policies when possible. Review any integration that you connect to your GitHub repositories and ensure that the integration is trusted.
 
 - Originally Published:

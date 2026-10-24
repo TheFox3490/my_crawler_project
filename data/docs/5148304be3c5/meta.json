@@ -11,15 +11,15 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.eveonline.com/news/view/behind-the-scenes-of-a-long-eve-online-downtime",
- "status": 200,
+ "final_url": "https://community.eveonline.com/news/dev-blogs/behind-the-scenes-of-a-long-eve-online-downtime/",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:49.793398+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 21548,
+  "text_chars": 21635,
   "title": "Behind the Scenes of a long EVE Online downtime | EVE Online"
  },
  "attempts": [

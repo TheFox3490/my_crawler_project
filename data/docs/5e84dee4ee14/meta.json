@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:55.515221+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 27262,
+  "text_chars": 27768,
   "title": "Details of the Cloudflare outage on July 2, 2019"
  },
  "attempts": [

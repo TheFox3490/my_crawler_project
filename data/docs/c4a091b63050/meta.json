@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://incident.io/blog/service-disruption-october-20th-2025",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:19.104897+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 15136,
+  "text_chars": 15307,
   "title": "Service disruption on October 20, 2025 | Blog | incident.io"
  },
  "attempts": [

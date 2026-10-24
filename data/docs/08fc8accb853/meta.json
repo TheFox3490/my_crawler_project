@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.heroku.com/blog/category/engineering/?utm_source=redirect&utm_campaign=engineering",
- "status": 200,
+ "final_url": "https://engineering.heroku.com/blogs/2017-02-15-filesystem-corruption-on-heroku-dynos/",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:08.864847+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 4667,
-  "title": "Engineering | Heroku"
+  "text_chars": 4705,
+  "title": "Engineering Archives"
  },
  "attempts": [
   {

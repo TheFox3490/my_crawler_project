@@ -1,13 +1,3 @@
-To search repositories and projects, login to gitlab.com.
-
-Ship at agent speed. Prove every step. Transcend is here.Watch now
-
-Published on: February 10, 2017
-
-20 min read
-
-Postmortem on the database outage of January 31 2017 with the lessons we learned.
-
 On January 31st 2017, we experienced a major service outage for one of our products, the online service GitLab.com. The outage was caused by an accidental removal of data from our primary database server.
 
 This incident caused the GitLab.com service to be unavailable for many hours. We also lost some production data that we were eventually unable to recover. Specifically, we lost modifications to database data such as projects, comments, user accounts, issues and snippets, that took place between 17:20 and 00:00 UTC on January 31. Our best estimate is that it affected roughly 5,000 projects, 5,000 comments and 700 new user accounts. Code repositories or wikis hosted on GitLab.com were unavailable during the outage, but were not affected by the data loss. GitLab Enterprise customers, GitHost customers, and self-managed GitLab CE users were not affected by the outage, or the data loss.
@@ -15,6 +5,8 @@ This incident caused the GitLab.com service to be unavailable for many hours. We
 Losing production data is unacceptable. To ensure this does not happen again we're working on multiple improvements to our operations & recovery procedures for GitLab.com. In this article we'll look at what went wrong, what we did to recover, and what we'll do to prevent this from happening in the future.
 
 To the GitLab.com users whose data we lost and to the people affected by the outage: we're sorry. I apologize personally, as GitLab's CEO, and on behalf of everyone at GitLab.
+
+## Database setup
 
 GitLab.com currently uses a single primary and a single secondary in hot-standby
 mode. The standby is only used for failover purposes. In this setup a single
@@ -34,6 +26,8 @@ being a single point of failure. For example:
 - A database outage on November 28th, 2016 due to project_authorizations having too much bloat
 - CI distributed heavy polling and exclusive row locking for seconds takes GitLab.com down
 - Scary DB spikes
+
+## Timeline
 
 On January 31st an engineer started setting up multiple PostgreSQL servers in our staging environment. The plan was to try out pgpool-II to see if it would reduce the load on our database by load balancing queries between the available hosts. Here is the issue for that plan: infrastructure#259.
 
@@ -136,6 +130,8 @@ Trying to restore the replication process, an engineer proceeds to wipe the Post
 
 Hoping they could restore the database the engineers involved went to look for the database backups, and asked for help on Slack. Unfortunately the process of both finding and using backups failed completely.
 
+## Broken recovery procedures
+
 This brings us to the recovery procedures. Normally in an event like this, one should be able to restore a database in relatively little time using a recent backup, though some form of data loss can not always be prevented. For GitLab.com we have the following procedures in place:
 
 - Every 24 hours a backup is generated using
@@ -146,6 +142,8 @@ This brings us to the recovery procedures. Normally in an event like this, one s
 - Replication between PostgreSQL hosts, primarily used for failover purposes and not for disaster recovery.
 
 At this point the replication process was broken and data had already been wiped from both the primary and secondary, meaning we could not restore from either host.
+
+### Database backups using pg_dump
 
 When we went to look for the `pg_dump`
 
@@ -183,11 +181,15 @@ terminating with an error.
 
 While notifications are enabled for any cronjobs that error, these notifications are sent by email. For GitLab.com we use DMARC. Unfortunately DMARC was not enabled for the cronjob emails, resulting in them being rejected by the receiver. This means we were never aware of the backups failing, until it was too late.
 
+### Azure disk snapshots
+
 Azure disk snapshots are used to generate a snapshot of an entire disk. These snapshots don't make it easy to restore individual chunks of data (e.g. a lost user account), though it's possible. The primary purpose is to restore entire disks in case of disk failure.
 
 In Azure a snapshot belongs to a storage account, and a storage account in turn is linked to one or more hosts. Each storage account has a limit of roughly 30 TB. When restoring a snapshot using a host in the same storage account, the procedure usually completes very quickly. However, when using a host in a different storage account the procedure can take hours if not days to complete. For example, in one such case it took over a week to restore a snapshot. As a result we try not to rely on this system too much.
 
 While enabled for the NFS servers, these snapshots were not enabled for any of the database servers as we assumed that our other backup procedures were sufficient enough.
+
+### LVM snapshots
 
 The LVM snapshots are primarily used to easily copy data from our production environment to our staging environment. While this process was working as intended, the produced snapshots are not really meant to be used for disaster recovery. At the time of the outage we had two snapshots available:
 
@@ -200,6 +202,8 @@ When we generate a snapshot the following steps are taken:
 - Copy the snapshot to staging.
 - Create a new disk using this snapshot.
 - Remove all webhooks from the resulting database, to prevent them from being triggered by accident.
+
+## Recovering GitLab.com
 
 To recover GitLab.com we decided to use the LVM snapshot created 6 hours before the outage, as it was our only option to reduce data loss as much as possible (the alternative was to lose almost 24 hours of data). This process would involve the following steps:
 
@@ -224,17 +228,25 @@ On February 1st at 17:00 UTC we managed to restore the GitLab.com database witho
 
 Around 18:00 UTC we finished the final restoration procedures such as restoring the webhooks and confirming everything was operating as expected.
 
+## Publication of the outage
+
 In the spirit of transparency we kept track of progress and notes in a publicly visible Google document. We also streamed the recovery procedure on YouTube, with a peak viewer count of around 5000 (resulting in the stream being the #2 live stream on YouTube for several hours). The stream was used to give our users live updates about the recovery procedure. Finally we used Twitter (https://twitter.com/gitlabstatus) to inform those that might not be watching the stream.
 
 The document in question was initially private to GitLab employees and contained name of the engineer who accidentally removed the data. While the name was added by the engineer themselves (and they had no problem with this being public), we will redact names in future cases as other engineers may not be comfortable with their name being published.
+
+## Data loss impact
 
 Database data such as projects, issues, snippets, etc. created between January 31st 17:20 UTC and 23:30 UTC has been lost. Git repositories and Wikis were not removed as they are stored separately.
 
 It's hard to estimate how much data has been lost exactly, but we estimate we have lost at least 5000 projects, 5000 comments, and roughly 700 users. This only affected users of GitLab.com, self-managed instances or GitHost instances were not affected.
 
+## Impact on GitLab itself
+
 Since GitLab uses GitLab.com to develop GitLab the outage meant that for some it was harder to get work done. Most developers could continue working using their local Git repositories, but creating issues and such had to be delayed. To publish the blog post "GitLab.com Database Incident" we used a private GitLab instance we normally use for private/sensitive workflows (e.g. security releases). This allowed us to build and deploy a new version of the website while GitLab.com was unavailable.
 
 We also have a public monitoring website located at https://dashboards.gitlab.com/. Unfortunately the current setup for this website was not able to handle the load produced by users using this service during the outage. Fortunately our internal monitoring systems (which dashboards.gitlab.com is based on) were not affected.
+
+## Root cause analysis
 
 To analyse the root cause of these problems we'll use a technique called "The 5 Whys". We'll break up the incident into 2 main problems: GitLab.com being down, and it taking a long time to restore GitLab.com.
 
@@ -249,6 +261,8 @@ To analyse the root cause of these problems we'll use a technique called "The 5 
 were not working.**Why could we not fail over to the secondary database host?**- The secondary database's data was wiped as part of restoring database replication. As such it could not be used for disaster recovery.**Why could we not use the standard backup procedure?**- The standard backup procedure uses`pg_dump`
 
 to perform a logical backup of the database. This procedure failed silently because it was using PostgreSQL 9.2, while GitLab.com runs on PostgreSQL 9.6.**Why did the backup procedure fail silently?**- Notifications were sent upon failure, but because of the Emails being rejected there was no indication of failure. The sender was an automated process with no other means to report any errors.**Why were the Emails rejected?**- Emails were rejected by the receiving mail server due to the Emails not being signed using DMARC.**Why were Azure disk snapshots not enabled?**- We assumed our other backup procedures were sufficient. Furthermore, restoring these snapshots can take days.**Why was the backup procedure not tested on a regular basis?**- Because there was no ownership, as a result nobody was responsible for testing this procedure.
+
+## Improving recovery procedures
 
 We are currently working on fixing and improving our various recovery procedures. Work is split across the following issues:
 
@@ -314,7 +328,13 @@ Finally, we're looking into improving our abuse reporting and response system. M
 
 If you think there are additional measures we can take to prevent incidents like this please let us know in the comments.
 
+## Troubleshooting FAQ
+
+### Some of my merge requests are shown as being open, but their commits have already been merged into the default branch. How can I resolve this?
+
 Pushing to the default branch will automatically update the merge request so that it's aware of there not being any differences between the source and target branch. At this point you can safely close the merge request.
+
+### My merge request has not yet been merged, and I am not seeing my changes. How can I resolve this?
 
 There are 3 options to resolve this:
 
@@ -322,26 +342,18 @@ There are 3 options to resolve this:
 - Push new changes to the merge request's source branch
 - Rebase/amend, and force push to the merge request's source branch
 
+### My GitLab Pages website was not updated. How can I solve this?
+
 Go to your project, then "Pipelines", "New Pipeline", use "master" as the branch, then create the pipeline. This will create and start a new pipeline using your master branch, which should result in your website being updated.
+
+### My Pipelines were not executed
 
 Most likely they were, but the database is not aware of this. To solve this, create a new pipeline using the right branch and run it.
 
+### Some commits are not showing up
+
 Pushing new commits should automatically solve this. Alternatively you can try force pushing to the target branch.
 
+### I created a project after 17:20 UTC and it shows up, but my issues are gone. What happened?
+
 Project details are stored in the database. This meant that this data was lost for projects created after 17:20. We ran a procedure to restore these projects based on their Git repositories that were still stored in our NFS cluster. This procedure however was only able to restore projects in their most basic form, without associated data such as issues and merge requests.
-
-Start your free
-
-30-day GitLab trial
-
-- GitLab Duo Agent Platform access
-- Try our most advanced features
-- Automate complex tasks with AI
-
-No credit card required.
-
-Enjoyed reading this blog post or have questions or feedback? Share your thoughts by creating a new topic in the GitLab community forum.
-
-Share your feedbackStart building faster today
-
-See what your team can do with the intelligent orchestration platform for DevSecOps.

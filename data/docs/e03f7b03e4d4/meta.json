@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://discuss.circleci.com/t/postmortem-march-26-april-10-workflow-delay-incidents/30060",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:53.893212+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 11941,
-  "title": "Postmortem: March 26 - April 10 Workflow Delay Incidents - Announcements - CircleCI Discuss"
+  "text_chars": 11995,
+  "title": "Postmortem: March 26 - April 10 Workflow Delay Incidents"
  },
  "attempts": [
   {

@@ -11,15 +11,15 @@
   "danluu"
  ],
  "secondary": true,
- "final_url": "https://about.gitlab.com/blog/gitlab-dot-com-database-incident/",
- "status": 200,
+ "final_url": "https://about.gitlab.com/2017/02/01/gitlab-dot-com-database-incident",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:04.341843+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 6779,
+  "text_chars": 6908,
   "title": "GitLab.com database incident"
  },
  "attempts": [

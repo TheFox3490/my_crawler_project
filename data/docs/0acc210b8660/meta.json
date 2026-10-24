@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://blog.npmjs.org/post/74949623024/2014-01-28-outage-postmortem.html",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:57.962419+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 1314,
-  "title": "npm Blog Archive: 2014-01-28 Outage Postmortem"
+  "text_chars": 1356,
+  "title": "2014-01-28 Outage Postmortem"
  },
  "attempts": [
   {

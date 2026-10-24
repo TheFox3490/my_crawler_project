@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://www.browserstack.com/attack-and-downtime-on-9-November",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:45.833261+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 10009,
+  "text_chars": 10087,
   "title": "BrowserStack Security Incident Report — November 2014 (Resolved)"
  },
  "attempts": [

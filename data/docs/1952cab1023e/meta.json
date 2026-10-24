@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://zerodha.com/marketintel/bulletin/105569/postmortem-trading-and-hanging-orders-on-12th-april-2018",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:46:32.063021+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 2975,
+  "text_chars": 2992,
   "title": "Postmortem: Trading and hanging orders on 12th April 2018"
  },
  "attempts": [

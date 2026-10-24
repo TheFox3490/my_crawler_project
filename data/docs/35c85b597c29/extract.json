@@ -1,6 +1,8 @@
 {
- "method": "trafilatura",
+ "method": "reader",
  "mode": "default",
- "chars": 53565,
+ "rule": null,
+ "signals": [],
+ "chars": 59444,
  "headings": 0
 }

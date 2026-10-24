@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://github.com/valvesoftware/steam-for-linux/issues/3671",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:46:30.761662+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 8717,
-  "title": "Moved ~/.local/share/steam. Ran steam. It deleted everything on system owned by user. · Issue #3671 · ValveSoftware/steam-for-linux · GitHub"
+  "text_chars": 7233,
+  "title": "Moved ~/.local/share/steam. Ran steam. It deleted everything on system owned by user. · Issue #3671 · ValveSoftware/steam-for-linux"
  },
  "attempts": [
   {

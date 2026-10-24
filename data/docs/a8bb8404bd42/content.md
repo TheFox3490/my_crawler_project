@@ -78,7 +78,7 @@ We have spoken directly with hundreds of customers following that incident and s
 
 We know it is disappointing that this work has not been completed yet. It remains our first priority across the organization. In particular, the projects outlined below should help contain the impact of these kinds of changes:
 
-**Enhanced Rollouts & Versioning**: Similar to how we slowly deploy software with strict health validation, data used for rapid threat response and general configuration needs to have the same safety and blast mitigation features. This includes health validation and quick rollback capabilities among other things.**Streamlined break glass capabilities:**Ensure that critical operations can still be achieved in the face of additional types of failures. This applies to internal services as well as all standard methods of interaction with the Cloudflare control plane used by all Cloudflare customers.**"Fail-Open" Error Handling:**As part of the resilience effort, we are replacing the incorrectly applied hard-fail logic across all critical Cloudflare data-plane components. If a configuration file is corrupt or out-of-range (e.g., exceeding feature caps), the system will log the error and default to a known-good state or pass traffic without scoring, rather than dropping requests. Some services will likely give the customer the option to fail open or closed in certain scenarios. This will include drift-prevention capabilities to ensure this is enforced continuously.
+**Enhanced Rollouts & Versioning**: Similar to how we slowly deploy software with strict health validation, data used for rapid threat response and general configuration needs to have the same safety and blast mitigation features. This includes health validation and quick rollback capabilities among other things.**Streamlined break glass capabilities:** Ensure that critical operations can still be achieved in the face of additional types of failures. This applies to internal services as well as all standard methods of interaction with the Cloudflare control plane used by all Cloudflare customers.**"Fail-Open" Error Handling:** As part of the resilience effort, we are replacing the incorrectly applied hard-fail logic across all critical Cloudflare data-plane components. If a configuration file is corrupt or out-of-range (e.g., exceeding feature caps), the system will log the error and default to a known-good state or pass traffic without scoring, rather than dropping requests. Some services will likely give the customer the option to fail open or closed in certain scenarios. This will include drift-prevention capabilities to ensure this is enforced continuously.
 
 Before the end of next week we will publish a detailed breakdown of all the resiliency projects underway, including the ones listed above. While that work is underway, we are locking down all changes to our network in order to ensure we have better mitigation and rollback systems before we begin again.
 
@@ -86,10 +86,38 @@ These kinds of incidents, and how closely they are clustered together, are not a
 
 ### Timeline
 
-Time (UTC) | Status | Description |
-|---|---|---|
-08:47 | INCIDENT start | Configuration change deployed and propagated to the network |
-08:48 | Full impact | Change fully propagated |
-08:50 | INCIDENT declared | Automated alerts |
-09:11 | Change reverted | Configuration change reverted and propagation start |
-09:12 | INCIDENT end | Revert fully propagated, all traffic restored |
+Time (UTC)
+
+Status
+
+Description
+
+08:47
+
+INCIDENT start
+
+Configuration change deployed and propagated to the network
+
+08:48
+
+Full impact
+
+Change fully propagated
+
+08:50
+
+INCIDENT declared
+
+Automated alerts
+
+09:11
+
+Change reverted
+
+Configuration change reverted and propagation start
+
+09:12
+
+INCIDENT end
+
+Revert fully propagated, all traffic restored

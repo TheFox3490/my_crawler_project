@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.honeycomb.io/blog/incident-review-designed-failing",
- "status": 200,
+ "final_url": "https://www.honeycomb.io/blog/incident-review-designed-failing/",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:11.449616+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 8341,
-  "title": "Incident Review: Working as Designed, But Still Failing | Honeycomb"
+  "text_chars": 8426,
+  "title": "Incident Review: Working as Designed, But Still Failing"
  },
  "attempts": [
   {

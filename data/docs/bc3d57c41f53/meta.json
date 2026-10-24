@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://www.traviscistatus.com/incidents/khzk8bg4p9sy",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:09.585458+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 14078,
-  "title": "Travis CI Status - High queue times on OSX builds (.com and .org)"
+  "text_chars": 14186,
+  "title": "High queue times on OSX builds (.com and .org)"
  },
  "attempts": [
   {

@@ -12,7 +12,7 @@
  ],
  "secondary": true,
  "final_url": "https://hpiers.obspm.fr/iers/bul/bulc/bulletinc.52",
- "status": 200,
+ "status": null,
  "method": "browser",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:45.178030+00:00",
@@ -20,7 +20,7 @@
   "ok": true,
   "reasons": [],
   "text_chars": 1265,
-  "title": ""
+  "title": null
  },
  "attempts": [
   {

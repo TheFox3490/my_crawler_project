@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://lkml.org/lkml/2012/7/1/203",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:32.279887+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 4373,
+  "text_chars": 4466,
   "title": "LKML: John Stultz: Re: [PATCH 0/2][RFC] Potential fix for leapsecond caused futex issue (v2)"
  },
  "attempts": [

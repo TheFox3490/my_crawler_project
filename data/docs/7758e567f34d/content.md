@@ -18,16 +18,41 @@ During the incident on January 22, we caused a similar kind of route leak, in wh
 
 ### Timeline
 
-Time (UTC) | Event |
-|---|---|
-2026-01-22 19:52 UTC | A change that ultimately triggers the routing policy bug is merged in our network automation code repository |
-2026-01-22 20:25 UTC | Automation is run on single Miami edge-router resulting in unexpected advertisements to BGP transit providers and peersIMPACT START |
-2026-01-22 20:40 UTC | Network team begins investigating unintended route advertisements from Miami |
-2026-01-22 20:44 UTC | Incident is raised to coordinate response |
-2026-01-22 20:50 UTC | The bad configuration change is manually reverted by a network operator, and automation is paused for the router, so it cannot run againIMPACT STOP |
-2026-01-22 21:47 UTC | The change that triggered the leak is reverted from our code repository |
-2026-01-22 22:07 UTC | Automation is confirmed by operators to be healthy to run again on the Miami router, without the routing policy bug |
-2026-01-22 22:40 UTC | Automation is unpaused on the single router in Miami |
+Time (UTC)
+
+Event
+
+2026-01-22 19:52 UTC
+
+A change that ultimately triggers the routing policy bug is merged in our network automation code repository
+
+2026-01-22 20:25 UTC
+
+Automation is run on single Miami edge-router resulting in unexpected advertisements to BGP transit providers and peersIMPACT START
+
+2026-01-22 20:40 UTC
+
+Network team begins investigating unintended route advertisements from Miami
+
+2026-01-22 20:44 UTC
+
+Incident is raised to coordinate response
+
+2026-01-22 20:50 UTC
+
+The bad configuration change is manually reverted by a network operator, and automation is paused for the router, so it cannot run againIMPACT STOP
+
+2026-01-22 21:47 UTC
+
+The change that triggered the leak is reverted from our code repository
+
+2026-01-22 22:07 UTC
+
+Automation is confirmed by operators to be healthy to run again on the Miami router, without the routing policy bug
+
+2026-01-22 22:40 UTC
+
+Automation is unpaused on the single router in Miami
 
 ### What happened: the configuration error
 
@@ -121,7 +146,7 @@ In terms of our routing policy configurations and automation, we are:
 To help prevent route leaks in general, we are:
 
 - Validating routing equipment vendors' implementation of
-__RFC9234__(BGP roles and the Only-to-Customer Attribute) in preparation for our rollout of the feature, which is the only way*independent of routing policy*to prevent route leaks caused at the*local*Autonomous System (AS) - Encouraging the long term adoption of RPKI
+__RFC9234__(BGP roles and the Only-to-Customer Attribute) in preparation for our rollout of the feature, which is the only way *independent of routing policy* to prevent route leaks caused at the *local* Autonomous System (AS) - Encouraging the long term adoption of RPKI
 __Autonomous System Provider Authorization (ASPA)__, where networks could automatically reject routes that contain anomalous AS paths
 
 Most importantly, we would again like to apologize for the impact we caused users and customers of Cloudflare, as well as any impact felt by external networks.

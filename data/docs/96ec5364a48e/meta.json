@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:30.272871+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 6442,
+  "text_chars": 6535,
   "title": "How and why the leap second affected Cloudflare DNS"
  },
  "attempts": [

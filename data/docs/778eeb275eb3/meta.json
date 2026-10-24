@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://aws.amazon.com/message/17908/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:42.089251+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 20728,
+  "text_chars": 20753,
   "title": "Summary of AWS Direct Connect Event in the Tokyo (AP-NORTHEAST-1) Region"
  },
  "attempts": [

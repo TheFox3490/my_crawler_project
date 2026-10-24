@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20220430011642id_/https://www.epicgames.com/fortnite/en-US/news/postmortem-of-service-outage-at-3-4m-ccu",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20220430011642",
  "fetched_at": "2026-10-21T17:49:57.604268+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 23859,
+  "text_chars": 24901,
   "title": "Postmortem of Service Outage at 3.4M CCU"
  },
  "attempts": [

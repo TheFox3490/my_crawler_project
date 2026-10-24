@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20151008061104id_/http://code.google.com/p/chromium/issues/detail?id=165171",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20151008061104",
  "fetched_at": "2026-10-21T18:15:49.821869+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 13681,
-  "title": "Issue 165171 - chromium - Incorrect SyncDataType parsing for throttled types causes chrome to crash - An open-source project to help move the web forward. - Google Project Hosting"
+  "text_chars": 14072,
+  "title": "Google Project Hosting"
  },
  "attempts": [
   {

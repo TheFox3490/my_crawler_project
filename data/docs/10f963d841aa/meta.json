@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20221112015610id_/https://blog.cloudflare.com/partial-cloudflare-outage-on-october-25-2022/",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20221112015610",
  "fetched_at": "2026-10-21T18:00:56.961195+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 7506,
+  "text_chars": 7583,
   "title": "Partial Cloudflare outage on October 25, 2022"
  },
  "attempts": [

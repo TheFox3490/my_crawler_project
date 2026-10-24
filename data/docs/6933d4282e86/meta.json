@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://aws.amazon.com/message/11201/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:41.688989+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 13755,
+  "text_chars": 13775,
   "title": "Summary of the Amazon Kinesis Event in the Northern Virginia (US-EAST-1) Region"
  },
  "attempts": [

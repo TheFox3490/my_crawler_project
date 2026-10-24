@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://aws.amazon.com/message/41926/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:39.196727+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 5559,
-  "title": "Summary of the AWS Service ESummary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Regionvent in the Northern Virginia (US-EAST-1) Region"
+  "text_chars": 5567,
+  "title": "Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region"
  },
  "attempts": [
   {

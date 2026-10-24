@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://www.bungie.net/en/News/Article/48723",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:46.757629+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 10452,
-  "title": "Destiny 2 Outage and Rollback &gt; News | Bungie.net"
+  "text_chars": 10528,
+  "title": "Destiny 2 Outage and Rollback"
  },
  "attempts": [
   {

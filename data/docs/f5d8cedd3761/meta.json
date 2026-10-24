@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://stackstatus.net/post/115305251014/outage-postmortem-march-31-2015",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:30.115295+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 5445,
-  "title": "Stack Exchange Network Status — Outage Postmortem: March 31, 2015"
+  "text_chars": 5495,
+  "title": "Stack Exchange Network Status"
  },
  "attempts": [
   {

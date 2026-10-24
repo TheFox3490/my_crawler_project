@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:57.561439+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 5334,
+  "text_chars": 5419,
   "title": "Details of Google Cloud GCVE incident | Google Cloud Blog"
  },
  "attempts": [

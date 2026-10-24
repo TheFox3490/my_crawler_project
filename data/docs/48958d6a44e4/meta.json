@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.honeycomb.io/blog/incident-review-what-comes-up-must-first-go-down",
- "status": 200,
+ "final_url": "https://www.honeycomb.io/blog/incident-review-what-comes-up-must-first-go-down/",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:15.805903+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 9782,
-  "title": "Incident Review: What Comes Up Must First Go Down | Honeycomb"
+  "text_chars": 9857,
+  "title": "Incident Review: What Comes Up Must First Go Down"
  },
  "attempts": [
   {

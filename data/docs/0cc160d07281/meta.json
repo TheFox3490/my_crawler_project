@@ -11,15 +11,15 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.chef.io/blog/supermarket-intermittent-unresponsiveness-postmortem",
- "status": 200,
+ "final_url": "https://www.chef.io/blog/2014/07/10/supermarket-intermittent-unresponsiveness-postmortem/",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:52.030449+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 4371,
+  "text_chars": 4424,
   "title": "Supermarket Intermittent Unresponsiveness Postmortem - Chef Blog | Chef"
  },
  "attempts": [

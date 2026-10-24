@@ -15,25 +15,24 @@
  "status": 200,
  "method": "browser",
  "wayback_snapshot": null,
- "fetched_at": "2026-10-21T18:36:31.520791+00:00",
+ "fetched_at": "2026-10-24T07:18:22.320130+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 3766,
-  "title": "Official Google Blog: \"This site may harm your computer\" on every search result?!?!"
+  "text_chars": 3783,
+  "title": "\"This site may harm your computer\" on every search result?!?!"
  },
  "attempts": [
   {
    "method": "browser",
    "url": "https://googleblog.blogspot.com/2009/01/this-site-may-harm-your-computer-on.html",
    "final_url": "https://googleblog.blogspot.com/2009/01/this-site-may-harm-your-computer-on.html",
-   "status": 200,
-   "error": null,
    "snapshot": null,
    "ok": true,
    "reasons": [],
-   "text_chars": 3766,
-   "title": "Official Google Blog: \"This site may harm your computer\" on every search result?!?!"
+   "text_chars": 3783,
+   "rule": null,
+   "browser_reason": "static_doubtful"
   }
  ]
 }

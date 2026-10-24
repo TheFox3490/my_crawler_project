@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20211124170124id_/https://medium.com/making-instapaper/instapaper-outage-cause-recovery-3c32a7e9cc5f",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20211124170124",
  "fetched_at": "2026-10-21T19:45:20.874103+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 10892,
-  "title": "Instapaper Outage Cause &amp; Recovery | by Brian Donohue | Making Instapaper | Medium"
+  "text_chars": 10974,
+  "title": "Instapaper Outage Cause & Recovery"
  },
  "attempts": [
   {

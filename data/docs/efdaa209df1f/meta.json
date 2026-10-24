@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://status.cloud.google.com/incident/compute/17007#5659118702428160",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:55.308306+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 7960,
+  "text_chars": 7978,
   "title": "Google Cloud Status Dashboard"
  },
  "attempts": [

@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.elastic.co/blog",
- "status": 200,
+ "final_url": "https://www.elastic.co/blog/elastic-cloud-january-18-2019-incident-report",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:02.483874+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 1791,
-  "title": "Elastic Blog: Stories, Tutorials, Releases | Elastic Blog"
+  "text_chars": 1827,
+  "title": "Elastic Blog: Stories, Tutorials, Releases"
  },
  "attempts": [
   {

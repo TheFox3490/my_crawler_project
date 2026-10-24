@@ -11,15 +11,15 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://blog.rust-lang.org/inside-rust/2023/02/08/dns-outage-portmortem/",
- "status": 200,
+ "final_url": "https://blog.rust-lang.org/inside-rust/2023/02/08/dns-outage-portmortem.html",
+ "status": null,
  "method": "browser",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:16.994104+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 3546,
+  "text_chars": 3622,
   "title": "DNS Outage on 2023-01-25 | Inside Rust Blog"
  },
  "attempts": [

@@ -12,14 +12,14 @@
  ],
  "secondary": true,
  "final_url": "https://web.archive.org/web/20110410061846id_/https://www.around.com/ariane.html",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20110410061846",
  "fetched_at": "2026-10-21T18:41:15.669589+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 6459,
+  "text_chars": 6465,
   "title": "A Bug and a Crash by James Gleick"
  },
  "attempts": [

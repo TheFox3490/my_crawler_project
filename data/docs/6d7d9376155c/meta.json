@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://dougseven.com/2014/04/17/knightmare-a-devops-cautionary-tale/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:31.730640+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 39142,
-  "title": "Knightmare: A DevOps Cautionary Tale &#8211; Doug Seven"
+  "text_chars": 9075,
+  "title": "Knightmare: A DevOps Cautionary Tale"
  },
  "attempts": [
   {

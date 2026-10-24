@@ -24,7 +24,7 @@ Our communications lead orchestrated about 200 status updates across four region
 
 Mitigation and remediation proceeded as follows:
 
-so that our customers could use the platform, even with limited access to historical data.*We focused our initial efforts on restoring normal ingestion and processing for real-time telemetry data*that had been ingested but left unprocessed at the beginning of the outage.*Once real-time data was usable, we switched our recovery efforts to historical data*Simultaneously, we started providing frequent updates on the progress on our status page to keep customers apprised of the situation.
+so that our customers could use the platform, even with limited access to historical data.*We focused our initial efforts on restoring normal ingestion and processing for real-time telemetry data* that had been ingested but left unprocessed at the beginning of the outage.*Once real-time data was usable, we switched our recovery efforts to historical data* Simultaneously, we started providing frequent updates on the progress on our status page to keep customers apprised of the situation.
 
 ## Root cause
 
@@ -58,7 +58,7 @@ The high-level steps of the recovery had to be sequenced because of the magnitud
 
 First, for each region,
 
-so that it could scale back to what it needed to process incoming data at the normal rate. In fact, working with each cloud provider, we scaled the compute capacity to a higher level than normal in order to accommodate the processing of real-time and historical data at the same time.*recover enough compute capacity*Once compute capacity was ready,
+so that it could scale back to what it needed to process incoming data at the normal rate. In fact, working with each cloud provider, we scaled the compute capacity to a higher level than normal in order to accommodate the processing of real-time and historical data at the same time.*recover enough compute capacity* Once compute capacity was ready,
 
 in parallel, such that all services could be restored as soon as possible.*recover each service*
 

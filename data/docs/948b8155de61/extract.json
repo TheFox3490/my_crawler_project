@@ -1,6 +1,10 @@
 {
- "method": "trafilatura",
+ "method": "reader",
  "mode": "default",
+ "rule": null,
+ "signals": [
+  "js_state"
+ ],
  "chars": 14062,
  "headings": 12
 }

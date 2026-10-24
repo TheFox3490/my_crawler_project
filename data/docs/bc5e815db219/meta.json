@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://kickstarter.engineering/the-day-the-replication-died-e543ba45f262",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:12.537518+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 5590,
-  "title": "The Day the Replication Died – Kickstarter Engineering"
+  "text_chars": 5722,
+  "title": "The Day the Replication Died"
  },
  "attempts": [
   {

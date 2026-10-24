@@ -1,4 +1,4 @@
-**T**HE MYSTERIOUS GLITCH has been popping up since late last year. At a new Web company in San Francisco, a telecommunications company in the Midwest, a Baby Bell in Atlanta, anInternet domain registry on the East Coast--for no apparent reason, high-end servers made by Sun Microsystems suddenly crashed.
+**T** HE MYSTERIOUS GLITCH has been popping up since late last year. At a new Web company in San Francisco, a telecommunications company in the Midwest, a Baby Bell in Atlanta, anInternet domain registry on the East Coast--for no apparent reason, high-end servers made by Sun Microsystems suddenly crashed.
 
 It happens not to all of them, and not all the time, but enough to cause problems for America Online, Ebay and dozens of other major corporate accounts, baffling Sun engineers who spent months trying to identify the problem.
 

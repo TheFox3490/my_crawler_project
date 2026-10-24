@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://status.openai.com/incidents/ctrsv3lwd797",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:46:32.984758+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 11106,
-  "title": "API, ChatGPT &amp; Sora Facing Issues - OpenAI Status"
+  "text_chars": 10623,
+  "title": "API, ChatGPT & Sora Facing Issues - OpenAI Status"
  },
  "attempts": [
   {

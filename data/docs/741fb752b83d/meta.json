@@ -11,15 +11,15 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage",
- "status": 200,
+ "final_url": "https://www.atlassian.com/engineering/post-incident-review-april-2022-outage",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:43.951584+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 48169,
+  "text_chars": 48715,
   "title": "Post-Incident Review on the Atlassian April 2022 outage - Inside Atlassian"
  },
  "attempts": [

@@ -113,7 +113,7 @@ When you consider that this is not a consistent issue, and the fact that these m
 
 If you think about it, it all starts to line up pretty much perfectly with what we’d seen and done up until this point:
 
-**We**by fixing our connection pooling, so that it wasn't opening hundreds of connections per second.*mostly*fixed the DB timeouts**We**by increasing the connection pool size from 2 to 20; therefore massively reducing the number of new connections which need to be opened.*mostly*fixed the cache timeouts**The runaway query incident made things worse**by spawning thousands of goroutines, which opened connections to fetch data from external providers.**Regardless of our mitigations, the problem persisted**. Specifically when making lots of external requests in parallel. Less frequent, but not eliminated.
+**We** by fixing our connection pooling, so that it wasn't opening hundreds of connections per second.*mostly* fixed the DB timeouts **We** by increasing the connection pool size from 2 to 20; therefore massively reducing the number of new connections which need to be opened.*mostly* fixed the cache timeouts **The runaway query incident made things worse** by spawning thousands of goroutines, which opened connections to fetch data from external providers.**Regardless of our mitigations, the problem persisted**. Specifically when making lots of external requests in parallel. Less frequent, but not eliminated.
 
 ## Why not just turn off Dataplane at this point?
 
@@ -127,7 +127,7 @@ We *did* consider turning off Dataplane V2. However, this wasn’t an appealing 
 
 So many things, but a few key takeaways for us included:
 
-**Remember to not focus your hypotheses too quickly.**Whenever we spot network timeouts like this, we should remember to look at overall system activity (not necessarily the same pod, but anything running on the same node). Often errors and their impact are limited to a single request, but not always. It’s something we’ve actually written about before but always good to have a reminder!**Limit outbound network concurrency.**We need to be more careful going forward with ensuring more sensible concurrency limits for outbound network calls. Previously our primary constraint was provider rate limits, but there are times where we can be within rate limits but still impact a node, if we’re not careful.
+**Remember to not focus your hypotheses too quickly.** Whenever we spot network timeouts like this, we should remember to look at overall system activity (not necessarily the same pod, but anything running on the same node). Often errors and their impact are limited to a single request, but not always. It’s something we’ve actually written about before but always good to have a reminder!**Limit outbound network concurrency.** We need to be more careful going forward with ensuring more sensible concurrency limits for outbound network calls. Previously our primary constraint was provider rate limits, but there are times where we can be within rate limits but still impact a node, if we’re not careful.
 
 Hopefully you enjoyed following us down the rabbit hole on this one and although these bugs are always a little frustrating it’s always nice to get to the bottom of them and share what we learned.
 

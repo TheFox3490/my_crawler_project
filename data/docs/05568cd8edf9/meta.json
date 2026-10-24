@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://blog.cloudflare.com/cloudflare-incident-on-january-24th-2023/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:44.018009+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 15998,
-  "title": "Cloudflare incident on January 24, 2023 | Cloudflare Blog"
+  "text_chars": 16175,
+  "title": "Cloudflare incident on January 24, 2023"
  },
  "attempts": [
   {

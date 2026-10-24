@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://assets.publishing.service.gov.uk/media/604f423be90e077fdf88493f/Boeing_737-8K5_G-TAWG_04-21.pdf",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:21.270115+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 12783,
+  "text_chars": 12796,
   "title": "Boeing_737-8K5_G-TWAG_04-21"
  },
  "attempts": [

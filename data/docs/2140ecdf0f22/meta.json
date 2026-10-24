@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://hacks.mozilla.org/2019/07/add-ons-outage-post-mortem-result/",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:32.542063+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 4424,
-  "title": "Add-Ons Outage Post-Mortem Result - Mozilla Hacks - the Web developer blog"
+  "text_chars": 4456,
+  "title": "Add-Ons Outage Post-Mortem Result - Mozilla Hacks"
  },
  "attempts": [
   {

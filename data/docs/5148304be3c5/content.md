@@ -89,9 +89,33 @@ We had prepared a series of escalating steps that we intended to follow. Each on
 
 Firstly we had two logging channels - a generic channel, and then the specific channel used within the sovereignty system for logging campaign activity. We then validated that both channels were working, by executing the following code on a single node.
 
-|
-1 2 3 4 5 6 7 8 |
-# generic_logger is a reference to a generic log channel # campaign_logger is a reference to the log channel used by sovereignty campaigns # Step 1a: Assert that output to the generic logger works correctly generic_logger.warn('The quick brown fox jumps over the lazy dog') # Step 1b: Assert that output to the campaign logger works correctly campaign_logger.warn('The quick brown fox jumps over the lazy dog') |
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+# generic_logger is a reference to a generic log channel
+
+# campaign_logger is a reference to the log channel used by sovereignty campaigns
+
+# Step 1a: Assert that output to the generic logger works correctly
+
+generic_logger.warn('The quick brown fox jumps over the lazy dog')
+
+# Step 1b: Assert that output to the campaign logger works correctly
+
+campaign_logger.warn('The quick brown fox jumps over the lazy dog')
 
 As we run this we were also observing the log output in real time via Splunk. We did indeed see each line appear once.
 
@@ -99,13 +123,27 @@ Next we run step 1a on all 250 nodes in parallel at the same time. Immediately w
 
 So far so good. Now let's log a bit more data, but nothing that should cause any problems, right? Right? Hmm...
 
-|
-1 2 3 4 5 |
-# Step 2a: Log the same line 500 times per node, on the generic log channel [generic_logger.warn('The quick brown fox jumps over the lazy dog') for i in range(500)] # Step 2b: Log the same line 500 times per node, on the campaign log channel [campaign_logger.warn('The quick brown fox jumps over the lazy dog') for i in range(500)] |
+1
+
+2
+
+3
+
+4
+
+5
+
+# Step 2a: Log the same line 500 times per node, on the generic log channel
+
+[generic_logger.warn('The quick brown fox jumps over the lazy dog') for i in range(500)]
+
+# Step 2b: Log the same line 500 times per node, on the campaign log channel
+
+[campaign_logger.warn('The quick brown fox jumps over the lazy dog') for i in range(500)]
 
 For those not familiar with Python, line 2 will loop 500 times, outputting the warning message once per loop via the generic log channel. Line 5 does the same thing, but to the campaign log channel.
 
-First we ran step 2a on all nodes in parallel. The command completed instantly, and we saw a spike of 125,000 lines (250*500) on the Splunk graph. That might seem like a lot of logging, but it isn't anything the system can't handle, especially in small bursts like this. Next we ran step 2b in the same way. This was where something curious happened. The correct number of log lines did show up in Splunk (The logs **do** show something!), but the command did not appear to return as immediately as it did for step 2a. In fact it took a few minutes before the console became responsive again, and the returned data indicated that several nodes did not respond in time. Looking over the status of the cluster, those nodes were now showing as dead. Somehow this innocent log line had managed to cause these nodes to time-out and drop out of the cluster.
+First we ran step 2a on all nodes in parallel. The command completed instantly, and we saw a spike of 125,000 lines (250 *500) on the Splunk graph. That might seem like a lot of logging, but it isn't anything the system can't handle, especially in small bursts like this. Next we ran step 2b in the same way. This was where something curious happened. The correct number of log lines did show up in Splunk (The logs **do** show something!), but the command did not appear to return as immediately as it did for step 2a. In fact it took a few minutes before the console became responsive again, and the returned data indicated that several nodes did not respond in time. Looking over the status of the cluster, those nodes were now showing as dead. Somehow this innocent log line had managed to cause these nodes to time-out and drop out of the cluster.
 
 Well that was easier than we thought! We didn't even need to start doing anything with campaigns or the database to reproduce the dead cluster. When a developer cannot rely on simple logging actions to not kill his production server, he is going to have a bad day. Much like we did on Wednesday 15th. Having isolated the problem down even more, we restarted TQ and then gave the go ahead to drop VIP and opened up as normal.
 

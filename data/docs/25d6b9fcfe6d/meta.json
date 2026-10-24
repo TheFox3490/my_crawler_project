@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://launchdarkly.com/blog/what-happened-what-we-learned-and-how-were-improving/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:27.262831+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 6210,
+  "text_chars": 6285,
   "title": "Our October 20 Service Disruption: What Happened, What We Learned and How We’re Improving | LaunchDarkly"
  },
  "attempts": [

@@ -11,15 +11,15 @@
   "danluu"
  ],
  "secondary": true,
- "final_url": "https://5193039.fs1.hubspotusercontent-na1.net/hubfs/5193039/2025%20Gated%20Content%20Migration/Incident-Review-What-Comes-Up-Must-First-Go-Down.pdf",
- "status": 200,
+ "final_url": "https://www.honeycomb.io/wp-content/uploads/2023/08/Incident-Review-What-Comes-Up-Must-First-Go-Down.pdf",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:05.930746+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 28962,
+  "text_chars": 28979,
   "title": "Incident Review: What Comes Up Must First Go Down"
  },
  "attempts": [

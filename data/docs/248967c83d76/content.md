@@ -11,9 +11,9 @@ Now that some time has passed, we would like to take another look at what happen
 When you use the hosted version of Travis CI, whether it is travis-ci.com or travis-ci.org, your build jobs are running on one of three platforms:
 
 -
-**A docker container inside an AWS EC2 instance.**This is our default, and also where the largest portion of our builds are running. This setup also has the best boot times, thanks to docker. -
-**A macOS or OS X VM on VMWare vSphere, running on dedicated hardware.**Your builds run on this platform if you set the language to Objective-C or set the operating system to OS X. -
-**A Linux VM running on Google Compute Engine.**In this setup, the build runs directly on the VM instead of a docker container. Our default setup does not allow the use of sudo, nor does it support using docker inside your build script. If you enable either of these features in your build configuration, our system will pick the GCE based setup instead.
+**A docker container inside an AWS EC2 instance.** This is our default, and also where the largest portion of our builds are running. This setup also has the best boot times, thanks to docker. -
+**A macOS or OS X VM on VMWare vSphere, running on dedicated hardware.** Your builds run on this platform if you set the language to Objective-C or set the operating system to OS X. -
+**A Linux VM running on Google Compute Engine.** In this setup, the build runs directly on the VM instead of a docker container. Our default setup does not allow the use of sudo, nor does it support using docker inside your build script. If you enable either of these features in your build configuration, our system will pick the GCE based setup instead.
 
 On GCE, we have limited storage for our VM images. To avoid running out of space, we have an automated cleanup service in place to delete images that have been removed from our internal image catalog service. You may already see where this is going.
 
@@ -46,17 +46,17 @@ At this point, breaking builds and giving users a bad experience was unavoidable
 Counter measures we have already in place:
 
 -
-**Reproducible image provisioning process.**This allows us to rebuild an exact image easily if it should be deleted. While we’re also putting other mechanisms in place, we found this to be faster than restoring from a backup. -
-**More frequent image updates.**The main reason this had such a major impact was that we hadn’t updated images in nine months. -
-**Checks to make sure we don’t delete production images.**Our system now has checks in multiple places to automatically prevent such deletions in the future. -
-**Automated testing of our VM images.**We have created an automated test suite to run against our images. This will make sure that certain software is installed and set up properly on the images. We will keep improving these tests. -
-**Disable automatic cleanup.**For now, no automatic VM image cleanup is running.
+**Reproducible image provisioning process.** This allows us to rebuild an exact image easily if it should be deleted. While we’re also putting other mechanisms in place, we found this to be faster than restoring from a backup. -
+**More frequent image updates.** The main reason this had such a major impact was that we hadn’t updated images in nine months. -
+**Checks to make sure we don’t delete production images.** Our system now has checks in multiple places to automatically prevent such deletions in the future. -
+**Automated testing of our VM images.** We have created an automated test suite to run against our images. This will make sure that certain software is installed and set up properly on the images. We will keep improving these tests. -
+**Disable automatic cleanup.** For now, no automatic VM image cleanup is running.
 
 Planned and currently worked on steps:
 
 -
-**Unified image release process.**We are working on a new image rollout process, which hopefully will also communicate to our users better when and what updates we’re rolling out. We also want to make it easier for users to configure whether they want updates early or not. Expect updates on this in the near future. -
-**Improved incident handling.**Internally, we are putting a new on call schedule in place starting October 24. This includes a thorough explanation of incident handling procedures and responsibilities and has been greatly influenced by this incident.
+**Unified image release process.** We are working on a new image rollout process, which hopefully will also communicate to our users better when and what updates we’re rolling out. We also want to make it easier for users to configure whether they want updates early or not. Expect updates on this in the near future. -
+**Improved incident handling.** Internally, we are putting a new on call schedule in place starting October 24. This includes a thorough explanation of incident handling procedures and responsibilities and has been greatly influenced by this incident.
 
 We know this has not been a great experience for our users, and we know that in hindsight this could have been prevented. Again, we cannot apologize enough for the inconvenience and would like to thank everyone for their patience while we cleaned up the fallout.
 

@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://www.scribd.com/doc/309574927/ShapeShift-Post-Mortem-Public",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:25.756013+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 18364,
-  "title": "ShapeShift Post Mortem - Public"
+  "text_chars": 17450,
+  "title": "ShapeShift Post Mortem"
  },
  "attempts": [
   {

@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20241205130430id_/https://www.gps.gov/governance/advisory/meetings/2014-06/beutler1.pdf",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20241205130430",
  "fetched_at": "2026-10-21T19:32:58.857998+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 17479,
+  "text_chars": 17581,
   "title": "Physik am Samstag"
  },
  "attempts": [

@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://github.blog/news-insights/the-library/network-problems-last-friday/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:02.538922+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 11409,
-  "title": "Network problems last Friday - The GitHub Blog"
+  "text_chars": 11613,
+  "title": "Network problems last Friday"
  },
  "attempts": [
   {

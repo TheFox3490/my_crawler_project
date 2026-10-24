@@ -1,4 +1,4 @@
-# Python-generated files
+﻿# Python-generated files
 __pycache__/
 *.py[oc]
 build/
@@ -20,6 +20,7 @@ newkey.txt
 
 # Pipeline raw downloads (re-creatable)
 data/docs/**/raw.html
+data/docs/**/raw.pdf
 data/*.log
 
 # local reader fetch cache

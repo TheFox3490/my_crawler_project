@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://github.blog/news-insights/company-news/github-availability-report-july-2024/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:03.977550+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 5600,
-  "title": "GitHub Availability Report: July 2024 - The GitHub Blog"
+  "text_chars": 5663,
+  "title": "GitHub Availability Report: July 2024"
  },
  "attempts": [
   {

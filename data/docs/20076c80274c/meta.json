@@ -12,15 +12,15 @@
  ],
  "secondary": true,
  "final_url": "https://hacks.mozilla.org/2019/05/technical-details-on-the-recent-firefox-add-on-outage/",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:38.786621+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 15682,
-  "title": "Technical Details on the Recent Firefox Add-on Outage - Mozilla Hacks - the Web developer blog"
+  "text_chars": 15769,
+  "title": "Technical Details on the Recent Firefox Add-on Outage - Mozilla Hacks"
  },
  "attempts": [
   {

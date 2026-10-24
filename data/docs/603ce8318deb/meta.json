@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://www.forbes.com/forbes/2000/1113/6613068a.html#6d1bdc036162",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:26.523559+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 7160,
+  "text_chars": 7193,
   "title": "Sun Screen"
  },
  "attempts": [

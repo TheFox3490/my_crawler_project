@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://wiki.gentoo.org/wiki/Github/2018-06-28",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:01.293018+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 12743,
-  "title": "Project:Infrastructure/Incident reports/2018-06-28 Github - Gentoo wiki"
+  "text_chars": 13059,
+  "title": "Project:Infrastructure/Incident reports/2018-06-28 Github"
  },
  "attempts": [
   {

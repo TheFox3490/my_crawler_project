@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://aws.amazon.com/message/74876-2/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:44.045763+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 4338,
+  "text_chars": 4358,
   "title": "아시아-태평양 서울 리전(AP-NorthEast-2)의 Amazon EC2 DNS 확인(Resolution) 이슈 요약"
  },
  "attempts": [

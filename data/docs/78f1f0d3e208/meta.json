@@ -11,15 +11,15 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.eveonline.com/news/view/about-the-boot.ini-issue",
- "status": 200,
+ "final_url": "https://community.eveonline.com/news/dev-blogs/about-the-boot.ini-issue/",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:29.048126+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 6378,
+  "text_chars": 6428,
   "title": "About the boot.ini issue | EVE Online"
  },
  "attempts": [

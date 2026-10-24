@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20260708164326id_/https://cercind.gov.in/2012/orders/Final_Report_Grid_Disturbance.pdf",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20260708164326",
  "fetched_at": "2026-10-21T19:52:38.815217+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 185894,
-  "title": "Microsoft Word - Final_Report_Grid_Disturbance_Version_2300Hrs_09Aug2012"
+  "text_chars": 186494,
+  "title": "Microsoft Word"
  },
  "attempts": [
   {

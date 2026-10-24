@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20191206064332id_/https://blogs.dropbox.com/tech/2014/01/outage-post-mortem/",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20191206064332",
  "fetched_at": "2026-10-21T18:41:04.846867+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 3519,
-  "title": "Outage post-mortem | Dropbox Tech Blog"
+  "text_chars": 3046,
+  "title": "Outage post-mortem"
  },
  "attempts": [
   {

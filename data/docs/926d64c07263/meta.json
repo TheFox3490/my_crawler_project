@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://status.heroku.com/incidents/642?postmortem",
- "status": 200,
+ "status": null,
  "method": "browser",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:31.030879+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 2280,
-  "title": "Incident 642 | Heroku Status"
+  "text_chars": 2002,
+  "title": "Heroku Status is now available on Salesforce Trust"
  },
  "attempts": [
   {

@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://tech.trivago.com/post/2021-10-05-postmortem-removing-all-users-from-github-trivago",
- "status": 301,
+ "final_url": "https://tech.trivago.com/2021/10/05/postmortem-removing-all-users-from-github.com/trivago/",
+ "status": null,
  "method": "browser",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:46:49.452845+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 11058,
-  "title": "Postmortem: Removing all users from github.com/trivago · ..."
+  "text_chars": 11197,
+  "title": "Postmortem: Removing all users from github.com/trivago · trivago tech blog"
  },
  "attempts": [
   {

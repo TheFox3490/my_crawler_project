@@ -12,15 +12,15 @@
  ],
  "secondary": true,
  "final_url": "https://status.honeycomb.io/incidents/jwhrxcs5zr06",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:14.559425+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 1261,
-  "title": "Honeycomb Status - Trigger Errors"
+  "text_chars": 1058,
+  "title": "Trigger Errors"
  },
  "attempts": [
   {

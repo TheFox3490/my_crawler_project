@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://blog.allegro.tech/2018/08/postmortem-why-allegro-went-down.html",
- "status": 301,
+ "final_url": "https://allegro.tech/2018/08/postmortem-why-allegro-went-down.html",
+ "status": null,
  "method": "browser",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:01.785304+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 12042,
-  "title": "Postmortem — why Allegro went down | blog.allegro.tech"
+  "text_chars": 12076,
+  "title": "Postmortem — why Allegro went down"
  },
  "attempts": [
   {

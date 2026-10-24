@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://discuss.circleci.com/t/post-incident-report-april-4-2025-delays-in-starting-workflows/53113",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:32.687939+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 3039,
-  "title": "Post Incident Report: April 4, 2025 - Delays in starting workflows - Announcements - CircleCI Discuss"
+  "text_chars": 3059,
+  "title": "Post Incident Report: April 4, 2025 - Delays in starting workflows"
  },
  "attempts": [
   {

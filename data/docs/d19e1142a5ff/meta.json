@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20200915190423id_/https://flowdock-resources.s3.amazonaws.com/legal/Flowdock-RCA-For-Incident-On-2020-04-21.pdf",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20200915190423",
  "fetched_at": "2026-10-21T19:01:18.874407+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 7866,
-  "title": ""
+  "text_chars": 7881,
+  "title": null
  },
  "attempts": [
   {

@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://github.blog/news-insights/company-news/an-update-on-recent-service-disruptions/",
- "status": 200,
+ "final_url": "https://github.blog/2022-03-23-an-update-on-recent-service-disruptions/",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:36.760718+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 5400,
-  "title": "An update on recent service disruptions - The GitHub Blog"
+  "text_chars": 5492,
+  "title": "An update on recent service disruptions"
  },
  "attempts": [
   {

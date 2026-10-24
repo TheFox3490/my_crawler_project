@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://incident.io/blog/intermittent-downtime",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:18.434241+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 14377,
+  "text_chars": 14554,
   "title": "Intermittent downtime from repeated crashes | Blog | incident.io"
  },
  "attempts": [

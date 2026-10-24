@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20230727225235id_/https://www.reddit.com/r/RedditEng/comments/11xx5o0/you_broke_reddit_the_piday_outage/",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20230727225235",
  "fetched_at": "2026-10-21T17:50:24.207524+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 22510,
-  "title": "You Broke Reddit: The Pi-Day Outage : RedditEng"
+  "text_chars": 22549,
+  "title": "You Broke Reddit: The Pi-Day Outage"
  },
  "attempts": [
   {

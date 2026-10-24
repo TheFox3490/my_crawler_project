@@ -117,12 +117,12 @@ Logs indicate that various GitHub accounts were probed looking for vulnerable ac
 ### 2018-06-28
 
 - 20:05 2nd to last known legimate commit to
-*gentoo/gentoo*. Matches*git.gentoo.org/repo/gentoo.git*- Auto-pushed by mirror bot.
+*gentoo/gentoo*. Matches *git.gentoo.org/repo/gentoo.git*- Auto-pushed by mirror bot.
 - Commit ID
 *38281f4252f89e3ef9cbae54dfc1ad553d296979*
 
 - 20:08 Last known legimate commit to
-*gentoo/musl*. matches*git.gentoo.org/proj/musl.git*.- Commit ID
+*gentoo/musl*. matches *git.gentoo.org/proj/musl.git*.- Commit ID
 *60461ca1385809bacf6a114a7f1ecfe22f6da47f*
 
 - Commit ID
@@ -131,7 +131,7 @@ Logs indicate that various GitHub accounts were probed looking for vulnerable ac
 - 20:25 Attacker invites a dummy account to the org
 - 20:25 Attacker creates a dummy account with administrative access.
 - 20:25 Last known legimate commit to
-*gentoo/gentoo*. Matches*git.gentoo.org/repo/gentoo.git*- Auto-pushed by mirror bot.
+*gentoo/gentoo*. Matches *git.gentoo.org/repo/gentoo.git*- Auto-pushed by mirror bot.
 - Commit ID
 *73b724093b9c2a8756b8c35d3e09793342fa9ca9* - Does NOT appear in the GitHub audit log for the org.
 
@@ -142,7 +142,7 @@ Logs indicate that various GitHub accounts were probed looking for vulnerable ac
 - 20:32 Attacker adds second malicious user with admin privileges.
 - 20:34 Malicious commit to gentoo/gentoo, 73b72409->fdd8da2e
 - adds
-*readme.md*file with racist text.
+*readme.md* file with racist text.
 
 - adds
 - 20:36 First report to Infra that something is going on with the GitHub organization.
@@ -153,7 +153,7 @@ Logs indicate that various GitHub accounts were probed looking for vulnerable ac
 - adds
 - 20:39 Attacker changes billing email, the first time.
 - 20:45 Malicious commit
-*49464b73*is first noticed - 20:48 Attacker changes billing email, the second time
+*49464b73* is first noticed - 20:48 Attacker changes billing email, the second time
 - 20:49 First abuse report to GitHub support
 - 20:50 Malicious commit to gentoo/gentoo, 49464b73->afcdc03b.
 - adds
@@ -169,14 +169,14 @@ Logs indicate that various GitHub accounts were probed looking for vulnerable ac
 - Squash of entire history as of
 - 20:56 Malicious commit to
 *gentoo/musl*,*60461ca1*->*e6db0eb4*. Force-push.- Same history as
-*gentoo/gentoo*in a squashed commit.
+*gentoo/gentoo* in a squashed commit.
 
 - Same history as
 - 21:00 (approx) GitHub informal report that they are starting to look
 - 21:05 Infra's formal ticket to GitHub Support
 - 21:07 Malicious commit to
 *gentoo/systemd*,*bf0e0a4d*->*50e3544d*.- Payload: slightly obfuscated
-*rm -rf $HOME ~/*at the top of the*configure*script.
+*rm -rf $HOME ~/* at the top of the *configure* script.
 
 - Payload: slightly obfuscated
 - 21:11 Malicious commit to gentoo/systemd,
@@ -203,11 +203,11 @@ Logs indicate that various GitHub accounts were probed looking for vulnerable ac
 - 05:27 Gentoo Infra restores billing email.
 - 06:39 Gentoo emails GitHub request incident commander handoff (robbat2 => mgorny) and we trade contact information.
 - 06:57 Gentoo Infra does force-push on
-*gentoo/systemd*to restore state. c46d8bbf->bf0e0a4d. - 06:58 Gentoo Infra does force-push on
-*gentoo/gentoo*to restore state. e6db0eb4->73b72409.- Push takes several minutes due to size.
+*gentoo/systemd* to restore state. c46d8bbf->bf0e0a4d. - 06:58 Gentoo Infra does force-push on
+*gentoo/gentoo* to restore state. e6db0eb4->73b72409.- Push takes several minutes due to size.
 
 - 06:59 Gentoo Infra does force-push on
-*gentoo/musl*to restore state. e6db0eb4->60461ca1. - 13:05 GitHub unlocks the compromised account and resets the password.
+*gentoo/musl* to restore state. e6db0eb4->60461ca1. - 13:05 GitHub unlocks the compromised account and resets the password.
 - 14:14 Compromised account holder regains account access, produces a security log from that account.
 - 14:29 Gentoo does another incident handoff (mgorny => robbat2) and Gentoo requests an update on the remediation plan for open PR requests.
 - 20:07 GitHub responds with a statement that they are still working on a remediation plan.

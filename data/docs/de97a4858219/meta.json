@@ -12,15 +12,15 @@
  ],
  "secondary": true,
  "final_url": "https://m.signalvnoise.com/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:41.766229+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 4487,
-  "title": "Update on Basecamp 3 being stuck in read-only as of Nov 8, 9:22am CST - Signal v. Noise"
+  "text_chars": 4512,
+  "title": "Update on Basecamp 3 being stuck in read-only as of Nov 8, 9:22am CST"
  },
  "attempts": [
   {

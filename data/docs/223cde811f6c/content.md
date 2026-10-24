@@ -189,4 +189,4 @@ A previous incident caused crate publishing to not work anymore. The learning fr
 
 ## Corrective actions
 
-**HIGH**Include crate downloads in the smoke test plan for the staging environment**MEDIUM**Automate the staging environment smoke tests**MEDIUM**Develop rules on which pull requests require explicit code review
+**HIGH** Include crate downloads in the smoke test plan for the staging environment **MEDIUM** Automate the staging environment smoke tests **MEDIUM** Develop rules on which pull requests require explicit code review

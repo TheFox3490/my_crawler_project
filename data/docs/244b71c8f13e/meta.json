@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://research.microsoft.com/en-us/um/people/mbj/Mars_Pathfinder/Authoritative_Account.html",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:14.006584+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 16416,
-  "title": "What really happened on Mars? -- Authoritative Account"
+  "text_chars": 16320,
+  "title": "What really happened on Mars ?"
  },
  "attempts": [
   {

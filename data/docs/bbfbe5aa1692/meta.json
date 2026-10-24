@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:25.420543+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 12198,
+  "text_chars": 12275,
   "title": "A Byzantine failure in the real world"
  },
  "attempts": [

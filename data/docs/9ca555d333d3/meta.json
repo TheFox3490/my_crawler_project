@@ -13,15 +13,15 @@
  ],
  "secondary": false,
  "final_url": "https://blog.cloudflare.com/major-data-center-power-failure-again-cloudflare-code-orange-tested/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:22.358755+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 13778,
-  "title": "Major data center power failure (again): Cloudflare Code Orange tested | Cloudflare Blog"
+  "text_chars": 13837,
+  "title": "Major data center power failure (again): Cloudflare Code Orange tested"
  },
  "attempts": [
   {

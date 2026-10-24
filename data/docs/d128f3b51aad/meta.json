@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://blog.sentry.io/2016/06/14/security-incident-june-12-2016",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:49:26.252317+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 5904,
-  "title": "Security Incident (June 12 2016) | Sentry"
+  "text_chars": 5935,
+  "title": "Security Incident (June 12 2016)"
  },
  "attempts": [
   {

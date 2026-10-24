@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": true,
- "final_url": "https://spectrum.ieee.org/why-the-mars-probe-went-off-course",
- "status": 200,
+ "final_url": "https://spectrum.ieee.org/aerospace/robotic-exploration/why-the-mars-probe-went-off-course",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:33.292339+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 33350,
-  "title": "Why the Mars Probe went off course - IEEE Spectrum"
+  "text_chars": 33500,
+  "title": "Why the Mars Probe went off course"
  },
  "attempts": [
   {

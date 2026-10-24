@@ -32,7 +32,7 @@ When Salesforce and Salesloft notified us on August 23, 2025, that the Drift int
 
 We set up four clear priority workstreams with the goal to protect our customers and Cloudflare:
 
-**Immediate Threat Containment:**We cut off all threat actor access by disabling the compromised Drift integration, conducted forensic analysis to understand the scope of the compromise, and eliminated the active threat from our environment.**Secure our third-party ecosystem**: We immediately disconnected all third-party integrations from Salesforce. We issued new secrets for all services and implemented a new process to rotate them weekly.**Safeguard the integrity of our wider systems**: We expanded credential rotation to all our third-party Internet services and accounts as a precautionary measure to prevent the attacker from using compromised data to access other Cloudflare systems.**Customer Impact Analysis:**We analyzed our Salesforce case objects data to identify whether customers could be compromised and to ensure they received timely and accurate communication about potential exposure.
+**Immediate Threat Containment:** We cut off all threat actor access by disabling the compromised Drift integration, conducted forensic analysis to understand the scope of the compromise, and eliminated the active threat from our environment.**Secure our third-party ecosystem**: We immediately disconnected all third-party integrations from Salesforce. We issued new secrets for all services and implemented a new process to rotate them weekly.**Safeguard the integrity of our wider systems**: We expanded credential rotation to all our third-party Internet services and accounts as a precautionary measure to prevent the attacker from using compromised data to access other Cloudflare systems.**Customer Impact Analysis:** We analyzed our Salesforce case objects data to identify whether customers could be compromised and to ensure they received timely and accurate communication about potential exposure.
 
 ## Attack timeline & Cloudflare response
 
@@ -68,7 +68,7 @@ The threat actor GRUB1 dedicated hours to conduct comprehensive reconnaissance o
 
 . It appears their objective was to build an understanding of our environment. For several hours, they executed a series of targeted queries:
 
-**00:17 -**They measured the tenant's scale by counting accounts, contacts, and users;**04:34 -**Analyzed case workflows by querying CaseTeamMemberHistory; and**11:09 -**Confirmed they were in a production environment by fingerprinting the Organization object.
+**00:17 -** They measured the tenant's scale by counting accounts, contacts, and users;**04:34 -** Analyzed case workflows by querying CaseTeamMemberHistory; and **11:09 -** Confirmed they were in a production environment by fingerprinting the Organization object.
 
 The threat actor completed their reconnaissance with additional queries to understand how our customer support system operates—including how team members handle different types of cases, how cases are assigned and escalated, and how our support processes work—and then queried the /limits/ endpoint to learn the API's operational thresholds. The queries run by GRUB1 provided them with insight into their level of access, the size of the case objects, and the precise API limits they needed to respect to avoid detection within our Salesforce environment.
 
@@ -132,23 +132,61 @@ Based on Cloudflare’s detailed analysis—all impacted customers were formally
 
 This incident highlights the critical need for heightened vigilance in securing SaaS applications and other third-party integrations. The data compromised across hundreds of companies targeted in this attack could be used to launch additional attacks. We strongly urge all organizations to adopt the following security measures:
 
-**Disconnect Salesloft and its applications:**Immediately disconnect all Salesloft connections from your Salesforce environment and uninstall any related software or browser extensions.**Rotate credentials:**Reset the credentials for all third-party applications and integrations connected to your Salesforce instance. Rotate any credentials that may have been previously shared in a support case to Cloudflare. Based on the scope and intent of this attack, we also recommend rotating all third party credentials in your environment as well as any credentials that may have been included in a support case with any other vendor.**Implement frequent credential rotation:**Establish a regular rotation schedule for all API keys and other secrets used in your integrations to reduce the window of exposure.**Review support case data:**Review all customer support case data with your third-party providers to identify what sensitive information may have been exposed. Look for cases containing credentials, API keys, configuration details, or other sensitive data that customers may have shared. For Cloudflare customers specifically: you can access your support case history through the Cloudflare dashboard under`Support > Get Help > Technical Support > My Activities`
+**Disconnect Salesloft and its applications:** Immediately disconnect all Salesloft connections from your Salesforce environment and uninstall any related software or browser extensions.**Rotate credentials:** Reset the credentials for all third-party applications and integrations connected to your Salesforce instance. Rotate any credentials that may have been previously shared in a support case to Cloudflare. Based on the scope and intent of this attack, we also recommend rotating all third party credentials in your environment as well as any credentials that may have been included in a support case with any other vendor.**Implement frequent credential rotation:** Establish a regular rotation schedule for all API keys and other secrets used in your integrations to reduce the window of exposure.**Review support case data:** Review all customer support case data with your third-party providers to identify what sensitive information may have been exposed. Look for cases containing credentials, API keys, configuration details, or other sensitive data that customers may have shared. For Cloudflare customers specifically: you can access your support case history through the Cloudflare dashboard under`Support > Get Help > Technical Support > My Activities`
 
-, where you can filter cases or use the "Download Cases" feature to conduct a comprehensive review.**Conduct forensics:**Review access logs and permissions to all third-party integrations and review__public materials__associated with the Drift incident and conduct a security review of your environment as appropriate.**Enforce least privilege:**Audit all third-party applications to ensure they operate with the minimum level of access (least privilege) required for their function and ensure that admin accounts are not used for vendors. Additionally, enforce strict controls like IP address restrictions and session binding on all third-party and business-to-business (B2B) connections.**Enhance monitoring and controls:**Deploy enhanced monitoring to detect anomalies such as large data exports or logins from unfamiliar locations. While capturing third party to third party logs can be difficult, it is imperative that these logs are part of your security operations teams.
+, where you can filter cases or use the "Download Cases" feature to conduct a comprehensive review.**Conduct forensics:** Review access logs and permissions to all third-party integrations and review__public materials__associated with the Drift incident and conduct a security review of your environment as appropriate.**Enforce least privilege:** Audit all third-party applications to ensure they operate with the minimum level of access (least privilege) required for their function and ensure that admin accounts are not used for vendors. Additionally, enforce strict controls like IP address restrictions and session binding on all third-party and business-to-business (B2B) connections.**Enhance monitoring and controls:** Deploy enhanced monitoring to detect anomalies such as large data exports or logins from unfamiliar locations. While capturing third party to third party logs can be difficult, it is imperative that these logs are part of your security operations teams.
 
 ## Indicators of compromise
 
 Below are the Indications of Compromise (IOCs) that we saw from GRUB1. We are publishing them so that other organizations, and especially those that may have been impacted by the Salesloft breach, can search their logs to confirm the same threat actor did not access their systems or third parties.
 
-Indicator | Type | Description |
-|---|---|---|
-208[.]68[.]36[.]90 | IPV4 | DigitalOcean based infrastructure |
-44[.]215[.]108[.]109 | IPV4 | AWS based infrastructure |
-TruffleHog | User Agent | Open source Secret Scanning tool |
-Salesforce-Multi-Org-Fetcher/1.0 | User Agent | User-Agent string linked to malicious tooling |
-Salesforce-CLI/1.0 | User Agent | Salesforce Command Line Interface (CLI), |
-python-requests/2.32.4 | User Agent | User agent may indicate custom scripting |
-Python/3.11 aiohttp/3.12.15 | User Agent | User agent which may allow many API calls in parallel |
+Indicator
+
+Type
+
+Description
+
+208[.]68[.]36[.]90
+
+IPV4
+
+DigitalOcean based infrastructure
+
+44[.]215[.]108[.]109
+
+IPV4
+
+AWS based infrastructure
+
+TruffleHog
+
+User Agent
+
+Open source Secret Scanning tool
+
+Salesforce-Multi-Org-Fetcher/1.0
+
+User Agent
+
+User-Agent string linked to malicious tooling
+
+Salesforce-CLI/1.0
+
+User Agent
+
+Salesforce Command Line Interface (CLI),
+
+python-requests/2.32.4
+
+User Agent
+
+User agent may indicate custom scripting
+
+Python/3.11 aiohttp/3.12.15
+
+User Agent
+
+User agent which may allow many API calls in parallel
 
 ## Conclusion
 
@@ -164,26 +202,90 @@ We are also committed to sharing threat intelligence and research with the broad
 
 The following table provides a granular, chronological view of GRUB1's specific actions during the incident.
 
-Date/Time (UTC) | Event Description |
-|---|---|
-2025-08-09 11:51:13 | GRUB1 observed leveraging Trufflehog and attempting to verify a token against a Cloudflare Customer Tenant: client/v4/user/tokens/verify, and received a 404 error from 44[.]215[.]108[.]109 |
-2025-08-12 22:14:08 | GRUB1 logged into Cloudflare’s Salesforce tenant from 44[.]215[.]108[.]109 |
-2025-08-12 22:14:09 | GRUB1 sent a GET request for a list of objects in Cloudflare’s Salesforce tenant: /services/data/v58.0/sobjects/ |
-2025-08-13 19:33:02 | GRUB1 logged into Cloudflare’s Salesforce tenant from 44[.]215[.]108[.]109 |
-2025-08-13 19:33:03 | GRUB1 sent a GET request for a list of objects in Cloudflare's Salesforce tenant: /services/data/v58.0/sobjects/ |
-2025-08-13 19:33:07 and 19:33:09 | GRUB1 sent a GET request for metadata information for case in Cloudflare’s Salesforce tenant: /services/data/v58.0/sobjects/Case/describe/ |
-2025-08-13 19:33:11 | GRUB1 first observed executing Salesforce query: A broad query against the case object by 44[.]215[.]108[.]109. This produced one of the earliest and larger data responses, consistent with reconnaissance via bulk record retrieval |
-2025-08-14 0:17:40 | GRUB1 lists available objects and counts “Account”, “Contact” and “User” objects. |
-2025-08-14 00:17:47 | GRUB1 queried Account table in Cloudflare’s Salesforce tenant: “SELECT COUNT() FROM Account” query on Cloudflare’s Salesforce tenant |
-2025-08-14 00:17:51 | GRUB1 queried Contact table in Cloudflare’s Salesforce tenant: “SELECT COUNT() FROM Contact” query on Cloudflare’s Salesforce tenant |
-2025-08-14 00:18:00 | GRUB1 queried User table in Cloudflare’s Salesforce tenant: “SELECT COUNT() FROM User” query on Cloudflare’s Salesforce tenant |
-2025-08-14 04:34:39 | GRUB1 queried "CaseTeamMemberHistory” in Cloudflare’s Salesforce tenant: “SELECT Id, IsDeleted, Name, CreatedDate, CreatedById, LastModifiedDate, LastModifiedById, SystemModstamp, LastViewedDate, LastReferencedDate, Case__c FROM CaseTeamMemberHistory__c LIMIT 5000” |
-2025-08-14 11:09:14 | GRUB1 queried Organization table in Cloudflare’s Salesforce tenant: “SELECT Id, Name, OrganizationType, InstanceName, IsSandbox FROM Organization LIMIT 1” |
-2025-08-14 11:09:21 | GRUB1 queried User table in Cloudflare’s Salesforce tenant: “SELECT Id, Username, Email, FirstName, LastName, Name, Title, CompanyName, Department, Division, Phone, MobilePhone, IsActive, LastLoginDate, CreatedDate, LastModifiedDate, TimeZoneSidKey, LocaleSidKey, LanguageLocaleKey, EmailEncodingKey FROM User WHERE IsActive = :x ORDER BY LastLoginDate DESC NULLS LAST LIMIT 20” |
-2025-08-14 11:09:22 | GRUB1 sent a GET request on LimitSnapshot in Cloudflare’s Salesforce tenant: /services/data/v58.0/limits/ |
-2025-08-16 19:26:37 | GRUB1 logged into Cloudflare’s Salesforce tenant from 44[.]215[.]108[.]109 |
-2025-08-16 19:28:08 | GRUB1 queried Cases table in Cloudflare’s Salesforce tenant: SELECT COUNT() FROM Case |
-2025-08-17 11:11:23 | GRUB1 logged into Cloudflare’s Salesforce tenant from 208[.]68[.]36[.]90 |
-2025-08-17 11:11:55 | GRUB1 queried Case table in Cloudflare’s Salesforce tenant: SELECT COUNT() FROM Case |
-2025-08-17 11:11:56 to 11:15:18 | GRUB1 leveraged Salesforce BulkAPI 2.0 from 208[.]68[.]36[.]90 to execute a job to exfiltrate the Cases object |
-2025-08-17 11:15:42 | GRUB1 leveraged Salesforce Bulk API 2.0 from 208[.]68[.]36[.]90 to delete the recently executed job used to exfiltrate the Cases object |
+Date/Time (UTC)
+
+Event Description
+
+2025-08-09 11:51:13
+
+GRUB1 observed leveraging Trufflehog and attempting to verify a token against a Cloudflare Customer Tenant: client/v4/user/tokens/verify, and received a 404 error from 44[.]215[.]108[.]109
+
+2025-08-12 22:14:08
+
+GRUB1 logged into Cloudflare’s Salesforce tenant from 44[.]215[.]108[.]109
+
+2025-08-12 22:14:09
+
+GRUB1 sent a GET request for a list of objects in Cloudflare’s Salesforce tenant: /services/data/v58.0/sobjects/
+
+2025-08-13 19:33:02
+
+GRUB1 logged into Cloudflare’s Salesforce tenant from 44[.]215[.]108[.]109
+
+2025-08-13 19:33:03
+
+GRUB1 sent a GET request for a list of objects in Cloudflare's Salesforce tenant: /services/data/v58.0/sobjects/
+
+2025-08-13 19:33:07 and 19:33:09
+
+GRUB1 sent a GET request for metadata information for case in Cloudflare’s Salesforce tenant: /services/data/v58.0/sobjects/Case/describe/
+
+2025-08-13 19:33:11
+
+GRUB1 first observed executing Salesforce query: A broad query against the case object by 44[.]215[.]108[.]109. This produced one of the earliest and larger data responses, consistent with reconnaissance via bulk record retrieval
+
+2025-08-14 0:17:40
+
+GRUB1 lists available objects and counts “Account”, “Contact” and “User” objects.
+
+2025-08-14 00:17:47
+
+GRUB1 queried Account table in Cloudflare’s Salesforce tenant: “SELECT COUNT() FROM Account” query on Cloudflare’s Salesforce tenant
+
+2025-08-14 00:17:51
+
+GRUB1 queried Contact table in Cloudflare’s Salesforce tenant: “SELECT COUNT() FROM Contact” query on Cloudflare’s Salesforce tenant
+
+2025-08-14 00:18:00
+
+GRUB1 queried User table in Cloudflare’s Salesforce tenant: “SELECT COUNT() FROM User” query on Cloudflare’s Salesforce tenant
+
+2025-08-14 04:34:39
+
+GRUB1 queried "CaseTeamMemberHistory” in Cloudflare’s Salesforce tenant: “SELECT Id, IsDeleted, Name, CreatedDate, CreatedById, LastModifiedDate, LastModifiedById, SystemModstamp, LastViewedDate, LastReferencedDate, Case__c FROM CaseTeamMemberHistory__c LIMIT 5000”
+
+2025-08-14 11:09:14
+
+GRUB1 queried Organization table in Cloudflare’s Salesforce tenant: “SELECT Id, Name, OrganizationType, InstanceName, IsSandbox FROM Organization LIMIT 1”
+
+2025-08-14 11:09:21
+
+GRUB1 queried User table in Cloudflare’s Salesforce tenant: “SELECT Id, Username, Email, FirstName, LastName, Name, Title, CompanyName, Department, Division, Phone, MobilePhone, IsActive, LastLoginDate, CreatedDate, LastModifiedDate, TimeZoneSidKey, LocaleSidKey, LanguageLocaleKey, EmailEncodingKey FROM User WHERE IsActive = :x ORDER BY LastLoginDate DESC NULLS LAST LIMIT 20”
+
+2025-08-14 11:09:22
+
+GRUB1 sent a GET request on LimitSnapshot in Cloudflare’s Salesforce tenant: /services/data/v58.0/limits/
+
+2025-08-16 19:26:37
+
+GRUB1 logged into Cloudflare’s Salesforce tenant from 44[.]215[.]108[.]109
+
+2025-08-16 19:28:08
+
+GRUB1 queried Cases table in Cloudflare’s Salesforce tenant: SELECT COUNT() FROM Case
+
+2025-08-17 11:11:23
+
+GRUB1 logged into Cloudflare’s Salesforce tenant from 208[.]68[.]36[.]90
+
+2025-08-17 11:11:55
+
+GRUB1 queried Case table in Cloudflare’s Salesforce tenant: SELECT COUNT() FROM Case
+
+2025-08-17 11:11:56 to 11:15:18
+
+GRUB1 leveraged Salesforce BulkAPI 2.0 from 208[.]68[.]36[.]90 to execute a job to exfiltrate the Cases object
+
+2025-08-17 11:15:42
+
+GRUB1 leveraged Salesforce Bulk API 2.0 from 208[.]68[.]36[.]90 to delete the recently executed job used to exfiltrate the Cases object

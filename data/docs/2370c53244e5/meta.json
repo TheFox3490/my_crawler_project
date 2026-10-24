@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://aws.amazon.com/message/2329B7/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:17.842615+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 50155,
+  "text_chars": 50287,
   "title": "Summary of the Amazon EC2, Amazon EBS, and Amazon RDS Service Event in the EU West Region"
  },
  "attempts": [

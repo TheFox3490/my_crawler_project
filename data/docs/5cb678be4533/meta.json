@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://buildkite.com/resources/blog/outage-post-mortem-for-august-22nd/",
- "status": 200,
+ "final_url": "https://building.buildkite.com/outage-post-mortem-for-august-23rd-82b619a3679b",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:47.287772+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 13407,
-  "title": "An Outage Post-Mortem for August 22nd – what went wrong? | Buildkite"
+  "text_chars": 13511,
+  "title": "An Outage Post-Mortem for August 22nd – what went wrong?"
  },
  "attempts": [
   {

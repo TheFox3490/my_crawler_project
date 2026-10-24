@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "http://yellerapp.com/posts/2014-08-04-postmortem1.html",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:43.092442+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 5970,
-  "title": "Yeller - Network Partition Processing Delay Postmortem"
+  "text_chars": 6044,
+  "title": "Yeller"
  },
  "attempts": [
   {

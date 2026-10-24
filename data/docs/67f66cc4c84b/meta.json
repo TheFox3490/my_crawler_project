@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://web.archive.org/web/20211019062735id_/https://www.pagerduty.com/blog/outage-post-mortem-april-13-2013/",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20211019062735",
  "fetched_at": "2026-10-21T17:50:17.788010+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 4097,
+  "text_chars": 4135,
   "title": "Outage Post-Mortem – April 13, 2013 | PagerDuty"
  },
  "attempts": [

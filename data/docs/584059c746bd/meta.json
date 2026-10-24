@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://github.blog/news-insights/company-news/ddos-incident-report/",
- "status": 200,
+ "final_url": "https://githubengineering.com/ddos-incident-report/",
+ "status": null,
  "method": "browser",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:17.600909+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 5020,
-  "title": "February 28th DDoS Incident Report - The GitHub Blog"
+  "text_chars": 5074,
+  "title": "February 28th DDoS Incident Report"
  },
  "attempts": [
   {

@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://www.honeycomb.io/blog/incident-resolution-september-retrospective",
- "status": 200,
+ "final_url": "https://www.honeycomb.io/blog/incident-resolution-september-retrospective/",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:10.920899+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 10279,
-  "title": "Incident Resolution: Do You Remember, the Twenty Fires of September? | Honeycomb"
+  "text_chars": 10383,
+  "title": "Incident Resolution: Do You Remember, the Twenty Fires of September?"
  },
  "attempts": [
   {

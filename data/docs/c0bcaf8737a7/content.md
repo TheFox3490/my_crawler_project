@@ -8,7 +8,7 @@ In order to make up for the issues and apologize, we made it possible to finish 
 
 But we believe that we also owe our customers and the tech community an explanation of how the crash came about and what technical measures we are putting in place in order to make such events less likely in the future. We prepare internal postmortems after any serious issue in order to analyze the causes and learn from our mistakes. This text is based on such an internal postmortem, prepared by multiple people from the teams that took part in dealing with the outage.
 
-## Architecture overview #
+## Architecture overview
 
 First of all, let’s start with an overview of our architecture. As you probably already know from our blog, our system is based on microservices which run in a private cloud environment. In the typical case of a user searching for an offer, clicking on it to view details, and then buying, following major services are involved:
 
@@ -18,7 +18,7 @@ First of all, let’s start with an overview of our architecture. As you probabl
 - Opbox — responsible for frontend rendering of the data returned by backend services
 - Item — service for frontend rendering of item pages
 
-## Outage timeline #
+## Outage timeline
 
 The special offer was to start at noon sharp, and a direct link to its item page had been published before. At 11:15 we manually scaled out Listing service in order to be prepared for increased incoming traffic.
 
@@ -34,7 +34,7 @@ Also just before noon, traffic peaked at 200%-300% of the traffic from previous 
 
 Increased response times caused some Opbox instances to not report their health status to the cluster correctly and at 12:05 the cluster started killing off unresponsive instances. While automated and manual scaling efforts continued, before 12:15 we started adding more resources to the cluster. At the same time, we started shutting down some non-critical services in order to free CPU and memory. Around 12:20, the situation was fully under control and Allegro became responsive again.
 
-## Analysis #
+## Analysis
 
 What is going on inside a service which experiences traffic higher than it can handle with available resources? As response times increase, the autoscaler tries to scale up the service. On the other hand, instances whose health endpoint can’t respond within a specified timeout, are automatically shut down. During the outage, autoscaler did not respond quickly enough to rising traffic and we had to scale up manually. There were also some bad interactions between the autoscaler scaling services up and the cluster watchdog killing off unresponsive instances.
 
@@ -50,7 +50,7 @@ Another takeaway was the observation that new Opbox instances had issues while s
 
 Finally, by introducing smart caches, we should be able to eliminate the need for many requests altogether. Due to personalisation, item pages are normally not cached and neither is the data returned by backend services used for rendering those pages. However, we plan to introduce a mechanism which will be able to tell backend services to generate simplified, cacheable responses under special conditions. This will allow us to decrease load under heavy traffic.
 
-## Closing remarks #
+## Closing remarks
 
 Apart from the need of introducing the improvements mentioned above, we learned a few other interesting things.
 

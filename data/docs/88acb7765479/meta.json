@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://discordstatus.com/incidents/qk9cdgnqnhcn",
- "status": 200,
+ "final_url": "https://status.discordapp.com/incidents/qk9cdgnqnhcn",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:57.639378+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 8093,
-  "title": "Discord Status - Unavailable Guilds &amp; Connection Issues"
+  "text_chars": 7839,
+  "title": "Unavailable Guilds & Connection Issues"
  },
  "attempts": [
   {

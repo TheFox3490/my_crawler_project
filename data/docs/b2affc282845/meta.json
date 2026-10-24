@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://gist.github.com/jomo/2bae3821acb433d0446d",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:45:04.634278+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 2661,
-  "title": "Accidental repeated emails: sorry! - Google Code Jam · GitHub"
+  "text_chars": 2323,
+  "title": "Accidental repeated emails: sorry! - Google Code Jam"
  },
  "attempts": [
   {

@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://status.twilio.com/incidents/wdrlk4qps0z1",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:46:29.539401+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 2247,
-  "title": "Twilio Status - High Filtering On SMS Towards AT&amp;T Network In United States"
+  "text_chars": 2298,
+  "title": "High Filtering On SMS Towards AT&T Network In United States"
  },
  "attempts": [
   {

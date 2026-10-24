@@ -12,15 +12,15 @@
  ],
  "secondary": true,
  "final_url": "https://web.archive.org/web/20260707043414id_/https://blog.instapaper.com/post/157027537441",
- "status": 200,
+ "status": null,
  "method": "wayback",
  "wayback_snapshot": "20260707043414",
  "fetched_at": "2026-10-21T19:58:51.345387+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 961,
-  "title": "Extended Outage | Instapaper Blog"
+  "text_chars": 968,
+  "title": "Extended Outage"
  },
  "attempts": [
   {

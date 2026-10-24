@@ -11,15 +11,15 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://turso.tech/blog/incident-2023-12-04-data-leak-and-loss-in-some-free-tier-databases-7cba5bc7",
- "status": 200,
+ "final_url": "https://blog.turso.tech/incident-2023-12-04-data-leak-and-loss-in-some-free-tier-databases-7cba5bc7",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:14.024346+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 4206,
+  "text_chars": 4308,
   "title": "Incident 2023-12-04: Data leak and loss in some free tier databases"
  },
  "attempts": [

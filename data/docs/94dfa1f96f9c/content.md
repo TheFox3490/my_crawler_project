@@ -34,7 +34,7 @@ This system is backed by a highly available, distributed cluster spanning multip
 
 Register and deregister services (“service
 
-*foo*is now available at this IP”)Answer service discovery queries over DNS (“where is service
+*foo* is now available at this IP”)Answer service discovery queries over DNS (“where is service
 
 *foo*?”)Answer configuration queries (“should this option be turned on for this customer’s
 

@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://discuss.circleci.com/t/postmortem-may-21-2021-delay-in-starting-docker-jobs-machine-remote-docker-environments-blocked/40274",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:53.845187+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 11019,
-  "title": "Postmortem: May 21, 2021 - Delay in starting Docker Jobs. Machine &amp; remote Docker environments blocked - Announcements - CircleCI Discuss"
+  "text_chars": 11058,
+  "title": "Postmortem: May 21, 2021 - Delay in starting Docker Jobs. Machine & remote Docker environments blocked"
  },
  "attempts": [
   {

@@ -1,6 +1,10 @@
 {
- "method": "trafilatura",
+ "method": "reader",
  "mode": "default",
+ "rule": null,
+ "signals": [
+  "noscript_warning"
+ ],
  "chars": 3706,
  "headings": 5
 }

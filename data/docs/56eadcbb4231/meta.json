@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://aws.amazon.com/message/5467D2/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:41.073956+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 27974,
+  "text_chars": 28081,
   "title": "Summary of the Amazon DynamoDB Service Disruption and Related Impacts in the US-East Region"
  },
  "attempts": [

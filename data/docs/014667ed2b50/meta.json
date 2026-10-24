@@ -12,14 +12,14 @@
  ],
  "secondary": false,
  "final_url": "https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:48:58.959183+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 10250,
+  "text_chars": 10387,
   "title": "Cloudflare outage on June 21, 2022"
  },
  "attempts": [

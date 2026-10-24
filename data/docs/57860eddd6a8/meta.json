@@ -11,16 +11,16 @@
   "danluu"
  ],
  "secondary": false,
- "final_url": "https://github.blog/news-insights/company-news/github-availability-report-november-2021/",
- "status": 200,
+ "final_url": "https://github.blog/2021-12-01-github-availability-report-november-2021/",
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:44:38.171225+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 3736,
-  "title": "GitHub Availability Report: November 2021 - The GitHub Blog"
+  "text_chars": 3784,
+  "title": "GitHub Availability Report: November 2021"
  },
  "attempts": [
   {

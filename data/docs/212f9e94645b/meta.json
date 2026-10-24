@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://blog.cloudflare.com/cloudflare-incident-march-21-2025/",
- "status": 200,
+ "status": null,
  "method": "http",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:43:44.930277+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 13774,
-  "title": "Cloudflare incident on March 21, 2025 | Cloudflare Blog"
+  "text_chars": 13878,
+  "title": "Cloudflare incident on March 21, 2025"
  },
  "attempts": [
   {

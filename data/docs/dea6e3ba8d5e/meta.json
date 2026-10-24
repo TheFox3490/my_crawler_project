@@ -12,15 +12,15 @@
  ],
  "secondary": false,
  "final_url": "https://medium.com/@florian_7764/technical-post-mortem-of-the-august-incident-82ab4c3d6547",
- "status": 200,
+ "status": null,
  "method": "legacy",
  "wayback_snapshot": null,
  "fetched_at": "2026-10-21T17:50:19.998465+00:00",
  "validation": {
   "ok": true,
   "reasons": [],
-  "text_chars": 6385,
-  "title": "Technical post-mortem of the August incident | by Florian Margaine | Medium"
+  "text_chars": 6508,
+  "title": "Technical post-mortem of the August incident | by Florian Margaine"
  },
  "attempts": [
   {
