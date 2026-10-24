@@ -72,12 +72,15 @@ export async function streamChat(
       }
     },
   })
-  const reader = response.body.pipeThrough(new TextDecoderStream()).getReader()
+  // TextDecoder rather than TextDecoderStream, which Safari has only since 16.4
+  const reader = response.body.getReader()
+  const decoder = new TextDecoder()
   for (;;) {
     const { done, value } = await reader.read()
     if (done) break
-    parser.feed(value)
+    parser.feed(decoder.decode(value, { stream: true }))
   }
+  parser.feed(decoder.decode())
 }
 
 /** A thread id the API accepts: up to 64 letters, digits, '-' or '_'. */
