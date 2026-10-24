@@ -21,3 +21,6 @@ newkey.txt
 # Pipeline raw downloads (re-creatable)
 data/docs/**/raw.html
 data/*.log
+
+# local reader fetch cache
+.reader_cache/
