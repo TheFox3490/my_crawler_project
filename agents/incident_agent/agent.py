@@ -7,10 +7,10 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from langchain.agents import create_agent
-from langchain.chat_models import init_chat_model
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.store.memory import InMemoryStore
 
+from .chat_model import ReasoningChatOpenAI
 from .prompts import SYSTEM_PROMPT
 from .schemas import IncidentAgentContext, IncidentAgentState
 
@@ -28,7 +28,8 @@ load_dotenv()
 LLM_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 LLM_BASE_URL = os.getenv("OPENAI_BASE_URL")
 LLM_API_KEY = os.getenv("OPENAI_API_KEY")
-LLM_PROVIDER = "openai"
+# assistant-message field the model's reasoning is sent back in; "none" disables it (see chat_model.py)
+LLM_REASONING_ECHO_FIELD = os.getenv("OPENAI_REASONING_ECHO_FIELD", "reasoning_content")
 
 logger = logging.getLogger("incident_agent.agent")
 
@@ -74,12 +75,13 @@ def get_store() -> InMemoryStore:
 
 
 def build_model():
-    return init_chat_model(
+    echo_field = None if LLM_REASONING_ECHO_FIELD.lower() in ("", "none") else LLM_REASONING_ECHO_FIELD
+    return ReasoningChatOpenAI(
         model=LLM_MODEL,
-        model_provider=LLM_PROVIDER,
         base_url=LLM_BASE_URL,
         api_key=LLM_API_KEY,
         temperature=0.0,
+        reasoning_echo_field=echo_field,
     )
 
 
@@ -104,8 +106,9 @@ def build_agent():
     )
 
     logger.info(
-        "agent_built | model=%s | checkpointer=%s | store=%s",
+        "agent_built | model=%s | reasoning_echo=%s | checkpointer=%s | store=%s",
         LLM_MODEL,
+        model.reasoning_echo_field,
         type(get_checkpointer()).__name__,
         type(get_store()).__name__,
     )
