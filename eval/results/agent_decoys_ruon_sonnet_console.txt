@@ -1,0 +1,13 @@
+﻿35 answers | balance before 142.42
+agreement anthropic/claude-sonnet-5.5 vs original: 94.29% (33/35)
+
+Disputed answers:
+  deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on] dn5     original=correct  second=partial  arbiter=partial  | The answer correctly separates the 2011 re-mirroring storm from the 2012 memory-leak event, but it opens with 
+  deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on] dn10    original=wrong    second=correct  arbiter=partial  | The answer separates the 2020 Kinesis thread-limit event from the 2023 Lambda frontend latent-defect event and
+arbiter sided with: {'second': 1, 'neither': 1}
+
+model                              n   orig  final    pos    neg  verdicts
+deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]  31   0.97   0.97   1.00   0.90  {'correct': 29, 'partial': 2}
+deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]   4   1.00   1.00   0.00   1.00  {'correct': 4}
+
+judge cost: anthropic/claude-sonnet-5.5 25.3 ₽ | balance now 117.12 | saved eval\results\agent_20261024T155636Z_rejudged.jsonl

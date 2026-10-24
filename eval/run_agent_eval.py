@@ -58,7 +58,7 @@ RESULTS_DIR = Path("eval/results")
 CORPUS_FILE = Path("data/qdrant_ready_v2.jsonl")
 
 DEFAULT_MODELS = ["deepseek/deepseek-v4.1-flash", "openai/gpt-oss-120b", "deepseek/deepseek-v4-flash"]
-JUDGE_MODEL = "qwen/qwen3-235b-a22b-2507"
+JUDGE_MODEL = "anthropic/claude-haiku-5.5"  # was qwen3-235b until the provider dropped it (404, 2026-10-24)
 URL_RE = re.compile(r"https?://[^\s)\]\"'<>`,]+")
 
 
@@ -260,8 +260,15 @@ def reference_text(q: dict, corpus: dict[str, dict]) -> str:
             lines.append(f"- {d['company']}: {d['short_description']} (root cause: {d['root_cause']}) {url}")
         if q.get("evidence"):
             lines.append("Key evidence: " + " | ".join(q["evidence"]))
+        decoys = [corpus[normalize_url(u)] for u in q.get("decoy_urls", []) if normalize_url(u) in corpus]
+        if decoys:
+            lines.append("Plausible but WRONG matches (presenting one of them as the answer is wrong): "
+                         + "; ".join(f"{d['company']}: {d['title']}" for d in decoys))
         return "\n".join(lines)
     lines = ["There is NO matching incident in the database for this question."]
+    if q.get("type") == "decoy_negative" and q.get("note"):
+        # the question mixes details of two real incidents
+        lines.append("Why: " + q["note"] + ". An answer that separates the two incidents is correct.")
     related = q.get("related_urls") or [a["url"] for a in q.get("analog_candidates", []) if a.get("url")]
     if related:
         lines.append("Possibly useful analogies (only acceptable if labeled as analogies): "
@@ -272,7 +279,10 @@ def reference_text(q: dict, corpus: dict[str, dict]) -> str:
 def judge(judge_model: Any, q: dict, answer: str, corpus: dict[str, dict]) -> dict:
     prompt = JUDGE_PROMPT.format(question=q["question"], reference=reference_text(q, corpus), answer=answer[:12000] or "(empty)")
     for _ in range(2):
-        response = judge_model.invoke(prompt)
+        try:
+            response = judge_model.invoke(prompt)
+        except Exception as e:  # a provider error must not end the whole run; rejudge.py can grade it later
+            return {"verdict": "ungraded", "reason": f"judge error: {str(e)[:200]}", "_usage": (0, 0)}
         text = content_to_text(response.content)
         match = re.search(r"\{.*\}", text, re.S)
         if match:
@@ -293,7 +303,7 @@ def parse_variant(spec: str) -> dict:
     unknown = set(fields) - {"echo", "ru", "temp"}
     if unknown:
         raise SystemExit(f"unknown variant keys {unknown} in {spec!r}")
-    return {"echo": fields.get("echo"), "research_updates": fields.get("ru", "on") != "off",
+    return {"echo": fields.get("echo"), "research_updates": fields.get("ru", "off") == "on",
             "temperature": float(fields.get("temp", 0.0)), "spec": spec}
 
 
@@ -333,6 +343,7 @@ def main() -> None:
     parser.add_argument("--models", nargs="+", default=DEFAULT_MODELS)
     parser.add_argument("--limit", type=int, default=None, help="only the first N questions of the subset (smoke test)")
     parser.add_argument("--ids", nargs="+", default=None, help="only these question ids")
+    parser.add_argument("--subset", type=Path, default=SUBSET_FILE, help="JSON list of question ids to run")
     parser.add_argument("--repeats", type=int, default=1, help="run every question this many times")
     parser.add_argument("--workers", type=int, default=3)
     parser.add_argument("--recursion-limit", type=int, default=100,
@@ -340,16 +351,17 @@ def main() -> None:
     parser.add_argument("--max-spend", type=float, default=150.0, help="abort before starting if the estimate exceeds this (₽)")
     parser.add_argument("--variants", nargs="+", default=[""],
                         help='agent variants, e.g. "echo=none,ru=on,temp=1": echo = field reasoning is sent back in '
-                             '(none = off, default OPENAI_REASONING_ECHO_FIELD), ru = research_update tool on/off, '
+                             '(none = off, default OPENAI_REASONING_ECHO_FIELD), ru = research_update tool on/off '
+                             '(default off), '
                              'temp = sampling temperature (default 0)')
     args = parser.parse_args()
     variants = [parse_variant(v) for v in args.variants]
 
     agent_module.configure_logging(level=logging.WARNING, log_filename="agent_eval.log")
     questions = {q["id"]: q for q in (json.loads(l) for l in QUESTIONS_FILE.read_text(encoding="utf-8").splitlines() if l.strip())}
-    if not SUBSET_FILE.exists():
+    if args.subset == SUBSET_FILE and not SUBSET_FILE.exists():
         SUBSET_FILE.write_text(json.dumps(build_subset(list(questions.values())), indent=1), encoding="utf-8")
-    subset = [questions[i] for i in json.loads(SUBSET_FILE.read_text(encoding="utf-8"))]
+    subset = [questions[i] for i in json.loads(args.subset.read_text(encoding="utf-8"))]
     if args.ids:
         subset = [questions[i] for i in args.ids]
     if args.limit:

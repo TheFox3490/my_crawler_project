@@ -86,8 +86,12 @@ def build_model(reasoning_echo_field: str | None = None, temperature: float = 0.
     )
 
 
-def build_agent(*, research_updates: bool = True, reasoning_echo_field: str | None = None, temperature: float = 0.0):
-    """reasoning_echo_field: None = OPENAI_REASONING_ECHO_FIELD, "none" = do not send reasoning back."""
+def build_agent(*, research_updates: bool = False, reasoning_echo_field: str | None = None, temperature: float = 0.0):
+    """
+    reasoning_echo_field: None = OPENAI_REASONING_ECHO_FIELD, "none" = do not send reasoning back.
+    research_updates: the research_update checkpoint tool. Off by default: with the reranked search it no longer
+    changed answer quality (decoy set, 2026-10-24) but cost ~40% more tokens; turn it on for visible progress notes.
+    """
     model = build_model(reasoning_echo_field, temperature)
 
     agent = create_agent(

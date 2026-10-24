@@ -1,0 +1,128 @@
+﻿.\.venv\Scripts\python.exe : Traceback (most recent call last):
+At line:1 char:302
++ ... tch {} } }; .\.venv\Scripts\python.exe -W ignore -m eval.run_agent_ev ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\eval\run_agent_eval.py", line 451, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\eval\run_agent_eval.py", line 441, in main
+    rows += list(pool.map(job, subset))
+            ~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nshilnikov\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py"
+, line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\nshilnikov\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py"
+, line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nshilnikov\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py"
+, line 456, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nshilnikov\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py"
+, line 401, in __get_result
+    raise self._exception
+  File "C:\Users\nshilnikov\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\thread.py
+", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\eval\run_agent_eval.py", line 416, in job
+    verdict = judge(judge_model, q, a["answer_for_judge"], corpus)
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\eval\run_agent_eval.py", line 282, in judge
+    response = judge_model.invoke(prompt)
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\langchain_core\language_models\chat_mode
+ls.py", line 402, in invoke
+    self.generate_prompt(
+    ~~~~~~~~~~~~~~~~~~~~^
+        [self._convert_input(input)],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<6 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    ).generations[0][0],
+    ^
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\langchain_core\language_models\chat_mode
+ls.py", line 1123, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\langchain_core\language_models\chat_mode
+ls.py", line 933, in generate
+    self._generate_with_cache(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        m,
+        ^^
+    ...<2 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\langchain_core\language_models\chat_mode
+ls.py", line 1235, in _generate_with_cache
+    result = self._generate(
+        messages, stop=stop, run_manager=run_manager, **kwargs
+    )
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", l
+ine 1484, in _generate
+    return self._create_chat_result(response, generation_info)
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\langchain_openai\chat_models\base.py", l
+ine 1546, in _create_chat_result
+    raise ValueError(response_dict.get("error"))
+ValueError: {'message': 'Publisher model `projects/127931989596/locations/us-south1/publishers/qwen/models/qwen3-235b-a
+22b-instruct-2507-maas` was not found or your project does not have access to it. Ensure you are using a valid model na
+me and that the model is available in the specified region.', 'code': 503, 'metadata': {'provider_name': 'Google', 'pro
+vider_error_code': '404', 'raw': '{\n  "error": {\n    "code": 404,\n    "message": "Publisher model `projects/12793198
+9596/locations/us-south1/publishers/qwen/models/qwen3-235b-a22b-instruct-2507-maas` was not found or your project does 
+not have access to it. Ensure you are using a valid model name and that the model is available in the specified region.
+ For more information, see: https://docs.cloud.google.com/gemini-enterprise-agent-platform/resources/locations.",\n    
+"status": "NOT_FOUND"\n  }\n}'}}
+31 questions x 1 models x 2 variants | estimate ~62 ₽ | balance 216 ₽
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dn3     correct   tools=8      25s 0.34₽ list / 0.42₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dn1     correct   tools=9      34s 0.43₽ list / 0.48₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dn2     correct   tools=11     49s 0.67₽ list / 0.69₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dn5     correct   tools=6      27s 0.23₽ list / 0.35₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dn4     correct   tools=8      36s 0.37₽ list / 0.41₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dn6     correct   tools=5      21s 0.21₽ list / 0.30₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dn8     correct   tools=9      30s 0.45₽ list / 0.47₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dn7     correct   tools=10     39s 0.44₽ list / 0.48₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dn9     correct   tools=8      43s 0.51₽ list / 0.60₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dn10    wrong     tools=7      32s 0.39₽ list / 0.51₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] v02     correct   tools=4      20s 0.15₽ list / 0.26₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] v04     correct   tools=4      16s 0.12₽ list / 0.20₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] v03     correct   tools=7      46s 0.41₽ list / 0.61₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] v01     correct   tools=12     83s 0.77₽ list / 1.09₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] v05     correct   tools=5      26s 0.24₽ list / 0.36₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] v08     correct   tools=4      20s 0.18₽ list / 0.25₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] v07     correct   tools=7      27s 0.31₽ list / 0.42₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] v09     correct   tools=6      32s 0.25₽ list / 0.39₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] v10     correct   tools=6      24s 0.25₽ list / 0.30₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dc01    correct   tools=4      20s 0.19₽ list / 0.25₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] v13     correct   tools=7      32s 0.34₽ list / 0.39₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] v12     correct   tools=7      51s 0.40₽ list / 0.57₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dc03    correct   tools=5      20s 0.19₽ list / 0.25₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dc06    correct   tools=4      22s 0.20₽ list / 0.28₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dc10    correct   tools=7      32s 0.31₽ list / 0.44₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dc12    correct   tools=4      16s 0.18₽ list / 0.23₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dc16    correct   tools=4      14s 0.12₽ list / 0.20₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dc18    correct   tools=4      12s 0.11₽ list / 0.17₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dc20    correct   tools=5      21s 0.22₽ list / 0.22₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dc22    correct   tools=6      22s 0.32₽ list / 0.30₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=on]] dc24    correct   tools=5      19s 0.28₽ list / 0.31₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]] dn3     correct   tools=3      14s 0.10₽ list / 0.20₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]] dn1     correct   tools=7      26s 0.27₽ list / 0.37₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]] dn4     correct   tools=5      21s 0.19₽ list / 0.31₽ billed 
+[deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]] dn6     correct   tools=5      18s 0.19₽ list / 0.28₽ billed 
+Exception ignored in: <function QdrantClient.__del__ at 0x000001ED6CBE8680>
+Traceback (most recent call last):
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\qdrant_client\qdrant_client.py", line 16
+9, in __del__
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\qdrant_client\qdrant_client.py", line 17
+8, in close
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\.venv\Lib\site-packages\qdrant_client\local\qdrant_local.py", li
+ne 85, in close
+ImportError: sys.meta_path is None, Python is likely shutting down

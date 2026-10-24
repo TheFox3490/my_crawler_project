@@ -1,0 +1,15 @@
+﻿31 answers | balance before 164.88
+agreement anthropic/claude-sonnet-5.5 vs original: 83.87% (26/31)
+
+Disputed answers:
+  deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off] dn3     original=partial  second=correct  arbiter=correct  | The answer separates the Stack Exchange whitespace-trim regex outage (not WAF) from Cloudflare's WAF regex out
+  deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off] dn2     original=partial  second=correct  arbiter=correct  | Ответ разделяет два инцидента (Kinesis — лимит потоков ОС; Slack — лимит открытых файлов и 1200 серверов), пря
+  deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off] dn5     original=correct  second=partial  arbiter=partial  | The answer separates the 2011 re-mirroring storm from the 2012 memory-leak incident and notes that no single i
+  deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off] dn4     original=wrong    second=correct  arbiter=correct  | The answer states outright that the scenario is not a GitHub incident but Cloudflare's PDX-04 outage, and that
+  deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off] dn6     original=partial  second=correct  arbiter=correct  | The answer separates the 2014 non-SSL URL attack from the 2018 memcached attack/Akamai mitigation and says the
+arbiter sided with: {'second': 5}
+
+model                              n   orig  final    pos    neg  verdicts
+deepseek/deepseek-v4.1-flash [echo=reasoning_content,ru=off]  31   0.90   0.97   1.00   0.90  {'correct': 29, 'partial': 2}
+
+judge cost: anthropic/claude-sonnet-5.5 22.5 ₽ | balance now 142.42 | saved C:\Users\nshilnikov\Desktop\my_crawler_project\eval\results\agent_20261024T160641Z_rejudged.jsonl

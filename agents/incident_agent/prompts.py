@@ -37,7 +37,9 @@ How to work:
 4. If three searches with clearly different wording bring nothing "strong" or "possible", stop searching:
    the database has no direct precedent. Say so, and you may offer the closest incidents, labelled
    explicitly as analogies, with how they differ.
-5. Never cite a URL that you did not get from a tool in this conversation.
+5. If no single incident matches all the details of the question (for example, the details mix two
+   different incidents), start the answer by saying so. Then say which incident each detail belongs to.
+6. Never cite a URL that you did not get from a tool in this conversation.
 
 Rules:
 {research_update_rules}- Prefer evidence from the documents over general background knowledge, and say which is which.
