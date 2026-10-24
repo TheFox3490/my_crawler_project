@@ -8,6 +8,11 @@ HTTP API of the incident agent.
     GET  /api/threads/<id>/artifacts        artifacts of a conversation, newest first
     GET  /api/artifacts/<id>                one artifact
 
+    POST /api/login {username, password}    signs in (session cookie); POST /api/logout; GET /api/me
+
+Everything except /api/health and /api/login requires a signed-in user (session cookie, or HTTP Basic for
+scripts); users are added with `python -m agents.incident_agent.auth add-user <name>`. The user always comes
+from the login, and a conversation can only be used by the user who started it.
 Conversations (LangGraph checkpoints) and artifacts live in SQLite (AGENT_DB_PATH), so they survive restarts.
 """
 from __future__ import annotations
@@ -15,17 +20,23 @@ from __future__ import annotations
 import json
 import logging
 import os
+import re
+from datetime import timedelta
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
 
-from flask import Flask, Response, request, send_from_directory, stream_with_context
+from flask import Flask, Response, g, request, send_from_directory, session, stream_with_context
 from langchain_core.messages import AIMessage, ToolMessage
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 from . import artifacts
 from .agent import LLM_MODEL, build_agent, configure_logging, get_store
+from .auth import LoginLimiter, get_user_db, login_required
 from .schemas import IncidentAgentContext
 from .streaming import stream_turn
+
+THREAD_ID_RE = re.compile(r"[A-Za-z0-9_-]{1,64}")
 
 logger = logging.getLogger("incident_agent.flask_app")
 
@@ -77,26 +88,89 @@ def thread_messages(agent: Any, store: Any, user_id: str, thread_id: str) -> lis
 
 def create_app() -> Flask:
     configure_logging()
+    secret = os.getenv("AGENT_SECRET_KEY")
+    if not secret:
+        raise RuntimeError("AGENT_SECRET_KEY is not set: it signs the login cookies (see README, 'Доступ')")
     agent = build_agent()
     store = get_store()
+    users = get_user_db()
+    limiter = LoginLimiter()
 
     app = Flask(__name__)
+    app.config.update(
+        SECRET_KEY=secret,
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        # behind HTTPS set AGENT_COOKIE_SECURE=true so the cookie is never sent over plain HTTP
+        SESSION_COOKIE_SECURE=os.getenv("AGENT_COOKIE_SECURE", "false").lower() == "true",
+        PERMANENT_SESSION_LIFETIME=timedelta(days=7),
+    )
+    if hops := int(os.getenv("AGENT_PROXY_HOPS", "0")):
+        # behind a reverse proxy the client address comes from X-Forwarded-For (used by the login limiter)
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=hops, x_proto=hops, x_host=hops)
 
-    def user_id_arg() -> str:
-        return str(request.args.get("user_id") or "local_user").strip()
+    def thread_id_from(payload: dict) -> str | None:
+        thread_id = str(payload.get("thread_id") or uuid4().hex).strip()
+        return thread_id if THREAD_ID_RE.fullmatch(thread_id) else None
+
+    def owns(thread_id: str, *, create: bool = False) -> bool:
+        """Whether the signed-in user may use the conversation; with create, an unused id becomes theirs."""
+        owner = users.thread_owner(thread_id)
+        if owner is not None:
+            return owner == g.user
+        if not create:
+            return False
+        # an unowned conversation that already has history (saved before logins existed) is not handed out
+        snapshot = agent.get_state({"configurable": {"thread_id": thread_id}})
+        if (getattr(snapshot, "values", None) or {}).get("messages"):
+            return False
+        return users.claim_thread(thread_id, g.user)
 
     @app.get("/api/health")
     def health():
         return {"ok": True}
 
+    @app.post("/api/login")
+    def login():
+        client = request.remote_addr or "unknown"
+        if limiter.blocked(client):
+            return {"error": "too many failed logins, try again later"}, 429
+        payload = request.get_json(silent=True) or {}
+        username, password = str(payload.get("username") or ""), str(payload.get("password") or "")
+        if not users.check(username, password):
+            limiter.failed(client)
+            logger.warning("login_failed | user=%r | client=%s", username[:64], client)
+            return {"error": "wrong username or password"}, 401
+        limiter.succeeded(client)
+        session.clear()
+        session["user"] = username
+        session.permanent = True
+        logger.info("login | user=%s | client=%s", username, client)
+        return {"user": username}
+
+    @app.post("/api/logout")
+    def logout():
+        session.clear()
+        return {"ok": True}
+
+    @app.get("/api/me")
+    @login_required
+    def me():
+        return {"user": g.user}
+
     @app.post("/api/chat")
+    @login_required
     def chat():
         payload = request.get_json(silent=True) or {}
         message = str(payload.get("message", "")).strip()
-        user_id = str(payload.get("user_id") or "local_user").strip()
-        thread_id = str(payload.get("thread_id") or uuid4().hex).strip()
+        user_id = g.user
+        thread_id = thread_id_from(payload)
         if not message:
             return {"error": "message is required"}, 400
+        if thread_id is None:
+            return {"error": "thread_id: up to 64 letters, digits, '-' or '_'"}, 400
+        if not owns(thread_id, create=True):
+            return {"error": "thread not found"}, 404
 
         logger.info("api_chat_started | %s", json.dumps(
             {"user_id": user_id, "thread_id": thread_id, "message_preview": _truncate(message, 300)},
@@ -123,14 +197,19 @@ def create_app() -> Flask:
         }
 
     @app.post("/api/chat/stream")
+    @login_required
     def chat_stream():
         """The same turn as /api/chat, as Server-Sent Events (see streaming.py for the event types)."""
         payload = request.get_json(silent=True) or {}
         message = str(payload.get("message", "")).strip()
-        user_id = str(payload.get("user_id") or "local_user").strip()
-        thread_id = str(payload.get("thread_id") or uuid4().hex).strip()
+        user_id = g.user
+        thread_id = thread_id_from(payload)
         if not message:
             return {"error": "message is required"}, 400
+        if thread_id is None:
+            return {"error": "thread_id: up to 64 letters, digits, '-' or '_'"}, 400
+        if not owns(thread_id, create=True):
+            return {"error": "thread not found"}, 404
 
         def events():
             yield f"data: {json.dumps({'type': 'start', 'thread_id': thread_id}, ensure_ascii=False)}\n\n"
@@ -142,9 +221,10 @@ def create_app() -> Flask:
                         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
     @app.get("/api/threads")
+    @login_required
     def list_threads():
         threads: dict[str, dict[str, Any]] = {}
-        for a in artifacts.list_artifacts(store, user_id_arg(), limit=1000):  # newest first
+        for a in artifacts.list_artifacts(store, g.user, limit=1000):  # newest first
             t = threads.setdefault(a["thread_id"], {"thread_id": a["thread_id"], "updated_at_utc": a["created_at_utc"],
                                                     "turns": 0})
             t["turns"] += 1
@@ -152,16 +232,23 @@ def create_app() -> Flask:
         return {"items": list(threads.values())}
 
     @app.get("/api/threads/<thread_id>/messages")
+    @login_required
     def list_thread_messages(thread_id: str):
-        return {"items": thread_messages(agent, store, user_id_arg(), thread_id)}
+        if not owns(thread_id):
+            return {"error": "thread not found"}, 404
+        return {"items": thread_messages(agent, store, g.user, thread_id)}
 
     @app.get("/api/threads/<thread_id>/artifacts")
+    @login_required
     def list_thread_artifacts(thread_id: str):
-        return {"items": [artifacts.preview(a) for a in artifacts.list_artifacts(store, user_id_arg(), thread_id)]}
+        if not owns(thread_id):
+            return {"error": "thread not found"}, 404
+        return {"items": [artifacts.preview(a) for a in artifacts.list_artifacts(store, g.user, thread_id)]}
 
     @app.get("/api/artifacts/<artifact_id>")
+    @login_required
     def get_artifact(artifact_id: str):
-        artifact = artifacts.get_artifact(store, user_id_arg(), artifact_id)
+        artifact = artifacts.get_artifact(store, g.user, artifact_id)  # artifacts are stored per user
         if not artifact:
             return {"error": "artifact not found"}, 404
         return artifact

@@ -67,27 +67,29 @@ def configure_logging(
         root_logger.addHandler(stream_handler)
 
 
-@lru_cache(maxsize=1)
-def _db() -> sqlite3.Connection:
-    """One SQLite file for conversation checkpoints and the artifact store (AGENT_DB_PATH)."""
+def _connect(**kwargs) -> sqlite3.Connection:
+    """A connection to the agent's SQLite file (AGENT_DB_PATH): conversation checkpoints, artifacts, users."""
     path = Path(AGENT_DB_PATH)
     path.parent.mkdir(parents=True, exist_ok=True)
-    # Flask serves requests from several threads; SqliteSaver and SqliteStore lock around the connection
-    conn = sqlite3.connect(path, check_same_thread=False)
-    conn.execute("PRAGMA journal_mode=WAL")
+    # Flask serves requests from several threads; SqliteSaver and SqliteStore lock around their connection
+    conn = sqlite3.connect(path, check_same_thread=False, **kwargs)
+    conn.execute("PRAGMA journal_mode=WAL")  # readers do not block the writer
+    conn.execute("PRAGMA busy_timeout=5000")
     return conn
 
 
 @lru_cache(maxsize=1)
 def get_checkpointer() -> SqliteSaver:
-    saver = SqliteSaver(_db())
+    saver = SqliteSaver(_connect())
     saver.setup()
     return saver
 
 
 @lru_cache(maxsize=1)
 def get_store() -> SqliteStore:
-    store = SqliteStore(_db())
+    # a connection of its own, in autocommit mode: SqliteStore issues BEGIN itself, and Python's implicit
+    # transactions on a shared connection made it fail with "cannot start a transaction within a transaction"
+    store = SqliteStore(_connect(isolation_level=None))
     store.setup()
     return store
 
