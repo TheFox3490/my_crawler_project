@@ -1,0 +1,13 @@
+.git
+.venv
+.env
+**/.env
+**/__pycache__
+.claude
+.reader_cache
+data
+eval
+experiments
+logs
+qdrant_local_data
+reader

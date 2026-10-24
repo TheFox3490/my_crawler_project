@@ -1,0 +1,37 @@
+# Production stack for postmortems.fieldxr.ru: Qdrant + the agent API. The host's nginx terminates HTTPS and
+# proxies to 127.0.0.1:8101 (deploy/postmortems.fieldxr.ru.conf). Secrets live in deploy/.env (not in git).
+#   docker compose -f deploy/docker-compose.yml up -d --build
+name: postmortems
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.17.0   # matches qdrant-client 1.17
+    volumes:
+      - qdrant_storage:/qdrant/storage
+    ports:
+      - "127.0.0.1:6340:6333"      # host-only, for loading the index (pipeline.migrate_qdrant over an SSH tunnel)
+    restart: unless-stopped
+
+  api:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    env_file: .env
+    environment:
+      # fixed by the stack, override whatever .env says
+      QDRANT_LOCAL_MODE: "false"
+      QDRANT_URL: http://qdrant:6333
+      AGENT_DB_PATH: /app/var/agent.sqlite
+      AGENT_COOKIE_SECURE: "true"   # behind HTTPS
+      AGENT_PROXY_HOPS: "1"         # the host's nginx
+    volumes:
+      - agent_data:/app/var         # conversations, artifacts, users, spend
+    ports:
+      - "127.0.0.1:8101:8000"
+    depends_on:
+      - qdrant
+    restart: unless-stopped
+
+volumes:
+  qdrant_storage:
+  agent_data:

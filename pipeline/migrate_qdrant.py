@@ -6,6 +6,8 @@ Usage:
     docker compose up -d qdrant
     python -m pipeline.migrate_qdrant                                  # the collections the agent uses
     python -m pipeline.migrate_qdrant --collections incident_documents_v4 incident_chunks_v4 --recreate
+    # a remote server through an SSH tunnel (ssh -N -L 16333:127.0.0.1:6340 srv), smaller batches:
+    python -m pipeline.migrate_qdrant --url http://127.0.0.1:16333 --batch 32 --recreate
 """
 from __future__ import annotations
 
@@ -63,10 +65,12 @@ def main() -> None:
     parser.add_argument("--url", default=os.getenv("QDRANT_URL") or "http://127.0.0.1:6333")
     parser.add_argument("--recreate", action="store_true")
     parser.add_argument("--batch", type=int, default=256)
+    parser.add_argument("--timeout", type=int, default=120,
+                        help="seconds per request; a batch carries full documents, slow over an SSH tunnel")
     args = parser.parse_args()
 
     src = QdrantClient(path=args.local_path)
-    dst = QdrantClient(url=args.url, api_key=os.getenv("QDRANT_API_KEY") or None)
+    dst = QdrantClient(url=args.url, api_key=os.getenv("QDRANT_API_KEY") or None, timeout=args.timeout)
     for name in args.collections:
         migrate(src, dst, name, args.recreate, args.batch)
 
