@@ -8,9 +8,9 @@ collections isolates the effect of the new data; changing what is embedded is a 
 
 Payload field names match what search/qdrant_search_api.py and the agent tools read.
 
-Usage:
-    python -m pipeline.build_index                         # -> collection incident_documents_v2
-    python -m pipeline.build_index --collection my_coll --recreate
+Usage (the index the agent searches is built by build_index, chunk, then add_sparse; see README):
+    python -m pipeline.build_index                         # -> incident_documents_v3 (dense, aspect vectors)
+    python -m pipeline.build_index --layout single --collection my_coll --recreate
 """
 from __future__ import annotations
 
@@ -130,11 +130,12 @@ def create_indexes(client: QdrantClient, collection: str) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--collection", default="incident_documents_v2")
+    parser.add_argument("--collection", default="incident_documents_v3")
     parser.add_argument("--recreate", action="store_true")
     parser.add_argument("--batch", type=int, default=16)
-    parser.add_argument("--layout", choices=["single", "aspects"], default="single",
-                        help="single: one vector per doc (v2); aspects: named vectors full/summary/symptoms/cause/fix")
+    parser.add_argument("--layout", choices=["single", "aspects"], default="aspects",
+                        help="aspects: named vectors full/summary/symptoms/cause/fix (what the agent searches); "
+                             "single: one vector per doc (the v2 baseline)")
     args = parser.parse_args()
 
     rows = build_rows()

@@ -30,7 +30,7 @@ import httpx  # noqa: E402
 from pipeline.common import SEEDS_FILE, canonical_url, doc_dir, read_json, read_jsonl, write_json  # noqa: E402
 from reader import Reader, read_html  # noqa: E402
 
-LEGACY_HTML_FILE = Path("parsed_danluu/danluu_postmortems_stage4.jsonl")
+LEGACY_HTML_FILE = Path("data/legacy/danluu_stage4_html.jsonl")  # vetted HTML saved by the v1 pipeline
 LEGACY_PDF_MARKER = "<!-- source:pdf -->"  # PDFs saved by the old fetch stage as text wrapped in HTML
 ENGINE_TO_METHOD = {"static": "http", "browser": "browser"}
 WAYBACK_RE = re.compile(r"^https?://web\.archive\.org/web/(\d+)[a-z_]*/(.+)$")

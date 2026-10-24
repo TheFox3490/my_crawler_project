@@ -33,10 +33,42 @@ load_dotenv()
 from langchain.chat_models import init_chat_model  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
 
-from agents.incident_agent.schemas import IncidentCategory, InfrastructureKind  # noqa: E402
 from pipeline.common import DOCS_DIR, read_json, write_json  # noqa: E402
 
 MAX_INPUT_CHARS = 40_000
+
+# the corpus taxonomy stored in every document's payload (incident_categories, infrastructure)
+IncidentCategory = Literal[
+    "Database",
+    "Network",
+    "Security/DDoS",
+    "Hardware",
+    "Application",
+    "Configuration",
+    "Deployment",
+    "Capacity",
+    "Performance/Latency",
+    "Data Integrity/Corruption",
+    "Human Error/Operational",
+    "Authentication/Authorization",
+    "Third-party dependency",
+    "Unknown",
+]
+
+InfrastructureKind = Literal[
+    "Cloud",
+    "Bare-metal",
+    "Network Provider",
+    "CDN",
+    "DNS",
+    "Kubernetes",
+    "Datacenter",
+    "Third-party service",
+    "Message Broker/Queue",
+    "Serverless",
+    "Virtualization/Hypervisor",
+    "Unknown",
+]
 
 
 class IncidentMetadata(BaseModel):

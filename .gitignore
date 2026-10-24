@@ -1,4 +1,4 @@
-﻿# Python-generated files
+# Python-generated files
 __pycache__/
 *.py[oc]
 build/
@@ -28,7 +28,8 @@ data/*.log
 
 # Re-creatable search artifacts
 eval/results/candidates_*.json
-qdrant_local_data/collection/*_v3/
+# Qdrant local mode (fallback; the server in docker-compose.yml is primary): rebuilt from data/
+qdrant_local_data/
 
 # agent service database (conversations, artifacts)
 data/agent.sqlite*

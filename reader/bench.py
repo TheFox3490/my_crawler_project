@@ -1,5 +1,5 @@
 """
-Quality benchmark: reader output vs the old LLM-made markdown (parsed_danluu/danluu_postmortems_qdrant_ready.jsonl,
+Quality benchmark: reader output vs the old LLM-made markdown (data/legacy/danluu_llm_markdown.jsonl,
 field markdown_content, 156 unique pages).
 
 Metric (the step-2 comparison, data/extract_vs_llm.json): bags of lowercase words of 4+ latin letters;
@@ -34,7 +34,7 @@ from pathlib import Path
 
 from reader.rules import original_url
 
-REFERENCE = Path("parsed_danluu/danluu_postmortems_qdrant_ready.jsonl")
+REFERENCE = Path("data/legacy/danluu_llm_markdown.jsonl")
 WORD = re.compile(r"[a-z]{4,}")
 
 
