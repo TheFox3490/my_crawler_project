@@ -33,5 +33,5 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=4)"
 
-# one thread per request; a streamed turn holds its thread for up to a minute or two
-CMD ["waitress-serve", "--host=0.0.0.0", "--port=8000", "--threads=16", "--call", "agents.incident_agent.flask_app:create_app"]
+# waitress with 16 threads; serve.py keeps the proxy headers of the host's nginx for ProxyFix
+CMD ["python", "-m", "agents.incident_agent.serve", "--port", "8000", "--threads", "16"]
