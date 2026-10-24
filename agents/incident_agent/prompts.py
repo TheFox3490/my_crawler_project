@@ -19,7 +19,7 @@ Tools:
   "weak" means probably unrelated. Each result shows its best matching passage and that passage's chunk number.
   Write the query as a descriptive English sentence about what happened (symptoms, components, the likely
   cause), not as a bag of keywords. Use company only when the user asks about a specific company.
-  You have a budget of 8 searches per question.
+  You have a budget of {search_budget} searches per question.
 
 - read_incident(point_id, chunks?):
   Without chunks: the document's summary and its list of sections by chunk number.
@@ -63,11 +63,13 @@ RESEARCH_UPDATE_RULES = """- Call research_update after your first search and be
 """
 
 
-def build_system_prompt(research_updates: bool = True) -> str:
-    """The system prompt with or without the research_update tool and its rules."""
+def build_system_prompt(research_updates: bool = True, search_budget: int = 8) -> str:
+    """The system prompt with or without the research_update tool and its rules; search_budget is the limit the
+    agent enforces (agent.SEARCH_BUDGET), stated so the model plans its searches for it."""
     return SYSTEM_PROMPT_TEMPLATE.format(
         research_update_guide=RESEARCH_UPDATE_GUIDE if research_updates else "",
         research_update_rules=RESEARCH_UPDATE_RULES if research_updates else "",
+        search_budget=search_budget,
     ).strip()
 
 

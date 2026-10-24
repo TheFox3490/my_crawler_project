@@ -35,7 +35,7 @@ from . import artifacts, spend
 from .agent import LLM_MODEL, build_agent, configure_logging, get_store
 from .auth import LoginLimiter, get_user_db, login_required
 from .schemas import IncidentAgentContext
-from .streaming import stream_turn
+from .streaming import stream_turn, tool_summary
 
 THREAD_ID_RE = re.compile(r"[A-Za-z0-9_-]{1,64}")
 
@@ -50,10 +50,11 @@ def _truncate(text: str, limit: int = 500) -> str:
 
 
 def tool_trace(turn: list) -> list[dict[str, Any]]:
-    """Tool calls of a turn in call order, each with a preview of its result."""
+    """Tool calls of a turn in call order, each with the one-line summary the stream shows and a result preview."""
     results = {m.tool_call_id: artifacts.message_text(m) for m in turn if isinstance(m, ToolMessage)}
     return [{"tool_call_id": c["id"], "name": c["name"], "input": c.get("args") or {},
              "status": "done" if c["id"] in results else "pending",
+             "summary": tool_summary(c["name"], results[c["id"]]) if c["id"] in results else None,
              "result_preview": _truncate(results.get(c["id"], ""), 800)}
             for m in turn if isinstance(m, AIMessage) for c in (m.tool_calls or [])]
 
@@ -235,15 +236,22 @@ def create_app() -> Flask:
         user_id = g.user
 
         def events():
-            yield f"data: {json.dumps({'type': 'start', 'thread_id': thread_id}, ensure_ascii=False)}\n\n"
-            for event in stream_turn(agent, store, message=message, user_id=user_id, thread_id=thread_id,
-                                     model=LLM_MODEL):
-                if event["type"] == "done":
-                    charge(user_id, thread_id, event.get("usage"))
-                    event["limits"] = spend.limits_status(users, user_id)
-                elif event["type"] == "error":
+            charged = False
+            try:
+                yield f"data: {json.dumps({'type': 'start', 'thread_id': thread_id}, ensure_ascii=False)}\n\n"
+                for event in stream_turn(agent, store, message=message, user_id=user_id, thread_id=thread_id,
+                                         model=LLM_MODEL):
+                    if event["type"] in ("done", "error"):
+                        charge(user_id, thread_id, event.get("usage") if event["type"] == "done" else None)
+                        charged = True
+                    if event["type"] == "done":
+                        event["limits"] = spend.limits_status(users, user_id)
+                    yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
+            finally:
+                # the client went away mid-turn (waitress closes the generator): what was spent still counts
+                if not charged:
+                    logger.info("api_chat_stream_closed | thread_id=%s", thread_id)
                     charge(user_id, thread_id, None)
-                yield f"data: {json.dumps(event, ensure_ascii=False)}\n\n"
 
         return Response(stream_with_context(events()), mimetype="text/event-stream",
                         headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
@@ -288,18 +296,19 @@ def create_app() -> Flask:
         @app.route("/", defaults={"path": ""})
         @app.route("/<path:path>")
         def serve_frontend(path: str):
-            if not dist_path.exists():
-                return {"error": f"FRONTEND_DIST does not exist: {dist_path}"}, 500
-
+            """The web UI (frontend/dist): its files, and index.html for its routes (/c/<thread id>)."""
+            if path == "api" or path.startswith("api/"):
+                return {"error": "not found"}, 404
+            if not (dist_path / "index.html").exists():
+                return {"error": f"frontend build not found in {dist_path}"}, 500
             file_path = dist_path / path
-            if path and file_path.exists() and file_path.is_file():
-                return send_from_directory(dist_path, path)
-
-            index_path = dist_path / "index.html"
-            if index_path.exists():
-                return send_from_directory(dist_path, "index.html")
-
-            return {"error": "frontend build not found"}, 404
+            if path and file_path.is_file():
+                # files under assets/ have a content hash in the name, so they never change
+                return send_from_directory(dist_path, path,
+                                           max_age=31536000 if path.startswith("assets/") else None)
+            response = send_from_directory(dist_path, "index.html")
+            response.headers["Cache-Control"] = "no-cache"  # a new build must reach the browser at once
+            return response
 
     return app
 

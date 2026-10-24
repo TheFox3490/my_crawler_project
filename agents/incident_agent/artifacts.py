@@ -148,4 +148,5 @@ def preview(artifact: dict[str, Any]) -> dict[str, Any]:
         "question": artifact["question"][:200],
         "sources": [{"title": s.get("title"), "company": s.get("company"), "url": s.get("url")}
                     for s in artifact["sources"]],
+        "usage": artifact.get("usage"),
     }

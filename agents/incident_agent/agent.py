@@ -19,13 +19,15 @@ from .prompts import build_system_prompt
 from .schemas import IncidentAgentContext, IncidentAgentState
 from .tools import read_incident, research_update, search_incidents
 
-SEARCH_BUDGET = 8   # search_incidents calls per user turn; the prompt states the same number
-READ_BUDGET = 12
+load_dotenv()
+
+# tool calls per user turn; over the budget a call is not run, the model is told so and answers from what it has.
+# The system prompt states the search budget, so the model plans for it.
+SEARCH_BUDGET = int(os.getenv("AGENT_SEARCH_BUDGET", "8"))
+READ_BUDGET = int(os.getenv("AGENT_READ_BUDGET", "12"))
 # graph steps per turn: every model call also runs the middleware nodes (about 5 steps per tool round),
 # so LangGraph's default of 25 ends a turn after ~5 rounds; the tool budgets above are the real limit
 RECURSION_LIMIT = 100
-
-load_dotenv()
 
 LLM_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
 LLM_BASE_URL = os.getenv("OPENAI_BASE_URL")
@@ -107,9 +109,11 @@ def build_model(reasoning_echo_field: str | None = None, temperature: float = 0.
 
 
 def build_agent(*, research_updates: bool = False, reasoning_echo_field: str | None = None, temperature: float = 0.0,
-                checkpointer: Any = None, store: Any = None):
+                checkpointer: Any = None, store: Any = None, search_budget: int | None = None,
+                read_budget: int | None = None):
     """
     reasoning_echo_field: None = OPENAI_REASONING_ECHO_FIELD, "none" = do not send reasoning back.
+    search_budget / read_budget: tool calls per turn; default to AGENT_SEARCH_BUDGET / AGENT_READ_BUDGET.
     research_updates: the research_update checkpoint tool. Off by default: with the reranked search it no longer
     changed answer quality (decoy set, 2026-10-24) but cost ~40% more tokens; turn it on for visible progress notes.
     checkpointer / store: default to the SQLite ones (AGENT_DB_PATH); the eval passes in-memory ones.
@@ -117,6 +121,8 @@ def build_agent(*, research_updates: bool = False, reasoning_echo_field: str | N
     model = build_model(reasoning_echo_field, temperature)
     checkpointer = checkpointer if checkpointer is not None else get_checkpointer()
     store = store if store is not None else get_store()
+    search_budget = SEARCH_BUDGET if search_budget is None else search_budget
+    read_budget = READ_BUDGET if read_budget is None else read_budget
 
     agent = create_agent(
         model=model,
@@ -125,10 +131,10 @@ def build_agent(*, research_updates: bool = False, reasoning_echo_field: str | N
             search_incidents,
             read_incident,
         ],
-        system_prompt=build_system_prompt(research_updates),
+        system_prompt=build_system_prompt(research_updates, search_budget=search_budget),
         middleware=[
-            ToolCallLimitMiddleware(tool_name="search_incidents", run_limit=SEARCH_BUDGET),
-            ToolCallLimitMiddleware(tool_name="read_incident", run_limit=READ_BUDGET),
+            ToolCallLimitMiddleware(tool_name="search_incidents", run_limit=search_budget),
+            ToolCallLimitMiddleware(tool_name="read_incident", run_limit=read_budget),
             check_citations,
         ],
         state_schema=IncidentAgentState,
@@ -138,11 +144,14 @@ def build_agent(*, research_updates: bool = False, reasoning_echo_field: str | N
     )
 
     logger.info(
-        "agent_built | model=%s | temperature=%s | reasoning_echo=%s | research_updates=%s | checkpointer=%s | store=%s",
+        "agent_built | model=%s | temperature=%s | reasoning_echo=%s | research_updates=%s | budgets=search %d, read %d"
+        " | checkpointer=%s | store=%s",
         LLM_MODEL,
         temperature,
         model.reasoning_echo_field,
         research_updates,
+        search_budget,
+        read_budget,
         type(checkpointer).__name__,
         type(store).__name__,
     )

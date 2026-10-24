@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from typing import Any, Iterator
 
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
@@ -48,6 +49,7 @@ def tool_summary(name: str, content: str) -> str:
 
 def stream_turn(agent: Any, store: Any, *, message: str, user_id: str, thread_id: str, model: str) -> Iterator[dict]:
     names: dict[str, str] = {}
+    last_token = time.monotonic()
     try:
         for mode, data in agent.stream(
             {"messages": [{"role": "user", "content": message}]},
@@ -62,6 +64,7 @@ def stream_turn(agent: Any, store: Any, *, message: str, user_id: str, thread_id
                 if reasoning := (chunk.additional_kwargs or {}).get("reasoning_content"):
                     yield {"type": "reasoning", "text": reasoning}
                 if text := artifacts.message_text(chunk):
+                    last_token = time.monotonic()
                     yield {"type": "token", "text": text}
                 continue
             for node, update in data.items():
@@ -82,11 +85,14 @@ def stream_turn(agent: Any, store: Any, *, message: str, user_id: str, thread_id
         yield {"type": "error", "message": f"{type(e).__name__}: {str(e)[:300]}"}
         return
 
+    graph_done = time.monotonic()
     snapshot = agent.get_state({"configurable": {"thread_id": thread_id}})
     messages = (getattr(snapshot, "values", None) or {}).get("messages", []) or []
     artifact = artifacts.build_artifact(messages, user_id=user_id, thread_id=thread_id, model=model)
     if artifact:
         artifacts.save_artifact(store, artifact)
+    logger.info("stream_turn_timing | thread_id=%s | last_token_to_graph_end=%.1fs | artifact=%.1fs", thread_id,
+                graph_done - last_token, time.monotonic() - graph_done)
     yield {"type": "done", "answer": artifact["answer"] if artifact else "",
            "artifact": artifacts.preview(artifact) if artifact else None,
            "usage": artifact["usage"] if artifact else None}
