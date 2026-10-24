@@ -1,28 +1,30 @@
 from __future__ import annotations
 
+import difflib
 import json
 import logging
-from datetime import datetime, timezone
+import re
+import threading
 from functools import lru_cache
 from typing import Any
-from uuid import uuid4
 
 from langchain.messages import ToolMessage
 from langchain.tools import ToolRuntime, tool
 from langgraph.types import Command
 from pydantic import BaseModel
+from qdrant_client import models
 
-from search.qdrant_search_api import QdrantSearchAPI
+from search.reranked_search import NO_MATCH_THRESHOLD, RerankedSearch
 
-from .schemas import (
-    GetIncidentDetailsInput,
-    GetIncidentMarkdownChunkInput,
-    SaveFinalReportInput,
-    SearchIncidentsHydeInput,
-    SearchIncidentsInput,
-)
+from .schemas import ReadIncidentInput, ResearchUpdateInput, SearchIncidentsInput
 
 logger = logging.getLogger("incident_agent.tools")
+
+SUMMARY_FIELDS = ("symptoms", "root_cause", "resolution", "lessons_learned")
+PASSAGE_CHARS = 700
+FIELD_CHARS = 700
+# Qdrant local mode is not thread-safe, and the eval runs agents in threads
+_QDRANT_LOCK = threading.Lock()
 
 
 def _to_json_safe(value: Any) -> Any:
@@ -38,44 +40,15 @@ def _to_json_safe(value: Any) -> Any:
     return value
 
 
-def _truncate(text: str, limit: int = 100) -> str:
-    text = " ".join(text.split())
+def _truncate(text: str | None, limit: int) -> str:
+    text = " ".join((text or "").split())
     if len(text) <= limit:
         return text
     return text[: limit - 3].rstrip() + "..."
 
 
-def _derive_report_title(summary: str) -> str:
-    cleaned = " ".join((summary or "").split())
-    if not cleaned:
-        return "Incident analysis report"
-    return _truncate(cleaned, 80)
-
-def _build_hyde_embedding_text(
-    *,
-    company: str | None = None,
-    short_description: str | None = None,
-    symptoms: str | None = None,
-    root_cause: str | None = None,
-    resolution: str | None = None,
-    lessons_learned: str | None = None,
-) -> str:
-    parts = [
-        (company or "").strip(),
-        (short_description or "").strip(),
-        (symptoms or "").strip(),
-        (root_cause or "").strip(),
-        (resolution or "").strip(),
-        (lessons_learned or "").strip(),
-    ]
-    parts = [part for part in parts if part]
-    return "\n\n".join(parts)
-
-def _state_get(runtime: ToolRuntime, key: str, default: Any = None) -> Any:
-    state = getattr(runtime, "state", None) or {}
-    if hasattr(state, "get"):
-        return state.get(key, default)
-    return default
+def _compact(payload: dict[str, Any]) -> str:
+    return json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
 
 def get_report_namespace(user_id: str) -> tuple[str, ...]:
@@ -83,6 +56,7 @@ def get_report_namespace(user_id: str) -> tuple[str, ...]:
 
 
 def load_saved_report(store: Any, user_id: str, report_id: str) -> dict[str, Any] | None:
+    """Reports saved by the former save_final_report tool (flask_app still shows them)."""
     item = store.get(get_report_namespace(user_id), report_id)
     if item is None:
         return None
@@ -93,8 +67,12 @@ def load_saved_report(store: Any, user_id: str, report_id: str) -> dict[str, Any
 
 
 @lru_cache(maxsize=1)
-def get_search_api() -> QdrantSearchAPI:
-    return QdrantSearchAPI.from_env(debug=False)
+def get_searcher() -> RerankedSearch:
+    return RerankedSearch.from_env()
+
+
+def get_search_api():
+    return get_searcher().api
 
 
 def _log_event(event: str, **payload: Any) -> None:
@@ -104,569 +82,175 @@ def _log_event(event: str, **payload: Any) -> None:
         logger.info("%s | %r", event, payload)
 
 
-@tool
-def research_update(note: str) -> str:
+@lru_cache(maxsize=1)
+def _companies() -> dict[str, str]:
+    """lower-case company name -> the canonical name stored in the index."""
+    api = get_search_api()
+    names: dict[str, str] = {}
+    offset = None
+    with _QDRANT_LOCK:
+        while True:
+            points, offset = api.qdrant_client.scroll(api.collection_name, limit=256, offset=offset,
+                                                      with_payload=["company"], with_vectors=False)
+            for p in points:
+                if (p.payload or {}).get("company"):
+                    names[p.payload["company"].lower()] = p.payload["company"]
+            if offset is None:
+                return names
+
+
+@lru_cache(maxsize=256)
+def _doc_chunks(point_id: str) -> tuple[dict, ...]:
+    """All passage chunks of a document, in reading order."""
+    searcher = get_searcher()
+    with _QDRANT_LOCK:
+        points, _ = searcher.api.qdrant_client.scroll(
+            searcher.hybrid.chunk_collection, limit=1000, with_payload=True, with_vectors=False,
+            scroll_filter=models.Filter(must=[models.FieldCondition(key="doc_point_id",
+                                                                    match=models.MatchValue(value=point_id))]))
+    chunks = [p.payload for p in points]
+    return tuple(sorted(chunks, key=lambda c: c.get("chunk_index", 0)))
+
+
+def _section(heading_path: list[str] | None) -> str:
+    return " > ".join(heading_path or []) or "(no heading)"
+
+
+def _section_list(chunks: tuple[dict, ...]) -> list[dict[str, Any]]:
+    """Consecutive chunks of the same section collapsed into one entry: {"chunks": "3-7", "section": ...}."""
+    out: list[dict[str, Any]] = []
+    for c in chunks:
+        section, i = _section(c.get("heading_path")), c.get("chunk_index", 0)
+        if out and out[-1]["section"] == section:
+            out[-1]["last"] = i
+        else:
+            out.append({"first": i, "last": i, "section": section})
+    return [{"chunks": str(e["first"]) if e["first"] == e["last"] else f"{e['first']}-{e['last']}",
+             "section": e["section"]} for e in out]
+
+
+def _normalize_query(query: str | None, company: str | None) -> str:
+    return re.sub(r"\W+", " ", f"{query or ''} {company or ''}".lower()).strip()
+
+
+def _previous_searches(runtime: ToolRuntime) -> list[str]:
+    """Normalized (query, company) of this run's earlier search_incidents calls."""
+    state = getattr(runtime, "state", None) or {}
+    seen = []
+    for message in state.get("messages", []) if hasattr(state, "get") else []:
+        for call in getattr(message, "tool_calls", None) or []:
+            if call.get("name") == "search_incidents" and call.get("id") != runtime.tool_call_id:
+                args = call.get("args") or {}
+                seen.append(_normalize_query(args.get("query"), args.get("company")))
+    return seen
+
+
+def _hit_brief(hit) -> dict[str, Any]:
+    p = hit.payload
+    chunk = p.get("best_chunk") or {}
+    return {
+        "point_id": hit.point_id,
+        "url": p.get("url"),
+        "title": p.get("title") or p.get("name"),
+        "company": p.get("company"),
+        "date": (p.get("date") or "")[:10] or None,
+        "summary": _truncate(p.get("short_description"), 300),
+        "match": p.get("match"),
+        "score": round(hit.score or 0.0, 2),
+        "passage": {"chunk": chunk.get("chunk_index"), "section": _section(chunk.get("heading_path")),
+                    "text": _truncate(chunk.get("text"), PASSAGE_CHARS)} if chunk else None,
+    }
+
+
+@tool(args_schema=ResearchUpdateInput)
+def research_update(hypothesis: str, matches: str, gaps: str, next_step: str) -> str:
     """
-    Send a short user-visible research update about your progress.
-    Use it to briefly explain what you are checking, why you changed strategy,
-    or what you found so far.
-    Do not dump long hidden reasoning or chain-of-thought.
-    Keep it concise, practical, and action-oriented.
+    Checkpoint: write down your current hypothesis and check it against the question before you continue or
+    answer. List what the retrieved text confirms and, honestly, what it does not. The user sees these notes.
     """
-    cleaned = (note or "").strip()
-    _log_event("research_update", note=cleaned)
-    return "Research update recorded. Proceed to the next action."
+    _log_event("research_update", hypothesis=hypothesis, matches=matches, gaps=gaps, next_step=next_step)
+    return "Checkpoint recorded."
 
 
 @tool(args_schema=SearchIncidentsInput)
-def search_incidents(
-    query_text: str | None = None,
-    document_kinds: list[str] | None = None,
-    incident_categories: list[str] | None = None,
-    infrastructure: list[str] | None = None,
-    company: str | None = None,
-    tech_stack_text: str | None = None,
-    key_terms_text: str | None = None,
-    limit: int = 5,
-    runtime: ToolRuntime | None = None,
-) -> Command:
+def search_incidents(query: str, company: str | None = None, runtime: ToolRuntime | None = None) -> Command:
     """
-    Search incident documents using semantic query, enum filters, and optional text refinements.
-    Prefer broad semantic search first, then add filters cautiously.
+    Search the postmortem database. Returns the 5 best incidents, each with its best matching passage and a
+    match label from a reranker: "strong" (very likely relevant), "possible", "weak" (probably unrelated).
     """
     if runtime is None:
         raise RuntimeError("search_incidents expected ToolRuntime but did not receive it.")
 
-    api = get_search_api()
+    def reply(payload: dict[str, Any], **state: Any) -> Command:
+        return Command(update={"messages": [ToolMessage(content=_compact(payload), tool_call_id=runtime.tool_call_id)],
+                               **state})
 
-    keyword_filters = []
-    text_filters = []
+    query = (query or "").strip()
+    if not query:
+        return reply({"error": "query must not be empty"})
 
-    if document_kinds:
-        keyword_filters.append(api.keyword_filter("document_kind", document_kinds))
-    if incident_categories:
-        keyword_filters.append(api.keyword_filter("incident_categories", incident_categories))
-    if infrastructure:
-        keyword_filters.append(api.keyword_filter("infrastructure", infrastructure))
+    company_name = None
     if company and company.strip():
-        keyword_filters.append(api.keyword_filter("company", [company.strip()]))
+        company_name = _companies().get(company.strip().lower())
+        if company_name is None:
+            close = difflib.get_close_matches(company.strip(), list(_companies().values()), n=5, cutoff=0.6)
+            return reply({"error": f"no incidents of company {company!r} in the database",
+                          "similar_company_names": close})
 
-    if tech_stack_text and tech_stack_text.strip():
-        text_filters.append(api.text_filter("tech_stack_text", tech_stack_text, any_mode=False))
-    if key_terms_text and key_terms_text.strip():
-        text_filters.append(api.text_filter("key_terms_text", key_terms_text, any_mode=False))
+    if _normalize_query(query, company_name) in _previous_searches(runtime):
+        return reply({"error": "this exact search was already run in this conversation; its results are above. "
+                               "Reword the query (other symptoms, components, likely cause) or read a result."})
 
-    filters_snapshot = {
-        "document_kinds": document_kinds or [],
-        "incident_categories": incident_categories or [],
-        "infrastructure": infrastructure or [],
-        "company": company.strip() if company and company.strip() else None,
-        "tech_stack_text": tech_stack_text.strip() if tech_stack_text and tech_stack_text.strip() else None,
-        "key_terms_text": key_terms_text.strip() if key_terms_text and key_terms_text.strip() else None,
-        "limit": limit,
-    }
+    searcher = get_searcher()
+    filters = [searcher.api.keyword_filter("company", [company_name])] if company_name else None
+    _log_event("tool_called", tool_name="search_incidents", tool_call_id=runtime.tool_call_id,
+               query=query, company=company_name)
+    with _QDRANT_LOCK:
+        candidates = searcher.hybrid.candidates(query_text=query, per_list=searcher.per_list, keyword_filters=filters)
+    hits = searcher.rerank_candidates(query, candidates)
 
-    _log_event(
-        "tool_called",
-        tool_name="search_incidents",
-        tool_call_id=runtime.tool_call_id,
-        query_text=query_text,
-        **filters_snapshot,
-    )
+    results = [_hit_brief(h) for h in hits]
+    payload: dict[str, Any] = {"query": query, "company": company_name, "results": results}
+    if not hits or (hits[0].score or 0.0) < NO_MATCH_THRESHOLD:
+        payload["note"] = ("No strong match. The database may not contain this incident. Try one or two "
+                           "differently worded queries before concluding that there is no match.")
+    _log_event("tool_result", tool_name="search_incidents", tool_call_id=runtime.tool_call_id,
+               point_ids=[r["point_id"] for r in results], scores=[r["score"] for r in results])
+    return reply(payload, last_search_query=query, last_shortlist=results)
 
-    result = api.search(
-        query_text=query_text,
-        limit=limit,
-        keyword_filters=keyword_filters or None,
-        text_filters=text_filters or None,
-    )
 
-    brief_hits = [api.hit_to_brief_dict(hit) for hit in result.hits]
-
-    payload = {
-        "mode": result.mode,
-        "query_text": result.query_text,
-        "filter_applied": result.filter_applied,
-        "hit_count": len(result.hits),
-        "hits": brief_hits,
-    }
-    payload_text = json.dumps(payload, ensure_ascii=False, indent=2)
-
-    _log_event(
-        "tool_result",
-        tool_name="search_incidents",
-        tool_call_id=runtime.tool_call_id,
-        mode=result.mode,
-        hit_count=len(result.hits),
-        point_ids=[hit["point_id"] for hit in brief_hits],
-    )
-
-    return Command(
-        update={
-            "messages": [
-                ToolMessage(
-                    content=payload_text,
-                    tool_call_id=runtime.tool_call_id,
-                )
-            ],
-            "last_search_query": query_text,
-            "last_search_filters": filters_snapshot,
-            "last_shortlist": brief_hits,
-        }
-    )
-
-@tool(args_schema=SearchIncidentsHydeInput)
-def search_incidents_hyde(
-    company: str | None = None,
-    short_description: str | None = None,
-    symptoms: str | None = None,
-    root_cause: str | None = None,
-    resolution: str | None = None,
-    lessons_learned: str | None = None,
-    document_kinds: list[str] | None = None,
-    incident_categories: list[str] | None = None,
-    infrastructure: list[str] | None = None,
-    company_filter: str | None = None,
-    tech_stack_text: str | None = None,
-    key_terms_text: str | None = None,
-    limit: int = 5,
-    runtime: ToolRuntime | None = None,
-) -> Command:
+@tool(args_schema=ReadIncidentInput)
+def read_incident(point_id: str, chunks: list[int] | None = None) -> str:
     """
-    Search incidents using a structured hypothetical incident document (HyDE-style).
-    This is useful when the user describes a scenario or pattern rather than a precise keyword query.
-    """
-    if runtime is None:
-        raise RuntimeError("search_incidents_hyde expected ToolRuntime but did not receive it.")
-
-    api = get_search_api()
-
-    hyde_query_text = _build_hyde_embedding_text(
-        company=company,
-        short_description=short_description,
-        symptoms=symptoms,
-        root_cause=root_cause,
-        resolution=resolution,
-        lessons_learned=lessons_learned,
-    )
-
-    if not hyde_query_text.strip():
-        payload = {
-            "mode": "semantic_hyde",
-            "error": "At least one HyDE text field must be provided.",
-            "hyde_query_text": "",
-            "filter_applied": False,
-            "hit_count": 0,
-            "hits": [],
-        }
-        payload_text = json.dumps(payload, ensure_ascii=False, indent=2)
-
-        _log_event(
-            "tool_result",
-            tool_name="search_incidents_hyde",
-            tool_call_id=runtime.tool_call_id,
-            error="empty_hyde_query",
-        )
-
-        return Command(
-            update={
-                "messages": [
-                    ToolMessage(
-                        content=payload_text,
-                        tool_call_id=runtime.tool_call_id,
-                    )
-                ]
-            }
-        )
-
-    keyword_filters = []
-    text_filters = []
-
-    if document_kinds:
-        keyword_filters.append(api.keyword_filter("document_kind", document_kinds))
-    if incident_categories:
-        keyword_filters.append(api.keyword_filter("incident_categories", incident_categories))
-    if infrastructure:
-        keyword_filters.append(api.keyword_filter("infrastructure", infrastructure))
-    if company_filter and company_filter.strip():
-        keyword_filters.append(api.keyword_filter("company", [company_filter.strip()]))
-
-    if tech_stack_text and tech_stack_text.strip():
-        text_filters.append(api.text_filter("tech_stack_text", tech_stack_text, any_mode=False))
-    if key_terms_text and key_terms_text.strip():
-        text_filters.append(api.text_filter("key_terms_text", key_terms_text, any_mode=False))
-
-    filters_snapshot = {
-        "search_strategy": "hyde",
-        "document_kinds": document_kinds or [],
-        "incident_categories": incident_categories or [],
-        "infrastructure": infrastructure or [],
-        "company_filter": company_filter.strip() if company_filter and company_filter.strip() else None,
-        "tech_stack_text": tech_stack_text.strip() if tech_stack_text and tech_stack_text.strip() else None,
-        "key_terms_text": key_terms_text.strip() if key_terms_text and key_terms_text.strip() else None,
-        "limit": limit,
-    }
-
-    _log_event(
-        "tool_called",
-        tool_name="search_incidents_hyde",
-        tool_call_id=runtime.tool_call_id,
-        hyde_query_text=hyde_query_text,
-        company=company,
-        short_description=short_description,
-        symptoms=symptoms,
-        root_cause=root_cause,
-        resolution=resolution,
-        lessons_learned=lessons_learned,
-        **filters_snapshot,
-    )
-
-    result = api.search(
-        query_text=hyde_query_text,
-        limit=limit,
-        keyword_filters=keyword_filters or None,
-        text_filters=text_filters or None,
-    )
-
-    brief_hits = [api.hit_to_brief_dict(hit) for hit in result.hits]
-
-    payload = {
-        "mode": "semantic_hyde",
-        "hyde_query_text": hyde_query_text,
-        "filter_applied": result.filter_applied,
-        "hit_count": len(result.hits),
-        "hits": brief_hits,
-    }
-    payload_text = json.dumps(payload, ensure_ascii=False, indent=2)
-
-    _log_event(
-        "tool_result",
-        tool_name="search_incidents_hyde",
-        tool_call_id=runtime.tool_call_id,
-        mode="semantic_hyde",
-        hit_count=len(result.hits),
-        point_ids=[hit["point_id"] for hit in brief_hits],
-    )
-
-    return Command(
-        update={
-            "messages": [
-                ToolMessage(
-                    content=payload_text,
-                    tool_call_id=runtime.tool_call_id,
-                )
-            ],
-            "last_search_query": hyde_query_text,
-            "last_search_filters": filters_snapshot,
-            "last_shortlist": brief_hits,
-        }
-    )
-
-@tool(args_schema=GetIncidentDetailsInput)
-def get_incident_details(
-    point_id: str | None = None,
-    url: str | None = None,
-    include_markdown: bool = False,
-    markdown_char_limit: int = 4000,
-) -> str:
-    """
-    Retrieve detailed information for a specific incident document by point_id or URL.
-    Prefer point_id when available.
-
-    If include_markdown=True, returns only the first markdown preview chunk.
-    Use get_incident_markdown_chunk to read later ranges of the markdown.
+    Read an incident document: its summary, the list of its sections (by chunk number) and, if requested,
+    the full text of up to 4 chunks. Use it to verify the specific details of the question in the text itself.
     """
     api = get_search_api()
-
-    _log_event(
-        "tool_called",
-        tool_name="get_incident_details",
-        point_id=point_id,
-        url=url,
-        include_markdown=include_markdown,
-        markdown_char_limit=markdown_char_limit,
-    )
-
-    hit = None
-    if point_id and str(point_id).strip():
-        hit = api.get_by_point_id(point_id)
-    elif url and str(url).strip():
-        hit = api.get_by_url(url)
-
+    _log_event("tool_called", tool_name="read_incident", point_id=point_id, chunks=chunks)
+    with _QDRANT_LOCK:
+        hit = api.get_by_point_id(point_id) if point_id and point_id.strip() else None
     if hit is None:
-        payload = {
-            "found": False,
-            "error": "Document not found.",
-            "point_id": point_id,
-            "url": url,
-        }
-        _log_event("tool_result", tool_name="get_incident_details", found=False)
-        return json.dumps(payload, ensure_ascii=False, indent=2)
+        return _compact({"error": "document not found", "point_id": point_id})
 
     p = hit.payload
-    markdown_content = p.get("markdown_content")
-
-    markdown_available = isinstance(markdown_content, str) and len(markdown_content) > 0
-    markdown_total_length = len(markdown_content) if isinstance(markdown_content, str) else 0
-
-    markdown_out = None
-    markdown_truncated = False
-    markdown_preview_start_char = None
-    markdown_preview_end_char = None
-    markdown_has_more = False
-    markdown_next_start_char = None
-
-    if include_markdown and markdown_available:
-        markdown_preview_start_char = 0
-        markdown_preview_end_char = min(markdown_char_limit, markdown_total_length)
-        markdown_out = markdown_content[markdown_preview_start_char:markdown_preview_end_char]
-        markdown_truncated = markdown_preview_end_char < markdown_total_length
-        markdown_has_more = markdown_truncated
-        markdown_next_start_char = markdown_preview_end_char if markdown_has_more else None
-
-    payload = {
-        "found": True,
+    doc_chunks = _doc_chunks(hit.point_id)
+    by_index = {c.get("chunk_index"): c for c in doc_chunks}
+    wanted = list(dict.fromkeys(chunks or []))[:4]
+    payload: dict[str, Any] = {
         "point_id": hit.point_id,
         "url": p.get("url"),
-        "name": p.get("name"),
-        "description": p.get("description"),
+        "title": p.get("title") or p.get("name"),
         "company": p.get("company"),
-        "date": p.get("date"),
-        "document_kind": p.get("document_kind"),
-        "short_description": p.get("short_description"),
-        "incident_categories": p.get("incident_categories", []),
-        "tech_stack": p.get("tech_stack", []),
-        "infrastructure": p.get("infrastructure", []),
-        "key_terms": p.get("key_terms", []),
-        "symptoms": p.get("symptoms"),
-        "root_cause": p.get("root_cause"),
-        "resolution": p.get("resolution"),
-        "lessons_learned": p.get("lessons_learned"),
-        "stage6_confidence": p.get("stage6_confidence"),
-        "markdown_available": markdown_available,
-        "markdown_total_length": markdown_total_length,
-        "markdown_included": include_markdown,
-        "markdown_preview_start_char": markdown_preview_start_char,
-        "markdown_preview_end_char": markdown_preview_end_char,
-        "markdown_truncated": markdown_truncated,
-        "markdown_has_more": markdown_has_more,
-        "markdown_next_start_char": markdown_next_start_char,
-        "markdown_content": markdown_out,
+        "date": (p.get("date") or "")[:10] or None,
+        "summary": _truncate(p.get("short_description"), FIELD_CHARS),
+        **{k: _truncate(p.get(k), FIELD_CHARS) for k in SUMMARY_FIELDS if p.get(k)},
+        "sections": _section_list(doc_chunks),
+        "chunks": [{"chunk": i, "section": _section(by_index[i].get("heading_path")), "text": by_index[i].get("text")}
+                   for i in wanted if i in by_index],
     }
-
-    _log_event(
-        "tool_result",
-        tool_name="get_incident_details",
-        found=True,
-        point_id=hit.point_id,
-        url=p.get("url"),
-        markdown_available=markdown_available,
-        markdown_total_length=markdown_total_length,
-        markdown_truncated=markdown_truncated,
-    )
-
-    return json.dumps(payload, ensure_ascii=False, indent=2)
-
-@tool(args_schema=GetIncidentMarkdownChunkInput)
-def get_incident_markdown_chunk(
-    point_id: str | None = None,
-    url: str | None = None,
-    start_char: int = 0,
-    end_char: int = 2000,
-) -> str:
-    """
-    Retrieve a specific markdown_content character range for a document.
-    Use this to continue reading beyond the initial preview returned by get_incident_details.
-    """
-    api = get_search_api()
-
-    _log_event(
-        "tool_called",
-        tool_name="get_incident_markdown_chunk",
-        point_id=point_id,
-        url=url,
-        start_char=start_char,
-        end_char=end_char,
-    )
-
-    hit = None
-    if point_id and str(point_id).strip():
-        hit = api.get_by_point_id(point_id)
-    elif url and str(url).strip():
-        hit = api.get_by_url(url)
-
-    if hit is None:
-        payload = {
-            "found": False,
-            "error": "Document not found.",
-            "point_id": point_id,
-            "url": url,
-            "start_char": start_char,
-            "end_char": end_char,
-        }
-        _log_event("tool_result", tool_name="get_incident_markdown_chunk", found=False)
-        return json.dumps(payload, ensure_ascii=False, indent=2)
-
-    p = hit.payload
-    markdown_content = p.get("markdown_content")
-
-    if not isinstance(markdown_content, str) or not markdown_content:
-        payload = {
-            "found": True,
-            "point_id": hit.point_id,
-            "url": p.get("url"),
-            "markdown_available": False,
-            "error": "markdown_content is missing or empty.",
-            "start_char": start_char,
-            "end_char": end_char,
-        }
-        _log_event(
-            "tool_result",
-            tool_name="get_incident_markdown_chunk",
-            found=True,
-            markdown_available=False,
-            point_id=hit.point_id,
-            url=p.get("url"),
-        )
-        return json.dumps(payload, ensure_ascii=False, indent=2)
-
-    total_length = len(markdown_content)
-    safe_start = max(0, start_char)
-    safe_end = max(safe_start + 1, end_char)
-
-    actual_start = min(safe_start, total_length)
-    actual_end = min(safe_end, total_length)
-
-    chunk_text = markdown_content[actual_start:actual_end]
-    has_more = actual_end < total_length
-    next_start_char = actual_end if has_more else None
-
-    payload = {
-        "found": True,
-        "point_id": hit.point_id,
-        "url": p.get("url"),
-        "name": p.get("name"),
-        "markdown_available": True,
-        "markdown_total_length": total_length,
-        "requested_start_char": start_char,
-        "requested_end_char": end_char,
-        "actual_start_char": actual_start,
-        "actual_end_char": actual_end,
-        "chunk_char_count": len(chunk_text),
-        "has_more": has_more,
-        "next_start_char": next_start_char,
-        "chunk_text": chunk_text,
-    }
-
-    _log_event(
-        "tool_result",
-        tool_name="get_incident_markdown_chunk",
-        found=True,
-        point_id=hit.point_id,
-        url=p.get("url"),
-        actual_start_char=actual_start,
-        actual_end_char=actual_end,
-        has_more=has_more,
-    )
-
-    return json.dumps(payload, ensure_ascii=False, indent=2)
-
-@tool(args_schema=SaveFinalReportInput)
-def save_final_report(
-    summary: str,
-    title: str | None = None,
-    likely_patterns: list[str] | None = None,
-    similar_incidents: list[Any] | None = None,
-    recommended_checks: list[str] | None = None,
-    possible_mitigations: list[str] | None = None,
-    caveats: list[str] | None = None,
-    references: list[str] | None = None,
-    runtime: ToolRuntime | None = None,
-) -> Command:
-    """
-    Save a structured final report as a persistent artifact and return only a short acknowledgement.
-    Use this when a structured saved document is more useful than a plain chat reply.
-    """
-    if runtime is None:
-        raise RuntimeError("save_final_report expected ToolRuntime but did not receive it.")
-
-    safe_payload = _to_json_safe(
-        {
-            "title": title.strip() if title and title.strip() else None,
-            "summary": summary,
-            "likely_patterns": likely_patterns or [],
-            "similar_incidents": similar_incidents or [],
-            "recommended_checks": recommended_checks or [],
-            "possible_mitigations": possible_mitigations or [],
-            "caveats": caveats or [],
-            "references": references or [],
-        }
-    )
-
-    if getattr(runtime, "store", None) is None:
-        _log_event("report_save_failed", reason="store_unavailable", tool_call_id=runtime.tool_call_id)
-        return Command(
-            update={
-                "messages": [
-                    ToolMessage(
-                        content="Report could not be saved because the artifact store is unavailable.",
-                        tool_call_id=runtime.tool_call_id,
-                    )
-                ]
-            }
-        )
-
-    user_id = getattr(getattr(runtime, "context", None), "user_id", "local_user")
-    thread_id = getattr(getattr(runtime, "context", None), "thread_id", "unknown_thread")
-
-    report_id = f"rep_{uuid4().hex[:12]}"
-    report_title = safe_payload["title"] or _derive_report_title(summary)
-
-    report = {
-        "report_id": report_id,
-        "title": report_title,
-        "kind": "incident_analysis_report",
-        "user_id": user_id,
-        "thread_id": thread_id,
-        "created_at_utc": datetime.now(timezone.utc).isoformat(),
-        "source_search_context": {
-            "last_search_query": _state_get(runtime, "last_search_query"),
-            "last_search_filters": _state_get(runtime, "last_search_filters", {}),
-            "last_shortlist": _state_get(runtime, "last_shortlist", []),
-        },
-        **safe_payload,
-    }
-
-    namespace = get_report_namespace(user_id)
-    runtime.store.put(namespace, report_id, report)
-
-    existing_report_ids = list(_state_get(runtime, "recent_report_ids", []) or [])
-    recent_report_ids = [report_id, *[rid for rid in existing_report_ids if rid != report_id]][:10]
-
-    _log_event(
-        "report_saved",
-        tool_name="save_final_report",
-        tool_call_id=runtime.tool_call_id,
-        report_id=report_id,
-        title=report_title,
-        user_id=user_id,
-        thread_id=thread_id,
-        namespace=namespace,
-    )
-
-    return Command(
-        update={
-            "messages": [
-                ToolMessage(
-                    content=(
-                        f"Report saved as {report_id}. "
-                        "Do not repeat the full saved report unless the user explicitly asks for it."
-                    ),
-                    tool_call_id=runtime.tool_call_id,
-                )
-            ],
-            "current_report_id": report_id,
-            "recent_report_ids": recent_report_ids,
-            "last_report_title": report_title,
-        }
-    )
+    missing = [i for i in wanted if i not in by_index]
+    if missing:
+        payload["missing_chunks"] = missing
+    _log_event("tool_result", tool_name="read_incident", point_id=hit.point_id, chunks=wanted,
+               total_chunks=len(doc_chunks))
+    return _compact(payload)

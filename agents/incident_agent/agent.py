@@ -7,21 +7,21 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from langchain.agents import create_agent
+from langchain.agents.middleware import ToolCallLimitMiddleware
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.store.memory import InMemoryStore
 
 from .chat_model import ReasoningChatOpenAI
+from .middleware import check_citations
 from .prompts import build_system_prompt
 from .schemas import IncidentAgentContext, IncidentAgentState
+from .tools import read_incident, research_update, search_incidents
 
-from .tools import (
-    get_incident_details,
-    get_incident_markdown_chunk,
-    research_update,
-    save_final_report,
-    search_incidents,
-    search_incidents_hyde,
-)
+SEARCH_BUDGET = 8   # search_incidents calls per user turn; the prompt states the same number
+READ_BUDGET = 12
+# graph steps per turn: every model call also runs the middleware nodes (about 5 steps per tool round),
+# so LangGraph's default of 25 ends a turn after ~5 rounds; the tool budgets above are the real limit
+RECURSION_LIMIT = 100
 
 load_dotenv()
 
@@ -95,12 +95,14 @@ def build_agent(*, research_updates: bool = True, reasoning_echo_field: str | No
         tools=[
             *([research_update] if research_updates else []),
             search_incidents,
-            search_incidents_hyde,
-            get_incident_details,
-            get_incident_markdown_chunk,
-            save_final_report,
+            read_incident,
         ],
         system_prompt=build_system_prompt(research_updates),
+        middleware=[
+            ToolCallLimitMiddleware(tool_name="search_incidents", run_limit=SEARCH_BUDGET),
+            ToolCallLimitMiddleware(tool_name="read_incident", run_limit=READ_BUDGET),
+            check_citations,
+        ],
         state_schema=IncidentAgentState,
         context_schema=IncidentAgentContext,
         checkpointer=get_checkpointer(),
@@ -116,4 +118,4 @@ def build_agent(*, research_updates: bool = True, reasoning_echo_field: str | No
         type(get_checkpointer()).__name__,
         type(get_store()).__name__,
     )
-    return agent
+    return agent.with_config({"recursion_limit": RECURSION_LIMIT})

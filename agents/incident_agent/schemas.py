@@ -1,53 +1,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Annotated, Any, Literal, Optional
+from typing import Annotated, Any, Optional
 
 from langchain.agents import AgentState
 from langchain.tools import ToolRuntime
 from pydantic import BaseModel, ConfigDict, Field, field_serializer
 from typing_extensions import NotRequired
-
-
-IncidentCategory = Literal[
-    "Database",
-    "Network",
-    "Security/DDoS",
-    "Hardware",
-    "Application",
-    "Configuration",
-    "Deployment",
-    "Capacity",
-    "Performance/Latency",
-    "Data Integrity/Corruption",
-    "Human Error/Operational",
-    "Authentication/Authorization",
-    "Third-party dependency",
-    "Unknown",
-]
-
-InfrastructureKind = Literal[
-    "Cloud",
-    "Bare-metal",
-    "Network Provider",
-    "CDN",
-    "DNS",
-    "Kubernetes",
-    "Datacenter",
-    "Third-party service",
-    "Message Broker/Queue",
-    "Serverless",
-    "Virtualization/Hypervisor",
-    "Unknown",
-]
-
-DocumentKind = Literal[
-    "postmortem",
-    "incident_report",
-    "status_update",
-    "external_analysis",
-    "unknown",
-]
 
 
 @dataclass
@@ -62,11 +21,11 @@ def _keep_last(_previous: Any, new: Any) -> Any:
 
 
 class IncidentAgentState(AgentState):
+    # report keys are kept for threads saved before save_final_report was removed (flask_app reads them)
     current_report_id: NotRequired[Annotated[Optional[str], _keep_last]]
     recent_report_ids: NotRequired[Annotated[list[str], _keep_last]]
     last_report_title: NotRequired[Annotated[Optional[str], _keep_last]]
     last_search_query: NotRequired[Annotated[Optional[str], _keep_last]]
-    last_search_filters: NotRequired[Annotated[dict[str, Any], _keep_last]]
     last_shortlist: NotRequired[Annotated[list[dict[str, Any]], _keep_last]]
 
 
@@ -82,170 +41,34 @@ class RuntimeInjectedInput(BaseModel):
 
 
 class SearchIncidentsInput(RuntimeInjectedInput):
-    query_text: Optional[str] = Field(
-        default=None,
-        description="Natural-language semantic query. Prefer using this for the main retrieval signal.",
-    )
-    document_kinds: list[DocumentKind] = Field(
-        default_factory=list,
-        description="Optional normalized document kinds to filter by.",
-    )
-    incident_categories: list[IncidentCategory] = Field(
-        default_factory=list,
-        description="Optional normalized incident categories. Use canonical enum values only.",
-    )
-    infrastructure: list[InfrastructureKind] = Field(
-        default_factory=list,
-        description="Optional normalized infrastructure categories. Use canonical enum values only.",
+    query: str = Field(
+        description=(
+            "English description of what to find: symptoms, components, what happened, the likely cause. "
+            "A descriptive sentence works better than a list of keywords."
+        ),
     )
     company: Optional[str] = Field(
         default=None,
-        description="Optional exact company filter.",
-    )
-    tech_stack_text: Optional[str] = Field(
-        default=None,
-        description="Optional text refinement for tech_stack_text. Use cautiously because text search may be strict.",
-    )
-    key_terms_text: Optional[str] = Field(
-        default=None,
-        description="Optional text refinement for key_terms_text. Use cautiously because text search may be strict.",
-    )
-    limit: int = Field(
-        default=5,
-        ge=1,
-        le=10,
-        description="Maximum number of brief hits to return.",
+        description="Only incidents of this company (e.g. 'GitHub'). Use only when the user asks about a company.",
     )
 
 
-class GetIncidentDetailsInput(BaseModel):
-    point_id: Optional[str] = Field(
-        default=None,
-        description="Qdrant point_id. Prefer this when available.",
-    )
-    url: Optional[str] = Field(
-        default=None,
-        description="Document URL. Use when point_id is not available.",
-    )
-    include_markdown: bool = Field(
-        default=False,
-        description="Whether to include markdown_content in the result.",
-    )
-    markdown_char_limit: int = Field(
-        default=4000,
-        ge=500,
-        le=20000,
-        description="Maximum number of markdown characters to include if include_markdown=True.",
-    )
-
-class GetIncidentMarkdownChunkInput(BaseModel):
-    point_id: Optional[str] = Field(
-        default=None,
-        description="Qdrant point_id. Prefer this when available.",
-    )
-    url: Optional[str] = Field(
-        default=None,
-        description="Document URL. Use when point_id is not available.",
-    )
-    start_char: int = Field(
-        default=0,
-        ge=0,
-        description="Inclusive start offset in markdown_content.",
-    )
-    end_char: int = Field(
-        default=2000,
-        ge=1,
-        description="Exclusive end offset in markdown_content.",
-    )
-
-class SearchIncidentsHydeInput(RuntimeInjectedInput):
-    company: Optional[str] = Field(
-        default=None,
-        description=(
-            "Optional company name for the hypothetical incident document. "
-            "Used only as part of the semantic pseudo-document, not as an exact payload filter."
-        ),
-    )
-    short_description: Optional[str] = Field(
-        default=None,
-        description="Short hypothetical incident summary. This is usually the most important field.",
-    )
-    symptoms: Optional[str] = Field(
-        default=None,
-        description="Hypothetical symptoms, impact, or observable behavior.",
-    )
-    root_cause: Optional[str] = Field(
-        default=None,
-        description=(
-            "Hypothetical root cause. Use cautiously. Leave empty if you are not confident."
-        ),
-    )
-    resolution: Optional[str] = Field(
-        default=None,
-        description=(
-            "Hypothetical mitigation or resolution. Use cautiously. Leave empty if unknown."
-        ),
-    )
-    lessons_learned: Optional[str] = Field(
-        default=None,
-        description=(
-            "Hypothetical lessons learned or governance takeaway. Leave empty if unknown."
-        ),
-    )
-    document_kinds: list[DocumentKind] = Field(
+class ReadIncidentInput(BaseModel):
+    point_id: str = Field(description="point_id of a search result.")
+    chunks: list[int] = Field(
         default_factory=list,
-        description="Optional normalized document kinds to filter by.",
-    )
-    incident_categories: list[IncidentCategory] = Field(
-        default_factory=list,
-        description="Optional normalized incident categories. Use canonical enum values only.",
-    )
-    infrastructure: list[InfrastructureKind] = Field(
-        default_factory=list,
-        description="Optional normalized infrastructure categories. Use canonical enum values only.",
-    )
-    company_filter: Optional[str] = Field(
-        default=None,
+        max_length=4,
         description=(
-            "Optional exact company filter in payload. "
-            "Use this only when you truly want incidents from a specific company."
+            "Chunk numbers to read in full (at most 4 per call), from a search result's passage or from "
+            "the document's section list. Leave empty to get the summary and the section list first."
         ),
     )
-    tech_stack_text: Optional[str] = Field(
-        default=None,
-        description="Optional text refinement for tech_stack_text. Use cautiously because text search may be strict.",
-    )
-    key_terms_text: Optional[str] = Field(
-        default=None,
-        description="Optional text refinement for key_terms_text. Use cautiously because text search may be strict.",
-    )
-    limit: int = Field(
-        default=5,
-        ge=1,
-        le=10,
-        description="Maximum number of brief hits to return.",
-    )
-
-class SimilarIncidentReference(BaseModel):
-    point_id: str = Field(description="Qdrant point_id of the similar incident.")
-    url: str = Field(description="Source URL of the similar incident.")
-    company: Optional[str] = Field(default=None, description="Company name if known.")
-    name: Optional[str] = Field(default=None, description="Document title if known.")
-    why_relevant: str = Field(description="Why this incident is relevant to the user's question.")
 
 
-class SaveFinalReportInput(RuntimeInjectedInput):
-    title: Optional[str] = Field(
-        default=None,
-        description="Short title for the saved report. If omitted, derive it from the summary.",
+class ResearchUpdateInput(BaseModel):
+    hypothesis: str = Field(description="The incident you currently think answers the question, or 'none yet'.")
+    matches: str = Field(description="Details of the question that the retrieved text confirms.")
+    gaps: str = Field(
+        description="Details of the question that the text does NOT confirm or contradicts. 'none' if all match.",
     )
-    summary: str = Field(description="Short grounded summary answering the user's request.")
-    likely_patterns: list[str] = Field(default_factory=list)
-    similar_incidents: list[SimilarIncidentReference] = Field(default_factory=list)
-    recommended_checks: list[str] = Field(default_factory=list)
-    possible_mitigations: list[str] = Field(default_factory=list)
-    caveats: list[str] = Field(default_factory=list)
-    references: list[str] = Field(
-        default_factory=list,
-        description="Usually source URLs or brief source identifiers.",
-    )
+    next_step: str = Field(description="What you will do next and why.")

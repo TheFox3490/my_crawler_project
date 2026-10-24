@@ -31,6 +31,7 @@ from dotenv import load_dotenv  # noqa: E402
 
 from eval.run_retrieval_eval import KS, load_questions, mean, score_question  # noqa: E402
 from search.qdrant_search_api import QdrantSearchAPI  # noqa: E402
+from search.rerank import rerank  # noqa: E402,F401  (re-exported for run_rerank_eval2)
 
 load_dotenv()
 
@@ -45,29 +46,6 @@ def build_doc_text(payload: dict, mode: str, markdown_chars: int) -> str:
         return f"{header}\n{summary}"
     markdown = (payload.get("markdown_content") or "")[:markdown_chars]
     return f"{header}\n{summary}\n\n{markdown}"
-
-
-def rerank(model: str, query: str, documents: list[str], retries: int = 3) -> list[float]:
-    """Returns one relevance score per document, in the input order."""
-    base = os.environ["OPENAI_BASE_URL"].rstrip("/")
-    body = json.dumps({"model": model, "query": query, "documents": documents, "top_n": len(documents)}).encode()
-    request = urllib.request.Request(
-        base + "/rerank",
-        data=body,
-        headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"], "Content-Type": "application/json"},
-    )
-    for attempt in range(retries):
-        try:
-            response = json.load(urllib.request.urlopen(request, timeout=120))
-            scores = [0.0] * len(documents)
-            for item in response.get("results") or response.get("data") or []:
-                scores[item["index"]] = float(item.get("relevance_score", item.get("score", 0.0)))
-            return scores
-        except (urllib.error.URLError, TimeoutError) as e:
-            if attempt == retries - 1:
-                raise
-            time.sleep(2 * (attempt + 1))
-    return []
 
 
 def separation_report(pos_scores: list[float], neg_scores: list[float]) -> dict:

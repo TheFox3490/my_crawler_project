@@ -29,7 +29,7 @@ load_dotenv()
 
 from langchain.chat_models import init_chat_model  # noqa: E402
 
-from eval.run_agent_eval import CORPUS_FILE, QUESTIONS_FILE, fetch_prices, get_balance, judge  # noqa: E402
+from eval.run_agent_eval import CORPUS_FILE, QUESTIONS_FILE, fetch_prices, get_balance, judge, normalize_url  # noqa: E402
 
 SCORE = {"correct": 1.0, "partial": 0.5, "wrong": 0.0}
 
@@ -50,7 +50,8 @@ def main() -> None:
     path = Path(args.results_file)
     rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     questions = {q["id"]: q for q in (json.loads(l) for l in QUESTIONS_FILE.read_text(encoding="utf-8").splitlines() if l.strip())}
-    corpus = {d["url"]: d for d in (json.loads(l) for l in CORPUS_FILE.read_text(encoding="utf-8").splitlines() if l.strip())}
+    corpus = {normalize_url(d["url"]): d
+              for d in (json.loads(l) for l in CORPUS_FILE.read_text(encoding="utf-8").splitlines() if l.strip())}
     prices = fetch_prices()
     for m in (args.judge, args.arbiter):
         if m not in prices:

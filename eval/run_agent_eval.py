@@ -49,13 +49,13 @@ from langchain_core.messages import BaseMessage  # noqa: E402
 
 import agents.incident_agent.agent as agent_module  # noqa: E402
 from agents.incident_agent.schemas import IncidentAgentContext  # noqa: E402
-from agents.incident_agent.tools import get_search_api, load_saved_report  # noqa: E402
-from search.qdrant_search_api import QdrantSearchAPI  # noqa: E402
+from agents.incident_agent.tools import get_searcher, load_saved_report  # noqa: E402
+from pipeline.common import canonical_url  # noqa: E402
 
 QUESTIONS_FILE = Path("eval/questions.jsonl")
 SUBSET_FILE = Path("eval/agent_subset.json")
 RESULTS_DIR = Path("eval/results")
-CORPUS_FILE = Path("parsed_danluu/danluu_postmortems_qdrant_ready.jsonl")
+CORPUS_FILE = Path("data/qdrant_ready_v2.jsonl")
 
 DEFAULT_MODELS = ["deepseek/deepseek-v4.1-flash", "openai/gpt-oss-120b", "deepseek/deepseek-v4-flash"]
 JUDGE_MODEL = "qwen/qwen3-235b-a22b-2507"
@@ -99,11 +99,8 @@ def content_to_text(content: Any) -> str:
 
 
 def normalize_url(url: str) -> str:
-    """Canonical form for comparing citations: Wayback snapshots map to the original URL."""
-    url = url.rstrip(".,;:!?)]}*_").split("#")[0].rstrip("/")
-    url = re.sub(r"^https?://web\.archive\.org/web/\d+[a-z_]*/", "", url)
-    url = re.sub(r"^https?://(www\.)?", "", url)
-    return url.rstrip("/")
+    """Canonical form for comparing citations (pipeline.common.canonical_url: Wayback unwrapped, no scheme)."""
+    return canonical_url(url.rstrip(".,;:!?)]}*_"))
 
 
 def fetch_prices() -> dict[str, tuple[float, float]]:
@@ -131,19 +128,6 @@ def billed_cost(message: Any) -> float:
 def is_russian(text: str) -> bool:
     letters = re.findall(r"[A-Za-zА-Яа-яЁё]", text)
     return bool(letters) and sum(1 for ch in letters if re.match(r"[А-Яа-яЁё]", ch)) / len(letters) > 0.3
-
-
-def serialize_qdrant_access() -> None:
-    """Qdrant local mode is not thread-safe; serialize every call that touches it."""
-    lock = threading.Lock()
-    for name in ("search", "get_by_point_id", "get_by_url"):
-        original = getattr(QdrantSearchAPI, name)
-
-        def wrapped(self, *args, __original=original, **kwargs):
-            with lock:
-                return __original(self, *args, **kwargs)
-
-        setattr(QdrantSearchAPI, name, wrapped)
 
 
 # --------------------------------------------------------------------------- agent run
@@ -203,10 +187,10 @@ def analyze_run(run: dict, corpus_urls: set[str]) -> dict:
             except (json.JSONDecodeError, TypeError):
                 continue
             if isinstance(payload, dict):
-                for hit in payload.get("hits", []) or []:
+                for hit in payload.get("results", []) or []:  # search_incidents
                     if hit.get("url"):
                         seen.add(normalize_url(hit["url"]))
-                if payload.get("found") and payload.get("url"):
+                if "sections" in payload and payload.get("url"):  # read_incident
                     opened.add(normalize_url(payload["url"]))
 
     answer_for_judge = final_text
@@ -272,7 +256,7 @@ def reference_text(q: dict, corpus: dict[str, dict]) -> str:
     if q["gold_urls"]:
         lines = ["Matching incidents in the database:"]
         for url in q["gold_urls"]:
-            d = corpus[url]
+            d = corpus[normalize_url(url)]
             lines.append(f"- {d['company']}: {d['short_description']} (root cause: {d['root_cause']}) {url}")
         if q.get("evidence"):
             lines.append("Key evidence: " + " | ".join(q["evidence"]))
@@ -281,7 +265,7 @@ def reference_text(q: dict, corpus: dict[str, dict]) -> str:
     related = q.get("related_urls") or [a["url"] for a in q.get("analog_candidates", []) if a.get("url")]
     if related:
         lines.append("Possibly useful analogies (only acceptable if labeled as analogies): "
-                     + "; ".join(corpus[u]["company"] for u in related if u in corpus))
+                     + "; ".join(corpus[normalize_url(u)]["company"] for u in related if normalize_url(u) in corpus))
     return "\n".join(lines)
 
 
@@ -351,7 +335,8 @@ def main() -> None:
     parser.add_argument("--ids", nargs="+", default=None, help="only these question ids")
     parser.add_argument("--repeats", type=int, default=1, help="run every question this many times")
     parser.add_argument("--workers", type=int, default=3)
-    parser.add_argument("--recursion-limit", type=int, default=40)
+    parser.add_argument("--recursion-limit", type=int, default=100,
+                        help="LangGraph steps per run; middleware nodes make ~5 steps per tool round")
     parser.add_argument("--max-spend", type=float, default=150.0, help="abort before starting if the estimate exceeds this (₽)")
     parser.add_argument("--variants", nargs="+", default=[""],
                         help='agent variants, e.g. "echo=none,ru=on,temp=1": echo = field reasoning is sent back in '
@@ -375,12 +360,11 @@ def main() -> None:
     for line in CORPUS_FILE.read_text(encoding="utf-8").splitlines():
         if line.strip():
             d = json.loads(line)
-            corpus[d["url"]] = d
-    # gold labels were refreshed for corpus v2; the agent still searches CORPUS_FILE, so gold docs outside it
-    # cannot be found and are left out (every affected question keeps at least one gold doc)
+            corpus[normalize_url(d["url"])] = d
+    # gold docs outside CORPUS_FILE cannot be found by the agent and are left out
     dropped = 0
     for i, q in enumerate(subset):
-        kept = [u for u in q["gold_urls"] if u in corpus]
+        kept = [u for u in q["gold_urls"] if normalize_url(u) in corpus]
         if q["gold_urls"] and not kept:
             raise SystemExit(f"{q['id']}: none of its gold docs is in {CORPUS_FILE}")
         dropped += len(q["gold_urls"]) - len(kept)
@@ -400,8 +384,7 @@ def main() -> None:
     if estimate > args.max_spend or estimate > balance:
         raise SystemExit("Estimate exceeds --max-spend or balance; aborting.")
 
-    get_search_api()  # create the shared client before threads start
-    serialize_qdrant_access()
+    get_searcher().api.qdrant_client  # create the shared client before threads start (tools lock Qdrant access)
     judge_model = init_chat_model(model=JUDGE_MODEL, model_provider="openai", base_url=os.environ["OPENAI_BASE_URL"],
                                   api_key=os.environ["OPENAI_API_KEY"], temperature=0.0)
 

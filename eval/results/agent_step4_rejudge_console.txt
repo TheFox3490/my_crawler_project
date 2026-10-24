@@ -1,0 +1,46 @@
+﻿.\.venv\Scripts\python.exe : Traceback (most recent call last):
+At line:1 char:596
++ ... ).FullName; .\.venv\Scripts\python.exe -W ignore -m eval.rejudge $f * ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\eval\rejudge.py", line 119, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\eval\rejudge.py", line 72, in main
+    second = list(pool.map(lambda r: grade(args.judge, judge_model, r), rows))
+  File "C:\Users\nshilnikov\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py"
+, line 619, in result_iterator
+    yield _result_or_cancel(fs.pop())
+          ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "C:\Users\nshilnikov\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py"
+, line 317, in _result_or_cancel
+    return fut.result(timeout)
+           ~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\nshilnikov\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py"
+, line 449, in result
+    return self.__get_result()
+           ~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\nshilnikov\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\_base.py"
+, line 401, in __get_result
+    raise self._exception
+  File "C:\Users\nshilnikov\AppData\Roaming\uv\python\cpython-3.13-windows-x86_64-none\Lib\concurrent\futures\thread.py
+", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\eval\rejudge.py", line 72, in <lambda>
+    second = list(pool.map(lambda r: grade(args.judge, judge_model, r), rows))
+                                     ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\eval\rejudge.py", line 66, in grade
+    verdict = judge(model, question, row["answer"], corpus)
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\eval\run_agent_eval.py", line 273, in judge
+    prompt = JUDGE_PROMPT.format(question=q["question"], reference=reference_text(q, corpus), answer=answer[:12000] or 
+"(empty)")
+                                                                   ~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "C:\Users\nshilnikov\Desktop\my_crawler_project\eval\run_agent_eval.py", line 259, in reference_text
+    d = corpus[normalize_url(url)]
+        ~~~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'bungie.net/en/news/article/48723'
+40 answers | balance before 231.10
