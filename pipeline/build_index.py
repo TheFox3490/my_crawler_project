@@ -96,6 +96,21 @@ def build_rows() -> list[dict]:
     return rows
 
 
+def aspect_texts(row: dict) -> dict[str, str]:
+    """
+    Named vectors for --layout aspects. `full` is the single-vector text of the v2 index, kept so that the
+    same collection can compare one long vector against short per-aspect ones.
+    """
+    company = row["company"] or ""
+    return {
+        "full": row["embedding_text"],
+        "summary": f"{company}\n{row['title']}\n{row['short_description']}".strip(),
+        "symptoms": f"{company}\n{row['symptoms']}".strip(),
+        "cause": f"{company}\n{row['root_cause']}".strip(),
+        "fix": f"{company}\n{row['resolution']}\n\n{row['lessons_learned']}".strip(),
+    }
+
+
 def qdrant_client() -> QdrantClient:
     if os.getenv("QDRANT_LOCAL_MODE", "false").lower() == "true":
         return QdrantClient(path=os.getenv("QDRANT_LOCAL_PATH") or "qdrant_local_data")
@@ -118,6 +133,8 @@ def main() -> None:
     parser.add_argument("--collection", default="incident_documents_v2")
     parser.add_argument("--recreate", action="store_true")
     parser.add_argument("--batch", type=int, default=16)
+    parser.add_argument("--layout", choices=["single", "aspects"], default="single",
+                        help="single: one vector per doc (v2); aspects: named vectors full/summary/symptoms/cause/fix")
     args = parser.parse_args()
 
     rows = build_rows()
@@ -133,17 +150,33 @@ def main() -> None:
     oai = OpenAI(base_url=os.environ["OPENAI_BASE_URL"], api_key=os.environ["OPENAI_API_KEY"])
     client = qdrant_client()
 
-    vectors, billed = [], 0.0
-    for i in range(0, len(rows), args.batch):
-        r = oai.embeddings.create(model=model, input=[row["embedding_text"] for row in rows[i: i + args.batch]])
-        vectors += [item.embedding for item in r.data]
-        billed += float((getattr(r, "usage", None) and (r.usage.model_extra or {}).get("cost")) or 0)
+    billed = 0.0
+
+    def embed(texts: list[str]) -> list[list[float]]:
+        nonlocal billed
+        out = []
+        for i in range(0, len(texts), args.batch):
+            r = oai.embeddings.create(model=model, input=texts[i: i + args.batch])
+            out += [item.embedding for item in r.data]
+            billed += float((getattr(r, "usage", None) and (r.usage.model_extra or {}).get("cost")) or 0)
+        return out
+
+    if args.layout == "single":
+        vectors = embed([row["embedding_text"] for row in rows])
+        dim = len(vectors[0])
+        vectors_config = models.VectorParams(size=dim, distance=models.Distance.COSINE)
+    else:
+        texts = [aspect_texts(row) for row in rows]
+        names = list(texts[0])
+        per_name = {name: embed([t[name] for t in texts]) for name in names}
+        vectors = [{name: per_name[name][i] for name in names} for i in range(len(rows))]
+        dim = len(per_name[names[0]][0])
+        vectors_config = {name: models.VectorParams(size=dim, distance=models.Distance.COSINE) for name in names}
 
     if args.recreate and client.collection_exists(args.collection):
         client.delete_collection(args.collection)
     if not client.collection_exists(args.collection):
-        client.create_collection(args.collection, vectors_config=models.VectorParams(
-            size=len(vectors[0]), distance=models.Distance.COSINE))
+        client.create_collection(args.collection, vectors_config=vectors_config)
         create_indexes(client, args.collection)
 
     points = [models.PointStruct(id=row["qdrant_point_id"], vector=vec,
@@ -151,7 +184,7 @@ def main() -> None:
               for row, vec in zip(rows, vectors)]
     for i in range(0, len(points), 64):
         client.upsert(args.collection, points=points[i: i + 64], wait=True)
-    print(f"upserted {len(points)} points into '{args.collection}' (dim {len(vectors[0])}) | "
+    print(f"upserted {len(points)} points into '{args.collection}' (layout {args.layout}, dim {dim}) | "
           f"embedding cost billed: {billed:.2f} RUB | collection size {client.count(args.collection).count}")
 
 

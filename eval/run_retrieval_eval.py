@@ -48,6 +48,23 @@ def score_question(gold: list[str], ranked_urls: list[str]) -> dict:
     return metrics
 
 
+def make_searcher(vectors: list[str] | None, chunks: str | None = None, bm25: bool = False, expand: bool = False):
+    """
+    Plain single-vector search; multi-vector RRF over named document vectors; or, with a chunk collection
+    and/or BM25, hybrid search (vectors may be "none" to leave the dense document list out).
+    """
+    api = QdrantSearchAPI.from_env()
+    if chunks or bm25:
+        from search.hybrid_search import HybridSearch
+
+        return HybridSearch(api, [v for v in (vectors or []) if v != "none"], chunks, sparse=bm25, expand=expand)
+    if not vectors:
+        return api
+    from search.multi_search import MultiVectorSearch
+
+    return MultiVectorSearch(api, vectors)
+
+
 def mean(values: list[float]) -> float:
     return statistics.fmean(values) if values else 0.0
 
@@ -72,9 +89,14 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--limit", type=int, default=10)
     parser.add_argument("--tag", default="semantic_baseline")
+    parser.add_argument("--vectors", nargs="+", default=None,
+                        help="named vectors to search and fuse with RRF (collection built with --layout aspects)")
+    parser.add_argument("--chunks", default=None, help="chunk collection for hybrid document + passage search")
+    parser.add_argument("--bm25", action="store_true", help="add BM25 lists (collections built by pipeline/add_sparse.py)")
+    parser.add_argument("--expand", action="store_true", help="expand BM25 queries with technology synonyms")
     args = parser.parse_args()
 
-    api = QdrantSearchAPI.from_env()
+    api = make_searcher(args.vectors, args.chunks, args.bm25, args.expand)
     questions = load_questions(QUESTIONS_FILE)
 
     results = []

@@ -25,3 +25,7 @@ data/*.log
 
 # local reader fetch cache
 .reader_cache/
+
+# Re-creatable search artifacts
+eval/results/candidates_*.json
+qdrant_local_data/collection/*_v3/
