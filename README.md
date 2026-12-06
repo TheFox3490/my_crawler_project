@@ -202,7 +202,8 @@ ssh -N -L 16333:127.0.0.1:6340 srv &
 uv run python -m pipeline.migrate_qdrant --url http://127.0.0.1:16333 --batch 32 --recreate
 
 # nginx и сертификат (sudo)
-sudo cp deploy/postmortems.fieldxr.ru.conf /etc/nginx/sites-enabled/   # сначала только server на :80 — до выпуска сертификата
+sudo cp deploy/postmortems.fieldxr.ru.conf /etc/nginx/sites-available/   # сначала только server на :80 — до выпуска сертификата
+sudo ln -s /etc/nginx/sites-available/postmortems.fieldxr.ru.conf /etc/nginx/sites-enabled/   # как у остальных сайтов srv
 sudo certbot certonly --webroot -w /var/www/html -d postmortems.fieldxr.ru
 sudo nginx -t && sudo systemctl reload nginx
 
