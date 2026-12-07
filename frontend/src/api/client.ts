@@ -1,6 +1,6 @@
 import { createParser } from 'eventsource-parser'
 
-import type { Limits, Me, StreamEvent, ThreadMessage, ThreadSummary } from './types'
+import type { Limits, Me, SourceDocument, StreamEvent, ThreadMessage, ThreadSummary } from './types'
 
 /** A non-2xx answer of the API; `body` is its JSON (the API always answers errors with {"error": ...}). */
 export class ApiError extends Error {
@@ -43,6 +43,7 @@ export const api = {
   threads: () => request<{ items: ThreadSummary[] }>('/api/threads').then((r) => r.items),
   messages: (threadId: string) =>
     request<{ items: ThreadMessage[] }>(`/api/threads/${encodeURIComponent(threadId)}/messages`).then((r) => r.items),
+  source: (pointId: string) => request<SourceDocument>(`/api/sources/${encodeURIComponent(pointId)}`),
 }
 
 /**

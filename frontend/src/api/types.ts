@@ -20,9 +20,18 @@ export interface ThreadSummary {
 }
 
 export interface SourceRef {
+  point_id?: string | null
   title: string | null
   company: string | null
   url: string | null
+}
+
+export interface SourceDocument {
+  title: string | null
+  company: string | null
+  date: string | null
+  url: string | null
+  markdown: string | null
 }
 
 export interface ArtifactPreview {

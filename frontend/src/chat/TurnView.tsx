@@ -1,5 +1,7 @@
 import { AlertCircle, ExternalLink } from 'lucide-react'
+import type { ReactNode } from 'react'
 import Markdown from 'react-markdown'
+import { Link, useLocation } from 'react-router'
 import remarkGfm from 'remark-gfm'
 
 import type { SourceRef, Usage } from '@/api/types'
@@ -7,16 +9,44 @@ import type { SourceRef, Usage } from '@/api/types'
 import { Steps } from './Steps'
 import type { Turn } from './turn'
 
-function Answer({ text, streaming }: { text: string; streaming: boolean }) {
+// Match the URL used by the API to associate citations with indexed documents.
+function canonicalSourceUrl(url: string) {
+  return url.trim()
+    .replace(/^https?:\/\/web\.archive\.org\/web\/\d+[a-z_]*\//i, '')
+    .replace(/^https?:\/\/(www\.)?/i, '')
+    .split('#')[0]
+    .replace(/\/+$/, '')
+    .toLowerCase()
+}
+
+function SourceLink({ href, source, className, children }: {
+  href?: string
+  source?: SourceRef
+  className?: string
+  children: ReactNode
+}) {
+  const { pathname } = useLocation()
+  if (source?.point_id) {
+    return (
+      <Link to={`/sources/${encodeURIComponent(source.point_id)}`} state={{ from: pathname, originalUrl: source.url }} className={className}>
+        {children}
+      </Link>
+    )
+  }
+  return <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{children}</a>
+}
+
+function Answer({ text, streaming, sources }: { text: string; streaming: boolean; sources: SourceRef[] }) {
+  const sourcesByUrl = new Map(sources.filter((s) => s.url).map((s) => [canonicalSourceUrl(s.url!), s]))
   return (
     <div className="prose prose-sm max-w-none break-words dark:prose-invert prose-a:break-all prose-pre:whitespace-pre-wrap">
       <Markdown
         remarkPlugins={[remarkGfm]}
         components={{
-          a: ({ href, children }) => (
-            <a href={href} target="_blank" rel="noopener noreferrer">
+          a: ({ href, children }) => streaming ? <span>{children}</span> : (
+            <SourceLink href={href} source={href ? sourcesByUrl.get(canonicalSourceUrl(href)) : undefined}>
               {children}
-            </a>
+            </SourceLink>
           ),
         }}
       >
@@ -43,20 +73,19 @@ function Sources({ sources }: { sources: SourceRef[] }) {
       <div className="text-xs font-medium tracking-wide text-muted-foreground uppercase">Источники</div>
       <div className="grid gap-2 sm:grid-cols-2">
         {items.map((s) => (
-          <a
+          <SourceLink
             key={s.url}
             href={s.url!}
-            target="_blank"
-            rel="noopener noreferrer"
+            source={s}
             className="group flex min-w-0 flex-col gap-0.5 rounded-lg border bg-card p-3 text-sm transition-colors hover:bg-muted"
           >
             <span className="line-clamp-2 font-medium group-hover:underline">{s.title || s.url}</span>
             <span className="flex items-center gap-1 truncate text-xs text-muted-foreground">
               {s.company && <span className="truncate">{s.company} ·</span>}
               <span className="truncate">{hostOf(s.url!)}</span>
-              <ExternalLink className="size-3 shrink-0" />
+              {!s.point_id && <ExternalLink className="size-3 shrink-0" />}
             </span>
-          </a>
+          </SourceLink>
         ))}
       </div>
     </div>
@@ -82,7 +111,7 @@ export function TurnView({ turn }: { turn: Turn }) {
       <div className="space-y-4">
         <Steps steps={turn.steps} streaming={streaming} answering={!!turn.answer} />
         {(turn.answer || (streaming && turn.steps.length === 0)) && (
-          <Answer text={turn.answer} streaming={streaming} />
+          <Answer text={turn.answer} streaming={streaming} sources={turn.artifact?.sources ?? []} />
         )}
         {turn.status === 'error' && (
           <div className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-sm text-destructive">

@@ -65,6 +65,11 @@ def get_search_api():
     return get_searcher().api
 
 
+def get_incident_document(point_id: str):
+    with _qdrant_access():
+        return get_search_api().get_by_point_id(point_id)
+
+
 def _log_event(event: str, **payload: Any) -> None:
     try:
         logger.info("%s | %s", event, json.dumps(_to_json_safe(payload), ensure_ascii=False, default=str))
@@ -217,10 +222,8 @@ def read_incident(point_id: str, chunks: list[int] | None = None) -> str:
     Read an incident document: its summary, the list of its sections (by chunk number) and, if requested,
     the full text of up to 4 chunks. Use it to verify the specific details of the question in the text itself.
     """
-    api = get_search_api()
     _log_event("tool_called", tool_name="read_incident", point_id=point_id, chunks=chunks)
-    with _qdrant_access():
-        hit = api.get_by_point_id(point_id) if point_id and point_id.strip() else None
+    hit = get_incident_document(point_id) if point_id and point_id.strip() else None
     if hit is None:
         return _compact({"error": "document not found", "point_id": point_id})
 

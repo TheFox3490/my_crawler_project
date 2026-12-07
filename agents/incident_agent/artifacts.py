@@ -146,7 +146,7 @@ def preview(artifact: dict[str, Any]) -> dict[str, Any]:
         "thread_id": artifact["thread_id"],
         "created_at_utc": artifact["created_at_utc"],
         "question": artifact["question"][:200],
-        "sources": [{"title": s.get("title"), "company": s.get("company"), "url": s.get("url")}
-                    for s in artifact["sources"]],
+        "sources": [{key: source.get(key) for key in ("point_id", "title", "company", "url")}
+                    for source in artifact["sources"]],
         "usage": artifact.get("usage"),
     }

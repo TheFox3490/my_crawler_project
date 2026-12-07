@@ -25,7 +25,7 @@ import re
 from datetime import timedelta
 from pathlib import Path
 from typing import Any
-from uuid import uuid4
+from uuid import UUID, uuid4
 
 from flask import Flask, Response, g, request, send_from_directory, session, stream_with_context
 from langchain_core.messages import AIMessage, ToolMessage
@@ -36,6 +36,7 @@ from .agent import LLM_MODEL, build_agent, configure_logging, get_store
 from .auth import LoginLimiter, get_user_db, login_required
 from .schemas import IncidentAgentContext
 from .streaming import stream_turn, tool_summary
+from .tools import get_incident_document
 
 THREAD_ID_RE = re.compile(r"[A-Za-z0-9_-]{1,64}")
 
@@ -159,6 +160,21 @@ def create_app() -> Flask:
     @login_required
     def me():
         return {"user": g.user, "limits": spend.limits_status(users, g.user)}
+
+    @app.get("/api/sources/<uuid:point_id>")
+    @login_required
+    def source_document(point_id: UUID):
+        hit = get_incident_document(str(point_id))
+        if hit is None:
+            return {"error": "source not found"}, 404
+        payload = hit.payload
+        return {
+            "title": payload.get("title") or payload.get("name"),
+            "company": payload.get("company"),
+            "date": (payload.get("date") or "")[:10] or None,
+            "url": payload.get("url"),
+            "markdown": payload.get("markdown_content"),
+        }
 
     def start_turn() -> tuple[str, str] | tuple[dict, int]:
         """(message, thread_id) of a chat request, or an error response; checks ownership and daily limits."""

@@ -5,6 +5,7 @@ import { useMe } from '@/api/queries'
 import { Button } from '@/components/ui/button'
 import { ChatLayout } from '@/layout/ChatLayout'
 import { LoginPage } from '@/layout/LoginPage'
+import { SourcePage } from '@/sources/SourcePage'
 
 export function App() {
   const me = useMe()
@@ -32,6 +33,7 @@ export function App() {
     <Routes>
       <Route path="/" element={<ChatLayout me={me.data} />} />
       <Route path="/c/:threadId" element={<ChatLayout me={me.data} />} />
+      <Route path="/sources/:pointId" element={<SourcePage />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   )

@@ -101,7 +101,7 @@ uv run python -m agents.incident_agent.run_agent                # или диа�
 - правила промпта: детали вопроса сверяются с текстом документа; если ни один инцидент не совпадает со
   всеми деталями, ответ начинается с этого, затем — к какому инциденту относится каждая деталь.
 
-Модель — `OPENAI_MODEL` (сейчас `deepseek/deepseek-v4.1-flash`) через OpenAI-совместимый endpoint.
+Модель — `OPENAI_MODEL` (в примере `deepseek/deepseek-v4.1-flash-1017`) через OpenAI-совместимый endpoint.
 `ChatOpenAI` теряет рассуждения модели в обе стороны; `chat_model.py` сохраняет их и отправляет обратно
 в поле `OPENAI_REASONING_ECHO_FIELD` (на routerai для DeepSeek работает только `reasoning_content`;
 проверка — `experiments/reasoning_echo_probe.py`). Температура 0.0: рекомендованная 1.0 в замере дала то же
@@ -143,6 +143,7 @@ uv run python -m pipeline.add_sparse     # v3 → v4 с BM25: то, по чем�
 | `POST /api/chat` `{message, thread_id?}` | один ход: ответ, вызовы инструментов, артефакт, стоимость |
 | `POST /api/chat/stream` | тот же ход как Server-Sent Events: `reasoning`, `token`, `tool_start` / `tool_end`, `retry`, `done` |
 | `GET /api/threads` · `/api/threads/<id>/messages` · `/api/threads/<id>/artifacts` · `/api/artifacts/<id>` | диалоги и артефакты пользователя |
+| `GET /api/sources/<point_id>` | сохранённый Markdown постмортема из Qdrant и адрес оригинала |
 
 - **Состояние**: диалоги (LangGraph checkpoints), артефакты, пользователи и расходы — в SQLite
   (`AGENT_DB_PATH`, по умолчанию `data/agent.sqlite`), переживают перезапуск.
